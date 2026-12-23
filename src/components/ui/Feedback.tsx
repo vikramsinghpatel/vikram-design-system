@@ -1,1 +1,1 @@
-export { Badge, Alert, Tooltip, Avatar } from "./Feedback";
+export { Badge, Alert, Tooltip, Avatar } from "./feedback/Feedback";
