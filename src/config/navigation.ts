@@ -15,5 +15,6 @@ export const componentGroups = [
   { label: "Feedback", items: [{ id: "badge", label: "Badge" }, { id: "alert", label: "Alert" }, { id: "toast", label: "Toast" }, { id: "tooltip", label: "Tooltip" }] },
   { label: "Data display", items: [{ id: "avatar", label: "Avatar" }, { id: "table", label: "Table" }, { id: "pagination", label: "Pagination" }] },
   { label: "Layout & navigation", items: [{ id: "card", label: "Card" }, { id: "separator", label: "Separator" }, { id: "tabs", label: "Tabs" }, { id: "accordion", label: "Accordion" }, { id: "breadcrumbs", label: "Breadcrumbs" }, { id: "empty-state", label: "Empty state" }] },
+  { label: "Overlays", items: [{ id: "dialog", label: "Dialog" }] },
   { label: "Loading", items: [{ id: "skeleton", label: "Skeleton" }, { id: "spinner", label: "Spinner" }, { id: "progress", label: "Progress" }] },
 ] as const;
