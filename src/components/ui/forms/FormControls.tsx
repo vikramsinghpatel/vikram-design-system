@@ -142,7 +142,7 @@ export function Select({
     </button>
     {name && <input type="hidden" name={name} value={selectedValue} />}
     {required && <input className="sr-only" tabIndex={-1} aria-hidden="true" required value={selectedValue} onChange={() => undefined} />}
-    {open && <div id={listboxId} role="listbox" aria-label={label} className="absolute left-0 right-0 z-50 mt-1 max-h-64 overflow-y-auto rounded-lg border border-border bg-surface p-1 shadow-[var(--elevation-overlay)]">
+    {open && <div id={listboxId} role="listbox" aria-label={label} className="absolute left-0 right-0 top-full z-50 mt-1 max-h-64 overflow-y-auto rounded-lg border border-border bg-surface p-1 shadow-[var(--elevation-overlay)]">
       {options.map((option) => {
         const index = enabledOptions.findIndex((item) => item.value === option.value);
         const active = index === activeIndex;
