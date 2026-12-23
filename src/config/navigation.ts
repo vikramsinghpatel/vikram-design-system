@@ -2,7 +2,7 @@ export const primaryNavigation = [
   { label: "Get Started", to: "/", icon: "space_dashboard", key: "get-started" },
   { label: "Components", to: "/components/button", icon: "widgets", key: "components" },
   { label: "Patterns", to: "/patterns/searchable-directory", icon: "dashboard_customize", key: "patterns" },
-  { label: "Templates", to: "/templates", icon: "web", key: "templates" },
+  { label: "Templates", to: "/templates/admin-dashboard", icon: "web", key: "templates" },
 ] as const;
 
 export const documentationNavigation = [
