@@ -4,6 +4,7 @@ import { Button } from "./components/ui/Button";
 import { Skeleton } from "./components/ui/Skeleton";
 import { Alert, Avatar, Badge, Checkbox, Input, RadioGroup, Select, Switch, Textarea, Tooltip } from "./components/ui";
 import { Accordion, Breadcrumbs, Card, Dialog, DropdownMenu, EmptyState, Pagination, Progress, Separator, Spinner, Table, Tabs, Toast } from "./components/ui/Advanced";
+import { PatternsShowcase } from "./components/PatternsShowcase";
 
 const navigation = [
   { label: "Overview", icon: "space_dashboard", id: "overview" },
@@ -292,14 +293,8 @@ function AppContent() {
           </section>
 
           <section id="patterns" className="scroll-mt-24 border-t border-border py-8">
-            <SectionHeading eyebrow="Composed experiences" title="Patterns" description="Patterns combine primitives into repeatable product experiences." />
-            <div className="grid gap-3 md:grid-cols-3">
-              {[
-                ["Forms & validation", "Input groups, helper text, errors and submission states", "dynamic_form"],
-                ["Data management", "Search, filters, tables and pagination", "table_chart"],
-                ["Feedback states", "Loading, empty, success and error experiences", "notifications_active"],
-              ].map(([title, description, icon]) => <div key={title} className="rounded-xl border border-border bg-surface p-4"><Icon name={icon} className="text-xl text-foreground-secondary" /><h3 className="mt-4 text-sm font-semibold">{title}</h3><p className="mt-2 text-xs leading-5 text-foreground-secondary">{description}</p><span className="mt-4 inline-flex items-center gap-1 text-[11px] text-foreground-tertiary">Planned <Icon name="arrow_forward" className="text-xs" /></span></div>)}
-            </div>
+            <SectionHeading eyebrow="Composed experiences" title="Patterns" description="Production-minded examples combining shared components into repeatable product workflows. Interact with each pattern to explore its states." />
+            <PatternsShowcase />
           </section>
 
           <section id="guidelines" className="scroll-mt-24 border-t border-border py-8">
