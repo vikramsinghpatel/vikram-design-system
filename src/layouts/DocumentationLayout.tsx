@@ -25,12 +25,12 @@ export function DocumentationLayout() {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
-  const activeMain = primaryNavigation.find((item) => item.key === (location.pathname.split("/")[1] || "overview")) ?? primaryNavigation[0];
+  const activeMain = [...primaryNavigation, ...documentationNavigation].find((item) => item.key === (location.pathname.split("/")[1] || "overview")) ?? primaryNavigation[0];
   const headerNavigation = primaryNavigation;
   const isComponents = location.pathname.startsWith("/components");
   const isPatterns = location.pathname.startsWith("/patterns");
   const isTemplates = location.pathname.startsWith("/templates");
-  const showOnThisPage = (isComponents && location.pathname !== "/components") || (isPatterns && location.pathname !== "/patterns");
+  const showOnThisPage = isComponents && location.pathname !== "/components";
   const filteredGroups = componentGroups.map((group) => ({ ...group, items: group.items.filter((item) => item.label.toLowerCase().includes(query.toLowerCase())) })).filter((group) => group.items.length);
 
   return <div className="min-h-screen bg-background text-foreground">
