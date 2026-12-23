@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ThemeProvider, useTheme, type Appearance } from "./providers/ThemeProvider";
 import { Button } from "./components/ui/Button";
 import { Skeleton, SkeletonCard, SkeletonText } from "./components/ui/Skeleton";
+import { Alert, Avatar, Badge, Checkbox, Input, RadioGroup, Select, Switch, Textarea, Tooltip } from "./components/ui";
 
 const navigation = [
   { label: "Overview", icon: "space_dashboard", id: "overview" },
@@ -26,6 +27,9 @@ function AppContent() {
   const { appearance, setAppearance, brand, setBrand } = useTheme();
   const [active, setActive] = useState("overview");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [demoEnabled, setDemoEnabled] = useState(true);
+  const [demoChoice, setDemoChoice] = useState("standard");
+  const [demoConsent, setDemoConsent] = useState(true);
 
   const goTo = (id: string) => {
     setActive(id);
@@ -201,21 +205,52 @@ function AppContent() {
           </section>
 
           <section id="components" className="scroll-mt-24 border-t border-border py-8">
-            <SectionHeading eyebrow="Reusable library" title="Components" description="Production components and their documentation live together. The portal previews the same primitives intended for product applications." />
-            <div className="grid gap-4 xl:grid-cols-2">
-              <div className="rounded-xl border border-border bg-surface p-5">
-                <div className="flex items-center justify-between"><h3 className="text-sm font-semibold">Button</h3><span className="rounded-md bg-surface-muted px-2 py-1 text-[10px] text-foreground-secondary">Available</span></div>
-                <div className="mt-5 flex flex-wrap items-center gap-2"><Button>Primary</Button><Button variant="secondary">Secondary</Button><Button variant="outline">Outline</Button><Button variant="ghost">Ghost</Button></div>
-                <div className="mt-5 border-t border-border pt-4"><p className="mb-3 text-[11px] text-foreground-secondary">Sizes</p><div className="flex flex-wrap items-center gap-2"><Button size="sm">Small</Button><Button size="md">Medium</Button><Button size="lg">Large</Button></div></div>
-                <pre className="mt-5 overflow-x-auto rounded-lg bg-surface-muted p-3 text-[11px] text-foreground-secondary"><code>{'<Button variant="primary" size="md">Save</Button>'}</code></pre>
-              </div>
-              <div className="rounded-xl border border-border bg-surface p-5">
-                <div className="flex items-center justify-between"><h3 className="text-sm font-semibold">Skeleton loading</h3><span className="rounded-md bg-surface-muted px-2 py-1 text-[10px] text-foreground-secondary">Available</span></div>
-                <div className="mt-5 grid gap-5 sm:grid-cols-2">
-                  <div className="space-y-3"><div className="flex items-center gap-3"><Skeleton className="size-10 rounded-full" /><div className="flex-1"><Skeleton className="h-3 w-24" /><Skeleton className="mt-2 h-2.5 w-16" /></div></div><SkeletonText /></div>
-                  <SkeletonCard />
+            <SectionHeading eyebrow="Reusable library" title="Components" description="Accessible, typed primitives with consistent tokens, native semantics and predictable interaction states." />
+            <div className="space-y-4">
+              <div className="grid gap-4 xl:grid-cols-2">
+                <div className="rounded-xl border border-border bg-surface p-5">
+                  <div className="flex items-center justify-between"><h3 className="text-sm font-semibold">Text input</h3><Badge tone="success">Available</Badge></div>
+                  <div className="mt-5 grid gap-4 sm:grid-cols-2"><Input label="Full name" placeholder="Enter your name" defaultValue="Vikram Singh" /><Input label="Email address" type="email" placeholder="name@example.com" helperText="We'll only use this for account updates." /><Input label="Invalid field" defaultValue="not-an-email" error="Enter a valid email address." /><Input label="Disabled" defaultValue="Not editable" disabled /></div>
+                  <pre className="mt-5 overflow-x-auto rounded-lg bg-surface-muted p-3 text-[11px] text-foreground-secondary"><code>{'<Input label="Email" type="email" helperText="Account email" />'}</code></pre>
                 </div>
-                <pre className="mt-5 overflow-x-auto rounded-lg bg-surface-muted p-3 text-[11px] text-foreground-secondary"><code>{'<Skeleton className="h-4 w-32" />'}</code></pre>
+                <div className="rounded-xl border border-border bg-surface p-5">
+                  <div className="flex items-center justify-between"><h3 className="text-sm font-semibold">Textarea & select</h3><Badge tone="success">Available</Badge></div>
+                  <div className="mt-5 space-y-4"><Textarea label="Description" placeholder="Add a short description…" helperText="Keep it clear and concise." /><Select label="Account type" defaultValue="business" options={[{label:"Personal",value:"personal"},{label:"Business",value:"business"},{label:"Enterprise",value:"enterprise"}]} /><Select label="Unavailable option" defaultValue="active" disabled options={[{label:"Active",value:"active"}]} /></div>
+                  <pre className="mt-5 overflow-x-auto rounded-lg bg-surface-muted p-3 text-[11px] text-foreground-secondary"><code>{'<Select label="Account type" options={options} />'}</code></pre>
+                </div>
+                <div className="rounded-xl border border-border bg-surface p-5">
+                  <div className="flex items-center justify-between"><h3 className="text-sm font-semibold">Checkbox & radio group</h3><Badge tone="success">Available</Badge></div>
+                  <div className="mt-5 grid gap-6 sm:grid-cols-2"><div className="space-y-4"><Checkbox checked={demoConsent} onChange={setDemoConsent} label="Accept terms" description="You agree to the service terms." /><Checkbox label="Email notifications" description="Disabled example" disabled /></div><RadioGroup label="Plan" name="demo-plan" value={demoChoice} onChange={setDemoChoice} options={[{label:"Starter",value:"starter",description:"For individuals"},{label:"Standard",value:"standard",description:"For growing teams"},{label:"Enterprise",value:"enterprise",disabled:true}]} /></div>
+                  <pre className="mt-5 overflow-x-auto rounded-lg bg-surface-muted p-3 text-[11px] text-foreground-secondary"><code>{'<Checkbox label="Accept terms" />\n<RadioGroup name="plan" options={plans} />'}</code></pre>
+                </div>
+                <div className="rounded-xl border border-border bg-surface p-5">
+                  <div className="flex items-center justify-between"><h3 className="text-sm font-semibold">Switch</h3><Badge tone="success">Available</Badge></div>
+                  <div className="mt-5 max-w-md space-y-5"><Switch checked={demoEnabled} onChange={setDemoEnabled} label="Product updates" description="Receive important product announcements." /><Switch checked={false} onChange={()=>{}} label="Disabled setting" description="This setting cannot be changed." disabled /></div>
+                  <p className="mt-5 text-xs text-foreground-secondary">Current state: <strong className="text-foreground">{demoEnabled ? "On" : "Off"}</strong></p>
+                  <pre className="mt-4 overflow-x-auto rounded-lg bg-surface-muted p-3 text-[11px] text-foreground-secondary"><code>{'<Switch checked={enabled} onChange={setEnabled} />'}</code></pre>
+                </div>
+              </div>
+
+              <div className="grid gap-4 xl:grid-cols-2">
+                <div className="rounded-xl border border-border bg-surface p-5">
+                  <div className="flex items-center justify-between"><h3 className="text-sm font-semibold">Badges & alerts</h3><Badge tone="success">Available</Badge></div>
+                  <div className="mt-5"><p className="mb-2 text-xs font-medium text-foreground-secondary">Status badges</p><div className="flex flex-wrap gap-2"><Badge>Neutral</Badge><Badge tone="success">Success</Badge><Badge tone="warning">Pending</Badge><Badge tone="danger">Failed</Badge><Badge tone="info">Information</Badge></div></div>
+                  <div className="mt-5 space-y-2"><Alert tone="success" title="Changes saved">Your settings have been updated successfully.</Alert><Alert tone="warning" title="Review required">Some details may need your attention.</Alert><Alert tone="danger" title="Unable to save">Check the highlighted fields and try again.</Alert><Alert tone="info">This is an informational message.</Alert></div>
+                  <pre className="mt-5 overflow-x-auto rounded-lg bg-surface-muted p-3 text-[11px] text-foreground-secondary"><code>{'<Badge tone="success">Active</Badge>\n<Alert tone="info">Helpful message</Alert>'}</code></pre>
+                </div>
+                <div className="rounded-xl border border-border bg-surface p-5">
+                  <div className="flex items-center justify-between"><h3 className="text-sm font-semibold">Tooltip & avatar</h3><Badge tone="success">Available</Badge></div>
+                  <div className="mt-6 flex flex-wrap items-center gap-5"><Tooltip content="More information about this action"><Button variant="outline"><Icon name="info" /> Hover or focus</Button></Tooltip><div className="flex items-center gap-3"><Avatar name="Vikram Singh" size="sm" /><Avatar name="Aarav Mehta" /><Avatar name="Design Team" size="lg" /><Avatar name="Profile image" src="https://i.pravatar.cc/96?img=12" size="lg" /></div></div>
+                  <p className="mt-5 text-xs text-foreground-secondary">Tooltip appears on hover and keyboard focus. Avatar falls back to initials when no image is provided.</p>
+                  <pre className="mt-5 overflow-x-auto rounded-lg bg-surface-muted p-3 text-[11px] text-foreground-secondary"><code>{'<Tooltip content="Helpful hint"><Button>Help</Button></Tooltip>\n<Avatar name="Vikram Singh" />'}</code></pre>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-border bg-surface p-5">
+                <div className="flex items-center justify-between"><h3 className="text-sm font-semibold">Button & skeleton</h3><Badge tone="success">Available</Badge></div>
+                <div className="mt-5 flex flex-wrap items-center gap-2"><Button>Primary</Button><Button variant="secondary">Secondary</Button><Button variant="outline">Outline</Button><Button variant="ghost">Ghost</Button><Button disabled>Disabled</Button></div>
+                <div className="mt-5 grid gap-5 border-t border-border pt-5 sm:grid-cols-2"><div className="flex flex-wrap items-center gap-2"><Button size="sm">Small</Button><Button size="md">Medium</Button><Button size="lg">Large</Button></div><div className="flex items-center gap-3"><Skeleton className="size-9 rounded-full" /><div className="flex-1"><Skeleton className="h-3 w-28" /><Skeleton className="mt-2 h-2.5 w-20" /></div><Skeleton className="h-9 w-20 rounded-lg" /></div></div>
+                <pre className="mt-5 overflow-x-auto rounded-lg bg-surface-muted p-3 text-[11px] text-foreground-secondary"><code>{'<Button variant="primary" size="md">Save</Button>\n<Skeleton className="h-4 w-32" />'}</code></pre>
               </div>
             </div>
           </section>
