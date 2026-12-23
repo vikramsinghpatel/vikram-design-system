@@ -63,10 +63,10 @@ export function DocumentationLayout() {
                 setGlobalSearch("");
               }
             }}
-            role="combobox"
+            type="search"
             aria-label="Search the design system"
-            aria-autocomplete="list"
-            aria-expanded={searchResults.length > 0}
+            aria-expanded={globalSearch.trim().length > 0}
+            aria-controls="global-search-results"
             placeholder="Search library…"
             className="h-9 w-full rounded-md border border-border bg-background pl-9 pr-3 text-xs outline-none transition-colors placeholder:text-foreground-tertiary focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/15 sm:w-52 lg:w-60"
           />
