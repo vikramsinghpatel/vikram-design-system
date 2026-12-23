@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  font-family: "DM Sans", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --ds-background: #ffffff;
+  --ds-surface: #ffffff;
+  --ds-surface-muted: #f7f7f8;
+  --ds-surface-subtle: #f1f1f3;
+  --ds-foreground: #18181b;
+  --ds-foreground-secondary: #71717a;
+  --ds-foreground-tertiary: #a1a1aa;
+  --ds-border: #e7e7e9;
+  --ds-border-strong: #d4d4d8;
+  --ds-primary: #18181b;
+  --ds-primary-hover: #303036;
+  --ds-on-primary: #ffffff;
+  --ds-secondary: #f1f1f3;
+  --ds-secondary-hover: #e7e7e9;
+  --ds-secondary-foreground: #27272a;
+  --ds-focus: #2563eb;
+  --ds-skeleton: #e9e9ec;
+  --ds-success: #15803d;
+  --ds-warning: #a16207;
+  --ds-danger: #b91c1c;
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ds-background: #111113;
+  --ds-surface: #19191c;
+  --ds-surface-muted: #222226;
+  --ds-surface-subtle: #2a2a30;
+  --ds-foreground: #f4f4f5;
+  --ds-foreground-secondary: #a1a1aa;
+  --ds-foreground-tertiary: #71717a;
+  --ds-border: #303036;
+  --ds-border-strong: #414149;
+  --ds-primary: #f4f4f5;
+  --ds-primary-hover: #dedee2;
+  --ds-on-primary: #18181b;
+  --ds-secondary: #303036;
+  --ds-secondary-hover: #414149;
+  --ds-secondary-foreground: #f4f4f5;
+  --ds-focus: #93c5fd;
+  --ds-skeleton: #303036;
+  --ds-success: #4ade80;
+  --ds-warning: #facc15;
+  --ds-danger: #f87171;
+}
+
+:root[data-brand="ocean"] {
+  --ds-primary: #1d4ed8;
+  --ds-primary-hover: #1e40af;
+  --ds-on-primary: #ffffff;
+  --ds-focus: #2563eb;
+}
+
+:root[data-brand="forest"] {
+  --ds-primary: #047857;
+  --ds-primary-hover: #065f46;
+  --ds-on-primary: #ffffff;
+  --ds-focus: #059669;
+}
+
+@theme inline {
+  --color-background: var(--ds-background);
+  --color-surface: var(--ds-surface);
+  --color-surface-muted: var(--ds-surface-muted);
+  --color-surface-subtle: var(--ds-surface-subtle);
+  --color-foreground: var(--ds-foreground);
+  --color-foreground-secondary: var(--ds-foreground-secondary);
+  --color-foreground-tertiary: var(--ds-foreground-tertiary);
+  --color-border: var(--ds-border);
+  --color-border-strong: var(--ds-border-strong);
+  --color-primary: var(--ds-primary);
+  --color-primary-hover: var(--ds-primary-hover);
+  --color-on-primary: var(--ds-on-primary);
+  --color-secondary: var(--ds-secondary);
+  --color-secondary-hover: var(--ds-secondary-hover);
+  --color-secondary-foreground: var(--ds-secondary-foreground);
+  --color-focus: var(--ds-focus);
+  --color-skeleton: var(--ds-skeleton);
+  --color-success: var(--ds-success);
+  --color-warning: var(--ds-warning);
+  --color-danger: var(--ds-danger);
+  --font-sans: "DM Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--ds-background);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--ds-background);
+  color: var(--ds-foreground);
+  font-family: "DM Sans", sans-serif;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--ds-primary) 16%, transparent);
+}
+
+:focus-visible {
+  outline-color: var(--ds-focus);
+}
