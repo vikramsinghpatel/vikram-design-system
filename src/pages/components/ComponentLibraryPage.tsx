@@ -42,7 +42,7 @@ export function ComponentLibraryPage() {
       <div className="flex flex-wrap items-start justify-between gap-3"><div><h1 className="text-3xl font-semibold tracking-tight">{item.title}</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-foreground-secondary">{item.description}</p></div><Badge tone="success">Available · {item.since}</Badge></div>
     </div>
     <section><div className="mb-3"><h2 className="text-sm font-semibold">Interactive example</h2><p className="mt-1 text-xs text-foreground-secondary">Experiment with the component and inspect the rendered result.</p></div><ComponentPlayground key={componentId} code={item.code} /></section>
-    <section className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
+    <section className="space-y-4">
       <Card padding="md"><h2 className="text-sm font-semibold">Usage guidance</h2><ul className="mt-4 space-y-3">{item.guidance.map((tip) => <li key={tip} className="flex gap-2 text-xs leading-5 text-foreground-secondary"><span className="material-symbols-rounded text-base text-success">check</span>{tip}</li>)}</ul></Card>
       <Card padding="md"><h2 className="text-sm font-semibold">Implementation notes</h2><p className="mt-3 text-xs leading-5 text-foreground-secondary">Use the shared component API rather than creating product-specific copies. Product identity should come from semantic tokens and theme configuration.</p><p className="mt-4 rounded-md bg-surface-muted p-3 font-mono text-[11px] text-foreground-secondary">import &#123; {item.title} &#125; from "@vikram-design-system/ui";</p></Card>
     </section>
