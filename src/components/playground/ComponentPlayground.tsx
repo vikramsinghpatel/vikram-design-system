@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { LiveError, LiveEditor, LivePreview, LiveProvider } from "react-live";
 import * as UI from "../ui";
 import { Button } from "../ui/Button";
@@ -26,13 +26,52 @@ function DialogDemo() {
 
 const scope = { ...UI, Button, Dialog, DialogDemo };
 
+function formatJsx(source: string) {
+  const broken = source.trim()
+    .replace(/></g, ">\\n<")
+    .replace(/\\s+([A-Za-z_:][\\w:.-]*=)/g, "\\n$1");
+  const lines = broken.split("\\n");
+  let depth = 0;
+  let openingTagDepth = 0;
+  let insideTag = false;
+
+  return lines.map((line) => {
+    const trimmed = line.trim();
+    if (!trimmed) return "";
+    if (insideTag) {
+      const output = "  ".repeat(openingTagDepth + 1) + trimmed;
+      if (trimmed.includes(">")) {
+        insideTag = false;
+        if (!trimmed.endsWith("/>")) depth = openingTagDepth + 1;
+      }
+      return output;
+    }
+    if (trimmed.startsWith("</")) {
+      depth = Math.max(0, depth - 1);
+      return "  ".repeat(depth) + trimmed;
+    }
+    if (trimmed.startsWith("<")) {
+      const output = "  ".repeat(depth) + trimmed;
+      if (!trimmed.includes(">")) {
+        insideTag = true;
+        openingTagDepth = depth;
+      } else if (!trimmed.endsWith("/>") && !trimmed.startsWith("<>")) {
+        depth += 1;
+      }
+      return output;
+    }
+    return "  ".repeat(depth) + trimmed;
+  }).join("\\n");
+}
+
 export function ComponentPlayground({ code }: { code: string }) {
-  const [value, setValue] = useState(code);
+  const formattedCode = useMemo(() => formatJsx(code), [code]);
+  const [value, setValue] = useState(formattedCode);
   const [resetVersion, setResetVersion] = useState(0);
   const [copied, setCopied] = useState(false);
 
   const reset = () => {
-    setValue(code);
+    setValue(formattedCode);
     setResetVersion((version) => version + 1);
     setCopied(false);
   };
