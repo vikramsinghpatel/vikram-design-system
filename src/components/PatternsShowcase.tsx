@@ -129,7 +129,7 @@ export function PatternsShowcase() {
         </form>
       </PatternCard>
 
-      <PatternCard id="settings-page" number="04" title="Settings page" description="Grouped preferences with descriptions, switches and independent saveable settings.">
+      <PatternCard id="preference-controls" number="04" title="Preference controls" description="Grouped preferences with descriptions, switches and independent saveable settings.">
         <div className="space-y-5">
           <section aria-labelledby="notification-settings"><h4 id="notification-settings" className="text-xs font-semibold">Notifications</h4><div className="mt-3 space-y-4"><Switch checked={productUpdates} onChange={setProductUpdates} label="Product updates" description="New features and important announcements." /><Switch checked={weeklyDigest} onChange={setWeeklyDigest} label="Weekly digest" description="A weekly summary of workspace activity." /></div></section>
           <div className="border-t border-border" />

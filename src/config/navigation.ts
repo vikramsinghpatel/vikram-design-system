@@ -26,7 +26,7 @@ export const componentGroups = [
 
 export const patternGroups: { label: string; items: { id: string; label: string }[] }[] = [
   { label: "Core product", items: [{ id: "dashboard-overview", label: "Dashboard overview" }, { id: "searchable-directory", label: "Searchable directory" }, { id: "data-table-toolbar", label: "Data table with toolbar" }, { id: "form-validation", label: "Form validation" }] },
-  { label: "Account & team", items: [{ id: "settings-page", label: "Account settings" }, { id: "invite-team", label: "Invite team members" }, { id: "notification-center", label: "Notification center" }] },
+  { label: "Account & team", items: [{ id: "preference-controls", label: "Preference controls" }, { id: "invite-team", label: "Invite team members" }, { id: "notification-center", label: "Notification center" }] },
   { label: "Website", items: [{ id: "marketing-hero", label: "Landing page hero" }, { id: "feature-grid", label: "Feature section" }, { id: "faq-section", label: "FAQ section" }, { id: "contact-form", label: "Contact form" }, { id: "multi-column-footer", label: "Website footer" }] },
 ];
 
