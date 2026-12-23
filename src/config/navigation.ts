@@ -36,4 +36,4 @@ export const templateGroups: { label: string; items: { id: string; label: string
   { label: "Application", items: [{ id: "admin-dashboard", label: "Admin dashboard" }, { id: "analytics-dashboard", label: "Analytics dashboard" }] },
   { label: "Commerce", items: [{ id: "product-management", label: "Product management" }, { id: "order-management", label: "Order management" }] },
   { label: "Account", items: [{ id: "authentication", label: "Authentication" }, { id: "account-settings", label: "Account settings" }] },
-] as const;
+];
