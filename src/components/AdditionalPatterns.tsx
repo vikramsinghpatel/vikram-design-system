@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { useParams } from "react-router-dom";
-import { Badge, Button, Card, Checkbox, Input, Progress, Select, Switch } from "./ui";
+import { Badge, Button, Card, Input, Progress, Select, Switch } from "./ui";
 
 function PatternFrame({ id, title, description, children }: { id: string; title: string; description: string; children: ReactNode }) {
   const { patternId } = useParams();
