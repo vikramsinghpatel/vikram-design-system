@@ -5,12 +5,14 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-test("portal loads and primary sections are reachable", async ({ page }) => {
+test("portal routes between primary sections", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "One system. Every product." })).toBeVisible();
-  await page.getByRole("button", { name: "Components", exact: true }).click();
-  await expect(page.locator("#components")).toBeInViewport();
-  await page.getByRole("button", { name: "Patterns", exact: true }).click();
-  await expect(page.locator("#patterns")).toBeInViewport();
+  await page.getByRole("link", { name: "Components", exact: true }).first().click();
+  await expect(page).toHaveURL(/\/components\/button$/);
+  await expect(page.getByRole("heading", { name: "Button", exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "Patterns", exact: true }).first().click();
+  await expect(page).toHaveURL(/\/patterns$/);
+  await expect(page.getByRole("heading", { name: "Patterns", exact: true })).toBeVisible();
 });
 
 test("appearance controls update the active theme", async ({ page }) => {
@@ -22,13 +24,12 @@ test("appearance controls update the active theme", async ({ page }) => {
   }
 });
 
-test("dialog opens and closes with Escape", async ({ page }) => {
-  await page.getByRole("button", { name: "Components", exact: true }).click();
-  await page.getByRole("button", { name: "Open dialog" }).click();
-  const dialog = page.getByRole("dialog", { name: "Confirm changes" });
-  await expect(dialog).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(dialog).not.toBeVisible();
+test("component navigation opens a dedicated reference page", async ({ page }) => {
+  await page.getByRole("link", { name: "Input", exact: true }).click();
+  await expect(page).toHaveURL(/\/components\/input$/);
+  await expect(page.getByRole("heading", { name: "Input", exact: true })).toBeVisible();
+  await expect(page.getByText("Code playground")).toBeVisible();
+  await expect(page.getByText("Live output")).toBeVisible();
 });
 
 test("layout does not overflow at mobile and desktop viewports", async ({ page }) => {
@@ -49,7 +50,5 @@ test("core portal has no critical automated accessibility violations", async ({ 
   const critical = results.violations.filter((violation) => violation.impact === "critical");
   expect(critical, critical.map((item) => `${item.id}: ${item.help}`).join("\n")).toEqual([]);
   const serious = results.violations.filter((violation) => violation.impact === "serious");
-  if (serious.length) {
-    console.warn("Serious accessibility findings to review:", serious.map((item) => ({ id: item.id, help: item.help, nodes: item.nodes.length })));
-  }
+  if (serious.length) console.warn("Serious accessibility findings to review:", serious.map((item) => ({ id: item.id, help: item.help, nodes: item.nodes.length })));
 });
