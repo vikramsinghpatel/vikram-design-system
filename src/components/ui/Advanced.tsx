@@ -3,7 +3,9 @@ import { cn } from "../../lib/cn";
 
 export function Dialog({ open, onClose, title, description, children }: { open: boolean; onClose: () => void; title: string; description?: string; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const titleId = "ds-dialog-title";
+  const id = useId();
+  const titleId = `${id}-title`;
+  const descriptionId = `${id}-description`;
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
@@ -27,9 +29,11 @@ export function DropdownMenu({ label, items }: { label: string; items: Array<{ l
 
 export function Tabs({ tabs, value, onChange }: { tabs: Array<{ label: string; value: string; content: ReactNode }>; value: string; onChange: (value: string) => void }) {
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
+  const id = useId();
   const activeIndex = Math.max(0, tabs.findIndex((tab) => tab.value === value));
+  const activeValue = tabs[activeIndex]?.value;
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+    if (!tabs.length || !["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
     const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (activeIndex + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
     onChange(tabs[next].value);
@@ -37,9 +41,9 @@ export function Tabs({ tabs, value, onChange }: { tabs: Array<{ label: string; v
   };
   return <div>
     <div role="tablist" aria-label="Content sections" onKeyDown={handleKeyDown} className="flex gap-1 border-b border-border">
-      {tabs.map((tab, index) => <button ref={(node) => { refs.current[index] = node; }} key={tab.value} id={`${id}-tab-${index}`} type="button" role="tab" aria-selected={activeValue === tab.value} aria-controls={`${id}-panel-${index}`} tabIndex={activeValue === tab.value ? 0 : -1} onClick={() => onChange(tab.value)} className={cn("border-b-2 px-3 py-2.5 text-xs font-medium", value === tab.value ? "border-primary text-foreground" : "border-transparent text-foreground-secondary hover:text-foreground")}>{tab.label}</button>)}
+      {tabs.map((tab, index) => <button ref={(node) => { refs.current[index] = node; }} key={tab.value} id={`${id}-tab-${index}`} type="button" role="tab" aria-selected={activeValue === tab.value} aria-controls={`${id}-panel-${index}`} tabIndex={activeValue === tab.value ? 0 : -1} onClick={() => onChange(tab.value)} className={cn("border-b-2 px-3 py-2.5 text-xs font-medium", activeValue === tab.value ? "border-primary text-foreground" : "border-transparent text-foreground-secondary hover:text-foreground")}>{tab.label}</button>)}
     </div>
-    {tabs.map((tab) => <div key={tab.value} id={`${id}-panel-${tabs.indexOf(tab)}`} role="tabpanel" aria-labelledby={`${id}-tab-${tabs.indexOf(tab)}`} hidden={activeValue !== tab.value} className="py-4 text-xs text-foreground-secondary">{tab.content}</div>)}
+    {tabs.map((tab, index) => <div key={tab.value} id={`${id}-panel-${index}`} role="tabpanel" aria-labelledby={`${id}-tab-${index}`} hidden={activeValue !== tab.value} className="py-4 text-xs text-foreground-secondary">{tab.content}</div>)}
   </div>;
 }
 
@@ -55,8 +59,8 @@ export function Toast({ title, message, tone = "success" }: { title: string; mes
   </div>;
 }
 
-export function Table<T extends Record<string, ReactNode>>({ columns, rows }: { columns: Array<{ key: keyof T; label: string }>; rows: T[] }) {
-  return <div className="overflow-x-auto rounded-lg border border-border"><table className="w-full border-collapse text-left text-xs"><thead className="bg-surface-muted"><tr>{columns.map((column) => <th key={String(column.key)} scope="col" className="whitespace-nowrap px-4 py-3 font-semibold text-foreground-secondary">{column.label}</th>)}</tr></thead><tbody className="divide-y divide-border">{rows.map((row, index) => <tr key={getRowKey?.(row, index) ?? index} className="hover:bg-surface-muted/60">{columns.map((column) => <td key={String(column.key)} className="whitespace-nowrap px-4 py-3 text-foreground">{row[column.key]}</td>)}</tr>)}</tbody></table></div>;
+export function Table<T extends Record<string, ReactNode>>({ columns, rows, caption, getRowKey }: { columns: Array<{ key: keyof T; label: string }>; rows: T[]; caption?: string; getRowKey?: (row: T, index: number) => Key }) {
+  return <div className="overflow-x-auto rounded-lg border border-border"><table className="w-full border-collapse text-left text-xs">{caption && <caption className="sr-only">{caption}</caption>}<thead className="bg-surface-muted"><tr>{columns.map((column) => <th key={String(column.key)} scope="col" className="whitespace-nowrap px-4 py-3 font-semibold text-foreground-secondary">{column.label}</th>)}</tr></thead><tbody className="divide-y divide-border">{rows.map((row, index) => <tr key={getRowKey?.(row, index) ?? index} className="hover:bg-surface-muted/60">{columns.map((column) => <td key={String(column.key)} className="whitespace-nowrap px-4 py-3 text-foreground">{row[column.key]}</td>)}</tr>)}</tbody></table></div>;
 }
 
 export function Pagination({ page, totalPages, onChange }: { page: number; totalPages: number; onChange: (page: number) => void }) {
@@ -76,9 +80,13 @@ export function Card({ variant = "default", padding = "md", className, ...props 
   return <div className={cn("rounded-xl border border-border", variant === "default" && "bg-surface", variant === "subtle" && "bg-surface-muted", variant === "elevated" && "bg-surface shadow-[var(--elevation-raised)]", padding === "sm" && "p-3", padding === "md" && "p-4", padding === "lg" && "p-6", className)} {...props} />;
 }
 
-type SeparatorProps = HTMLAttributes<HTMLHRElement> & { orientation?: "horizontal" | "vertical" };
-export function Separator({ orientation = "horizontal", className, ...props }: SeparatorProps) {
-  return <hr aria-orientation={orientation} className={cn("shrink-0 border-0 bg-border", orientation === "horizontal" ? "h-px w-full" : "h-full w-px self-stretch", className)} {...props} />;
+type SeparatorProps = { orientation?: "horizontal" | "vertical"; className?: string; decorative?: boolean };
+export function Separator({ orientation = "horizontal", className, decorative = true }: SeparatorProps) {
+  const classes = cn("shrink-0 border-0 bg-border", orientation === "horizontal" ? "h-px w-full" : "h-full w-px self-stretch", className);
+  if (decorative) return <div aria-hidden="true" className={classes} />;
+  return orientation === "horizontal"
+    ? <hr role="separator" className={classes} />
+    : <div role="separator" aria-orientation="vertical" className={classes} />;
 }
 
 export function EmptyState({ icon = "inbox", title, description, action, className }: { icon?: string; title: string; description?: string; action?: ReactNode; className?: string }) {
