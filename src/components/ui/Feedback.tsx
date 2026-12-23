@@ -13,13 +13,19 @@ export function Alert({ tone="info", title, children, className, ...props }: HTM
   return <div role={role} className={cn("rounded-lg border p-3 text-xs leading-5",alertTones[tone],className)} {...props}>{title && <p className="mb-0.5 font-semibold">{title}</p>}<div>{children}</div></div>;
 }
 
-export function Tooltip({ content, children, className }: { content: string; children: ReactNode; className?: string }) {
+export function Tooltip({ content, children, className }: { content: string; children: ReactElement; className?: string }) {
   const id = useId();
-  return <span className={cn("group relative inline-flex",className)} aria-describedby={id}>{children}<span id={id} role="tooltip" className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-max max-w-52 -translate-x-1/2 rounded-md bg-foreground px-2.5 py-1.5 text-[11px] text-background opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">{content}</span></span>;
+  const existingDescription = isValidElement<{ "aria-describedby"?: string }>(children)
+    ? children.props["aria-describedby"]
+    : undefined;
+  const trigger = cloneElement(children as ReactElement<{ "aria-describedby"?: string }>, {
+    "aria-describedby": [existingDescription, id].filter(Boolean).join(" "),
+  });
+  return <span className={cn("group relative inline-flex", className)}>{trigger}<span id={id} role="tooltip" className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-max max-w-52 -translate-x-1/2 rounded-md bg-foreground px-2.5 py-1.5 text-[11px] text-background opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">{content}</span></span>;
 }
 
 export function Avatar({ name, src, size="md", className }: { name: string; src?: string; size?: "sm" | "md" | "lg"; className?: string }) {
   const sizeClass = { sm:"size-7 text-[10px]", md:"size-9 text-xs", lg:"size-12 text-sm" }[size];
-  const initials = name.trim().split(/\\s+/).slice(0,2).map((part)=>part[0]).join("").toUpperCase();
+  const initials = name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
   return <span role="img" aria-label={name} className={cn("inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-subtle font-semibold text-foreground-secondary",sizeClass,className)}>{src ? <img src={src} alt="" loading="lazy" decoding="async" className="size-full object-cover" /> : <span aria-hidden="true">{initials || "?"}</span>}</span>;
 }
