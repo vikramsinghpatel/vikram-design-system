@@ -20,8 +20,8 @@ const orders = [
   { id: "ORD-2043", customer: "Ananya Das", date: "13 Dec 2026", amount: 21500, status: "Pending" },
 ];
 
-function PatternCard({ number, title, description, children }: { number: string; title: string; description: string; children: ReactNode }) {
-  return <article className="rounded-xl border border-border bg-surface p-5">
+function PatternCard({ id, number, title, description, children }: { id: string; number: string; title: string; description: string; children: ReactNode }) {
+  return <article id={id} className="scroll-mt-24 rounded-xl border border-border bg-surface p-5">
     <div className="mb-5 flex items-start gap-3">
       <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-surface-muted font-mono text-[11px] text-foreground-secondary">{number}</span>
       <div><h3 className="text-sm font-semibold">{title}</h3><p className="mt-1 text-xs leading-5 text-foreground-secondary">{description}</p></div>
@@ -70,7 +70,7 @@ export function PatternsShowcase() {
 
   return <div className="space-y-5">
     <div className="grid gap-4 xl:grid-cols-2">
-      <PatternCard number="01" title="Searchable directory" description="A practical people list with instant search, team filtering and clear status feedback.">
+      <PatternCard id="searchable-directory" number="01" title="Searchable directory" description="A practical people list with instant search, team filtering and clear status feedback.">
         <div className="space-y-3">
           <div className="grid gap-2 sm:grid-cols-[1fr_150px]">
             <Input label="Search people" placeholder="Name, role or team…" value={peopleQuery} onChange={(event) => setPeopleQuery(event.target.value)} />
@@ -86,7 +86,7 @@ export function PatternsShowcase() {
         </div>
       </PatternCard>
 
-      <PatternCard number="02" title="Data table with toolbar" description="Search, status filters, sortable amount column and pagination in one reusable data-management pattern.">
+      <PatternCard id="data-table-toolbar" number="02" title="Data table with toolbar" description="Search, status filters, sortable amount column and pagination in one reusable data-management pattern.">
         <div className="space-y-3">
           <div className="grid gap-2 sm:grid-cols-[1fr_140px]">
             <Input label="Search orders" placeholder="Order ID or customer…" value={orderQuery} onChange={(event) => { setOrderQuery(event.target.value); setPage(1); }} />
@@ -105,7 +105,7 @@ export function PatternsShowcase() {
         </div>
       </PatternCard>
 
-      <PatternCard number="03" title="Form layout & validation" description="A structured form with required fields, inline validation and a clear submission state.">
+      <PatternCard id="form-validation" number="03" title="Form layout & validation" description="A structured form with required fields, inline validation and a clear submission state.">
         <form onSubmit={submitProfile} className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-2">
             <Input label="Full name" placeholder="Enter full name" value={name} onChange={(event) => { setName(event.target.value); setSubmitted(false); }} required />
@@ -118,7 +118,7 @@ export function PatternsShowcase() {
         </form>
       </PatternCard>
 
-      <PatternCard number="04" title="Settings page" description="Grouped preferences with descriptions, switches and independent saveable settings.">
+      <PatternCard id="settings-page" number="04" title="Settings page" description="Grouped preferences with descriptions, switches and independent saveable settings.">
         <div className="space-y-5">
           <section aria-labelledby="notification-settings"><h4 id="notification-settings" className="text-xs font-semibold">Notifications</h4><div className="mt-3 space-y-4"><Switch checked={productUpdates} onChange={setProductUpdates} label="Product updates" description="New features and important announcements." /><Switch checked={weeklyDigest} onChange={setWeeklyDigest} label="Weekly digest" description="A weekly summary of workspace activity." /></div></section>
           <div className="border-t border-border" />
@@ -129,7 +129,7 @@ export function PatternsShowcase() {
       </PatternCard>
     </div>
 
-    <PatternCard number="05" title="Dashboard overview" description="A compact product dashboard combining key metrics, progress and recent activity.">
+    <PatternCard id="dashboard-overview" number="05" title="Dashboard overview" description="A compact product dashboard combining key metrics, progress and recent activity.">
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {[["Total revenue","₹8,42,500","+12.8%","payments"],["Orders","1,284","+8.2%","shopping_bag"],["Active customers","846","+5.4%","groups"],["Conversion rate","4.82%","+0.6%","trending_up"]].map(([label,value,change,icon]) => <Card key={label} padding="sm"><div className="flex items-center justify-between text-[11px] text-foreground-secondary"><span>{label}</span><span aria-hidden="true" className="material-symbols-rounded text-base">{icon}</span></div><p className="mt-3 text-xl font-semibold tracking-tight tabular-nums">{value}</p><p className="mt-1 text-[11px] text-success">{change} <span className="text-foreground-tertiary">vs last month</span></p></Card>)}
       </div>
