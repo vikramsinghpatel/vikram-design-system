@@ -32,7 +32,7 @@
   --radius-card: 0.75rem;
 }
 
-:root[data-theme="dark"] {
+[data-theme="dark"] {
   color-scheme: dark;
   --ds-background: #111113;
   --ds-surface: #19191c;
@@ -56,14 +56,14 @@
   --ds-danger: #f87171;
 }
 
-:root[data-brand="ocean"] {
+[data-brand="ocean"] {
   --ds-primary: #1d4ed8;
   --ds-primary-hover: #1e40af;
   --ds-on-primary: #ffffff;
   --ds-focus: #2563eb;
 }
 
-:root[data-brand="forest"] {
+[data-brand="forest"] {
   --ds-primary: #047857;
   --ds-primary-hover: #065f46;
   --ds-on-primary: #ffffff;
