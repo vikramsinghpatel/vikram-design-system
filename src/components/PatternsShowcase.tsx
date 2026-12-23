@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "./ui/Button";
 import { Input, Select, Switch, Checkbox, Badge, EmptyState, Progress, Card } from "./ui";
 
@@ -20,7 +20,7 @@ const orders = [
   { id: "ORD-2043", customer: "Ananya Das", date: "13 Dec 2026", amount: 21500, status: "Pending" },
 ];
 
-function PatternCard({ number, title, description, children }: { number: string; title: string; description: string; children: React.ReactNode }) {
+function PatternCard({ number, title, description, children }: { number: string; title: string; description: string; children: ReactNode }) {
   return <article className="rounded-xl border border-border bg-surface p-5">
     <div className="mb-5 flex items-start gap-3">
       <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-surface-muted font-mono text-[11px] text-foreground-secondary">{number}</span>
@@ -63,7 +63,7 @@ export function PatternsShowcase() {
   const totalPages = Math.max(1, Math.ceil(filteredOrders.length / pageSize));
   const visibleOrders = filteredOrders.slice((page - 1) * pageSize, page * pageSize);
 
-  const submitProfile = (event: React.FormEvent<HTMLFormElement>) => {
+  const submitProfile = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSubmitted(true);
   };
