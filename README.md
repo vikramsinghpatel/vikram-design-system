@@ -22,8 +22,9 @@ npm install
 npm run dev
 npm run build
 npm run preview
+npm run test:e2e
 ```
 
-## Current status
+## Portal architecture\n\nThe portal uses React Router for dedicated documentation URLs. The primary navigation is in the header; component categories and individual components are in the contextual sidebar. Each component reference includes an editable React playground, live output and a copy-code action.\n\nComponent implementations are organized by category under `src/components/ui/` and exposed through `src/components/ui/index.ts`.\n\n## Current status
 
 Phase 1 — portal foundation: in progress.
