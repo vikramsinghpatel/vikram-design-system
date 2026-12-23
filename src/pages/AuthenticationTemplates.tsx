@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Button, Card, Checkbox, Input } from "../components/ui";
 
 type AuthMode = "login" | "mobile" | "register" | "otp" | "forgot" | "reset" | "email" | "mfa" | "invite";
@@ -8,6 +8,17 @@ function AuthScreen({ mode }: { mode: AuthMode }) {
   const [showPassword, setShowPassword] = useState(false);
   const [remember, setRemember] = useState(true);
   const [code, setCode] = useState("");
+  useEffect(() => {
+    if (mode !== "otp" || typeof window === "undefined" || !("OTPCredential" in window)) return;
+    const controller = new AbortController();
+    navigator.credentials.get({ otp: { transport: ["sms"] }, signal: controller.signal } as CredentialRequestOptions)
+      .then((credential) => {
+        const receivedCode = (credential as (Credential & { code?: string }) | null)?.code;
+        if (receivedCode) setCode(receivedCode.replace(/\\D/g, "").slice(0, 6));
+      })
+      .catch(() => undefined);
+    return () => controller.abort();
+  }, [mode]);
   const copy: Record<AuthMode, { eyebrow: string; title: string; description: string; action: string }> = {
     login: { eyebrow: "WELCOME BACK", title: "Sign in to your account", description: "Enter your work email and password to continue.", action: "Sign in" },
     mobile: { eyebrow: "WELCOME BACK", title: "Sign in with your phone", description: "Enter your mobile number and we’ll send you a one-time code.", action: "Send verification code" },
