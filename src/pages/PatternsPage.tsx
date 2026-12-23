@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import { PatternsShowcase } from "../components/PatternsShowcase";
+import { AdditionalPatterns } from "../components/AdditionalPatterns";
 import { patternItems } from "../config/navigation";
 
 export function PatternsPage() {
@@ -15,5 +16,6 @@ export function PatternsPage() {
       <p className="mt-2 max-w-2xl text-sm leading-6 text-foreground-secondary">A reusable, production-minded interface pattern built from shared design system components.</p>
     </header>
     <PatternsShowcase />
+    <AdditionalPatterns />
   </div>;
 }
