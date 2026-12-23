@@ -31,7 +31,10 @@ function AppContent() {
   const [demoEnabled, setDemoEnabled] = useState(true);
   const [demoChoice, setDemoChoice] = useState("standard");
   const [demoConsent, setDemoConsent] = useState(true);
-  const [dialogOpen, setDialogOpen] = useState(false);\n  const [activeTab, setActiveTab] = useState("profile");\n  const [demoPage, setDemoPage] = useState(2);\n  const [activeComponent, setActiveComponent] = useState("button");
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState("profile");
+  const [demoPage, setDemoPage] = useState(2);
+  const [activeComponent, setActiveComponent] = useState("button");
 
   const goTo = (id: string) => {
     setActive(id);
