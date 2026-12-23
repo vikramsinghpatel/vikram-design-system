@@ -2,6 +2,7 @@ import { useState, type ComponentType } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import { Badge, Button, Card, Input, Progress, Select, Switch } from "../components/ui";
 import { templateGroups } from "../config/navigation";
+import { ContactsTemplate, ProjectBoardTemplate, SupportCenterTemplate, MarketingLandingTemplate, PricingPageTemplate, CustomerProfileTemplate, StorefrontTemplate } from "./AdditionalTemplates";
 
 const money = (value: number) => "₹" + value.toLocaleString("en-IN");
 
@@ -54,6 +55,13 @@ const previews: Record<string, { title: string; description: string; component: 
   "order-management": { title: "Order management", description: "An order operations screen with filtering, status and key transaction details.", component: OrderManagement },
   authentication: { title: "Authentication", description: "A focused sign-in and account creation experience with clear form hierarchy.", component: AuthenticationTemplate },
   "account-settings": { title: "Account settings", description: "A structured settings area for profile, preferences and account security.", component: AccountSettings },
+  "crm-contacts": { title: "CRM contacts", description: "A customer relationship workspace with pipeline metrics and searchable contacts.", component: ContactsTemplate },
+  "project-board": { title: "Project management board", description: "A collaborative task board organised into clear workflow stages.", component: ProjectBoardTemplate },
+  "support-center": { title: "Help center", description: "A customer support landing page with topic navigation and searchable FAQs.", component: SupportCenterTemplate },
+  "marketing-landing": { title: "Marketing landing page", description: "A conversion-focused landing page with a clear value proposition and feature sections.", component: MarketingLandingTemplate },
+  "pricing-page": { title: "Pricing page", description: "A plan comparison page with monthly and annual billing.", component: PricingPageTemplate },
+  "customer-profile": { title: "Customer profile", description: "A customer detail page with editable information and account health.", component: CustomerProfileTemplate },
+  "ecommerce-storefront": { title: "Ecommerce storefront", description: "A responsive storefront with category filtering and product cards.", component: StorefrontTemplate },
 };
 
 export function TemplatesPage() {
