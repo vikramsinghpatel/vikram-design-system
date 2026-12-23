@@ -3,7 +3,7 @@ import { ThemeProvider, useTheme, type Appearance } from "./providers/ThemeProvi
 import { Button } from "./components/ui/Button";
 import { Skeleton } from "./components/ui/Skeleton";
 import { Alert, Avatar, Badge, Checkbox, Input, RadioGroup, Select, Switch, Textarea, Tooltip } from "./components/ui";
-import { Accordion, Breadcrumbs, Dialog, DropdownMenu, Pagination, Table, Tabs, Toast } from "./components/ui/Advanced";
+import { Accordion, Breadcrumbs, Card, Dialog, DropdownMenu, EmptyState, Pagination, Progress, Separator, Spinner, Table, Tabs, Toast } from "./components/ui/Advanced";
 
 const navigation = [
   { label: "Overview", icon: "space_dashboard", id: "overview" },
@@ -213,7 +213,7 @@ function AppContent() {
             <SectionHeading eyebrow="Reusable library" title="Components" description="Browse the shared component library. Select any component from the index to jump directly to its live example and implementation notes." />
             <div className="grid items-start gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
               <aside className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto rounded-xl border border-border bg-surface p-3" aria-label="Component navigation">
-                <div className="flex items-center justify-between px-2 pb-3"><span className="text-xs font-semibold">All components</span><span className="rounded-md bg-surface-muted px-2 py-0.5 text-[10px] text-foreground-secondary">20</span></div>
+                <div className="flex items-center justify-between px-2 pb-3"><span className="text-xs font-semibold">All components</span><span className="rounded-md bg-surface-muted px-2 py-0.5 text-[10px] text-foreground-secondary">25</span></div>
                 
                 {[
                   { title: "Actions", items: [["Button","button"]] },
@@ -222,6 +222,8 @@ function AppContent() {
                   { title: "Navigation", items: [["Tabs","tabs"],["Accordion","accordion"],["Breadcrumbs","breadcrumbs"],["Pagination","pagination"]] },
                   { title: "Overlay", items: [["Dialog","dialog"],["Dropdown menu","dropdown-menu"]] },
                   { title: "Data display", items: [["Table","table"]] },
+                  { title: "Layout", items: [["Card","card"],["Separator","separator"],["Empty state","empty-state"]] },
+                  { title: "Loading", items: [["Spinner","spinner"],["Progress","progress"]] },
                 ].map((group) => <div key={group.title} className="mb-4 last:mb-0"><p className="px-2 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-foreground-tertiary">{group.title}</p><div className="space-y-0.5">{group.items.map(([label,id]) => <button key={id} type="button" onClick={() => { setActiveComponent(id); document.getElementById("component-"+id)?.scrollIntoView({behavior:"smooth",block:"start"}); }} aria-current={activeComponent === id ? "location" : undefined} className={`flex w-full items-center justify-between rounded-md px-2.5 py-2 text-left text-xs transition-colors ${activeComponent === id ? "bg-surface-subtle font-semibold text-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}><span>{label}</span>{activeComponent === id && <Icon name="arrow_forward" className="text-sm" />}</button>)}</div></div>)}
               </aside>
 
@@ -233,7 +235,7 @@ function AppContent() {
                     <ComponentCard id="input" title="Input" description="Single-line field with label, helper text, validation and disabled states."><div className="grid gap-3 sm:grid-cols-2"><Input label="Full name" defaultValue="Vikram Singh" /><Input label="Email" type="email" placeholder="name@example.com" helperText="Used for account updates." /><Input label="Invalid field" defaultValue="wrong" error="Enter a valid email." /><Input label="Disabled" defaultValue="Not editable" disabled /></div><CodeExample>{'<Input label="Email" type="email" helperText="Account email" />'}</CodeExample></ComponentCard>
                     <ComponentCard id="textarea" title="Textarea" description="Multi-line text entry for longer descriptions and messages."><Textarea label="Description" placeholder="Write a short description…" helperText="Keep it clear and concise." /><CodeExample>{'<Textarea label="Description" rows={4} />'}</CodeExample></ComponentCard>
                     <ComponentCard id="select" title="Select" description="Native select control with consistent field states and option support."><Select label="Account type" defaultValue="business" options={[{label:"Personal",value:"personal"},{label:"Business",value:"business"},{label:"Enterprise",value:"enterprise"}]} /><CodeExample>{'<Select label="Account type" options={options} />'}</CodeExample></ComponentCard>
-                    <ComponentCard id="checkbox" title="Checkbox" description="A native checkbox for independent choices and consent."><Checkbox checked={demoConsent} onChange={setDemoConsent} label="Accept terms" description="You agree to the service terms." /><CodeExample>{'<Checkbox label="Accept terms" checked={accepted} onChange={setAccepted} />'}</CodeExample></ComponentCard>
+                    <ComponentCard id="checkbox" title="Checkbox" description="A native checkbox for independent choices and consent."><Checkbox checked={demoConsent} onChange={(event) => setDemoConsent(event.currentTarget.checked)} label="Accept terms" description="You agree to the service terms." /><CodeExample>{'<Checkbox label="Accept terms" checked={accepted} onChange={setAccepted} />'}</CodeExample></ComponentCard>
                     <ComponentCard id="radio-group" title="Radio group" description="A fieldset-based group for mutually exclusive choices."><RadioGroup label="Plan" name="component-plan" value={demoChoice} onChange={setDemoChoice} options={[{label:"Starter",value:"starter"},{label:"Standard",value:"standard"},{label:"Enterprise",value:"enterprise",disabled:true}]} orientation="horizontal" /><CodeExample>{'<RadioGroup name="plan" options={plans} value={plan} onChange={setPlan} />'}</CodeExample></ComponentCard>
                     <ComponentCard id="switch" title="Switch" description="A binary setting with switch semantics and an accessible label."><Switch checked={demoEnabled} onChange={setDemoEnabled} label="Product updates" description="Receive important announcements." /><p className="mt-3 text-xs text-foreground-secondary">Current state: {demoEnabled ? "On" : "Off"}</p><CodeExample>{'<Switch checked={enabled} onChange={setEnabled} label="Product updates" />'}</CodeExample></ComponentCard>
                   </div>
@@ -260,6 +262,24 @@ function AppContent() {
                     <ComponentCard id="pagination" title="Pagination" description="Moves through a paged collection and announces the current page."><Pagination page={demoPage} totalPages={8} onChange={setDemoPage} /><CodeExample>{'<Pagination page={page} totalPages={8} onChange={setPage} />'}</CodeExample></ComponentCard>
                     <ComponentCard id="dialog" title="Dialog" description="Native modal dialog with Escape handling and browser-managed focus behaviour."><Button onClick={() => setDialogOpen(true)}>Open dialog</Button><Dialog open={dialogOpen} onClose={() => setDialogOpen(false)} title="Confirm changes" description="Review before continuing."><p className="text-xs leading-5 text-foreground-secondary">This is a modal dialog preview using the native dialog element.</p><div className="mt-5 flex justify-end gap-2"><Button variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button><Button onClick={() => setDialogOpen(false)}>Confirm</Button></div></Dialog><CodeExample>{'<Dialog open={open} onClose={close} title="Confirm">…</Dialog>'}</CodeExample></ComponentCard>
                     <ComponentCard id="dropdown-menu" title="Dropdown menu" description="A compact action list using native disclosure and keyboard tab navigation."><DropdownMenu label="Actions" items={[{label:"Edit details"},{label:"Duplicate"},{label:"Delete",destructive:true}]}/><CodeExample>{'<DropdownMenu label="Actions" items={menuItems} />'}</CodeExample></ComponentCard>
+                  </div>
+                </div>
+
+
+                <div>
+                  <div className="mb-4 flex items-center justify-between"><h3 className="text-sm font-semibold">Layout</h3><span className="text-[10px] text-foreground-tertiary">3 components</span></div>
+                  <div className="grid gap-4 xl:grid-cols-2">
+                    <ComponentCard id="card" title="Card" description="A flexible surface container with consistent border, elevation and padding options."><div className="grid gap-3 sm:grid-cols-3"><Card padding="sm"><p className="text-xs font-semibold">Default</p><p className="mt-1 text-[11px] text-foreground-secondary">Standard surface</p></Card><Card variant="subtle" padding="sm"><p className="text-xs font-semibold">Subtle</p><p className="mt-1 text-[11px] text-foreground-secondary">Muted surface</p></Card><Card variant="elevated" padding="sm"><p className="text-xs font-semibold">Elevated</p><p className="mt-1 text-[11px] text-foreground-secondary">Raised surface</p></Card></div><CodeExample>{'<Card variant="default" padding="md">Content</Card>'}</CodeExample></ComponentCard>
+                    <ComponentCard id="separator" title="Separator" description="A low-emphasis divider that separates related content horizontally or vertically."><div className="space-y-3"><p className="text-xs">Account details</p><Separator /><div className="flex h-8 items-center gap-3"><span className="text-xs">Profile</span><Separator orientation="vertical" /><span className="text-xs">Security</span><Separator orientation="vertical" /><span className="text-xs">Billing</span></div></div><CodeExample>{'<Separator />'}</CodeExample></ComponentCard>
+                    <ComponentCard id="empty-state" title="Empty state" description="Explains why a content area is empty and provides a clear next action."><EmptyState icon="inventory_2" title="No products yet" description="Add your first product to start building your catalogue." action={<Button size="sm">Add product</Button>} /><CodeExample>{'<EmptyState title="No results" description="Try another search." />'}</CodeExample></ComponentCard>
+                  </div>
+                </div>
+
+                <div>
+                  <div className="mb-4 flex items-center justify-between"><h3 className="text-sm font-semibold">Loading & progress</h3><span className="text-[10px] text-foreground-tertiary">2 components</span></div>
+                  <div className="grid gap-4 xl:grid-cols-2">
+                    <ComponentCard id="spinner" title="Spinner" description="Indeterminate loading feedback for short operations. Respects reduced-motion preferences."><div className="flex items-center gap-5"><div className="flex items-center gap-2"><Spinner size="sm" /><span className="text-xs text-foreground-secondary">Small</span></div><div className="flex items-center gap-2"><Spinner /><span className="text-xs text-foreground-secondary">Medium</span></div><div className="flex items-center gap-2"><Spinner size="lg" /><span className="text-xs text-foreground-secondary">Large</span></div></div><CodeExample>{'<Spinner size="md" label="Saving" />'}</CodeExample></ComponentCard>
+                    <ComponentCard id="progress" title="Progress" description="Communicates measurable completion with an accessible progressbar role."><div className="space-y-4"><Progress value={68} label="Uploading files" /><Progress value={100} label="Setup complete" /><Progress value={3} max={5} label="Step 3 of 5" /></div><CodeExample>{'<Progress value={68} label="Uploading files" />'}</CodeExample></ComponentCard>
                   </div>
                 </div>
 
