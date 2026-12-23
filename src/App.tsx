@@ -300,7 +300,15 @@ function AppContent() {
   );
 }
 
-function ComponentCard({ id, title, description, children }: { id: string; title: string; description: string; children: React.ReactNode }) {\n  return <article id={`component-${id}`} className="scroll-mt-28 rounded-xl border border-border bg-surface p-5"><div className="mb-4"><h4 className="text-sm font-semibold">{title}</h4><p className="mt-1 text-xs leading-5 text-foreground-secondary">{description}</p></div><div className="space-y-4">{children}</div></article>;\n}\n\nfunction CodeExample({ children }: { children: string }) {\n  return <pre className="overflow-x-auto rounded-lg bg-surface-muted p-3 text-[11px] text-foreground-secondary"><code>{children}</code></pre>;\n}\n\nfunction SectionHeading({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
+function ComponentCard({ id, title, description, children }: { id: string; title: string; description: string; children: ReactNode }) {
+  return <article id={`component-${id}`} className="scroll-mt-28 rounded-xl border border-border bg-surface p-5"><div className="mb-4"><h4 className="text-sm font-semibold">{title}</h4><p className="mt-1 text-xs leading-5 text-foreground-secondary">{description}</p></div><div className="space-y-4">{children}</div></article>;
+}
+
+function CodeExample({ children }: { children: string }) {
+  return <pre className="overflow-x-auto rounded-lg bg-surface-muted p-3 text-[11px] text-foreground-secondary"><code>{children}</code></pre>;
+}
+
+function SectionHeading({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
   return <div className="mb-5"><p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground-tertiary">{eyebrow}</p><h2 className="mt-2 text-xl font-semibold tracking-tight">{title}</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-foreground-secondary">{description}</p></div>;
 }
 
