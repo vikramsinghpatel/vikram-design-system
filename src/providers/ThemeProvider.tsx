@@ -20,6 +20,14 @@ type ThemeProviderProps = {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
+function getStoredString(key: string, fallback: string): string {
+  try {
+    return localStorage.getItem(key) || fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 function getStoredValue<T extends string>(key: string, fallback: T, allowed: readonly T[]): T {
   try {
     const stored = localStorage.getItem(key);
@@ -38,9 +46,7 @@ export function ThemeProvider({
   const [appearance, setAppearance] = useState<Appearance>(() =>
     getStoredValue(`${storageKey}:appearance`, defaultAppearance, ["light", "dark", "system"] as const),
   );
-  const [brand, setBrand] = useState(() =>
-    getStoredValue(`${storageKey}:brand`, defaultBrand, [defaultBrand] as const),
-  );
+  const [brand, setBrand] = useState(() => getStoredString(`${storageKey}:brand`, defaultBrand));
   const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(() =>
     typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
   );
