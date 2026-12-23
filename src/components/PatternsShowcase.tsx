@@ -1,4 +1,5 @@
 import { useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useParams } from "react-router-dom";
 import { Button } from "./ui/Button";
 import { Input, Select, Switch, Checkbox, Badge, EmptyState, Progress, Card } from "./ui";
 
@@ -21,6 +22,8 @@ const orders = [
 ];
 
 function PatternCard({ id, number, title, description, children }: { id: string; number: string; title: string; description: string; children: ReactNode }) {
+  const { patternId } = useParams();
+  if (patternId !== id) return null;
   return <article id={id} className="scroll-mt-24 rounded-xl border border-border bg-surface p-5">
     <div className="mb-5 flex items-start gap-3">
       <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-surface-muted font-mono text-[11px] text-foreground-secondary">{number}</span>
