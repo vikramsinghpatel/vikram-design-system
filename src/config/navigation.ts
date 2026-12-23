@@ -1,12 +1,16 @@
 export const primaryNavigation = [
   { label: "Overview", to: "/", icon: "space_dashboard", key: "overview" },
-  { label: "Branding", to: "/branding", icon: "palette", key: "branding" },
-  { label: "Foundations", to: "/foundations", icon: "tune", key: "foundations" },
-  { label: "Design tokens", to: "/tokens", icon: "token", key: "tokens" },
   { label: "Components", to: "/components/button", icon: "widgets", key: "components" },
-  { label: "Patterns", to: "/patterns", icon: "dashboard_customize", key: "patterns" },
-  { label: "Guidelines", to: "/guidelines", icon: "menu_book", key: "guidelines" },
-  { label: "Developer resources", to: "/developers", icon: "code", key: "developers" },
+  { label: "Patterns", to: "/patterns/searchable-directory", icon: "dashboard_customize", key: "patterns" },
+  { label: "Templates", to: "/templates", icon: "web", key: "templates" },
+] as const;
+
+export const documentationNavigation = [
+  { label: "Branding", to: "/branding", key: "branding" },
+  { label: "Foundations", to: "/foundations", key: "foundations" },
+  { label: "Design tokens", to: "/tokens", key: "tokens" },
+  { label: "Guidelines", to: "/guidelines", key: "guidelines" },
+  { label: "Developer resources", to: "/developers", key: "developers" },
 ] as const;
 
 export const componentGroups = [
@@ -17,4 +21,18 @@ export const componentGroups = [
   { label: "Layout & navigation", items: [{ id: "card", label: "Card" }, { id: "separator", label: "Separator" }, { id: "tabs", label: "Tabs" }, { id: "accordion", label: "Accordion" }, { id: "breadcrumbs", label: "Breadcrumbs" }, { id: "empty-state", label: "Empty state" }] },
   { label: "Overlays", items: [{ id: "dialog", label: "Dialog" }] },
   { label: "Loading", items: [{ id: "skeleton", label: "Skeleton" }, { id: "spinner", label: "Spinner" }, { id: "progress", label: "Progress" }] },
+] as const;
+
+export const patternItems = [
+  { id: "searchable-directory", label: "Searchable directory" },
+  { id: "data-table-toolbar", label: "Data table with toolbar" },
+  { id: "form-validation", label: "Form layout & validation" },
+  { id: "settings-page", label: "Settings page" },
+  { id: "dashboard-overview", label: "Dashboard overview" },
+] as const;
+
+export const templateGroups = [
+  { label: "Application", items: [{ id: "admin-dashboard", label: "Admin dashboard" }, { id: "analytics-dashboard", label: "Analytics dashboard" }] },
+  { label: "Commerce", items: [{ id: "product-management", label: "Product management" }, { id: "order-management", label: "Order management" }] },
+  { label: "Account", items: [{ id: "authentication", label: "Authentication" }, { id: "account-settings", label: "Account settings" }] },
 ] as const;
