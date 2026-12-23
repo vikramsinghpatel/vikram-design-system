@@ -1,0 +1,270 @@
+import { useEffect, useState } from "react";
+import { Button } from "./components/ui/Button";
+import { Skeleton, SkeletonCard, SkeletonText } from "./components/ui/Skeleton";
+
+type Appearance = "light" | "dark" | "system";
+type Brand = "default" | "ocean" | "forest";
+
+const navigation = [
+  { label: "Overview", icon: "space_dashboard", id: "overview" },
+  { label: "Branding", icon: "palette", id: "branding" },
+  { label: "Foundations", icon: "tune", id: "foundations" },
+  { label: "Design tokens", icon: "token", id: "tokens" },
+  { label: "Components", icon: "widgets", id: "components" },
+  { label: "Patterns", icon: "dashboard_customize", id: "patterns" },
+  { label: "Guidelines", icon: "menu_book", id: "guidelines" },
+  { label: "Developer resources", icon: "code", id: "developers" },
+];
+
+function Icon({ name, className = "" }: { name: string; className?: string }) {
+  return <span aria-hidden="true" className={`material-symbols-rounded ${className}`}>{name}</span>;
+}
+
+function App() {
+  const [appearance, setAppearance] = useState<Appearance>(() => {
+    const saved = localStorage.getItem("vds-appearance");
+    return saved === "light" || saved === "dark" || saved === "system" ? saved : "system";
+  });
+  const [brand, setBrand] = useState<Brand>("default");
+  const [active, setActive] = useState("overview");
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = appearance === "system" ? (systemDark ? "dark" : "light") : appearance;
+    root.dataset.brand = brand;
+    root.style.colorScheme = root.dataset.theme;
+    localStorage.setItem("vds-appearance", appearance);
+  }, [appearance, brand]);
+
+  useEffect(() => {
+    if (appearance !== "system") return;
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const update = () => {
+      document.documentElement.dataset.theme = media.matches ? "dark" : "light";
+      document.documentElement.style.colorScheme = media.matches ? "dark" : "light";
+    };
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, [appearance]);
+
+  const goTo = (id: string) => {
+    setActive(id);
+    setMobileNavOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <aside className={`fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col border-r border-border bg-surface transition-transform lg:translate-x-0 ${mobileNavOpen ? "translate-x-0" : "-translate-x-full"}`}>
+        <div className="flex h-[68px] items-center gap-3 border-b border-border px-5">
+          <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-on-primary">
+            <Icon name="deployed_code" className="text-[19px]" />
+          </div>
+          <div>
+            <div className="text-sm font-semibold tracking-tight">Vikram Design System</div>
+            <div className="text-[11px] text-foreground-secondary">Documentation portal</div>
+          </div>
+          <button className="ml-auto rounded-md p-1 text-foreground-secondary hover:bg-surface-muted lg:hidden" onClick={() => setMobileNavOpen(false)} aria-label="Close navigation">
+            <Icon name="close" />
+          </button>
+        </div>
+
+        <nav aria-label="Main navigation" className="flex-1 overflow-y-auto px-3 py-5">
+          <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground-tertiary">Workspace</p>
+          <div className="space-y-1">
+            {navigation.map((item) => (
+              <button key={item.id} onClick={() => goTo(item.id)} className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[13px] font-medium transition-colors ${active === item.id ? "bg-surface-subtle text-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}>
+                <Icon name={item.icon} className="text-[19px]" />
+                {item.label}
+              </button>
+            ))}
+          </div>
+          <div className="mt-8 rounded-xl border border-border bg-surface-muted p-3">
+            <div className="flex items-center gap-2 text-xs font-semibold"><Icon name="layers" /> Shared foundation</div>
+            <p className="mt-2 text-[11px] leading-relaxed text-foreground-secondary">One component system. Independent product identities.</p>
+          </div>
+        </nav>
+
+        <div className="border-t border-border p-4">
+          <div className="flex items-center justify-between text-[11px] text-foreground-secondary">
+            <span>Design system</span><span className="font-mono">v0.1.0</span>
+          </div>
+        </div>
+      </aside>
+
+      {mobileNavOpen && <button aria-label="Close navigation overlay" className="fixed inset-0 z-30 bg-black/30 lg:hidden" onClick={() => setMobileNavOpen(false)} />}
+
+      <div className="min-h-screen lg:pl-[260px]">
+        <header className="sticky top-0 z-20 flex h-[68px] items-center justify-between border-b border-border bg-background/90 px-4 backdrop-blur-xl sm:px-7">
+          <div className="flex items-center gap-3">
+            <button className="rounded-lg border border-border p-2 lg:hidden" onClick={() => setMobileNavOpen(true)} aria-label="Open navigation"><Icon name="menu" /></button>
+            <div className="hidden items-center gap-2 text-xs text-foreground-secondary sm:flex">
+              <span>Design system</span><Icon name="chevron_right" className="text-sm" /><span className="font-medium text-foreground">{navigation.find((item) => item.id === active)?.label ?? "Overview"}</span>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <label className="sr-only" htmlFor="brand-select">Preview product brand</label>
+            <select id="brand-select" value={brand} onChange={(event) => setBrand(event.target.value as Brand)} className="h-9 max-w-[130px] rounded-lg border border-border bg-surface px-2 text-xs text-foreground outline-none focus-visible:ring-2 focus-visible:ring-focus">
+              <option value="default">Default brand</option><option value="ocean">Ocean preview</option><option value="forest">Forest preview</option>
+            </select>
+            <label className="sr-only" htmlFor="appearance-select">Appearance</label>
+            <div className="flex h-9 items-center gap-1 rounded-lg border border-border bg-surface p-1">
+              {(["light", "dark", "system"] as Appearance[]).map((mode) => (
+                <button key={mode} aria-label={`${mode} appearance`} aria-pressed={appearance === mode} onClick={() => setAppearance(mode)} className={`flex size-7 items-center justify-center rounded-md transition-colors ${appearance === mode ? "bg-surface-subtle text-foreground" : "text-foreground-tertiary hover:text-foreground"}`}>
+                  <Icon name={mode === "light" ? "light_mode" : mode === "dark" ? "dark_mode" : "desktop_windows"} className="text-[17px]" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </header>
+
+        <main className="mx-auto max-w-[1440px] px-4 py-8 sm:px-7 lg:px-10">
+          <section id="overview" className="scroll-mt-24">
+            <div className="flex flex-col justify-between gap-5 border-b border-border pb-8 md:flex-row md:items-end">
+              <div className="max-w-2xl">
+                <div className="mb-3 flex items-center gap-2 text-xs font-medium text-foreground-secondary"><span className="size-1.5 rounded-full bg-success" /> Foundation workspace <span className="text-foreground-tertiary">/</span> v0.1.0</div>
+                <h1 className="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">One system. Every product.</h1>
+                <p className="mt-3 max-w-xl text-sm leading-6 text-foreground-secondary">A shared foundation for product branding, design tokens and production-ready components — built to scale across the ecosystem.</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Button variant="outline" onClick={() => goTo("foundations")}><Icon name="palette" className="text-base" /> Explore foundations</Button>
+                <Button onClick={() => goTo("components")}><Icon name="widgets" className="text-base" /> Browse components</Button>
+              </div>
+            </div>
+
+            <div className="grid gap-3 py-6 sm:grid-cols-2 xl:grid-cols-4">
+              {[
+                { label: "Shared foundation", value: "One", detail: "Reusable across products", icon: "deployed_code" },
+                { label: "Appearance modes", value: "3", detail: "Light · Dark · System", icon: "contrast" },
+                { label: "Styling approach", value: "Tailwind", detail: "CSS variables for tokens", icon: "code" },
+                { label: "Component status", value: "Building", detail: "Foundation primitives first", icon: "construction" },
+              ].map((stat) => (
+                <div key={stat.label} className="rounded-xl border border-border bg-surface p-4">
+                  <div className="flex items-center justify-between text-xs text-foreground-secondary"><span>{stat.label}</span><Icon name={stat.icon} className="text-lg" /></div>
+                  <div className="mt-4 text-2xl font-semibold tracking-tight">{stat.value}</div>
+                  <p className="mt-1 text-xs text-foreground-secondary">{stat.detail}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section id="branding" className="scroll-mt-24 border-t border-border py-8">
+            <SectionHeading eyebrow="Identity" title="Branding" description="A product can have its own visual identity while sharing the same component foundation." />
+            <div className="grid gap-4 lg:grid-cols-2">
+              <div className="rounded-xl border border-border bg-surface p-5">
+                <p className="text-xs font-semibold">Brand preview</p>
+                <p className="mt-1 text-xs text-foreground-secondary">Switch product themes from the top bar.</p>
+                <div className="mt-6 flex items-center gap-3">
+                  <div className="flex size-11 items-center justify-center rounded-xl bg-primary text-on-primary"><Icon name="deployed_code" /></div>
+                  <div><div className="font-semibold">Your product</div><div className="text-xs text-foreground-secondary">Independent brand identity</div></div>
+                </div>
+                <div className="mt-6 flex flex-wrap gap-2"><span className="rounded-md bg-primary px-3 py-2 text-xs font-medium text-on-primary">Primary action</span><span className="rounded-md border border-border px-3 py-2 text-xs">Secondary action</span></div>
+              </div>
+              <div className="rounded-xl border border-border bg-surface p-5">
+                <p className="text-xs font-semibold">Branding principles</p>
+                <ul className="mt-4 space-y-3 text-sm text-foreground-secondary">
+                  <li className="flex gap-2"><Icon name="check_circle" className="text-base text-success" /> Product-level brand color overrides</li>
+                  <li className="flex gap-2"><Icon name="check_circle" className="text-base text-success" /> Shared semantic component tokens</li>
+                  <li className="flex gap-2"><Icon name="check_circle" className="text-base text-success" /> Independent light and dark palettes</li>
+                  <li className="flex gap-2"><Icon name="check_circle" className="text-base text-success" /> No product-specific component forks by default</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section id="foundations" className="scroll-mt-24 border-t border-border py-8">
+            <SectionHeading eyebrow="Visual language" title="Foundations" description="The shared visual rules that make every product feel consistent without forcing identical branding." />
+            <div className="grid gap-4 xl:grid-cols-2">
+              <div className="rounded-xl border border-border bg-surface p-5">
+                <div className="flex items-center justify-between"><h3 className="text-sm font-semibold">Color roles</h3><span className="text-[11px] text-foreground-tertiary">Semantic tokens</span></div>
+                <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  {[
+                    ["Primary", "bg-primary"], ["Surface", "bg-surface-muted border border-border"], ["Success", "bg-success"], ["Danger", "bg-danger"],
+                  ].map(([label, color]) => <div key={label}><div className={`h-12 rounded-lg ${color}`} /><p className="mt-2 text-xs text-foreground-secondary">{label}</p></div>)}
+                </div>
+              </div>
+              <div className="rounded-xl border border-border bg-surface p-5">
+                <h3 className="text-sm font-semibold">Typography</h3>
+                <div className="mt-5 space-y-3">
+                  <div className="text-3xl font-semibold tracking-tight">Aa <span className="text-base font-normal text-foreground-secondary">Display / 32</span></div>
+                  <div className="text-xl font-semibold">Aa <span className="text-sm font-normal text-foreground-secondary">Heading / 20</span></div>
+                  <div className="text-sm">Aa <span className="text-xs text-foreground-secondary">Body / 14</span></div>
+                  <div className="font-mono text-xs">Aa <span className="font-sans text-foreground-secondary">Code / 12</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="tokens" className="scroll-mt-24 border-t border-border py-8">
+            <SectionHeading eyebrow="System layer" title="Design tokens" description="Semantic CSS variables map into Tailwind utilities. Products override tokens rather than rewriting component styles." />
+            <div className="overflow-hidden rounded-xl border border-border bg-surface">
+              {[
+                ["--ds-primary", "Primary action and emphasis", "var(--ds-primary)"],
+                ["--ds-background", "Application canvas", "var(--ds-background)"],
+                ["--ds-surface", "Cards, panels and controls", "var(--ds-surface)"],
+                ["--ds-foreground", "Primary text", "var(--ds-foreground)"],
+                ["--ds-border", "Dividers and component outlines", "var(--ds-border)"],
+              ].map(([token, description, value]) => <div key={token} className="flex flex-col gap-2 border-b border-border p-3 last:border-0 sm:flex-row sm:items-center"><code className="w-48 text-xs font-medium text-foreground">{token}</code><span className="flex-1 text-xs text-foreground-secondary">{description}</span><span className="flex items-center gap-2 text-[11px] text-foreground-tertiary"><span className="size-4 rounded border border-border" style={{ background: value }} /> Theme-aware</span></div>)}
+            </div>
+          </section>
+
+          <section id="components" className="scroll-mt-24 border-t border-border py-8">
+            <SectionHeading eyebrow="Reusable library" title="Components" description="Production components and their documentation live together. The portal previews the same primitives intended for product applications." />
+            <div className="grid gap-4 xl:grid-cols-2">
+              <div className="rounded-xl border border-border bg-surface p-5">
+                <div className="flex items-center justify-between"><h3 className="text-sm font-semibold">Button</h3><span className="rounded-md bg-surface-muted px-2 py-1 text-[10px] text-foreground-secondary">Available</span></div>
+                <div className="mt-5 flex flex-wrap items-center gap-2"><Button>Primary</Button><Button variant="secondary">Secondary</Button><Button variant="outline">Outline</Button><Button variant="ghost">Ghost</Button></div>
+                <div className="mt-5 border-t border-border pt-4"><p className="mb-3 text-[11px] text-foreground-secondary">Sizes</p><div className="flex flex-wrap items-center gap-2"><Button size="sm">Small</Button><Button size="md">Medium</Button><Button size="lg">Large</Button></div></div>
+                <pre className="mt-5 overflow-x-auto rounded-lg bg-surface-muted p-3 text-[11px] text-foreground-secondary"><code>{'<Button variant="primary" size="md">Save</Button>'}</code></pre>
+              </div>
+              <div className="rounded-xl border border-border bg-surface p-5">
+                <div className="flex items-center justify-between"><h3 className="text-sm font-semibold">Skeleton loading</h3><span className="rounded-md bg-surface-muted px-2 py-1 text-[10px] text-foreground-secondary">Available</span></div>
+                <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                  <div className="space-y-3"><div className="flex items-center gap-3"><Skeleton className="size-10 rounded-full" /><div className="flex-1"><Skeleton className="h-3 w-24" /><Skeleton className="mt-2 h-2.5 w-16" /></div></div><SkeletonText /></div>
+                  <SkeletonCard />
+                </div>
+                <pre className="mt-5 overflow-x-auto rounded-lg bg-surface-muted p-3 text-[11px] text-foreground-secondary"><code>{'<Skeleton className="h-4 w-32" />'}</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <section id="patterns" className="scroll-mt-24 border-t border-border py-8">
+            <SectionHeading eyebrow="Composed experiences" title="Patterns" description="Patterns combine primitives into repeatable product experiences." />
+            <div className="grid gap-3 md:grid-cols-3">
+              {[
+                ["Forms & validation", "Input groups, helper text, errors and submission states", "dynamic_form"],
+                ["Data management", "Search, filters, tables and pagination", "table_chart"],
+                ["Feedback states", "Loading, empty, success and error experiences", "notifications_active"],
+              ].map(([title, description, icon]) => <div key={title} className="rounded-xl border border-border bg-surface p-4"><Icon name={icon} className="text-xl text-foreground-secondary" /><h3 className="mt-4 text-sm font-semibold">{title}</h3><p className="mt-2 text-xs leading-5 text-foreground-secondary">{description}</p><span className="mt-4 inline-flex items-center gap-1 text-[11px] text-foreground-tertiary">Planned <Icon name="arrow_forward" className="text-xs" /></span></div>)}
+            </div>
+          </section>
+
+          <section id="guidelines" className="scroll-mt-24 border-t border-border py-8">
+            <SectionHeading eyebrow="Quality standards" title="Guidelines" description="Consistency includes accessibility, responsive behaviour and predictable component states." />
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {["Keyboard accessibility", "Visible focus states", "Color contrast", "Reduced motion", "Responsive behaviour", "Loading and error states"].map((item) => <div key={item} className="flex items-center gap-2 rounded-lg border border-border bg-surface p-3 text-xs"><Icon name="verified" className="text-base text-success" />{item}</div>)}
+            </div>
+          </section>
+
+          <section id="developers" className="scroll-mt-24 border-t border-border py-8">
+            <SectionHeading eyebrow="Adoption" title="Developer resources" description="Shared components will be distributed as versioned packages with documented APIs and migration guidance." />
+            <div className="rounded-xl border border-border bg-surface p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="text-sm font-semibold">Integration direction</h3><p className="mt-1 text-xs text-foreground-secondary">A shared package consumed by independent product applications.</p></div><span className="rounded-md bg-surface-muted px-2 py-1 text-[10px]">Planned</span></div>
+              <pre className="mt-4 overflow-x-auto rounded-lg bg-surface-muted p-4 text-xs text-foreground-secondary"><code>{'import { Button } from "@vikram-design-system/components";\n\nexport function SaveAction() {\n  return <Button variant="primary">Save</Button>;\n}'}</code></pre>
+            </div>
+          </section>
+
+          <footer className="border-t border-border py-6 text-xs text-foreground-tertiary">Vikram Design System <span className="px-2">·</span> Shared foundation for the product ecosystem</footer>
+        </main>
+      </div>
+    </div>
+  );
+}
+
+function SectionHeading({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
+  return <div className="mb-5"><p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground-tertiary">{eyebrow}</p><h2 className="mt-2 text-xl font-semibold tracking-tight">{title}</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-foreground-secondary">{description}</p></div>;
+}
+
+export default App;
