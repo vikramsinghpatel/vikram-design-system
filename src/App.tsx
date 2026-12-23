@@ -1,4 +1,4 @@
-import { useState } from "react";\nimport type React from "react";
+import { useState, type ReactNode } from "react";
 import { ThemeProvider, useTheme, type Appearance } from "./providers/ThemeProvider";
 import { Button } from "./components/ui/Button";
 import { Skeleton } from "./components/ui/Skeleton";
@@ -30,7 +30,8 @@ function AppContent() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [demoEnabled, setDemoEnabled] = useState(true);
   const [demoChoice, setDemoChoice] = useState("standard");
-  const [demoConsent, setDemoConsent] = useState(true);\n  const [dialogOpen, setDialogOpen] = useState(false);\n  const [activeTab, setActiveTab] = useState("profile");\n  const [demoPage, setDemoPage] = useState(2);\n  const [activeComponent, setActiveComponent] = useState("button");
+  const [demoConsent, setDemoConsent] = useState(true);
+  const [dialogOpen, setDialogOpen] = useState(false);\n  const [activeTab, setActiveTab] = useState("profile");\n  const [demoPage, setDemoPage] = useState(2);\n  const [activeComponent, setActiveComponent] = useState("button");
 
   const goTo = (id: string) => {
     setActive(id);
