@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ThemeProvider, useTheme } from "./providers/ThemeProvider";
+import { ThemeProvider, useTheme, type Appearance } from "./providers/ThemeProvider";
 import { Button } from "./components/ui/Button";
 import { Skeleton, SkeletonCard, SkeletonText } from "./components/ui/Skeleton";
 
