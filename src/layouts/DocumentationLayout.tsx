@@ -8,7 +8,7 @@ function Icon({ name, className = "" }: { name: string; className?: string }) {
 }
 
 const sectionDescriptions: Record<string, string> = {
-  overview: "System overview and getting started",
+  "get-started": "Start here and explore the design system",
   branding: "Brand identity and product themes",
   foundations: "Visual foundations and design rules",
   tokens: "Semantic design decisions",
@@ -25,7 +25,7 @@ export function DocumentationLayout() {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
-  const activeMain = [...primaryNavigation, ...documentationNavigation].find((item) => item.key === (location.pathname.split("/")[1] || "overview")) ?? primaryNavigation[0];
+  const activeMain = [...primaryNavigation, ...documentationNavigation].find((item) => item.key === (location.pathname.split("/")[1] || "get-started")) ?? primaryNavigation[0];
   const headerNavigation = primaryNavigation;
   const isComponents = location.pathname.startsWith("/components");
   const isPatterns = location.pathname.startsWith("/patterns");
@@ -38,7 +38,7 @@ export function DocumentationLayout() {
       <div className="flex h-16 items-center gap-5 px-4 lg:px-6">
         <NavLink to="/" className="flex shrink-0 items-center gap-2.5"><span className="flex size-8 items-center justify-center rounded-lg bg-primary text-on-primary"><Icon name="deployed_code" className="text-lg" /></span><span className="hidden text-sm font-semibold tracking-tight sm:block">Vikram Design System</span><span className="rounded border border-border px-1.5 py-0.5 text-[9px] text-foreground-tertiary">0.1</span></NavLink>
         <nav aria-label="Primary navigation" className="hidden min-w-0 flex-1 items-center gap-0.5 overflow-x-auto xl:flex">
-          {headerNavigation.map((item) => <NavLink key={item.key} to={item.to} end={item.to === "/"} className={({ isActive }) => `whitespace-nowrap rounded-md px-3 py-2 text-xs font-medium transition-colors ${isActive || (item.key === "components" && isComponents) ? "bg-surface-muted text-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}>{item.label}</NavLink>)}
+          {headerNavigation.map((item) => <NavLink key={item.key} to={item.to} end={item.to === "/"} className={({ isActive }) => `whitespace-nowrap rounded-md px-3 py-2 text-xs font-medium transition-colors ${isActive || (item.key === "components" && isComponents) || (item.key === "patterns" && isPatterns) || (item.key === "templates" && isTemplates) || (item.key === "patterns" && isPatterns) || (item.key === "templates" && isTemplates) ? "bg-surface-muted text-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}>{item.label}</NavLink>)}
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-2">
           <label className="sr-only" htmlFor="brand-select">Preview product brand</label>
@@ -58,7 +58,7 @@ export function DocumentationLayout() {
           {isComponents ? <>
             <div className="px-4 py-4"><div className="relative"><Icon name="search" className="absolute left-2.5 top-2 text-sm text-foreground-tertiary" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a component…" aria-label="Find a component" className="h-9 w-full rounded-md border border-border bg-background pl-8 pr-2 text-xs outline-none focus-visible:ring-2 focus-visible:ring-focus" /></div></div>
             <nav aria-label="Component navigation" className="min-h-0 flex-1 overflow-y-auto px-3 pb-6">{filteredGroups.map((group) => <div key={group.label} className="mb-5"><p className="px-2 pb-2 text-[10px] font-semibold uppercase tracking-wider text-foreground-tertiary">{group.label}</p><div className="space-y-0.5">{group.items.map((item) => <NavLink key={item.id} to={`/components/${item.id}`} className={({ isActive }) => `block rounded-md px-2.5 py-2 text-xs transition-colors ${isActive ? "bg-primary/10 font-semibold text-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}>{item.label}</NavLink>)}</div></div>)}{!filteredGroups.length && <p className="px-2 py-5 text-xs text-foreground-tertiary">No components found.</p>}</nav>
-          </> : <nav aria-label="Documentation sections" className="flex-1 space-y-1 overflow-y-auto px-3 py-4">{primaryNavigation.filter((item) => ["branding", "foundations", "tokens", "guidelines", "developers"].includes(item.key)).map((item) => <NavLink key={item.key} to={item.to} end className={({ isActive }) => `block rounded-md px-2.5 py-2.5 text-xs transition-colors ${isActive ? "bg-primary/10 font-semibold text-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}>{item.label}</NavLink>)}</nav>}
+          </> : <nav aria-label="Documentation sections" className="flex-1 space-y-1 overflow-y-auto px-3 py-4">{documentationNavigation.map((item) => <NavLink key={item.key} to={item.to} end className={({ isActive }) => `block rounded-md px-2.5 py-2.5 text-xs transition-colors ${isActive ? "bg-primary/10 font-semibold text-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}>{item.label}</NavLink>)}</nav>}
           <div className="border-t border-border px-5 py-4 text-[10px] text-foreground-tertiary">Shared foundation · v0.1.0</div>
         </div>
       </aside>
