@@ -30,11 +30,11 @@ export function Alert({ tone = "info", title, children, className, ...props }: H
   </div>;
 }
 
-export function Tooltip({ content, children, className }: { content: string; children: ReactElement; className?: string }) {
+export function Tooltip({ content, children, className }: { content: string; children: ReactElement<{ "aria-describedby"?: string }>; className?: string }) {
   const id = useId();
   const trigger = cloneElement(children, {
     "aria-describedby": [children.props["aria-describedby"], id].filter(Boolean).join(" "),
-  } as Partial<typeof children.props>);
+  });
   return <span className={cn("group relative inline-flex", className)}>
     {trigger}
     <span id={id} role="tooltip" className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-max max-w-52 -translate-x-1/2 rounded-md bg-foreground px-2.5 py-1.5 text-[11px] text-background opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">{content}</span>
