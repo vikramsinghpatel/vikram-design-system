@@ -60,3 +60,28 @@ Use semantic versioning once shared packages are published:
 - Major: breaking API or token changes.
 
 Document migration steps for breaking changes. Do not couple product release cadence to portal release cadence.
+
+## Documentation portal architecture
+
+The portal uses React Router with dedicated URLs. Top-level destinations live in the global header; the contextual sidebar contains the current section's secondary navigation. Component references use one route per component:
+
+- `/components/:componentId`
+- Component groups and ordering are centralized in `src/config/navigation.ts`.
+- Each component page contains guidance and an editable React playground with a live output panel and copy action.
+
+Keep route composition in `src/app/AppRoutes.tsx`, the global shell in `src/layouts/DocumentationLayout.tsx`, and page content in `src/pages/`. The root `src/App.tsx` should remain a thin provider/route entry point.
+
+## Component source organization
+
+Component implementations are grouped by responsibility under `src/components/ui/`:
+
+- `actions/`
+- `forms/`
+- `feedback/`
+- `data-display/`
+- `navigation/`
+- `overlays/`
+- `layout/`
+- `loading/`
+
+Each category exposes a small `index.ts` barrel. The root `ui/index.ts` is the public import surface. Legacy flat module paths remain as compatibility re-exports while consumers transition to the category structure.
