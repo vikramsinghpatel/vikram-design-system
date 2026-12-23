@@ -153,25 +153,37 @@ function AppContent() {
           </section>
 
           <section id="foundations" className="scroll-mt-24 border-t border-border py-8">
-            <SectionHeading eyebrow="Visual language" title="Foundations" description="The shared visual rules that make every product feel consistent without forcing identical branding." />
-            <div className="grid gap-4 xl:grid-cols-2">
+            <SectionHeading eyebrow="Visual language" title="Foundations" description="A documented visual language: raw palettes feed semantic roles, while typography, spacing, shape and motion stay consistent across products." />
+
+            <div className="space-y-4">
               <div className="rounded-xl border border-border bg-surface p-5">
-                <div className="flex items-center justify-between"><h3 className="text-sm font-semibold">Color roles</h3><span className="text-[11px] text-foreground-tertiary">Semantic tokens</span></div>
-                <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  {[
-                    ["Primary", "bg-primary"], ["Surface", "bg-surface-muted border border-border"], ["Success", "bg-success"], ["Danger", "bg-danger"],
-                  ].map(([label, color]) => <div key={label}><div className={`h-12 rounded-lg ${color}`} /><p className="mt-2 text-xs text-foreground-secondary">{label}</p></div>)}
+                <div className="flex flex-wrap items-end justify-between gap-2"><div><h3 className="text-sm font-semibold">Color system</h3><p className="mt-1 text-xs text-foreground-secondary">Neutral base with semantic feedback and product brand accents.</p></div><span className="text-[11px] text-foreground-tertiary">Raw palette → semantic role → component</span></div>
+                <div className="mt-5 grid gap-5 lg:grid-cols-2">
+                  <div><p className="mb-2 text-xs font-medium">Neutral scale</p><div className="grid grid-cols-11 overflow-hidden rounded-lg border border-border">{["#ffffff","#fafafa","#f4f4f5","#e4e4e7","#d4d4d8","#a1a1aa","#71717a","#52525b","#3f3f46","#27272a","#18181b"].map((color,i)=><div key={color} className="h-12" style={{background:color}} title={`Neutral ${i*100}`} />)}</div><div className="mt-2 flex justify-between text-[10px] text-foreground-tertiary"><span>0 / White</span><span>500</span><span>1000 / Black</span></div></div>
+                  <div><p className="mb-2 text-xs font-medium">Semantic roles</p><div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{[["Primary","bg-primary"],["Success","bg-success"],["Warning","bg-warning"],["Danger","bg-danger"]].map(([name,cls])=><div key={name}><div className={`h-10 rounded-md ${cls}`} /><p className="mt-1.5 text-[11px] text-foreground-secondary">{name}</p></div>)}</div></div>
+                </div>
+                <div className="mt-5 grid gap-2 sm:grid-cols-3"><div className="rounded-lg border border-border p-3"><div className="h-8 rounded bg-background border border-border" /><p className="mt-2 text-xs font-medium">Background</p><p className="text-[11px] text-foreground-secondary">Page canvas</p></div><div className="rounded-lg border border-border p-3"><div className="h-8 rounded bg-surface-muted border border-border" /><p className="mt-2 text-xs font-medium">Surface</p><p className="text-[11px] text-foreground-secondary">Cards and controls</p></div><div className="rounded-lg border border-border p-3"><div className="h-8 rounded bg-primary" /><p className="mt-2 text-xs font-medium">Primary</p><p className="text-[11px] text-foreground-secondary">Actions and emphasis</p></div></div>
+              </div>
+
+              <div className="grid gap-4 xl:grid-cols-2">
+                <div className="rounded-xl border border-border bg-surface p-5">
+                  <h3 className="text-sm font-semibold">Typography</h3><p className="mt-1 text-xs text-foreground-secondary">DM Sans · functional, readable, consistent.</p>
+                  <div className="mt-5 space-y-4"><div className="border-b border-border pb-3"><div className="text-3xl font-semibold tracking-tight">Display <span className="text-xs font-normal text-foreground-tertiary">32 / 40 · 600</span></div></div><div className="border-b border-border pb-3"><div className="text-2xl font-semibold tracking-tight">Heading 1 <span className="text-xs font-normal text-foreground-tertiary">24 / 32 · 600</span></div></div><div className="border-b border-border pb-3"><div className="text-lg font-semibold">Heading 2 <span className="text-xs font-normal text-foreground-tertiary">18 / 28 · 600</span></div></div><div className="text-sm leading-6">Body text · 14 / 24 · 400 <span className="text-xs text-foreground-tertiary">— supporting information</span></div><div className="text-xs text-foreground-secondary">Caption · 12 / 16 · 400</div><div className="font-mono text-xs">Code · 12 / 20 · Mono</div></div>
+                </div>
+                <div className="rounded-xl border border-border bg-surface p-5">
+                  <h3 className="text-sm font-semibold">Iconography</h3><p className="mt-1 text-xs text-foreground-secondary">Google Material Symbols Rounded · consistent optical weight.</p>
+                  <div className="mt-5 grid grid-cols-4 gap-3">{["home","search","settings","person","notifications","calendar_month","inventory_2","analytics"].map((name)=><div key={name} className="flex flex-col items-center gap-2 rounded-lg border border-border p-3"><Icon name={name} className="text-2xl text-foreground-secondary" /><span className="text-[10px] text-foreground-tertiary">{name}</span></div>)}</div>
+                  <p className="mt-3 text-[11px] text-foreground-tertiary">Use icons to clarify actions or status; avoid decorative icon clutter.</p>
                 </div>
               </div>
-              <div className="rounded-xl border border-border bg-surface p-5">
-                <h3 className="text-sm font-semibold">Typography</h3>
-                <div className="mt-5 space-y-3">
-                  <div className="text-3xl font-semibold tracking-tight">Aa <span className="text-base font-normal text-foreground-secondary">Display / 32</span></div>
-                  <div className="text-xl font-semibold">Aa <span className="text-sm font-normal text-foreground-secondary">Heading / 20</span></div>
-                  <div className="text-sm">Aa <span className="text-xs text-foreground-secondary">Body / 14</span></div>
-                  <div className="font-mono text-xs">Aa <span className="font-sans text-foreground-secondary">Code / 12</span></div>
-                </div>
+
+              <div className="grid gap-4 xl:grid-cols-3">
+                <div className="rounded-xl border border-border bg-surface p-5"><h3 className="text-sm font-semibold">Spacing scale</h3><p className="mt-1 text-xs text-foreground-secondary">4px base unit</p><div className="mt-4 space-y-3">{[1,2,3,4,6,8,12].map((n)=><div key={n} className="flex items-center gap-3"><span className="w-7 font-mono text-[11px] text-foreground-tertiary">{n*4}</span><div className="h-3 rounded-sm bg-primary" style={{width:`${n*4}px`}} /><span className="text-[10px] text-foreground-tertiary">{n} unit{n>1?"s":""}</span></div>)}</div></div>
+                <div className="rounded-xl border border-border bg-surface p-5"><h3 className="text-sm font-semibold">Shape & radius</h3><p className="mt-1 text-xs text-foreground-secondary">Purposeful, restrained corner treatment.</p><div className="mt-5 grid grid-cols-2 gap-3">{[["Small","4px","4px"],["Control","8px","8px"],["Card","12px","12px"],["Pill","999px","999px"]].map(([name,val,r])=><div key={name} className="flex items-center gap-3"><div className="size-11 border-2 border-primary bg-surface-muted" style={{borderRadius:r}} /><div><p className="text-xs font-medium">{name}</p><p className="text-[10px] text-foreground-tertiary">{val}</p></div></div>)}</div></div>
+                <div className="rounded-xl border border-border bg-surface p-5"><h3 className="text-sm font-semibold">Elevation</h3><p className="mt-1 text-xs text-foreground-secondary">Depth communicates hierarchy, not decoration.</p><div className="mt-5 grid grid-cols-3 gap-3">{[["Flat","none"],["Raised","0 2px 8px rgb(0 0 0 / 8%)"],["Overlay","0 12px 32px rgb(0 0 0 / 14%)"]].map(([name,shadow])=><div key={name} className="flex h-16 items-center justify-center rounded-lg border border-border bg-surface text-[11px] text-foreground-secondary" style={{boxShadow:shadow}}>{name}</div>)}</div></div>
               </div>
+
+              <div className="rounded-xl border border-border bg-surface p-5"><h3 className="text-sm font-semibold">Motion</h3><p className="mt-1 text-xs text-foreground-secondary">Short, purposeful transitions. Respect reduced-motion preferences.</p><div className="mt-4 grid gap-3 sm:grid-cols-3">{[["Fast","120ms","Micro feedback"],["Base","200ms","Standard transitions"],["Slow","300ms","Large surface changes"]].map(([name,time,desc])=><div key={name} className="rounded-lg bg-surface-muted p-3"><p className="text-xs font-semibold">{name} <span className="ml-1 font-mono font-normal text-foreground-tertiary">{time}</span></p><p className="mt-1 text-[11px] text-foreground-secondary">{desc}</p></div>)}</div></div>
             </div>
           </section>
 
