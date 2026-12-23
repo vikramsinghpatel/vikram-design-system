@@ -1,4 +1,4 @@
-import { useId, type HTMLAttributes, type ReactNode } from "react";
+import { cloneElement, isValidElement, useId, type HTMLAttributes, type ReactElement, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 
 type Tone = "neutral" | "success" | "warning" | "danger" | "info";
@@ -21,5 +21,5 @@ export function Tooltip({ content, children, className }: { content: string; chi
 export function Avatar({ name, src, size="md", className }: { name: string; src?: string; size?: "sm" | "md" | "lg"; className?: string }) {
   const sizeClass = { sm:"size-7 text-[10px]", md:"size-9 text-xs", lg:"size-12 text-sm" }[size];
   const initials = name.trim().split(/\\s+/).slice(0,2).map((part)=>part[0]).join("").toUpperCase();
-  return <span className={cn("inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-subtle font-semibold text-foreground-secondary",sizeClass,className)}>{src ? <img src={src} alt={name} className="size-full object-cover" /> : <span aria-label={name}>{initials || "?"}</span>}</span>;
+  return <span role="img" aria-label={name} className={cn("inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-subtle font-semibold text-foreground-secondary",sizeClass,className)}>{src ? <img src={src} alt="" loading="lazy" decoding="async" className="size-full object-cover" /> : <span aria-hidden="true">{initials || "?"}</span>}</span>;
 }
