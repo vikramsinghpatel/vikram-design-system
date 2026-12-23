@@ -16,7 +16,7 @@ const variants: Record<ButtonVariant, string> = {
   outline: "border border-border bg-surface text-foreground hover:bg-surface-muted",
   ghost: "text-foreground hover:bg-surface-muted",
   destructive: "border border-danger/25 bg-danger/10 text-danger hover:bg-danger/15",
-  link: "h-auto px-0 text-primary underline-offset-4 hover:underline",
+  link: "px-0 text-primary underline-offset-4 hover:underline",
 };
 
 const sizes: Record<ButtonSize, string> = {
@@ -29,6 +29,7 @@ export function Button({
   className,
   variant = "primary",
   size = "md",
+  iconOnly = false,
   type = "button",
   ...props
 }: ButtonProps) {
