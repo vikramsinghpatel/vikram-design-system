@@ -43,6 +43,7 @@ export function DocumentationLayout() {
         </div>
       </div>
       <nav aria-label="Primary navigation" className={`flex flex-wrap gap-1 border-t border-border px-3 py-2 xl:hidden ${mobileOpen ? "" : "hidden"}`}>{primaryNavigation.map((item) => <NavLink key={item.key} to={item.to} onClick={() => setMobileOpen(false)} className={({ isActive }) => `whitespace-nowrap rounded-md px-3 py-2 text-xs ${isActive || (item.key === "components" && isComponents) ? "bg-surface-muted font-semibold" : "text-foreground-secondary"}`}>{item.label}</NavLink>)}</nav>
+      {isComponents && <div className="border-t border-border px-4 py-2 lg:hidden"><label htmlFor="mobile-component-nav" className="sr-only">Choose component</label><select id="mobile-component-nav" value={location.pathname.split("/")[2] ?? "button"} onChange={(event) => { window.location.href = `/components/${event.target.value}`; }} className="h-9 w-full rounded-md border border-border bg-background px-3 text-xs"><optgroup label="Components">{componentGroups.flatMap((group) => group.items.map((item) => <option key={item.id} value={item.id}>{group.label} · {item.label}</option>))}</optgroup></select></div>}
     </header>
 
     <div className={`mx-auto grid min-h-[calc(100vh-64px)] max-w-[1920px] ${showOnThisPage ? "grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] xl:grid-cols-[248px_minmax(0,1fr)_216px]" : "grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)]"}`}>
