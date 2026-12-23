@@ -1,8 +1,8 @@
-import { useMemo, useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useParams } from "react-router-dom";
 import { Badge, Button, Card, Checkbox, Input, Progress, Select, Switch } from "./ui";
 
-function PatternFrame({ id, title, description, children }: { id: string; title: string; description: string; children: React.ReactNode }) {
+function PatternFrame({ id, title, description, children }: { id: string; title: string; description: string; children: ReactNode }) {
   const { patternId } = useParams();
   if (patternId !== id) return null;
   return <article className="rounded-xl border border-border bg-surface p-5">
@@ -20,7 +20,7 @@ function CheckoutFlow() {
     {step === 1 && <div className="space-y-3"><Input label="Delivery address" defaultValue="221B Baker Street, London" /><Select label="Delivery speed" value={delivery} onChange={(e) => setDelivery(e.target.value)} options={[{label:"Standard · Free",value:"standard"},{label:"Express · ₹99",value:"express"}]} /></div>}
     {step === 2 && <div className="rounded-lg border border-border p-4"><p className="text-xs font-semibold">Payment method</p><p className="mt-2 text-xs text-foreground-secondary">•••• •••• •••• 4242 · Visa</p><Checkbox className="mt-3" label="Save this payment method" defaultChecked /></div>}
     {step === 3 && <Card variant="subtle"><div className="flex justify-between text-xs"><span>Subtotal</span><span>₹2,499</span></div><div className="mt-2 flex justify-between text-xs"><span>Delivery</span><span>{delivery === "express" ? "₹99" : "Free"}</span></div><div className="mt-3 flex justify-between border-t border-border pt-3 text-sm font-semibold"><span>Total</span><span>{delivery === "express" ? "₹2,598" : "₹2,499"}</span></div></Card>}
-    <div className="flex justify-between"><Button size="sm" variant="outline" disabled={step === 1} onClick={() => setStep((v) => v - 1)}>Back</Button><Button size="sm" onClick={() => setStep((v) => v === 3 ? 1 : v + 1)}>{step === 3 ? "Place order" : "Continue"}</Button></div>
+    <div className="flex justify-between"><Button size="sm" variant="elevated" disabled={step === 1} onClick={() => setStep((v) => v - 1)}>Back</Button><Button size="sm" onClick={() => setStep((v) => v === 3 ? 1 : v + 1)}>{step === 3 ? "Place order" : "Continue"}</Button></div>
   </div>;
 }
 
