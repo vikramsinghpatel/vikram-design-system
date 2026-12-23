@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 import { PatternsShowcase } from "../components/PatternsShowcase";
 import { AdditionalPatterns } from "../components/AdditionalPatterns";
+import { MarketingPatterns } from "../components/MarketingPatterns";
 import { patternItems } from "../config/navigation";
 
 export function PatternsPage() {
@@ -17,5 +18,6 @@ export function PatternsPage() {
     </header>
     <PatternsShowcase />
     <AdditionalPatterns />
+    <MarketingPatterns />
   </div>;
 }
