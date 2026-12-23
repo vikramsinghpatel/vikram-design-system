@@ -25,9 +25,9 @@ export const componentGroups = [
 
 export const patternGroups: { label: string; items: { id: string; label: string }[] }[] = [
   { label: "Data & discovery", items: [{ id: "searchable-directory", label: "Searchable directory" }, { id: "data-table-toolbar", label: "Data table with toolbar" }] },
-  { label: "Forms & workflows", items: [{ id: "form-validation", label: "Form layout & validation" }, { id: "invite-team", label: "Invite team members" }] },
-  { label: "Account & preferences", items: [{ id: "settings-page", label: "Settings page" }, { id: "notification-center", label: "Notification center" }] },
-  { label: "Dashboards & reporting", items: [{ id: "dashboard-overview", label: "Dashboard overview" }, { id: "empty-state-recovery", label: "Empty state & recovery" }] },
+  { label: "Forms & workflows", items: [{ id: "form-validation", label: "Form layout & validation" }, { id: "invite-team", label: "Invite team members" }, { id: "checkout-flow", label: "Multi-step checkout" }, { id: "onboarding-checklist", label: "Onboarding checklist" }, { id: "file-upload", label: "File upload" }] },
+  { label: "Account & preferences", items: [{ id: "settings-page", label: "Settings page" }, { id: "notification-center", label: "Notification center" }, { id: "support-inbox", label: "Support inbox" }] },
+  { label: "Dashboards & reporting", items: [{ id: "dashboard-overview", label: "Dashboard overview" }, { id: "empty-state-recovery", label: "Empty state & recovery" }, { id: "activity-feed", label: "Activity feed" }, { id: "profile-summary", label: "Profile summary" }, { id: "approval-workflow", label: "Approval workflow" }, { id: "pricing-comparison", label: "Pricing comparison" }] },
 ];
 
 export const patternItems: { id: string; label: string }[] = patternGroups.flatMap((group) => group.items);
