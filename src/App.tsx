@@ -213,7 +213,7 @@ function AppContent() {
             <SectionHeading eyebrow="Reusable library" title="Components" description="Browse the shared component library. Select any component from the index to jump directly to its live example and implementation notes." />
             <div className="grid items-start gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
               <aside className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto rounded-xl border border-border bg-surface p-3" aria-label="Component navigation">
-                <div className="flex items-center justify-between px-2 pb-3"><span className="text-xs font-semibold">All components</span><span className="rounded-md bg-surface-muted px-2 py-0.5 text-[10px] text-foreground-secondary">21</span></div>
+                <div className="flex items-center justify-between px-2 pb-3"><span className="text-xs font-semibold">All components</span><span className="rounded-md bg-surface-muted px-2 py-0.5 text-[10px] text-foreground-secondary">20</span></div>
                 
                 {[
                   { title: "Actions", items: [["Button","button"]] },
