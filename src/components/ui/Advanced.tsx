@@ -1,4 +1,4 @@
-import { useEffect, useRef, type KeyboardEvent, type ReactNode, type HTMLAttributes } from "react";
+import { useEffect, useId, useRef, type KeyboardEvent, type ReactNode, type HTMLAttributes, type Key } from "react";
 import { cn } from "../../lib/cn";
 
 export function Dialog({ open, onClose, title, description, children }: { open: boolean; onClose: () => void; title: string; description?: string; children: ReactNode }) {
@@ -10,8 +10,8 @@ export function Dialog({ open, onClose, title, description, children }: { open: 
     if (open && !node.open) node.showModal();
     if (!open && node.open) node.close();
   }, [open]);
-  return <dialog ref={ref} aria-labelledby={titleId} onCancel={(event) => { event.preventDefault(); onClose(); }} onClose={() => { if (open) onClose(); }} className="m-auto w-[min(32rem,calc(100%-2rem))] rounded-xl border border-border bg-surface p-0 text-foreground shadow-2xl backdrop:bg-black/40">
-    <div className="border-b border-border px-5 py-4"><h2 id={titleId} className="text-base font-semibold">{title}</h2>{description && <p className="mt-1 text-xs text-foreground-secondary">{description}</p>}</div>
+  return <dialog ref={ref} aria-labelledby={titleId} aria-describedby={description ? descriptionId : undefined} onCancel={(event) => { event.preventDefault(); onClose(); }} onClose={() => { if (open) onClose(); }} className="m-auto w-[min(32rem,calc(100%-2rem))] rounded-xl border border-border bg-surface p-0 text-foreground shadow-2xl backdrop:bg-black/40">
+    <div className="border-b border-border px-5 py-4"><h2 id={titleId} className="text-base font-semibold">{title}</h2>{description && <p id={descriptionId} className="mt-1 text-xs text-foreground-secondary">{description}</p>}</div>
     <div className="p-5">{children}</div>
   </dialog>;
 }
@@ -37,9 +37,9 @@ export function Tabs({ tabs, value, onChange }: { tabs: Array<{ label: string; v
   };
   return <div>
     <div role="tablist" aria-label="Content sections" onKeyDown={handleKeyDown} className="flex gap-1 border-b border-border">
-      {tabs.map((tab, index) => <button ref={(node) => { refs.current[index] = node; }} key={tab.value} id={`tab-${tab.value}`} type="button" role="tab" aria-selected={value === tab.value} aria-controls={`panel-${tab.value}`} tabIndex={value === tab.value ? 0 : -1} onClick={() => onChange(tab.value)} className={cn("border-b-2 px-3 py-2.5 text-xs font-medium", value === tab.value ? "border-primary text-foreground" : "border-transparent text-foreground-secondary hover:text-foreground")}>{tab.label}</button>)}
+      {tabs.map((tab, index) => <button ref={(node) => { refs.current[index] = node; }} key={tab.value} id={`${id}-tab-${index}`} type="button" role="tab" aria-selected={activeValue === tab.value} aria-controls={`${id}-panel-${index}`} tabIndex={activeValue === tab.value ? 0 : -1} onClick={() => onChange(tab.value)} className={cn("border-b-2 px-3 py-2.5 text-xs font-medium", value === tab.value ? "border-primary text-foreground" : "border-transparent text-foreground-secondary hover:text-foreground")}>{tab.label}</button>)}
     </div>
-    {tabs.map((tab) => <div key={tab.value} id={`panel-${tab.value}`} role="tabpanel" aria-labelledby={`tab-${tab.value}`} hidden={value !== tab.value} className="py-4 text-xs text-foreground-secondary">{tab.content}</div>)}
+    {tabs.map((tab) => <div key={tab.value} id={`${id}-panel-${tabs.indexOf(tab)}`} role="tabpanel" aria-labelledby={`${id}-tab-${tabs.indexOf(tab)}`} hidden={activeValue !== tab.value} className="py-4 text-xs text-foreground-secondary">{tab.content}</div>)}
   </div>;
 }
 
@@ -56,7 +56,7 @@ export function Toast({ title, message, tone = "success" }: { title: string; mes
 }
 
 export function Table<T extends Record<string, ReactNode>>({ columns, rows }: { columns: Array<{ key: keyof T; label: string }>; rows: T[] }) {
-  return <div className="overflow-x-auto rounded-lg border border-border"><table className="w-full border-collapse text-left text-xs"><thead className="bg-surface-muted"><tr>{columns.map((column) => <th key={String(column.key)} scope="col" className="whitespace-nowrap px-4 py-3 font-semibold text-foreground-secondary">{column.label}</th>)}</tr></thead><tbody className="divide-y divide-border">{rows.map((row, index) => <tr key={index} className="hover:bg-surface-muted/60">{columns.map((column) => <td key={String(column.key)} className="whitespace-nowrap px-4 py-3 text-foreground">{row[column.key]}</td>)}</tr>)}</tbody></table></div>;
+  return <div className="overflow-x-auto rounded-lg border border-border"><table className="w-full border-collapse text-left text-xs"><thead className="bg-surface-muted"><tr>{columns.map((column) => <th key={String(column.key)} scope="col" className="whitespace-nowrap px-4 py-3 font-semibold text-foreground-secondary">{column.label}</th>)}</tr></thead><tbody className="divide-y divide-border">{rows.map((row, index) => <tr key={getRowKey?.(row, index) ?? index} className="hover:bg-surface-muted/60">{columns.map((column) => <td key={String(column.key)} className="whitespace-nowrap px-4 py-3 text-foreground">{row[column.key]}</td>)}</tr>)}</tbody></table></div>;
 }
 
 export function Pagination({ page, totalPages, onChange }: { page: number; totalPages: number; onChange: (page: number) => void }) {
