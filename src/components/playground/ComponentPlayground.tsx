@@ -28,9 +28,9 @@ const scope = { ...UI, Button, Dialog, DialogDemo };
 
 function formatJsx(source: string) {
   const broken = source.trim()
-    .replace(/></g, ">\\n<")
-    .replace(/\\s+([A-Za-z_:][\\w:.-]*=)/g, "\\n$1");
-  const lines = broken.split("\\n");
+    .replace(/></g, ">\n<")
+    .replace(/\s+([A-Za-z_:][\w:.-]*=)/g, "\n$1");
+  const lines = broken.split("\n");
   let depth = 0;
   let openingTagDepth = 0;
   let insideTag = false;
@@ -61,7 +61,7 @@ function formatJsx(source: string) {
       return output;
     }
     return "  ".repeat(depth) + trimmed;
-  }).join("\\n");
+  }).join("\n");
 }
 
 export function ComponentPlayground({ code }: { code: string }) {
