@@ -68,7 +68,7 @@ function formatJsx(source: string) {
 export function ComponentPlayground({ code }: { code: string }) {
   const formattedCode = useMemo(() => {
     const formatted = formatJsx(code);
-    return formatted.startsWith("<>") ? formatted : `<>\\n${formatted}\\n</>`;
+    return formatted.startsWith("<>") ? formatted : `<>\n${formatted}\n</>`;
   }, [code]);
   const [value, setValue] = useState(formattedCode);
   const [resetVersion, setResetVersion] = useState(0);
