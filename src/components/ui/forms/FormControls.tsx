@@ -1,4 +1,4 @@
-import { useId, type InputHTMLAttributes, type SelectHTMLAttributes, type TextareaHTMLAttributes, type ButtonHTMLAttributes } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type InputHTMLAttributes, type TextareaHTMLAttributes, type ButtonHTMLAttributes, type KeyboardEvent } from "react";
 import { cn } from "../../../lib/cn";
 
 type FieldBase = { label: string; helperText?: string; error?: string; className?: string };
@@ -14,10 +14,157 @@ export function Textarea({ label, helperText, error, id, className, rows = 3, ..
   return <div className="space-y-1.5"><label htmlFor={fieldId} className="block text-xs font-medium text-foreground">{label}</label><textarea id={fieldId} rows={rows} aria-invalid={!!error || undefined} aria-describedby={helperText || error ? hintId : undefined} className={cn(controlClass, "min-h-24 py-2.5 leading-5", className)} {...props} />{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}</div>;
 }
 
-type SelectProps = SelectHTMLAttributes<HTMLSelectElement> & FieldBase & { options: Array<{ label: string; value: string; disabled?: boolean }> };
-export function Select({ label, helperText, error, id, className, options, ...props }: SelectProps) {
-  const generatedId = useId(); const fieldId = id ?? generatedId; const hintId = `${fieldId}-hint`;
-  return <div className="space-y-1.5"><label htmlFor={fieldId} className="block text-xs font-medium text-foreground">{label}</label><select id={fieldId} aria-invalid={!!error || undefined} aria-describedby={helperText || error ? hintId : undefined} className={cn(controlClass, "h-10", className)} {...props}>{options.map((option)=><option key={option.value} value={option.value} disabled={option.disabled}>{option.label}</option>)}</select>{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}</div>;
+type SelectOption = { label: string; value: string; disabled?: boolean };
+type SelectProps = {
+  label: string;
+  options: SelectOption[];
+  value?: string;
+  defaultValue?: string;
+  onChange?: (event: { target: { value: string }; currentTarget: { value: string } }) => void;
+  name?: string;
+  id?: string;
+  className?: string;
+  helperText?: string;
+  error?: string;
+  placeholder?: string;
+  disabled?: boolean;
+  required?: boolean;
+  hideLabel?: boolean;
+  "aria-label"?: string;
+};
+
+export function Select({
+  label, options, value, defaultValue, onChange, name, id, className,
+  helperText, error, placeholder = "Select an option", disabled, required,
+  hideLabel, "aria-label": ariaLabel,
+}: SelectProps) {
+  const generatedId = useId();
+  const fieldId = id ?? generatedId;
+  const listboxId = `${fieldId}-listbox`;
+  const hintId = `${fieldId}-hint`;
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue ?? "");
+  const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [typeahead, setTypeahead] = useState("");
+  const selectedValue = value ?? uncontrolledValue;
+  const selectedOption = options.find((option) => option.value === selectedValue);
+  const enabledOptions = useMemo(() => options.filter((option) => !option.disabled), [options]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [open]);
+
+  useEffect(() => {
+    if (open) {
+      const selectedIndex = enabledOptions.findIndex((option) => option.value === selectedValue);
+      setActiveIndex(selectedIndex >= 0 ? selectedIndex : 0);
+    } else {
+      setTypeahead("");
+    }
+  }, [open, enabledOptions, selectedValue]);
+
+  const choose = (option: SelectOption) => {
+    if (option.disabled) return;
+    if (value === undefined) setUncontrolledValue(option.value);
+    onChange?.({ target: { value: option.value }, currentTarget: { value: option.value } });
+    setOpen(false);
+    triggerRef.current?.focus();
+  };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (disabled) return;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (!open) {
+        setOpen(true);
+        return;
+      }
+      const direction = event.key === "ArrowDown" ? 1 : -1;
+      setActiveIndex((index) => (index + direction + enabledOptions.length) % enabledOptions.length);
+      return;
+    }
+    if (event.key === "Home" || event.key === "End") {
+      if (!open) return;
+      event.preventDefault();
+      setActiveIndex(event.key === "Home" ? 0 : Math.max(0, enabledOptions.length - 1));
+      return;
+    }
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      if (!open) setOpen(true);
+      else if (enabledOptions[activeIndex]) choose(enabledOptions[activeIndex]);
+      return;
+    }
+    if (event.key === "Escape" && open) {
+      event.preventDefault();
+      setOpen(false);
+      return;
+    }
+    if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      const next = (typeahead + event.key).toLowerCase();
+      setTypeahead(next);
+      const match = enabledOptions.findIndex((option) => option.label.toLowerCase().startsWith(next));
+      if (match >= 0) {
+        if (!open) setOpen(true);
+        setActiveIndex(match);
+      }
+    }
+  };
+
+  return <div ref={rootRef} className="relative min-w-0 space-y-1.5">
+    <label htmlFor={fieldId} className={hideLabel ? "sr-only" : "block text-xs font-medium text-foreground"}>{label}</label>
+    <button
+      ref={triggerRef}
+      id={fieldId}
+      type="button"
+      role="combobox"
+      aria-label={ariaLabel ?? label}
+      aria-haspopup="listbox"
+      aria-expanded={open}
+      aria-controls={listboxId}
+      aria-activedescendant={open && enabledOptions[activeIndex] ? `${listboxId}-${enabledOptions[activeIndex].value}` : undefined}
+      aria-invalid={!!error || undefined}
+      aria-describedby={helperText || error ? hintId : undefined}
+      disabled={disabled}
+      onClick={() => setOpen((current) => !current)}
+      onKeyDown={onKeyDown}
+      className={cn(controlClass, "flex h-10 items-center justify-between gap-3 text-left", className)}
+    >
+      <span className={cn("min-w-0 truncate", !selectedOption && "text-foreground-tertiary")}>{selectedOption?.label ?? placeholder}</span>
+      <span aria-hidden="true" className={cn("material-symbols-rounded shrink-0 text-base text-foreground-tertiary transition-transform", open && "rotate-180")}>keyboard_arrow_down</span>
+    </button>
+    {name && <input type="hidden" name={name} value={selectedValue} />}
+    {required && <input className="sr-only" tabIndex={-1} aria-hidden="true" required value={selectedValue} onChange={() => undefined} />}
+    {open && <div id={listboxId} role="listbox" aria-label={label} className="absolute left-0 right-0 z-50 mt-1 max-h-64 overflow-y-auto rounded-lg border border-border bg-surface p-1 shadow-[var(--elevation-overlay)]">
+      {options.map((option) => {
+        const index = enabledOptions.findIndex((item) => item.value === option.value);
+        const active = index === activeIndex;
+        const selected = option.value === selectedValue;
+        return <div
+          key={option.value}
+          id={`${listboxId}-${option.value}`}
+          role="option"
+          aria-selected={selected}
+          aria-disabled={option.disabled || undefined}
+          onMouseEnter={() => !option.disabled && setActiveIndex(index)}
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={() => choose(option)}
+          className={cn("flex min-h-9 cursor-pointer items-center justify-between gap-3 rounded-md px-2.5 py-2 text-xs transition-colors", active && "bg-surface-muted", selected ? "font-semibold text-foreground" : "text-foreground-secondary", option.disabled && "pointer-events-none opacity-40")}
+        >
+          <span>{option.label}</span>
+          {selected && <span aria-hidden="true" className="material-symbols-rounded text-base text-primary">check</span>}
+        </div>;
+      })}
+    </div>}
+    {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}
+  </div>;
 }
 
 type CheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & { label: string; description?: string };
