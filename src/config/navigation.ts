@@ -6,6 +6,7 @@ export const primaryNavigation = [
 ];
 
 export const documentationNavigation = [
+  { label: "Overview", to: "/", key: "overview" },
   { label: "Branding", to: "/branding", key: "branding" },
   { label: "Foundations", to: "/foundations", key: "foundations" },
   { label: "Design tokens", to: "/tokens", key: "tokens" },
