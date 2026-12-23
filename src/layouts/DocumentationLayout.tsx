@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useTheme, type Appearance } from "../providers/ThemeProvider";
-import { primaryNavigation, componentGroups } from "../config/navigation";
+import { primaryNavigation, documentationNavigation, componentGroups, patternItems, templateGroups } from "../config/navigation";
 
 function Icon({ name, className = "" }: { name: string; className?: string }) {
   return <span aria-hidden="true" className={`material-symbols-rounded ${className}`}>{name}</span>;
@@ -16,6 +16,7 @@ const sectionDescriptions: Record<string, string> = {
   patterns: "Composed product experiences",
   guidelines: "Quality and accessibility standards",
   developers: "Implementation and adoption",
+  templates: "Ready-to-use page layouts",
 };
 
 export function DocumentationLayout() {
@@ -25,9 +26,11 @@ export function DocumentationLayout() {
   const [query, setQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const activeMain = primaryNavigation.find((item) => item.key === (location.pathname.split("/")[1] || "overview")) ?? primaryNavigation[0];
-  const headerNavigation = primaryNavigation.filter((item) => ["overview", "foundations", "components", "patterns"].includes(item.key));
+  const headerNavigation = primaryNavigation;
   const isComponents = location.pathname.startsWith("/components");
-  const showOnThisPage = isComponents && location.pathname !== "/components";
+  const isPatterns = location.pathname.startsWith("/patterns");
+  const isTemplates = location.pathname.startsWith("/templates");
+  const showOnThisPage = (isComponents && location.pathname !== "/components") || (isPatterns && location.pathname !== "/patterns");
   const filteredGroups = componentGroups.map((group) => ({ ...group, items: group.items.filter((item) => item.label.toLowerCase().includes(query.toLowerCase())) })).filter((group) => group.items.length);
 
   return <div className="min-h-screen bg-background text-foreground">
@@ -45,7 +48,7 @@ export function DocumentationLayout() {
         </div>
       </div>
       <nav aria-label="Primary navigation" className={`flex flex-wrap gap-1 border-t border-border px-3 py-2 xl:hidden ${mobileOpen ? "" : "hidden"}`}>{headerNavigation.map((item) => <NavLink key={item.key} to={item.to} onClick={() => setMobileOpen(false)} className={({ isActive }) => `whitespace-nowrap rounded-md px-3 py-2 text-xs ${isActive || (item.key === "components" && isComponents) ? "bg-surface-muted font-semibold" : "text-foreground-secondary"}`}>{item.label}</NavLink>)}</nav>
-      {isComponents && <div className="border-t border-border px-4 py-2 lg:hidden"><label htmlFor="mobile-component-nav" className="sr-only">Choose component</label><select id="mobile-component-nav" value={location.pathname.split("/")[2] ?? "button"} onChange={(event) => { navigate(`/components/${event.target.value}`); }} className="h-9 w-full rounded-md border border-border bg-background px-3 text-xs"><optgroup label="Components">{componentGroups.flatMap((group) => group.items.map((item) => <option key={item.id} value={item.id}>{group.label} · {item.label}</option>))}</optgroup></select></div>}
+      {(isComponents || isPatterns || isTemplates) && <div className="border-t border-border px-4 py-2 lg:hidden"><label htmlFor="mobile-section-nav" className="sr-only">Choose library item</label><select id="mobile-section-nav" value={location.pathname.split("/")[2] ?? ""} onChange={(event) => navigate(`${isComponents ? "/components" : isPatterns ? "/patterns" : "/templates"}/${event.target.value}`)} className="h-9 w-full rounded-md border border-border bg-background px-3 text-xs"><option value="" disabled>Choose an item</option>{isComponents ? componentGroups.flatMap((group) => group.items.map((item) => <option key={item.id} value={item.id}>{group.label} · {item.label}</option>)) : isPatterns ? patternItems.map((item) => <option key={item.id} value={item.id}>{item.label}</option>) : templateGroups.flatMap((group) => group.items.map((item) => <option key={item.id} value={item.id}>{group.label} · {item.label}</option>))}</select></div>}
     </header>
 
     <div className={`mx-auto grid min-h-[calc(100vh-64px)] max-w-[1920px] ${showOnThisPage ? "grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] xl:grid-cols-[248px_minmax(0,1fr)_216px]" : "grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)]"}`}>
