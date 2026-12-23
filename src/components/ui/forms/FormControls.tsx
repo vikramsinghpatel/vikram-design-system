@@ -1,4 +1,5 @@
-import { useEffect, useId, useMemo, useRef, useState, type InputHTMLAttributes, type TextareaHTMLAttributes, type ButtonHTMLAttributes, type KeyboardEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type InputHTMLAttributes, type TextareaHTMLAttributes, type ButtonHTMLAttributes, type KeyboardEvent, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import { cn } from "../../../lib/cn";
 
 type FieldBase = { label: string; helperText?: string; error?: string; className?: string };
@@ -44,6 +45,8 @@ export function Select({
   const hintId = `${fieldId}-hint`;
   const triggerRef = useRef<HTMLButtonElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const listboxRef = useRef<HTMLDivElement>(null);
+  const [popupStyle, setPopupStyle] = useState<CSSProperties>({});
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue ?? "");
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -55,10 +58,29 @@ export function Select({
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false);
+      const target = event.target as Node;
+      if (rootRef.current?.contains(target) || listboxRef.current?.contains(target)) return;
+      setOpen(false);
     };
     document.addEventListener("pointerdown", onPointerDown);
     return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [open]);
+
+  useLayoutEffect(() => {
+    if (!open || !triggerRef.current) return;
+    const updatePosition = () => {
+      const rect = triggerRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      const availableBelow = window.innerHeight - rect.bottom - 12;
+      const availableAbove = rect.top - 12;
+      const placeAbove = availableBelow < 180 && availableAbove > availableBelow;
+      const maxHeight = Math.max(120, Math.min(256, placeAbove ? availableAbove : availableBelow));
+      setPopupStyle({ position: "fixed", left: rect.left, width: rect.width, top: placeAbove ? undefined : rect.bottom + 4, bottom: placeAbove ? window.innerHeight - rect.top + 4 : undefined, maxHeight, zIndex: 1000 });
+    };
+    updatePosition();
+    window.addEventListener("resize", updatePosition);
+    window.addEventListener("scroll", updatePosition, true);
+    return () => { window.removeEventListener("resize", updatePosition); window.removeEventListener("scroll", updatePosition, true); };
   }, [open]);
 
   useEffect(() => {
@@ -142,7 +164,8 @@ export function Select({
     </button>
     {name && <input type="hidden" name={name} value={selectedValue} />}
     {required && <input className="sr-only" tabIndex={-1} aria-hidden="true" required value={selectedValue} onChange={() => undefined} />}
-    {open && <div id={listboxId} role="listbox" aria-label={label} className="absolute left-0 right-0 top-full z-50 mt-1 max-h-64 overflow-y-auto rounded-lg border border-border bg-surface p-1 shadow-[var(--elevation-overlay)]">
+    {open && createPortal(<div ref={listboxRef} id={listboxId} role="listbox" aria-label={label} style={popupStyle} className="overflow-y-auto rounded-lg border border-border bg-surface p-1 shadow-[var(--elevation-overlay)]">
+
       {options.map((option) => {
         const index = enabledOptions.findIndex((item) => item.value === option.value);
         const active = index === activeIndex;
@@ -162,8 +185,8 @@ export function Select({
           {selected && <span aria-hidden="true" className="material-symbols-rounded text-base text-primary">check</span>}
         </div>;
       })}
-    </div>}
-    {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}
+    </div>, document.body)}
+    {(helperText || error) && <p id={hintId}<p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}
   </div>;
 }
 
