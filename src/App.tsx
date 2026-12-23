@@ -1,9 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { ThemeProvider, useTheme } from "./providers/ThemeProvider";
 import { Button } from "./components/ui/Button";
 import { Skeleton, SkeletonCard, SkeletonText } from "./components/ui/Skeleton";
-
-type Appearance = "light" | "dark" | "system";
-type Brand = "default" | "ocean" | "forest";
 
 const navigation = [
   { label: "Overview", icon: "space_dashboard", id: "overview" },
@@ -21,33 +19,13 @@ function Icon({ name, className = "" }: { name: string; className?: string }) {
 }
 
 function App() {
-  const [appearance, setAppearance] = useState<Appearance>(() => {
-    const saved = localStorage.getItem("vds-appearance");
-    return saved === "light" || saved === "dark" || saved === "system" ? saved : "system";
-  });
-  const [brand, setBrand] = useState<Brand>("default");
+  return <ThemeProvider><AppContent /></ThemeProvider>;
+}
+
+function AppContent() {
+  const { appearance, setAppearance, brand, setBrand } = useTheme();
   const [active, setActive] = useState("overview");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    root.dataset.theme = appearance === "system" ? (systemDark ? "dark" : "light") : appearance;
-    root.dataset.brand = brand;
-    root.style.colorScheme = root.dataset.theme;
-    localStorage.setItem("vds-appearance", appearance);
-  }, [appearance, brand]);
-
-  useEffect(() => {
-    if (appearance !== "system") return;
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const update = () => {
-      document.documentElement.dataset.theme = media.matches ? "dark" : "light";
-      document.documentElement.style.colorScheme = media.matches ? "dark" : "light";
-    };
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, [appearance]);
 
   const goTo = (id: string) => {
     setActive(id);
@@ -106,7 +84,7 @@ function App() {
           </div>
           <div className="flex items-center gap-2">
             <label className="sr-only" htmlFor="brand-select">Preview product brand</label>
-            <select id="brand-select" value={brand} onChange={(event) => setBrand(event.target.value as Brand)} className="h-9 max-w-[130px] rounded-lg border border-border bg-surface px-2 text-xs text-foreground outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <select id="brand-select" value={brand} onChange={(event) => setBrand(event.target.value)} className="h-9 max-w-[130px] rounded-lg border border-border bg-surface px-2 text-xs text-foreground outline-none focus-visible:ring-2 focus-visible:ring-focus">
               <option value="default">Default brand</option><option value="ocean">Ocean preview</option><option value="forest">Forest preview</option>
             </select>
             <label className="sr-only" htmlFor="appearance-select">Appearance</label>
