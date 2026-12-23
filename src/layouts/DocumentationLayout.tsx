@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useTheme, type Appearance } from "../providers/ThemeProvider";
-import { primaryNavigation, documentationNavigation, componentGroups, patternGroups, patternItems, templateGroups } from "../config/navigation";
+import { primaryNavigation, documentationNavigation, componentGroups, patternGroups, templateGroups } from "../config/navigation";
 import { Select } from "../components/ui/forms/FormControls";
 
 function Icon({ name, className = "" }: { name: string; className?: string }) {
