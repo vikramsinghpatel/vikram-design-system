@@ -23,13 +23,14 @@ export const componentGroups = [
   { label: "Loading", items: [{ id: "skeleton", label: "Skeleton" }, { id: "spinner", label: "Spinner" }, { id: "progress", label: "Progress" }] },
 ] as const;
 
-export const patternItems = [
-  { id: "searchable-directory", label: "Searchable directory" },
-  { id: "data-table-toolbar", label: "Data table with toolbar" },
-  { id: "form-validation", label: "Form layout & validation" },
-  { id: "settings-page", label: "Settings page" },
-  { id: "dashboard-overview", label: "Dashboard overview" },
+export const patternGroups = [
+  { label: "Data & discovery", items: [{ id: "searchable-directory", label: "Searchable directory" }, { id: "data-table-toolbar", label: "Data table with toolbar" }] },
+  { label: "Forms & workflows", items: [{ id: "form-validation", label: "Form layout & validation" }, { id: "invite-team", label: "Invite team members" }] },
+  { label: "Account & preferences", items: [{ id: "settings-page", label: "Settings page" }, { id: "notification-center", label: "Notification center" }] },
+  { label: "Dashboards & reporting", items: [{ id: "dashboard-overview", label: "Dashboard overview" }, { id: "empty-state-recovery", label: "Empty state & recovery" }] },
 ] as const;
+
+export const patternItems = patternGroups.flatMap((group) => group.items);
 
 export const templateGroups = [
   { label: "Application", items: [{ id: "admin-dashboard", label: "Admin dashboard" }, { id: "analytics-dashboard", label: "Analytics dashboard" }] },
