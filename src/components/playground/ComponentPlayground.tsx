@@ -1,3 +1,4 @@
+import * as React from "react";
 import { useMemo, useState } from "react";
 import { LiveError, LiveEditor, LivePreview, LiveProvider } from "react-live";
 import * as UI from "../ui";
@@ -24,7 +25,7 @@ function DialogDemo() {
   );
 }
 
-const scope = { ...UI, Button, Dialog, DialogDemo };
+const scope = { ...UI, Button, Dialog, React, DialogDemo };
 
 function formatJsx(source: string) {
   const broken = source.trim()
