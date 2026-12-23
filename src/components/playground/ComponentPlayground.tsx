@@ -4,7 +4,7 @@ import { LiveError, LiveEditor, LivePreview, LiveProvider } from "react-live";
 import * as UI from "../ui";
 import { Button } from "../ui/Button";
 
-const scope = { ...UI, Button, React };
+function DialogDemo() {\n  const [open, setOpen] = useState(false);\n  return <div><Button onClick={() => setOpen(true)}>Open dialog</Button><Dialog open={open} onClose={() => setOpen(false)} title="Confirm changes" description="Review before continuing."><p className="text-sm">This is an interactive dialog preview.</p><div className="mt-4 flex justify-end"><Button onClick={() => setOpen(false)}>Close</Button></div></Dialog></div>;\n}\n\nconst scope = { ...UI, Button, React, DialogDemo };
 
 export function ComponentPlayground({ code }: { code: string }) {
   const [value, setValue] = useState(code);
