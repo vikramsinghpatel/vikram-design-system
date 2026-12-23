@@ -72,7 +72,7 @@ export function PatternsShowcase() {
   };
 
   return <div className="space-y-5">
-    <div className="grid gap-4 xl:grid-cols-2">
+    <div className="grid gap-4">
       <PatternCard id="searchable-directory" number="01" title="Searchable directory" description="A practical people list with instant search, team filtering and clear status feedback.">
         <div className="space-y-3">
           <div className="grid gap-2 sm:grid-cols-[1fr_150px]">
