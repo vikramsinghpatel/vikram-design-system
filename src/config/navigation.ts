@@ -3,7 +3,7 @@ export const primaryNavigation = [
   { label: "Components", to: "/components/button", icon: "widgets", key: "components" },
   { label: "Patterns", to: "/patterns/searchable-directory", icon: "dashboard_customize", key: "patterns" },
   { label: "Templates", to: "/templates/admin-dashboard", icon: "web", key: "templates" },
-] as const;
+];
 
 export const documentationNavigation = [
   { label: "Branding", to: "/branding", key: "branding" },
@@ -23,16 +23,16 @@ export const componentGroups = [
   { label: "Loading", items: [{ id: "skeleton", label: "Skeleton" }, { id: "spinner", label: "Spinner" }, { id: "progress", label: "Progress" }] },
 ] as const;
 
-export const patternGroups = [
+export const patternGroups: { label: string; items: { id: string; label: string }[] }[] = [
   { label: "Data & discovery", items: [{ id: "searchable-directory", label: "Searchable directory" }, { id: "data-table-toolbar", label: "Data table with toolbar" }] },
   { label: "Forms & workflows", items: [{ id: "form-validation", label: "Form layout & validation" }, { id: "invite-team", label: "Invite team members" }] },
   { label: "Account & preferences", items: [{ id: "settings-page", label: "Settings page" }, { id: "notification-center", label: "Notification center" }] },
   { label: "Dashboards & reporting", items: [{ id: "dashboard-overview", label: "Dashboard overview" }, { id: "empty-state-recovery", label: "Empty state & recovery" }] },
-] as const;
+];
 
-export const patternItems = patternGroups.flatMap((group) => group.items);
+export const patternItems: { id: string; label: string }[] = patternGroups.flatMap((group) => group.items);
 
-export const templateGroups = [
+export const templateGroups: { label: string; items: { id: string; label: string }[] }[] = [
   { label: "Application", items: [{ id: "admin-dashboard", label: "Admin dashboard" }, { id: "analytics-dashboard", label: "Analytics dashboard" }] },
   { label: "Commerce", items: [{ id: "product-management", label: "Product management" }, { id: "order-management", label: "Order management" }] },
   { label: "Account", items: [{ id: "authentication", label: "Authentication" }, { id: "account-settings", label: "Account settings" }] },
