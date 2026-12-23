@@ -20,14 +20,14 @@ export function DocumentationLayout() {
     <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-xl">
       <div className="flex h-[62px] items-center gap-5 px-4 lg:px-7">
         <NavLink to="/" className="flex shrink-0 items-center gap-2.5"><span className="flex size-8 items-center justify-center rounded-lg bg-primary text-on-primary"><Icon name="deployed_code" className="text-lg" /></span><span className="hidden text-sm font-semibold tracking-tight sm:block">Vikram Design System</span><span className="rounded border border-border px-1.5 py-0.5 text-[9px] text-foreground-tertiary">0.1</span></NavLink>
-        <nav aria-label="Primary navigation" className="ml-2 hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto md:flex">
+        <nav aria-label="Primary navigation" className="ml-2 hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto xl:flex">
           {primaryNavigation.map((item) => <NavLink key={item.key} to={item.to} end={item.to === "/"} className={({ isActive }) => `whitespace-nowrap rounded-md px-3 py-2 text-xs font-medium transition-colors ${isActive || (item.key === "components" && isComponents) ? "bg-surface-muted text-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}>{item.label}</NavLink>)}
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-2">
           <label className="sr-only" htmlFor="brand-select">Preview product brand</label>
           <select id="brand-select" value={brand} onChange={(event) => setBrand(event.target.value)} className="h-8 max-w-[112px] rounded-md border border-border bg-background px-2 text-[11px]"><option value="default">Default brand</option><option value="ocean">Ocean</option><option value="forest">Forest</option></select>
           <div className="flex h-8 items-center gap-0.5 rounded-md border border-border bg-background p-0.5">{(["light", "dark", "system"] as Appearance[]).map((mode) => <button key={mode} aria-label={`${mode} appearance`} aria-pressed={appearance === mode} onClick={() => setAppearance(mode)} className={`flex size-7 items-center justify-center rounded text-foreground-secondary hover:text-foreground ${appearance === mode ? "bg-surface-muted text-foreground" : ""}`}><Icon name={mode === "light" ? "light_mode" : mode === "dark" ? "dark_mode" : "desktop_windows"} className="text-base" /></button>)}</div>
-          <button className="rounded-md border border-border p-2 md:hidden" onClick={() => setMobileOpen((value) => !value)} aria-label="Toggle navigation"><Icon name="menu" /></button>
+          <button className="rounded-md border border-border p-2 xl:hidden" onClick={() => setMobileOpen((value) => !value)} aria-label="Toggle navigation"><Icon name="menu" /></button>
         </div>
       </div>
       <nav aria-label="Mobile primary navigation" className={`flex gap-1 overflow-x-auto border-t border-border px-3 py-2 md:hidden ${mobileOpen ? "" : "hidden"}`}>{primaryNavigation.map((item) => <NavLink key={item.key} to={item.to} onClick={() => setMobileOpen(false)} className={({ isActive }) => `whitespace-nowrap rounded-md px-3 py-2 text-xs ${isActive || (item.key === "components" && isComponents) ? "bg-surface-muted font-semibold" : "text-foreground-secondary"}`}>{item.label}</NavLink>)}</nav>
