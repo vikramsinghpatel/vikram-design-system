@@ -18,10 +18,10 @@ These are logical boundaries initially. Create publishable workspace packages wh
 ## Theme contract
 
 The portal sets:
-- data-theme="light" | "dark" on the document root.
-- data-brand="<product-key>" for product-level overrides.
+- data-theme="light" | "dark" on the application theme boundary (provider wrapper or app root).
+- data-brand="<product-key>" for product-level overrides, scoped to the same boundary.
 
-Product applications may set the same attributes at the application root to scope themes independently. Theme tokens must be CSS variables; components consume semantic Tailwind utilities rather than hardcoded brand colors.
+Product applications set these attributes at the application root to scope themes independently. Raw palette values feed semantic tokens; components consume semantic roles only. Shared scales include spacing (4px base), radius, elevation and motion. Theme tokens must be CSS variables; components consume semantic Tailwind utilities rather than hardcoded brand colors.
 
 ## Styling contract
 
