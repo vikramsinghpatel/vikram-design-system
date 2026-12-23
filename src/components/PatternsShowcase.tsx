@@ -49,6 +49,14 @@ export function PatternsShowcase() {
   const [profilePublic, setProfilePublic] = useState(false);
   const [twoFactor, setTwoFactor] = useState(true);
   const [showTips, setShowTips] = useState(true);
+  const [inviteEmail, setInviteEmail] = useState("");
+  const [invites, setInvites] = useState(["priya@acme.com", "rahul@acme.com"]);
+  const [notifications, setNotifications] = useState([
+    { id: 1, title: "Your weekly report is ready", detail: "Analytics · 10 minutes ago", unread: true },
+    { id: 2, title: "Maya mentioned you in a comment", detail: "Project Atlas · 1 hour ago", unread: true },
+    { id: 3, title: "Payment successfully received", detail: "Billing · Yesterday", unread: false },
+  ]);
+  const [recoveredItems, setRecoveredItems] = useState<string[]>([]);
 
   const filteredPeople = useMemo(() => people.filter((person) =>
     (team === "all" || person.team === team) &&
@@ -140,6 +148,21 @@ export function PatternsShowcase() {
         <Card variant="subtle"><div className="flex items-center justify-between"><div><h4 className="text-xs font-semibold">Monthly target</h4><p className="mt-1 text-[11px] text-foreground-secondary">Revenue performance</p></div><span className="text-sm font-semibold tabular-nums">72%</span></div><div className="mt-4"><Progress value={72} label="Target completion" showValue={false} /></div><div className="mt-2 flex justify-between text-[10px] text-foreground-tertiary"><span>₹7.2L achieved</span><span>₹10L target</span></div></Card>
         <Card variant="subtle"><h4 className="text-xs font-semibold">Recent activity</h4><ul className="mt-3 space-y-3">{[["New order received","ORD-2048 · 10 min ago"],["Payment completed","₹12,600 · 32 min ago"],["New customer added","Ananya Das · 1 hr ago"]].map(([title,meta])=><li key={title} className="flex gap-2.5"><span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" /><div><p className="text-xs font-medium">{title}</p><p className="mt-0.5 text-[10px] text-foreground-secondary">{meta}</p></div></li>)}</ul></Card>
       </div>
+    </PatternCard>
+    <PatternCard id="invite-team" number="06" title="Invite team members" description="Collect multiple invitees, show pending invitations and keep the next step obvious.">
+      <form onSubmit={(event) => { event.preventDefault(); const email = inviteEmail.trim(); if (email && !invites.includes(email)) setInvites((items) => [...items, email]); setInviteEmail(""); }} className="space-y-4">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end"><div className="min-w-0 flex-1"><Input label="Work email" type="email" placeholder="teammate@company.com" value={inviteEmail} onChange={(event) => setInviteEmail(event.target.value)} required /></div><Button type="submit" size="md" disabled={!inviteEmail.trim()}>Add invite</Button></div>
+        <div className="rounded-lg border border-border"><div className="flex items-center justify-between border-b border-border px-3 py-2.5"><p className="text-xs font-semibold">Pending invitations</p><Badge>{invites.length} pending</Badge></div>{invites.length ? <ul className="divide-y divide-border">{invites.map((email) => <li key={email} className="flex items-center justify-between gap-3 px-3 py-2.5"><span className="truncate text-xs">{email}</span><div className="flex items-center gap-2"><Badge tone="warning">Pending</Badge><button type="button" onClick={() => setInvites((items) => items.filter((item) => item !== email))} aria-label="Remove invitation" className="rounded p-1 text-foreground-tertiary hover:bg-surface-muted hover:text-foreground"><span aria-hidden="true" className="material-symbols-rounded text-base">close</span></button></div></li>)}</ul> : <p className="px-3 py-6 text-center text-xs text-foreground-secondary">No pending invitations.</p>}</div>
+      </form>
+    </PatternCard>
+
+    <PatternCard id="notification-center" number="07" title="Notification center" description="Group recent updates, distinguish unread items and provide a clear mark-as-read action.">
+      <div className="overflow-hidden rounded-lg border border-border"><div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-3 py-3"><div><h4 className="text-xs font-semibold">Recent notifications</h4><p className="mt-0.5 text-[11px] text-foreground-secondary">{notifications.filter((item) => item.unread).length} unread</p></div><Button size="sm" variant="outline" disabled={!notifications.some((item) => item.unread)} onClick={() => setNotifications((items) => items.map((item) => ({ ...item, unread: false })))}>Mark all as read</Button></div>
+      <ul className="divide-y divide-border">{notifications.map((item) => <li key={item.id} className={"flex gap-3 px-3 py-3 " + (item.unread ? "bg-primary/[0.035]" : "")}><span aria-hidden="true" className={"material-symbols-rounded mt-0.5 text-lg " + (item.unread ? "text-primary" : "text-foreground-tertiary")}>notifications</span><div className="min-w-0 flex-1"><p className="text-xs font-medium">{item.title}</p><p className="mt-1 text-[11px] text-foreground-secondary">{item.detail}</p></div>{item.unread && <button type="button" onClick={() => setNotifications((items) => items.map((entry) => entry.id === item.id ? { ...entry, unread: false } : entry))} className="shrink-0 text-[11px] font-medium text-primary hover:underline">Mark read</button>}</li>)}</ul></div>
+    </PatternCard>
+
+    <PatternCard id="empty-state-recovery" number="08" title="Empty state & recovery" description="Explain why a space is empty and give users a direct, low-friction way to get started.">
+      <div className="rounded-lg border border-dashed border-border px-5 py-10 text-center">{recoveredItems.length ? <div className="mx-auto max-w-sm"><span aria-hidden="true" className="material-symbols-rounded text-3xl text-success">task_alt</span><h4 className="mt-3 text-sm font-semibold">Your first project is ready</h4><p className="mt-1 text-xs text-foreground-secondary">A starter project was added to this workspace.</p><div className="mt-4 rounded-md bg-surface-muted px-3 py-2 text-left text-xs">{recoveredItems[0]}</div><Button className="mt-4" size="sm" variant="outline" onClick={() => setRecoveredItems([])}>Reset example</Button></div> : <div className="mx-auto max-w-sm"><span aria-hidden="true" className="material-symbols-rounded text-3xl text-foreground-tertiary">folder_open</span><h4 className="mt-3 text-sm font-semibold">No projects yet</h4><p className="mt-1 text-xs leading-5 text-foreground-secondary">Create your first project to organise work, invite teammates and track progress in one place.</p><Button className="mt-4" size="sm" onClick={() => setRecoveredItems(["Website redesign · Created just now"])}><span aria-hidden="true" className="material-symbols-rounded mr-1 text-base">add</span>Create your first project</Button></div>}</div>
     </PatternCard>
   </div>;
 }
