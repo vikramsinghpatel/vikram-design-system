@@ -1,1 +1,1 @@
-export { Skeleton, SkeletonText, SkeletonCard } from "./Skeleton";
+export { Skeleton, SkeletonText, SkeletonCard } from "./loading/Skeleton";
