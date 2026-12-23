@@ -3,6 +3,7 @@ import { Navigate, useParams } from "react-router-dom";
 import { Badge, Button, Card, Input, Progress, Select, Switch } from "../components/ui";
 import { templateGroups } from "../config/navigation";
 import { ContactsTemplate, ProjectBoardTemplate, SupportCenterTemplate, MarketingLandingTemplate, PricingPageTemplate, CustomerProfileTemplate, StorefrontTemplate } from "./AdditionalTemplates";
+import { LoginTemplate, RegisterTemplate, OtpVerificationTemplate, ForgotPasswordTemplate, ResetPasswordTemplate, EmailVerificationTemplate, MfaChallengeTemplate, InviteAcceptanceTemplate } from "./AuthenticationTemplates";
 
 const money = (value: number) => "₹" + value.toLocaleString("en-IN");
 
