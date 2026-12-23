@@ -25,6 +25,7 @@ export function DocumentationLayout() {
   const location = useLocation();
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
+  const [globalSearch, setGlobalSearch] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const activeMain = [...primaryNavigation, ...documentationNavigation].find((item) => item.key === (location.pathname.split("/")[1] || "get-started")) ?? primaryNavigation[0];
   const headerNavigation = primaryNavigation;
@@ -33,6 +34,15 @@ export function DocumentationLayout() {
   const isTemplates = location.pathname.startsWith("/templates");
   const showOnThisPage = isComponents && location.pathname !== "/components";
   const filteredGroups = componentGroups.map((group) => ({ ...group, items: group.items.filter((item) => item.label.toLowerCase().includes(query.toLowerCase())) })).filter((group) => group.items.length);
+  const searchItems = [
+    ...documentationNavigation.map((item) => ({ label: item.label, group: "Get started", to: item.to })),
+    ...componentGroups.flatMap((group) => group.items.map((item) => ({ label: item.label, group: "Components · " + group.label, to: "/components/" + item.id }))),
+    ...patternGroups.flatMap((group) => group.items.map((item) => ({ label: item.label, group: "Patterns · " + group.label, to: "/patterns/" + item.id }))),
+    ...templateGroups.flatMap((group) => group.items.map((item) => ({ label: item.label, group: "Templates · " + group.label, to: "/templates/" + item.id }))),
+  ];
+  const searchResults = globalSearch.trim()
+    ? searchItems.filter((item) => (item.label + " " + item.group).toLowerCase().includes(globalSearch.trim().toLowerCase())).slice(0, 8)
+    : [];
 
   return <div className="min-h-screen bg-background text-foreground">
     <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-xl">
@@ -41,7 +51,33 @@ export function DocumentationLayout() {
         <nav aria-label="Primary navigation" className="hidden min-w-0 flex-1 items-center gap-0.5 overflow-x-auto xl:flex">
           {headerNavigation.map((item) => <NavLink key={item.key} to={item.to} end={item.to === "/"} className={({ isActive }) => `whitespace-nowrap rounded-md px-3 py-2 text-xs font-medium transition-colors ${isActive || (item.key === "components" && isComponents) || (item.key === "patterns" && isPatterns) || (item.key === "templates" && isTemplates) || (item.key === "get-started" && !isComponents && !isPatterns && !isTemplates) ? "bg-surface-muted text-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}>{item.label}</NavLink>)}
         </nav>
-        <div className="ml-auto flex shrink-0 items-center gap-2">
+        <div className="relative ml-auto min-w-0 flex-1 sm:flex-none">
+          <Icon name="search" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-base text-foreground-tertiary" />
+          <input
+            value={globalSearch}
+            onChange={(event) => setGlobalSearch(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") setGlobalSearch("");
+              if (event.key === "Enter" && searchResults[0]) {
+                navigate(searchResults[0].to);
+                setGlobalSearch("");
+              }
+            }}
+            role="combobox"
+            aria-label="Search the design system"
+            aria-autocomplete="list"
+            aria-expanded={searchResults.length > 0}
+            placeholder="Search library…"
+            className="h-9 w-full rounded-md border border-border bg-background pl-9 pr-3 text-xs outline-none transition-colors placeholder:text-foreground-tertiary focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/15 sm:w-52 lg:w-60"
+          />
+          {searchResults.length > 0 && <div role="listbox" aria-label="Search results" className="absolute right-0 top-11 z-50 max-h-[min(70vh,420px)] w-[min(340px,calc(100vw-32px))] overflow-y-auto rounded-lg border border-border bg-surface p-1.5 shadow-xl">
+            {searchResults.map((item) => <NavLink key={item.to} to={item.to} role="option" aria-selected="false" onClick={() => setGlobalSearch("")} className="flex flex-col rounded-md px-3 py-2 text-left hover:bg-surface-muted focus-visible:bg-surface-muted focus-visible:outline-none">
+              <span className="text-xs font-medium text-foreground">{item.label}</span>
+              <span className="mt-0.5 text-[10px] text-foreground-tertiary">{item.group}</span>
+            </NavLink>)}
+          </div>}
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
           <Select label="Preview product brand" hideLabel value={brand} onChange={(event) => setBrand(event.target.value)} className="h-8 w-[112px] !py-0 text-[11px]" options={[{ label: "Default brand", value: "default" }, { label: "Ocean", value: "ocean" }, { label: "Forest", value: "forest" }]} />
           <div className="hidden h-8 items-center gap-0.5 rounded-md border border-border bg-background p-0.5 sm:flex">{(["light", "dark", "system"] as Appearance[]).map((mode) => <button key={mode} aria-label={`${mode} appearance`} aria-pressed={appearance === mode} onClick={() => setAppearance(mode)} className={`flex size-7 items-center justify-center rounded text-foreground-secondary hover:text-foreground ${appearance === mode ? "bg-surface-muted text-foreground" : ""}`}><Icon name={mode === "light" ? "light_mode" : mode === "dark" ? "dark_mode" : "desktop_windows"} className="text-base" /></button>)}</div>
           <button className="rounded-md border border-border p-2 xl:hidden" onClick={() => setMobileOpen((value) => !value)} aria-label="Toggle primary navigation" aria-expanded={mobileOpen}><Icon name="menu" /></button>
