@@ -186,7 +186,7 @@ export function Select({
         </div>;
       })}
     </div>, document.body)}
-    {(helperText || error) && <p id={hintId}<p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}
+    {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}
   </div>;
 }
 
