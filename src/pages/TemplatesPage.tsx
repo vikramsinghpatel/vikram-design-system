@@ -3,7 +3,7 @@ import { Navigate, useParams } from "react-router-dom";
 import { Badge, Button, Card, Input, Progress, Select, Switch } from "../components/ui";
 import { templateGroups } from "../config/navigation";
 import { ContactsTemplate, ProjectBoardTemplate, SupportCenterTemplate, MarketingLandingTemplate, PricingPageTemplate, CustomerProfileTemplate, StorefrontTemplate } from "./AdditionalTemplates";
-import { LoginTemplate, RegisterTemplate, OtpVerificationTemplate, ForgotPasswordTemplate, ResetPasswordTemplate, EmailVerificationTemplate, MfaChallengeTemplate, InviteAcceptanceTemplate } from "./AuthenticationTemplates";
+import { LoginTemplate, MobileLoginTemplate, RegisterTemplate, OtpVerificationTemplate, ForgotPasswordTemplate, ResetPasswordTemplate, EmailVerificationTemplate, MfaChallengeTemplate, InviteAcceptanceTemplate } from "./AuthenticationTemplates";
 
 const money = (value: number) => "₹" + value.toLocaleString("en-IN");
 
@@ -55,7 +55,8 @@ const previews: Record<string, { title: string; description: string; component: 
   "product-management": { title: "Product management", description: "A catalogue management screen with search, filters, stock and pricing.", component: ProductManagement },
   "order-management": { title: "Order management", description: "An order operations screen with filtering, status and key transaction details.", component: OrderManagement },
   authentication: { title: "Authentication", description: "A focused sign-in and account creation experience with clear form hierarchy.", component: AuthenticationTemplate },
-  login: { title: "Sign in", description: "A focused sign-in screen with password visibility, remember-me and social sign-in options.", component: LoginTemplate },
+  login: { title: "Email sign in", description: "A focused sign-in screen with password visibility and recovery.", component: LoginTemplate },
+  "mobile-login": { title: "Mobile number sign in", description: "A phone-based sign-in flow that sends a one-time verification code.", component: MobileLoginTemplate },
   register: { title: "Registration", description: "A new-account flow with clear identity and password fields.", component: RegisterTemplate },
   "otp-verification": { title: "OTP verification", description: "A verification step for a one-time code delivered to a trusted channel.", component: OtpVerificationTemplate },
   "forgot-password": { title: "Forgot password", description: "An account recovery request with clear email guidance.", component: ForgotPasswordTemplate },

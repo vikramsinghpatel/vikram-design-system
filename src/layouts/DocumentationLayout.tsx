@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useTheme, type Appearance } from "../providers/ThemeProvider";
 import { primaryNavigation, documentationNavigation, componentGroups, patternGroups, templateGroups } from "../config/navigation";
@@ -26,6 +26,8 @@ export function DocumentationLayout() {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [globalSearch, setGlobalSearch] = useState("");
+  const [shortcut, setShortcut] = useState("⌘ K");
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const activeMain = [...primaryNavigation, ...documentationNavigation].find((item) => item.key === (location.pathname.split("/")[1] || "get-started")) ?? primaryNavigation[0];
   const headerNavigation = primaryNavigation;
@@ -33,6 +35,9 @@ export function DocumentationLayout() {
   const isPatterns = location.pathname.startsWith("/patterns");
   const isTemplates = location.pathname.startsWith("/templates");
   const showOnThisPage = isComponents && location.pathname !== "/components";
+  const detailPath = location.pathname.split("/")[2];
+  const activeGroup = isPatterns ? patternGroups.find((group) => group.items.some((item) => item.id === detailPath)) : isTemplates ? templateGroups.find((group) => group.items.some((item) => item.id === detailPath)) : undefined;
+  const showRightRail = showOnThisPage || (!!detailPath && !!activeGroup);
   const filteredGroups = componentGroups.map((group) => ({ ...group, items: group.items.filter((item) => item.label.toLowerCase().includes(query.toLowerCase())) })).filter((group) => group.items.length);
   const searchItems = [
     ...documentationNavigation.map((item) => ({ label: item.label, group: "Get started", to: item.to })),
@@ -40,6 +45,18 @@ export function DocumentationLayout() {
     ...patternGroups.flatMap((group) => group.items.map((item) => ({ label: item.label, group: "Patterns · " + group.label, to: "/patterns/" + item.id }))),
     ...templateGroups.flatMap((group) => group.items.map((item) => ({ label: item.label, group: "Templates · " + group.label, to: "/templates/" + item.id }))),
   ];
+  useEffect(() => {
+    const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
+    setShortcut(isMac ? "⌘ K" : "Ctrl K");
+    const onShortcut = (event: KeyboardEvent) => {
+      if ((isMac ? event.metaKey : event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        searchInputRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onShortcut);
+    return () => window.removeEventListener("keydown", onShortcut);
+  }, []);
   const searchResults = globalSearch.trim()
     ? searchItems.filter((item) => (item.label + " " + item.group).toLowerCase().includes(globalSearch.trim().toLowerCase())).slice(0, 8)
     : [];
@@ -52,8 +69,9 @@ export function DocumentationLayout() {
           {headerNavigation.map((item) => <NavLink key={item.key} to={item.to} end={item.to === "/"} className={({ isActive }) => `whitespace-nowrap rounded-md px-3 py-2 text-xs font-medium transition-colors ${isActive || (item.key === "components" && isComponents) || (item.key === "patterns" && isPatterns) || (item.key === "templates" && isTemplates) || (item.key === "get-started" && !isComponents && !isPatterns && !isTemplates) ? "bg-surface-muted text-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}>{item.label}</NavLink>)}
         </nav>
         <div className="relative ml-auto min-w-0 flex-1 sm:flex-none">
-          <Icon name="search" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-base text-foreground-tertiary" />
+          <Icon name="search" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-foreground-tertiary" />
           <input
+            ref={searchInputRef}
             value={globalSearch}
             onChange={(event) => setGlobalSearch(event.target.value)}
             onKeyDown={(event) => {
@@ -68,8 +86,9 @@ export function DocumentationLayout() {
             aria-expanded={globalSearch.trim().length > 0}
             aria-controls="global-search-results"
             placeholder="Search library…"
-            className="h-9 w-full rounded-md border border-border bg-background pl-9 pr-3 text-xs outline-none transition-colors placeholder:text-foreground-tertiary focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/15 sm:w-52 lg:w-60"
+            className="h-9 w-full rounded-md border border-border bg-background pl-9 pr-14 text-xs outline-none transition-colors placeholder:text-foreground-tertiary focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/15 sm:w-52 lg:w-60"
           />
+          {!globalSearch && <kbd className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded border border-border bg-surface-muted px-1.5 py-0.5 text-[9px] text-foreground-tertiary">{shortcut}</kbd>}
           {globalSearch.trim().length > 0 && <div id="global-search-results" role="menu" aria-label="Search results" className="absolute right-0 top-11 z-50 max-h-[min(70vh,420px)] w-[min(340px,calc(100vw-32px))] overflow-y-auto rounded-lg border border-border bg-surface p-1.5 shadow-xl">
             {searchResults.length > 0 ? searchResults.map((item) => <NavLink key={item.to} to={item.to} role="menuitem" onClick={() => setGlobalSearch("")} className="flex flex-col rounded-md px-3 py-2 text-left hover:bg-surface-muted focus-visible:bg-surface-muted focus-visible:outline-none">
               <span className="text-xs font-medium text-foreground">{item.label}</span>
@@ -87,7 +106,7 @@ export function DocumentationLayout() {
       {(isComponents || isPatterns || isTemplates) && <div className="border-t border-border px-4 py-2 lg:hidden"><Select label="Choose library item" hideLabel value={location.pathname.split("/")[2] ?? ""} onChange={(event) => navigate((isComponents ? "/components/" : isPatterns ? "/patterns/" : "/templates/") + event.target.value)} className="h-9 w-full text-xs" placeholder="Choose an item" options={isComponents ? componentGroups.flatMap((group) => group.items.map((item) => ({ value: item.id, label: group.label + " · " + item.label }))) : isPatterns ? patternGroups.flatMap((group) => group.items.map((item) => ({ value: item.id, label: group.label + " · " + item.label }))) : templateGroups.flatMap((group) => group.items.map((item) => ({ value: item.id, label: group.label + " · " + item.label })))} /></div>}
     </header>
 
-    <div className={`mx-auto grid min-h-[calc(100vh-64px)] max-w-[1920px] ${showOnThisPage ? "grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] xl:grid-cols-[248px_minmax(0,1fr)_216px]" : "grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)]"}`}>
+    <div className={`mx-auto grid min-h-[calc(100vh-64px)] max-w-[1920px] ${showRightRail ? "grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] 2xl:grid-cols-[248px_minmax(0,1fr)_200px]" : "grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)]"}`}>
       <aside className="hidden border-r border-border bg-surface/40 lg:block">
         <div className="sticky top-16 flex max-h-[calc(100vh-64px)] min-h-[calc(100vh-64px)] flex-col">
           <div className="border-b border-border px-5 py-5"><p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground-tertiary">{activeMain.label}</p><p className="mt-1 text-xs leading-5 text-foreground-secondary">{sectionDescriptions[activeMain.key]}</p></div>
@@ -105,7 +124,7 @@ export function DocumentationLayout() {
         <div className="mx-auto w-full max-w-[1120px]"><Outlet /></div>
       </main>
 
-      {showOnThisPage && <aside className="hidden border-l border-border bg-surface/30 xl:block"><div className="sticky top-16 px-5 py-7"><p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground-tertiary">On this page</p><nav aria-label="On this page" className="space-y-1 text-xs"><a href="#component-overview" className="block rounded-md border-l-2 border-primary bg-primary/5 px-3 py-2 font-medium text-foreground">Overview</a><a href="#interactive-example" className="block rounded-md border-l-2 border-transparent px-3 py-2 text-foreground-secondary hover:bg-surface-muted hover:text-foreground">Interactive example</a><a href="#usage-guidance" className="block rounded-md border-l-2 border-transparent px-3 py-2 text-foreground-secondary hover:bg-surface-muted hover:text-foreground">Usage guidance</a><a href="#implementation-notes" className="block rounded-md border-l-2 border-transparent px-3 py-2 text-foreground-secondary hover:bg-surface-muted hover:text-foreground">Implementation notes</a></nav></div></aside>}
+      {showRightRail && <aside className="hidden border-l border-border bg-surface/30 2xl:block"><div className="sticky top-16 px-4 py-7"><p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground-tertiary">{showOnThisPage ? "On this page" : "In this section"}</p>{showOnThisPage ? <nav aria-label="On this page" className="space-y-1 text-xs"><a href="#component-overview" className="block rounded-md px-2.5 py-2 font-medium text-foreground hover:bg-surface-muted">Overview</a><a href="#interactive-example" className="block rounded-md px-2.5 py-2 text-foreground-secondary hover:bg-surface-muted hover:text-foreground">Interactive example</a><a href="#usage-guidance" className="block rounded-md px-2.5 py-2 text-foreground-secondary hover:bg-surface-muted hover:text-foreground">Usage guidance</a><a href="#implementation-notes" className="block rounded-md px-2.5 py-2 text-foreground-secondary hover:bg-surface-muted hover:text-foreground">Implementation notes</a></nav> : <nav aria-label="Related pages" className="space-y-1 text-xs">{activeGroup?.items.map((item) => <NavLink key={item.id} to={`${isPatterns ? "/patterns/" : "/templates/"}${item.id}`} className={({isActive}) => `block rounded-md px-2.5 py-2 transition-colors ${isActive ? "bg-primary/10 font-medium text-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}>{item.label}</NavLink>)}</nav>}</div></aside>}
     </div>
   </div>;
 }

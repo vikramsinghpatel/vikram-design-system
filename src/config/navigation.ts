@@ -25,18 +25,16 @@ export const componentGroups = [
 ] as const;
 
 export const patternGroups: { label: string; items: { id: string; label: string }[] }[] = [
-  { label: "Data & discovery", items: [{ id: "searchable-directory", label: "Searchable directory" }, { id: "data-table-toolbar", label: "Data table with toolbar" }] },
-  { label: "Forms & workflows", items: [{ id: "form-validation", label: "Form layout & validation" }, { id: "invite-team", label: "Invite team members" }, { id: "checkout-flow", label: "Multi-step checkout" }, { id: "onboarding-checklist", label: "Onboarding checklist" }, { id: "file-upload", label: "File upload" }] },
-  { label: "Account & preferences", items: [{ id: "settings-page", label: "Settings page" }, { id: "notification-center", label: "Notification center" }, { id: "support-inbox", label: "Support inbox" }] },
-  { label: "Dashboards & reporting", items: [{ id: "dashboard-overview", label: "Dashboard overview" }, { id: "empty-state-recovery", label: "Empty state & recovery" }, { id: "activity-feed", label: "Activity feed" }, { id: "profile-summary", label: "Profile summary" }, { id: "approval-workflow", label: "Approval workflow" }, { id: "pricing-comparison", label: "Pricing comparison" }] },
-  { label: "Marketing & website", items: [{ id: "marketing-hero", label: "Marketing hero" }, { id: "logo-cloud", label: "Customer logo cloud" }, { id: "feature-grid", label: "Feature grid" }, { id: "testimonial-section", label: "Testimonials" }, { id: "faq-section", label: "FAQ section" }, { id: "cta-band", label: "CTA band" }, { id: "contact-form", label: "Contact form" }, { id: "multi-column-footer", label: "Multi-column footer" }] },
+  { label: "Core product", items: [{ id: "dashboard-overview", label: "Dashboard overview" }, { id: "searchable-directory", label: "Searchable directory" }, { id: "data-table-toolbar", label: "Data table with toolbar" }, { id: "form-validation", label: "Form validation" }] },
+  { label: "Account & team", items: [{ id: "settings-page", label: "Account settings" }, { id: "invite-team", label: "Invite team members" }, { id: "notification-center", label: "Notification center" }] },
+  { label: "Website", items: [{ id: "marketing-hero", label: "Landing page hero" }, { id: "feature-grid", label: "Feature section" }, { id: "faq-section", label: "FAQ section" }, { id: "contact-form", label: "Contact form" }, { id: "multi-column-footer", label: "Website footer" }] },
 ];
 
 export const patternItems: { id: string; label: string }[] = patternGroups.flatMap((group) => group.items);
 
 export const templateGroups: { label: string; items: { id: string; label: string }[] }[] = [
-  { label: "Application", items: [{ id: "admin-dashboard", label: "Admin dashboard" }, { id: "analytics-dashboard", label: "Analytics dashboard" }, { id: "crm-contacts", label: "CRM contacts" }, { id: "project-board", label: "Project management board" }] },
-  { label: "Commerce", items: [{ id: "product-management", label: "Product management" }, { id: "order-management", label: "Order management" }, { id: "ecommerce-storefront", label: "Ecommerce storefront" }] },
-  { label: "Account", items: [{ id: "authentication", label: "Authentication overview" }, { id: "login", label: "Sign in" }, { id: "register", label: "Registration" }, { id: "otp-verification", label: "OTP verification" }, { id: "forgot-password", label: "Forgot password" }, { id: "reset-password", label: "Reset password" }, { id: "email-verification", label: "Email verification" }, { id: "mfa-challenge", label: "MFA challenge" }, { id: "invite-acceptance", label: "Invite acceptance" }, { id: "account-settings", label: "Account settings" }, { id: "customer-profile", label: "Customer profile" }] },
-  { label: "Marketing & support", items: [{ id: "marketing-landing", label: "Marketing landing page" }, { id: "pricing-page", label: "Pricing page" }, { id: "support-center", label: "Help center" }] },
+  { label: "Application", items: [{ id: "admin-dashboard", label: "Admin dashboard" }, { id: "analytics-dashboard", label: "Analytics dashboard" }, { id: "crm-contacts", label: "CRM contacts" }] },
+  { label: "Website & commerce", items: [{ id: "marketing-landing", label: "Marketing landing page" }, { id: "pricing-page", label: "Pricing page" }, { id: "ecommerce-storefront", label: "Ecommerce storefront" }] },
+  { label: "Account", items: [{ id: "login", label: "Email sign in" }, { id: "mobile-login", label: "Mobile number sign in" }, { id: "register", label: "Registration" }, { id: "otp-verification", label: "OTP verification" }, { id: "forgot-password", label: "Forgot password" }, { id: "reset-password", label: "Reset password" }, { id: "email-verification", label: "Email verification" }, { id: "account-settings", label: "Account settings" }, { id: "customer-profile", label: "Customer profile" }] },
+  { label: "Support", items: [{ id: "support-center", label: "Help center" }] },
 ];

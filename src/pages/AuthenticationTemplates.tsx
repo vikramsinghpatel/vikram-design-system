@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Button, Card, Checkbox, Input } from "../components/ui";
 
-type AuthMode = "login" | "register" | "otp" | "forgot" | "reset" | "email" | "mfa" | "invite";
+type AuthMode = "login" | "mobile" | "register" | "otp" | "forgot" | "reset" | "email" | "mfa" | "invite";
 
 function AuthScreen({ mode }: { mode: AuthMode }) {
   const [submitted, setSubmitted] = useState(false);
@@ -10,6 +10,7 @@ function AuthScreen({ mode }: { mode: AuthMode }) {
   const [code, setCode] = useState("");
   const copy: Record<AuthMode, { eyebrow: string; title: string; description: string; action: string }> = {
     login: { eyebrow: "WELCOME BACK", title: "Sign in to your account", description: "Enter your work email and password to continue.", action: "Sign in" },
+    mobile: { eyebrow: "WELCOME BACK", title: "Sign in with your phone", description: "Enter your mobile number and we’ll send you a one-time code.", action: "Send verification code" },
     register: { eyebrow: "GET STARTED", title: "Create your account", description: "Start with your work email. No credit card required.", action: "Create account" },
     otp: { eyebrow: "SECURITY CHECK", title: "Verify your phone number", description: "Enter the 6-digit code we sent to +91 •••••• 4821.", action: "Verify and continue" },
     forgot: { eyebrow: "ACCOUNT RECOVERY", title: "Forgot your password?", description: "Enter your account email and we'll send you a reset link.", action: "Send reset link" },
@@ -34,13 +35,14 @@ function AuthScreen({ mode }: { mode: AuthMode }) {
       {submitted ? <Card padding="md" className="mt-6"><div className="flex items-start gap-3"><span className="material-symbols-rounded text-xl text-success">check_circle</span><div><p className="text-sm font-semibold">Action completed in preview</p><p className="mt-1 text-xs leading-5 text-foreground-secondary">This is a UI demonstration. Connect your authentication provider to enable real account actions.</p></div></div><Button className="mt-4" size="sm" variant="outline" onClick={() => setSubmitted(false)}>Back to form</Button></Card> : <form onSubmit={submit} className="mt-6 space-y-4">
         {(mode === "register" || mode === "invite") && <Input label="Full name" placeholder="Alex Morgan" autoComplete="name" required />}
         {(mode === "login" || mode === "register" || mode === "forgot" || mode === "invite") && <Input label="Work email" type="email" placeholder="you@company.com" autoComplete="email" required />}
+        {mode === "mobile" && <div className="space-y-1.5"><label className="block text-xs font-medium text-foreground" htmlFor="mobile-login-phone">Mobile number</label><div className="flex h-10 overflow-hidden rounded-[var(--radius-control)] border border-border bg-surface focus-within:border-focus focus-within:ring-2 focus-within:ring-focus/20"><span className="flex items-center border-r border-border px-3 text-sm text-foreground-secondary">🇮🇳 +91</span><input id="mobile-login-phone" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="98765 43210" className="min-w-0 flex-1 bg-transparent px-3 text-sm outline-none" required /></div></div>}
         {mode === "login" && <><div className="relative"><Input label="Password" type={showPassword ? "text" : "password"} placeholder="Enter your password" autoComplete="current-password" required /><button type="button" onClick={() => setShowPassword((v) => !v)} className="absolute right-3 top-[34px] text-[11px] font-medium text-foreground-secondary">{showPassword ? "Hide" : "Show"}</button></div><div className="flex items-center justify-between gap-3"><Checkbox label="Remember me" checked={remember} onChange={(event) => setRemember(event.currentTarget.checked)} /><a href="/templates/forgot-password" className="text-xs font-medium text-primary hover:underline">Forgot password?</a></div></>}
         {(mode === "register" || mode === "reset" || mode === "invite") && <Input label="Create password" type="password" placeholder="At least 8 characters" autoComplete="new-password" required />}
-        {(mode === "otp" || mode === "mfa") && <Input label="6-digit verification code" value={code} onChange={(event) => setCode(event.target.value.replace(/\\D/g, "").slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" placeholder="000000" required />}
+        {(mode === "otp" || mode === "mfa") && <div className="space-y-2"><label className="block text-xs font-medium text-foreground" htmlFor="verification-code">6-digit verification code</label><div className="relative" role="group" aria-label="Verification code"><input id="verification-code" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]*" maxLength={6} value={code} onChange={(event) => setCode(event.currentTarget.value.replace(/\\D/g, "").slice(0, 6))} aria-label="Enter six digit verification code" className="absolute inset-0 z-10 h-full w-full cursor-text opacity-0" required /><div aria-hidden="true" className="pointer-events-none grid grid-cols-6 gap-2">{Array.from({ length: 6 }, (_, index) => <span key={index} className={"flex h-12 items-center justify-center rounded-lg border bg-surface text-lg font-semibold tabular-nums transition-colors " + (code[index] ? "border-primary text-foreground" : "border-border text-foreground-tertiary")}>{code[index] || ""}</span>)}</div><div className="pointer-events-none absolute inset-0 rounded-lg ring-0 ring-focus/20 focus-within:ring-2" /></div><p className="text-[11px] text-foreground-secondary">Paste the full code or use the code suggested by your phone.</p></div>}
         {mode === "reset" && <Input label="Confirm new password" type="password" placeholder="Re-enter your password" autoComplete="new-password" required />}
         {mode === "email" && <div className="rounded-lg border border-border bg-surface-muted p-3"><p className="text-xs font-medium">alex@company.com</p><p className="mt-1 text-[11px] text-foreground-secondary">Didn't receive the email? Check spam or request another link.</p><Button type="button" variant="link" size="sm" className="mt-2" onClick={() => setSubmitted(true)}>Resend verification email</Button></div>}
         <Button type="submit" className="w-full" disabled={(mode === "otp" || mode === "mfa") && code.length !== 6}>{current.action}<span className="material-symbols-rounded text-base">arrow_forward</span></Button>
-        {(mode === "login" || mode === "register") && <><div className="relative py-1 text-center"><span className="bg-surface px-2 text-[10px] text-foreground-tertiary">OR CONTINUE WITH</span><span className="absolute inset-x-0 top-1/2 -z-10 border-t border-border" /></div><Button type="button" variant="outline" className="w-full"><span className="material-symbols-rounded text-base">account_circle</span> Continue with Google</Button></>}
+        {(mode === "login" || mode === "mobile" || mode === "register") && <><div className="relative py-1 text-center"><span className="bg-surface px-2 text-[10px] text-foreground-tertiary">OR CONTINUE WITH</span><span className="absolute inset-x-0 top-1/2 -z-10 border-t border-border" /></div><Button type="button" variant="outline" className="w-full"><span className="material-symbols-rounded text-base">account_circle</span> Continue with Google</Button></>}
       </form>}
       <p className="mt-6 text-center text-[11px] text-foreground-tertiary">By continuing, you agree to the Terms and Privacy Policy.</p>
     </section>
@@ -48,6 +50,7 @@ function AuthScreen({ mode }: { mode: AuthMode }) {
 }
 
 export function LoginTemplate() { return <AuthScreen mode="login" />; }
+export function MobileLoginTemplate() { return <AuthScreen mode="mobile" />; }
 export function RegisterTemplate() { return <AuthScreen mode="register" />; }
 export function OtpVerificationTemplate() { return <AuthScreen mode="otp" />; }
 export function ForgotPasswordTemplate() { return <AuthScreen mode="forgot" />; }
