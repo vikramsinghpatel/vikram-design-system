@@ -29,7 +29,16 @@
   --ds-warning: #a16207;
   --ds-danger: #b91c1c;
   --radius-control: 0.5rem;
+  --radius-sm: 0.25rem;
+  --radius-control: 0.5rem;
   --radius-card: 0.75rem;
+  --radius-pill: 9999px;
+  --space-unit: 0.25rem;
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --elevation-raised: 0 2px 8px rgb(0 0 0 / 8%);
+  --elevation-overlay: 0 12px 32px rgb(0 0 0 / 14%);
 }
 
 [data-theme="dark"] {
@@ -124,4 +133,8 @@ a {
 
 :focus-visible {
   outline-color: var(--ds-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
