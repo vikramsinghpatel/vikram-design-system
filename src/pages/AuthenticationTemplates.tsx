@@ -14,7 +14,7 @@ function AuthScreen({ mode }: { mode: AuthMode }) {
     navigator.credentials.get({ otp: { transport: ["sms"] }, signal: controller.signal } as CredentialRequestOptions)
       .then((credential) => {
         const receivedCode = (credential as (Credential & { code?: string }) | null)?.code;
-        if (receivedCode) setCode(receivedCode.replace(/\\D/g, "").slice(0, 6));
+        if (receivedCode) setCode(receivedCode.replace(/\D/g, "").slice(0, 6));
       })
       .catch(() => undefined);
     return () => controller.abort();
