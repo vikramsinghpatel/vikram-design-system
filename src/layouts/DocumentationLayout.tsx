@@ -70,11 +70,11 @@ export function DocumentationLayout() {
             placeholder="Search library…"
             className="h-9 w-full rounded-md border border-border bg-background pl-9 pr-3 text-xs outline-none transition-colors placeholder:text-foreground-tertiary focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/15 sm:w-52 lg:w-60"
           />
-          {searchResults.length > 0 && <div role="listbox" aria-label="Search results" className="absolute right-0 top-11 z-50 max-h-[min(70vh,420px)] w-[min(340px,calc(100vw-32px))] overflow-y-auto rounded-lg border border-border bg-surface p-1.5 shadow-xl">
-            {searchResults.map((item) => <NavLink key={item.to} to={item.to} role="option" aria-selected="false" onClick={() => setGlobalSearch("")} className="flex flex-col rounded-md px-3 py-2 text-left hover:bg-surface-muted focus-visible:bg-surface-muted focus-visible:outline-none">
+          {globalSearch.trim().length > 0 && <div id="global-search-results" role="menu" aria-label="Search results" className="absolute right-0 top-11 z-50 max-h-[min(70vh,420px)] w-[min(340px,calc(100vw-32px))] overflow-y-auto rounded-lg border border-border bg-surface p-1.5 shadow-xl">
+            {searchResults.length > 0 ? searchResults.map((item) => <NavLink key={item.to} to={item.to} role="menuitem" onClick={() => setGlobalSearch("")} className="flex flex-col rounded-md px-3 py-2 text-left hover:bg-surface-muted focus-visible:bg-surface-muted focus-visible:outline-none">
               <span className="text-xs font-medium text-foreground">{item.label}</span>
               <span className="mt-0.5 text-[10px] text-foreground-tertiary">{item.group}</span>
-            </NavLink>)}
+            </NavLink>) : <p role="status" className="px-3 py-4 text-xs text-foreground-tertiary">No matching components, patterns or templates.</p>}
           </div>}
         </div>
         <div className="flex shrink-0 items-center gap-2">
