@@ -155,6 +155,29 @@ test("FileUpload announces selected files", async ({ page }) => {
   await expect(page.getByText("catalog.pdf")).toBeVisible();
 });
 
+test("MultiSelect searches, selects, removes and submits multiple values", async ({ page }) => {
+  await page.goto("/components/multi-select");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+
+  const trigger = page.getByRole("button", { name: "Product categories" });
+  await expect(trigger).toContainText("1 selected");
+  await trigger.click();
+
+  const search = page.getByRole("searchbox", { name: "Search Product categories" });
+  await search.fill("fashion");
+  const option = page.getByRole("option", { name: "Fashion" });
+  await expect(option).toBeVisible();
+  await option.click();
+
+  await expect(trigger).toContainText("2 selected");
+  await expect(page.getByRole("button", { name: "Remove Fashion" })).toBeVisible();
+  await expect(page.locator('input[type="hidden"][name="categories"]')).toHaveCount(2);
+
+  await page.getByRole("button", { name: "Remove Fashion" }).click();
+  await expect(trigger).toContainText("1 selected");
+  await expect(page.locator('input[type="hidden"][name="categories"]')).toHaveCount(1);
+});
+
 test("every registered pattern has a dedicated preview route", async ({ page }) => {
   const patternIds = patternGroups.flatMap((group) => group.items.map((item) => item.id));
 
