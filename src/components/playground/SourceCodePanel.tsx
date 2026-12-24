@@ -1,23 +1,54 @@
 import { useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, FileCode2 } from "lucide-react";
 import { Button, Card } from "../ui";
 import { getSourceBundle } from "../../lib/sourceCatalog";
+import { Highlight, themes } from "prism-react-renderer";
 
-export function SourceCodePanel({ title, source, filename }: { title: string; source: string; filename: string }) {
-  const [copied, setCopied] = useState(false);
+type SourceCodePanelProps = { title: string; source: string; filename: string };
+
+function getLanguage(path: string) {
+  const extension = path.split(".").pop()?.toLowerCase();
+  if (extension === "css") return "css";
+  if (extension === "json") return "json";
+  if (extension === "html" || extension === "svg") return "markup";
+  if (extension === "md") return "markdown";
+  if (extension === "sh") return "bash";
+  if (extension === "ts" || extension === "tsx") return "tsx";
+  return "jsx";
+}
+
+export function SourceCodePanel({ title, source, filename }: SourceCodePanelProps) {
   const files = getSourceBundle({ path: filename, content: source });
-  const imports = files.flatMap((file) => [...file.content.matchAll(/(?:from\s*|import\s*)"([^"]+)"/g)].map((match) => match[1]));
+  const [activePath, setActivePath] = useState(filename);
+  const [copiedTarget, setCopiedTarget] = useState<"file" | "bundle" | null>(null);
+  const activeFile = files.find((file) => file.path === activePath) ?? files[0];
+  const imports = files.flatMap((file) => [...file.content.matchAll(/(?:from\\s*|import\\s*)["']([^"']+)["']/g)].map((match) => match[1]));
   const externalImports = [...new Set(imports.filter((path) => !path.startsWith(".") && path !== "react"))];
-  const copySource = async () => {
-    const bundle = files.map((file) => `// ${file.path}\n${file.content.trim()}\n`).join("\n");
-    const output = `/* ${title} — copy the files below into your project. */\n\n${bundle}`;
+
+  const copyText = async (target: "file" | "bundle") => {
+    const text = target === "file"
+      ? activeFile.content
+      : files.map((file) => `// ${file.path}\n${file.content.trim()}\n`).join("\n");
     try {
-      await navigator.clipboard.writeText(output);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
+      await navigator.clipboard.writeText(text);
+      setCopiedTarget(target);
+      window.setTimeout(() => setCopiedTarget(null), 1600);
     } catch {
-      setCopied(false);
+      setCopiedTarget(null);
     }
+  };
+
+  const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let nextIndex = index;
+    if (event.key === "ArrowRight") nextIndex = (index + 1) % files.length;
+    else if (event.key === "ArrowLeft") nextIndex = (index - 1 + files.length) % files.length;
+    else if (event.key === "Home") nextIndex = 0;
+    else if (event.key === "End") nextIndex = files.length - 1;
+    else return;
+    event.preventDefault();
+    const nextFile = files[nextIndex];
+    setActivePath(nextFile.path);
+    document.getElementById(`source-tab-${nextIndex}`)?.focus();
   };
 
   return (
@@ -25,33 +56,92 @@ export function SourceCodePanel({ title, source, filename }: { title: string; so
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <h3 className="text-sm font-semibold">{title}</h3>
-          <p className="mt-1 break-all font-mono text-xs text-foreground-tertiary">{filename}</p>
+          <p className="mt-1 text-xs text-foreground-tertiary">{files.length} source {files.length === 1 ? "file" : "files"} · TypeScript / React</p>
         </div>
-        <Button size="sm" onClick={copySource}>
-          {copied ? <Check aria-hidden="true" size={16} /> : <Copy aria-hidden="true" size={16} />}
-          <span aria-live="polite">{copied ? "Bundle copied" : `Copy ${files.length} files`}</span>
-        </Button>
-      </div>
-      <div className="mt-4 space-y-3 rounded-lg bg-surface-muted p-3">
-        <div>
-          <p className="text-xs font-semibold">Included local files ({files.length})</p>
-          <ul className="mt-1.5 space-y-1">
-            {files.map((file) => <li key={file.path} className="break-all font-mono text-xs text-foreground-secondary">{file.path}</li>)}
-          </ul>
+        <div className="flex shrink-0 items-center gap-2">
+          <Button size="sm" variant="outline" onClick={() => copyText("file")}>
+            {copiedTarget === "file" ? <Check aria-hidden="true" size={15} /> : <Copy aria-hidden="true" size={15} />}
+            <span>{copiedTarget === "file" ? "Copied file" : "Copy file"}</span>
+          </Button>
+          <Button size="sm" onClick={() => copyText("bundle")}>
+            {copiedTarget === "bundle" ? <Check aria-hidden="true" size={15} /> : <Copy aria-hidden="true" size={15} />}
+            <span>{copiedTarget === "bundle" ? "Copied bundle" : "Copy all"}</span>
+          </Button>
         </div>
-        {externalImports.length > 0 && <div>
-          <p className="text-xs font-semibold">External dependencies</p>
-          <p className="mt-1 text-xs leading-5 text-foreground-secondary">{externalImports.join(", ")}</p>
-        </div>}
-        <p className="text-xs leading-5 text-foreground-tertiary">The copied bundle includes the source file and its resolvable local TypeScript dependencies. Install the external packages above and include this design system’s theme tokens in your app.</p>
       </div>
-      <details className="mt-4">
-        <summary className="cursor-pointer rounded-sm text-xs font-medium text-foreground-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus">View source files</summary>
-        <div className="mt-3 space-y-3">
-          {files.map((file) => <div key={file.path} className="overflow-hidden rounded-lg">
-            <p className="border-b border-white/10 bg-[#24262b] px-3 py-2 font-mono text-xs text-[#d4d4d8]">{file.path}</p>
-            <pre className="max-h-[30rem] overflow-auto bg-[#15171b] p-4 text-xs leading-5 text-[#e4e4e7]"><code>{file.content}</code></pre>
-          </div>)}
+
+      <div className="mt-4 overflow-hidden rounded-xl border border-[#34363b] bg-[#1e1e1e]">
+        <div className="flex items-center justify-between border-b border-[#34363b] bg-[#252526] px-3 py-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="size-2 rounded-full bg-[#f87171]" />
+            <span className="size-2 rounded-full bg-[#fbbf24]" />
+            <span className="size-2 rounded-full bg-[#4ade80]" />
+            <span className="ml-2 truncate text-xs text-[#a1a1aa]">{title}</span>
+          </div>
+          <span className="shrink-0 text-[11px] text-[#858585]">Source</span>
+        </div>
+
+        <div role="tablist" aria-label="Source files" className="flex overflow-x-auto border-b border-[#34363b] bg-[#252526]">
+          {files.map((file, index) => {
+            const selected = file.path === activeFile.path;
+            return (
+              <button
+                key={file.path}
+                id={`source-tab-${index}`}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                aria-controls="source-code-panel"
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setActivePath(file.path)}
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
+                className={`flex max-w-64 shrink-0 items-center gap-2 border-r border-[#34363b] px-3 py-2 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#8ab4f8] ${selected ? "border-t-2 border-t-[#8ab4f8] bg-[#1e1e1e] text-[#e4e4e7]" : "border-t-2 border-t-transparent text-[#a1a1aa] hover:bg-[#2d2d30] hover:text-[#e4e4e7]"}`}
+              >
+                <FileCode2 aria-hidden="true" size={14} className="shrink-0 text-[#75beff]" />
+                <span className="truncate">{file.path.split("/").pop()}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div id="source-code-panel" role="tabpanel" aria-labelledby={`source-tab-${files.findIndex((file) => file.path === activeFile.path)}`} className="max-h-[34rem] min-h-64 overflow-auto">
+          <Highlight theme={themes.vsDark} code={activeFile.content.trimEnd()} language={getLanguage(activeFile.path)}>
+            {({ className, style, tokens, getLineProps, getTokenProps }) => (
+              <pre className={`${className} min-w-max py-4 pr-6 text-[12px] leading-[1.65] sm:text-[13px]`} style={{ ...style, margin: 0, background: "#1e1e1e" }}>
+                {tokens.map((line, lineIndex) => (
+                  <div key={lineIndex} {...getLineProps({ line })} className="table-row">
+                    <span aria-hidden="true" className="table-cell select-none px-4 text-right text-[#6e7681]">{lineIndex + 1}</span>
+                    <span className="table-cell pr-8">
+                      {line.map((token, tokenIndex) => <span key={tokenIndex} {...getTokenProps({ token })} />)}
+                    </span>
+                  </div>
+                ))}
+              </pre>
+            )}
+          </Highlight>
+        </div>
+        <div className="flex items-center justify-between border-t border-[#34363b] bg-[#252526] px-3 py-1.5 text-[11px] text-[#858585]">
+          <span className="truncate">{activeFile.path}</span>
+          <span className="shrink-0 pl-3">{getLanguage(activeFile.path).toUpperCase()}</span>
+        </div>
+      </div>
+
+      <details className="mt-3 text-xs">
+        <summary className="cursor-pointer text-foreground-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus">
+          Dependencies and included files
+        </summary>
+        <div className="mt-3 space-y-3 rounded-lg bg-surface-muted p-3">
+          <div>
+            <p className="font-semibold">Included local files ({files.length})</p>
+            <ul className="mt-1.5 space-y-1">
+              {files.map((file) => <li key={file.path} className="break-all font-mono text-foreground-secondary">{file.path}</li>)}
+            </ul>
+          </div>
+          {externalImports.length > 0 && <div>
+            <p className="font-semibold">External dependencies</p>
+            <p className="mt-1 leading-5 text-foreground-secondary">{externalImports.join(", ")}</p>
+          </div>}
+          <p className="leading-5 text-foreground-tertiary">The bundle follows resolvable local TypeScript imports. Install the external packages above and include this design system’s theme tokens in your app.</p>
         </div>
       </details>
     </Card>
