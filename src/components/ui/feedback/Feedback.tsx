@@ -1,4 +1,4 @@
-import { cloneElement, useId, useState, type HTMLAttributes, type PointerEvent as ReactPointerEvent, type ReactElement, type ReactNode } from "react";
+import { cloneElement, useId, useRef, useState, type HTMLAttributes, type PointerEvent as ReactPointerEvent, type ReactElement, type ReactNode } from "react";
 import { cn } from "../../../lib/cn";
 
 type Tone = "neutral" | "success" | "warning" | "danger" | "info";
@@ -35,10 +35,15 @@ export function Tooltip({ content, children, className }: { content: string; chi
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [touchOpen, setTouchOpen] = useState(false);
+  const lastPointerType = useRef<string | null>(null);
   const isOpen = hovered || focused || touchOpen;
 
   const trigger = cloneElement(children, {
     "aria-describedby": [children.props["aria-describedby"], id].filter(Boolean).join(" "),
+    onPointerDown: (event: ReactPointerEvent) => {
+      children.props.onPointerDown?.(event);
+      lastPointerType.current = event.pointerType;
+    },
     onPointerEnter: (event: ReactPointerEvent) => {
       children.props.onPointerEnter?.(event);
       if (event.pointerType !== "touch") setHovered(true);
@@ -57,9 +62,11 @@ export function Tooltip({ content, children, className }: { content: string; chi
     },
     onClick: (event: React.MouseEvent) => {
       children.props.onClick?.(event);
-      if (event.nativeEvent instanceof PointerEvent && event.nativeEvent.pointerType === "touch") {
+      if (lastPointerType.current === "touch") {
+        setFocused(false);
         setTouchOpen((open) => !open);
       }
+      lastPointerType.current = null;
     },
     onKeyDown: (event: React.KeyboardEvent) => {
       children.props.onKeyDown?.(event);
