@@ -67,8 +67,9 @@ export function Combobox({
 
   useEffect(() => {
     if (pendingValueRef.current !== null && selectedValue === pendingValueRef.current) {
+      const pendingValue = pendingValueRef.current;
       pendingValueRef.current = null;
-      committedValueRef.current = selectedValue;
+      if (pendingValue !== "") committedValueRef.current = selectedValue;
       return;
     }
     pendingValueRef.current = null;

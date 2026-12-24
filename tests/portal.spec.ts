@@ -288,7 +288,7 @@ test("MultiSelect searches, selects, removes and submits multiple values", async
   await expect(trigger).toContainText("1 selected");
   await trigger.click();
 
-  const search = page.getByRole("searchbox", { name: "Search Product categories" });
+  const search = page.getByRole("combobox", { name: "Search Product categories" });
   await search.fill("fashion");
   const option = page.getByRole("option", { name: "Fashion" });
   await expect(option).toBeVisible();
@@ -1172,7 +1172,7 @@ test("MultiSelect navigates enabled options, exposes the active option and resto
   await search.press("ArrowDown");
   await expect(search).toHaveAttribute("aria-activedescendant", await electronics.getAttribute("id"));
   await search.press("Enter");
-  await expect(trigger).toContainText("0 selected");
+  await expect(trigger).toContainText("Select options");
   await search.press("End");
   await search.press("Enter");
   await expect(trigger).toContainText("1 selected");
