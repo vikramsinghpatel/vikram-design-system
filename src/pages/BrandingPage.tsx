@@ -46,6 +46,7 @@ export function BrandingPage() {
           themeTokens={{
             "--vds-color-primary": "#1d4ed8",
             "--vds-color-primary-hover": "#1e40af",
+            "--vds-color-primary-active": "#1e3a8a",
             "--vds-color-on-primary": "#ffffff",
             "--vds-color-focus": "#2563eb",
           }}
@@ -59,7 +60,7 @@ export function BrandingPage() {
               <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-semibold text-primary">Acme blue</span>
             </div>
             <p className="mt-2 max-w-xl text-xs leading-5 text-foreground-secondary">The nested theme uses the same shared semantic component styles while supplying its own brand colour values.</p>
-            <button type="button" className="mt-4 rounded-md bg-primary px-3 py-2 text-xs font-semibold text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+            <button type="button" className="mt-4 rounded-md bg-primary px-3 py-2 text-xs font-semibold text-on-primary transition-colors hover:bg-primary-hover active:bg-primary-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
               Primary action
             </button>
           </div>
@@ -76,6 +77,7 @@ export function BrandingPage() {
   themeTokens={{
     "--vds-color-primary": "#1d4ed8",
     "--vds-color-primary-hover": "#1e40af",
+    "--vds-color-primary-active": "#1e3a8a",
     "--vds-color-on-primary": "#ffffff",
     "--vds-color-focus": "#2563eb",
   }}
