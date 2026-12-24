@@ -36,6 +36,9 @@ const packageManifest = JSON.parse(readFileSync(resolve(root, "packages/react/pa
 if (packageManifest.exports?.["./patterns"]?.import !== "./dist/patterns.js") {
   throw new Error("The public patterns export does not point to the built patterns entry.");
 }
+if (packageManifest.exports?.["./templates"]?.import !== "./dist/templates.js") {
+  throw new Error("The public templates export does not point to the built templates entry.");
+}
 const requiredPaths = [
   "package.json",
   "README.md",
