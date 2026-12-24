@@ -8,7 +8,8 @@
   "types": "./dist/types/packages/react/src/index.d.ts",
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "exports": {
     ".": {
