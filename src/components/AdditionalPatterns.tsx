@@ -844,7 +844,8 @@ function HelpCenterPattern() {
 }
 
 export function AdditionalPatterns() {
-  return <div className="space-y-5">\n    <PatternFrame id="workspace-switcher" title="Workspace switcher" description="Switch the active organisation context and add a workspace in a compact product-level control."><WorkspaceSwitcherPattern /></PatternFrame>
+  return <div className="space-y-5">
+    <PatternFrame id="workspace-switcher" title="Workspace switcher" description="Switch the active organisation context and add a workspace in a compact product-level control."><WorkspaceSwitcherPattern /></PatternFrame>
     <PatternFrame id="session-management" title="Session management" description="Review signed-in devices and revoke sessions that should no longer have access."><SessionManagementPattern /></PatternFrame>
     <PatternFrame id="integration-connections" title="Integration connections" description="Browse connected services and manage integration connection states."><IntegrationConnectionsPattern /></PatternFrame>
     <PatternFrame id="webhook-delivery" title="Webhook delivery log" description="Inspect event delivery outcomes, filter failures and retry failed deliveries."><WebhookDeliveryPattern /></PatternFrame>
