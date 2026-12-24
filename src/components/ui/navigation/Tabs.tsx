@@ -29,7 +29,7 @@ export function Tabs({
       ? 0
       : event.key === "End"
         ? tabs.length - 1
-        : (currentIndex + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+        : (activeIndex + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
     onChange(tabs[next].value);
     refs.current[next]?.focus();
   };
