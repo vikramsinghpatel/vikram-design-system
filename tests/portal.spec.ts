@@ -984,3 +984,67 @@ test("Alert dialog supports Escape cancellation and ignores backdrop dismissal",
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
 });
+
+test("DropdownMenu supports keyboard navigation, disabled items and focus restoration", async ({ page }) => {
+  await page.goto("/components/dropdown-menu");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+
+  const trigger = page.getByRole("button", { name: "Actions" });
+  await trigger.click();
+  const menu = page.getByRole("menu", { name: "Actions" });
+  const edit = menu.getByRole("menuitem", { name: "Edit details" });
+  const duplicate = menu.getByRole("menuitem", { name: "Duplicate" });
+  const unavailable = menu.getByRole("menuitem", { name: "Unavailable" });
+  const remove = menu.getByRole("menuitem", { name: "Delete" });
+
+  await expect(menu).toBeVisible();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(edit).toBeFocused();
+  await expect(unavailable).toBeDisabled();
+
+  await page.keyboard.press("ArrowDown");
+  await expect(duplicate).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(remove).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(edit).toBeFocused();
+  await page.keyboard.press("ArrowUp");
+  await expect(remove).toBeFocused();
+
+  await page.keyboard.press("Home");
+  await expect(edit).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(remove).toBeFocused();
+
+  await page.keyboard.press("Escape");
+  await expect(menu).toHaveCount(0);
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await expect(trigger).toBeFocused();
+});
+
+test("DropdownMenu opens on ArrowUp with the last enabled item focused", async ({ page }) => {
+  await page.goto("/components/dropdown-menu");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+
+  const trigger = page.getByRole("button", { name: "Actions" });
+  await trigger.focus();
+  await page.keyboard.press("ArrowUp");
+
+  const menu = page.getByRole("menu", { name: "Actions" });
+  await expect(menu).toBeVisible();
+  await expect(menu.getByRole("menuitem", { name: "Delete" })).toBeFocused();
+});
+
+test("DropdownMenu selection closes the menu and restores trigger focus", async ({ page }) => {
+  await page.goto("/components/dropdown-menu");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+
+  const trigger = page.getByRole("button", { name: "Actions" });
+  await trigger.click();
+  const menu = page.getByRole("menu", { name: "Actions" });
+  await menu.getByRole("menuitem", { name: "Duplicate" }).click();
+
+  await expect(menu).toHaveCount(0);
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await expect(trigger).toBeFocused();
+});
