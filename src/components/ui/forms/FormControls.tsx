@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ComponentPropsWithRef, type ButtonHTMLAttributes, type KeyboardEvent, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
+import { Check, ChevronDown } from "lucide-react";
 import { cn } from "../../../lib/cn";
 
 const joinIds = (...ids: (string | undefined)[]) => ids.filter(Boolean).join(" ") || undefined;
@@ -183,7 +184,7 @@ export function Select({
       className={cn(controlClass, "flex h-10 items-center justify-between gap-3 text-left", className)}
     >
       <span className={cn("min-w-0 truncate", !selectedOption && "text-foreground-tertiary")}>{selectedOption?.label ?? placeholder}</span>
-      <span aria-hidden="true" className={cn("material-symbols-rounded shrink-0 text-base text-foreground-tertiary transition-transform", open && "rotate-180")}>keyboard_arrow_down</span>
+      <ChevronDown aria-hidden="true" size={16} className={cn("shrink-0 text-foreground-tertiary transition-transform", open && "rotate-180")} />
     </button>
     {name && <input type="hidden" name={name} value={selectedValue} disabled={disabled} />}
     {required && !disabled && <input type="text" className="sr-only" tabIndex={-1} aria-label={`${label} is required`} required value={selectedValue} onChange={() => undefined} onInvalid={() => { setNativeInvalid(true); triggerRef.current?.focus(); }} />}
@@ -205,7 +206,7 @@ export function Select({
           className={cn("flex min-h-9 cursor-pointer items-center justify-between gap-3 rounded-md px-2.5 py-2 text-xs transition-colors", active && "bg-surface-muted", selected ? "font-semibold text-foreground" : "text-foreground-secondary", option.disabled && "pointer-events-none opacity-40")}
         >
           <span>{option.label}</span>
-          {selected && <span aria-hidden="true" className="material-symbols-rounded text-base text-primary">check</span>}
+          {selected && <Check aria-hidden="true" size={16} className="text-primary" />}
         </div>;
       })}
     </div>, document.body)}
