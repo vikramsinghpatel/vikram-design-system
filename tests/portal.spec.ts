@@ -293,8 +293,9 @@ test("Combobox filters options, supports keyboard selection and required validat
   await page.getByRole("button", { name: "Load interactive playground" }).click();
 
   const input = page.getByRole("combobox", { name: "Country" });
-  const requiredField = page.locator('input[required][aria-hidden="true"]');
+  const requiredField = page.locator('input[aria-label="Country selection is required"]');
   await expect(input).toBeVisible();
+  expect(await requiredField.evaluate((element) => (element as HTMLInputElement).validity.valid)).toBe(false);
   await input.fill("indi");
   const listbox = page.getByRole("listbox", { name: "Country" });
   await expect(listbox.getByRole("option", { name: "India" })).toBeVisible();
