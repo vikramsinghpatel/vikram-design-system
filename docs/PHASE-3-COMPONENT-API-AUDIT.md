@@ -68,7 +68,7 @@ Do not force every component into controlled/uncontrolled parity. Stateful contr
 ### P2 — Complete through targeted component remediation
 
 1. **Controlled/uncontrolled semantics:** Verify initial defaults, controlled updates, clear/reset behaviour, empty-string values, changing option lists and switching ownership. Keep controlled-only APIs where they are intentional.
-2. **Composite keyboard contracts:** Verify arrow keys, Home/End, Enter/Space, Escape, typeahead, disabled options, focus entry/exit and focus restoration for DropdownMenu, Select, DatePicker, Combobox, MultiSelect, Tabs and CommandPalette.
+2. **Composite keyboard contracts:** DropdownMenu, Tabs, Combobox and MultiSelect now have explicit arrow-key, Home/End, disabled-option and focus regression coverage. Continue the same acceptance audit for Select, DatePicker, DateRangePicker, TimePicker and CommandPalette, including typeahead and focus entry/exit.
 3. **Accessible relationships:** Verify labels, descriptions, errors, required/invalid states, selected/current state, listbox ownership and live announcements across all relevant states.
 4. **Overlay behaviour:** Verify native modal dialog behaviour, initial focus, Tab/Shift+Tab containment, Escape, backdrop policy and focus return for Dialog, AlertDialog and Drawer.
 5. **Data and feedback states:** Verify Table semantics and keys, AvatarGroup overflow announcements, Toast live-region behaviour, Progress values, and empty/no-result/loading presentations.
@@ -83,7 +83,7 @@ Do not force every component into controlled/uncontrolled parity. Stateful contr
 
 ## 4. Existing test coverage baseline
 
-The repository currently has 48 Playwright tests in `tests/portal.spec.ts`. They cover important portal flows and selected component interactions, including Select, DatePicker, DateRangePicker, FileUpload, MultiSelect, Dialog, AlertDialog, Drawer, Combobox, IconButton, CommandPalette, AvatarGroup and TimePicker.
+The repository has an expanding Playwright suite in `tests/portal.spec.ts`; current coverage includes dedicated keyboard and form-regression cases for the composite controls. They cover important portal flows and selected component interactions, including Select, DatePicker, DateRangePicker, FileUpload, MultiSelect, Dialog, AlertDialog, Drawer, Combobox, IconButton, CommandPalette, AvatarGroup and TimePicker.
 
 This is useful integration evidence, but it is not yet a complete component contract suite:
 - Many public components and their state permutations are not independently tested.
@@ -117,3 +117,22 @@ Do not weaken existing assertions to make new tests pass. Fix defects at the com
 The current library already has a substantial and functioning component surface. Phase 3 is primarily a contract, consistency, accessibility and test-evidence effort—not a component-count expansion or wholesale redesign.
 
 **Current result:** inventory complete; API inconsistencies and verification gaps recorded; implementation and exit criteria remain open.
+
+
+## 8. Phase 3.9 — Composite searchable form controls
+
+**Scope:** Combobox and MultiSelect keyboard interaction, focus, accessible relationships, form integration, public prop types, documentation and browser regression coverage.
+
+- [x] Skip disabled options during keyboard navigation.
+- [x] Add Home/End navigation and active-descendant relationships.
+- [x] Keep Combobox input focus on Escape and restore the committed selection.
+- [x] Restore MultiSelect trigger focus on Escape and Done.
+- [x] Prevent option controls from becoming nested interactive elements inside listboxes.
+- [x] Announce MultiSelect selection-count changes.
+- [x] Preserve selected values and enforce disabled/max-selected options.
+- [x] Restore uncontrolled defaults on native form reset.
+- [x] Export the option and prop types for both public components.
+- [x] Add keyboard, focus, disabled-option and form-reset Playwright regressions.
+- [x] Document keyboard and form behaviour in the component examples and accessibility standards.
+
+**Exit gate:** production build, independent consumer-package check, complete Playwright suite and CI accessibility smoke scan must pass. Manual screen-reader validation remains a separate release activity.

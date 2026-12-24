@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { cn } from "../../../lib/cn";
 
 export type MultiSelectOption = {
@@ -7,7 +7,7 @@ export type MultiSelectOption = {
   disabled?: boolean;
 };
 
-type MultiSelectProps = {
+export type MultiSelectProps = {
   label: string;
   options: MultiSelectOption[];
   value?: string[];
@@ -41,22 +41,59 @@ export function MultiSelect({
   className,
 }: MultiSelectProps) {
   const id = useId();
-  const triggerId = `${id}-trigger`;
-  const listboxId = `${id}-listbox`;
-  const hintId = `${id}-hint`;
+  const triggerId = id + "-trigger";
+  const listboxId = id + "-listbox";
+  const hintId = id + "-hint";
+  const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const [internalValue, setInternalValue] = useState(defaultValue);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
-  const selected = value ?? internalValue;
+  const selected = value !== undefined ? value : internalValue;
   const selectedSet = new Set(selected);
   const filteredOptions = useMemo(
     () => options.filter((option) => option.label.toLowerCase().includes(query.trim().toLowerCase())),
     [options, query],
   );
   const canAdd = maxSelected === undefined || selected.length < maxSelected;
+  const enabledOptions = filteredOptions.filter((option) => !option.disabled && (selectedSet.has(option.value) || canAdd));
+  const activeOption = enabledOptions[activeIndex];
+  const activeOptionId = activeOption
+    ? listboxId + "-option-" + filteredOptions.findIndex((option) => option.value === activeOption.value)
+    : undefined;
   const hasError = !!error || (required && selected.length === 0);
+
+  useEffect(() => {
+    if (!open) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+        setQuery("");
+        setActiveIndex(0);
+      }
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, [open]);
+
+  useEffect(() => {
+    if (activeIndex >= enabledOptions.length) setActiveIndex(0);
+  }, [activeIndex, enabledOptions.length]);
+
+  useEffect(() => {
+    const form = rootRef.current?.closest("form");
+    if (!form) return;
+    const handleReset = () => {
+      if (value === undefined) setInternalValue(defaultValue);
+      setOpen(false);
+      setQuery("");
+      setActiveIndex(0);
+    };
+    form.addEventListener("reset", handleReset);
+    return () => form.removeEventListener("reset", handleReset);
+  }, [defaultValue, value]);
 
   const updateSelection = (next: string[]) => {
     const unique = Array.from(new Set(next));
@@ -73,22 +110,27 @@ export function MultiSelect({
     }
   };
 
-  const close = () => {
+  const close = (restoreFocus = false) => {
     setOpen(false);
     setQuery("");
+    setActiveIndex(0);
+    if (restoreFocus) requestAnimationFrame(() => triggerRef.current?.focus());
+  };
+
+  const openMenu = () => {
+    setOpen(true);
+    setActiveIndex(0);
+    requestAnimationFrame(() => searchRef.current?.focus());
   };
 
   const onTriggerKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      setOpen(true);
-      requestAnimationFrame(() => searchRef.current?.focus());
-    }
-    if (event.key === "Escape" && open) {
+      openMenu();
+    } else if (event.key === "Escape" && open) {
       event.preventDefault();
-      close();
-    }
-    if (event.key === "Backspace" && selected.length > 0 && !open) {
+      close(true);
+    } else if (event.key === "Backspace" && selected.length > 0 && !open) {
       updateSelection(selected.slice(0, -1));
     }
   };
@@ -96,25 +138,30 @@ export function MultiSelect({
   const onSearchKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Escape") {
       event.preventDefault();
-      close();
-      document.getElementById(triggerId)?.focus();
-    } else if (event.key === "ArrowDown") {
+      close(true);
+    } else if (event.key === "ArrowDown" && enabledOptions.length > 0) {
       event.preventDefault();
-      setActiveIndex((index) => Math.min(index + 1, filteredOptions.length - 1));
-    } else if (event.key === "ArrowUp") {
+      setActiveIndex((index) => (index + 1) % enabledOptions.length);
+    } else if (event.key === "ArrowUp" && enabledOptions.length > 0) {
       event.preventDefault();
-      setActiveIndex((index) => Math.max(index - 1, 0));
-    } else if (event.key === "Enter") {
+      setActiveIndex((index) => index <= 0 ? enabledOptions.length - 1 : index - 1);
+    } else if (event.key === "Home" && enabledOptions.length > 0) {
       event.preventDefault();
-      const option = filteredOptions[activeIndex];
-      if (option) toggleOption(option);
+      setActiveIndex(0);
+    } else if (event.key === "End" && enabledOptions.length > 0) {
+      event.preventDefault();
+      setActiveIndex(enabledOptions.length - 1);
+    } else if (event.key === "Enter" && activeOption) {
+      event.preventDefault();
+      toggleOption(activeOption);
     }
   };
 
   return (
-    <div className={cn("relative min-w-0 space-y-1.5", className)}>
+    <div ref={rootRef} className={cn("relative min-w-0 space-y-1.5", className)}>
       <label htmlFor={triggerId} className="block text-xs font-medium text-foreground">{label}</label>
       <button
+        ref={triggerRef}
         id={triggerId}
         type="button"
         disabled={disabled}
@@ -124,21 +171,20 @@ export function MultiSelect({
         aria-describedby={helperText || error ? hintId : undefined}
         aria-invalid={hasError || undefined}
         aria-required={required || undefined}
-        onClick={() => {
-          setOpen((current) => !current);
-          if (!open) requestAnimationFrame(() => searchRef.current?.focus());
-        }}
+        onClick={() => open ? close() : openMenu()}
         onKeyDown={onTriggerKeyDown}
         className="flex min-h-10 w-full items-center justify-between gap-3 rounded-[var(--radius-control)] border border-border bg-surface px-3 py-2 text-left text-sm text-foreground outline-none transition-colors hover:bg-surface-muted focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/20 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-danger"
       >
         <span className={cn("min-w-0 truncate", selected.length === 0 && "text-foreground-tertiary")}>
-          {selected.length === 0 ? placeholder : `${selected.length} selected`}
+          {selected.length === 0 ? placeholder : selected.length + " selected"}
         </span>
         <span aria-hidden="true" className={cn("material-symbols-rounded shrink-0 text-base text-foreground-tertiary transition-transform", open && "rotate-180")}>keyboard_arrow_down</span>
       </button>
 
+      <span className="sr-only" aria-live="polite" aria-atomic="true">{selected.length} selected</span>
+
       {selected.length > 0 && (
-        <ul aria-label={`Selected ${label}`} className="flex flex-wrap gap-1.5">
+        <ul aria-label={"Selected " + label} className="flex flex-wrap gap-1.5">
           {selected.map((selectedValue) => {
             const option = options.find((item) => item.value === selectedValue);
             if (!option) return null;
@@ -148,8 +194,8 @@ export function MultiSelect({
                   {option.label}
                   <button
                     type="button"
-                    disabled={disabled || option.disabled}
-                    aria-label={`Remove ${option.label}`}
+                    disabled={disabled}
+                    aria-label={"Remove " + option.label}
                     onClick={() => updateSelection(selected.filter((item) => item !== selectedValue))}
                     className="rounded-sm text-foreground-tertiary hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus disabled:opacity-40"
                   >
@@ -163,52 +209,70 @@ export function MultiSelect({
       )}
 
       {name && selected.map((item) => <input key={item} type="hidden" name={name} value={item} />)}
-      {required && <input className="sr-only" tabIndex={-1} aria-label={`${label} is required`} required value={selected.length ? "selected" : ""} onChange={() => undefined} />}
+      {required && (
+        <input
+          className="sr-only"
+          tabIndex={-1}
+          aria-hidden="true"
+          aria-label={label + " is required"}
+          required
+          value={selected.length ? "selected" : ""}
+          onChange={() => undefined}
+          onInvalid={() => triggerRef.current?.focus()}
+        />
+      )}
 
       {open && (
         <div className="absolute z-30 mt-1 w-full rounded-lg border border-border bg-surface p-2 shadow-[var(--elevation-overlay)]">
           <input
             ref={searchRef}
             type="search"
+            role="combobox"
             value={query}
             onChange={(event) => { setQuery(event.currentTarget.value); setActiveIndex(0); }}
             onKeyDown={onSearchKeyDown}
             placeholder={searchPlaceholder}
-            aria-label={`Search ${label}`}
+            aria-label={"Search " + label}
+            aria-autocomplete="list"
+            aria-haspopup="listbox"
+            aria-expanded={open}
             aria-controls={listboxId}
+            aria-activedescendant={activeOptionId}
             className="mb-2 h-9 w-full rounded-md border border-border bg-surface px-2.5 text-xs text-foreground outline-none placeholder:text-foreground-tertiary focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/20"
           />
           <div id={listboxId} role="listbox" aria-label={label} aria-multiselectable="true" className="max-h-52 overflow-y-auto">
-            {filteredOptions.length === 0 && <p className="px-2.5 py-3 text-xs text-foreground-secondary">No matching options</p>}
+            {filteredOptions.length === 0 && <p role="status" className="px-2.5 py-3 text-xs text-foreground-secondary">No matching options</p>}
             {filteredOptions.map((option, index) => {
               const isSelected = selectedSet.has(option.value);
               const optionDisabled = !!option.disabled || (!isSelected && !canAdd);
               return (
-                <button
+                <div
                   key={option.value}
-                  type="button"
+                  id={listboxId + "-option-" + index}
                   role="option"
-                  tabIndex={-1}
                   aria-selected={isSelected}
                   aria-disabled={optionDisabled || undefined}
-                  disabled={optionDisabled}
-                  onMouseEnter={() => setActiveIndex(index)}
+                  onMouseDown={(event) => event.preventDefault()}
+                  onMouseEnter={() => {
+                    if (!optionDisabled) setActiveIndex(enabledOptions.findIndex((item) => item.value === option.value));
+                  }}
                   onClick={() => toggleOption(option)}
                   className={cn(
-                    "flex min-h-9 w-full items-center justify-between gap-3 rounded-md px-2.5 py-2 text-left text-xs transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-40",
-                    activeIndex === index && "bg-surface-muted",
+                    "flex min-h-9 w-full items-center justify-between gap-3 rounded-md px-2.5 py-2 text-left text-xs transition-colors hover:bg-surface-muted",
+                    activeOption?.value === option.value && "bg-surface-muted",
+                    optionDisabled && "cursor-not-allowed opacity-40",
                     isSelected ? "font-semibold text-foreground" : "text-foreground-secondary",
                   )}
                 >
                   {option.label}
                   <span aria-hidden="true" className="material-symbols-rounded text-base text-primary">{isSelected ? "check_box" : "check_box_outline_blank"}</span>
-                </button>
+                </div>
               );
             })}
           </div>
           <div className="mt-2 flex items-center justify-between border-t border-border pt-2">
             <span className="text-2xs text-foreground-tertiary">{selected.length} selected</span>
-            <button type="button" onClick={close} className="rounded-md px-2 py-1 text-xs font-medium text-primary hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus">Done</button>
+            <button type="button" onClick={() => close(true)} className="rounded-md px-2 py-1 text-xs font-medium text-primary hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus">Done</button>
           </div>
         </div>
       )}

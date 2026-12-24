@@ -7,7 +7,7 @@ export type ComboboxOption = {
   disabled?: boolean;
 };
 
-type ComboboxProps = {
+export type ComboboxProps = {
   label: string;
   options: ComboboxOption[];
   value?: string;
@@ -41,14 +41,14 @@ export function Combobox({
   className,
 }: ComboboxProps) {
   const id = useId();
-  const inputId = `${id}-input`;
-  const listboxId = `${id}-listbox`;
-  const hintId = `${id}-hint`;
+  const inputId = id + "-input";
+  const listboxId = id + "-listbox";
+  const hintId = id + "-hint";
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const pendingValueRef = useRef<string | null>(null);
   const [internalValue, setInternalValue] = useState(defaultValue);
-  const selectedValue = value ?? internalValue;
+  const selectedValue = value !== undefined ? value : internalValue;
   const selectedOption = options.find((option) => option.value === selectedValue);
   const [query, setQuery] = useState(selectedOption?.label ?? "");
   const [open, setOpen] = useState(false);
@@ -58,6 +58,10 @@ export function Combobox({
     [options, query],
   );
   const enabledOptions = filteredOptions.filter((option) => !option.disabled);
+  const activeOption = enabledOptions[activeIndex];
+  const activeOptionId = activeOption
+    ? listboxId + "-option-" + filteredOptions.findIndex((option) => option.value === activeOption.value)
+    : undefined;
   const hasError = !!error || (required && !selectedValue);
 
   useEffect(() => {
@@ -72,11 +76,31 @@ export function Combobox({
   useEffect(() => {
     if (!open) return;
     const handlePointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+      if (!rootRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+        setActiveIndex(-1);
+        setQuery(selectedOption?.label ?? "");
+      }
     };
     document.addEventListener("pointerdown", handlePointerDown);
     return () => document.removeEventListener("pointerdown", handlePointerDown);
-  }, [open]);
+  }, [open, selectedOption?.label]);
+
+  useEffect(() => {
+    const form = rootRef.current?.closest("form");
+    if (!form) return;
+    const handleReset = () => {
+      const nextValue = value !== undefined ? value : defaultValue;
+      const nextOption = options.find((option) => option.value === nextValue);
+      if (value === undefined) setInternalValue(defaultValue);
+      pendingValueRef.current = null;
+      setQuery(nextOption?.label ?? "");
+      setOpen(false);
+      setActiveIndex(-1);
+    };
+    form.addEventListener("reset", handleReset);
+    return () => form.removeEventListener("reset", handleReset);
+  }, [defaultValue, options, value]);
 
   const updateValue = (nextValue: string) => {
     if (value === undefined) setInternalValue(nextValue);
@@ -85,6 +109,7 @@ export function Combobox({
 
   const chooseOption = (option: ComboboxOption) => {
     if (option.disabled) return;
+    pendingValueRef.current = option.value;
     updateValue(option.value);
     setQuery(option.label);
     setOpen(false);
@@ -100,20 +125,15 @@ export function Combobox({
     if (selectedValue) updateValue("");
   };
 
-  const activeOption = enabledOptions[activeIndex];
-  const activeOptionId = activeOption
-    ? `${listboxId}-option-${filteredOptions.findIndex((option) => option.value === activeOption.value)}`
-    : undefined;
-
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "ArrowDown") {
+    if (event.key === "ArrowDown" && enabledOptions.length > 0) {
       event.preventDefault();
-      if (!open) setOpen(true);
-      setActiveIndex((current) => Math.min(current + 1, enabledOptions.length - 1));
-    } else if (event.key === "ArrowUp") {
+      setOpen(true);
+      setActiveIndex((current) => current < 0 ? 0 : (current + 1) % enabledOptions.length);
+    } else if (event.key === "ArrowUp" && enabledOptions.length > 0) {
       event.preventDefault();
-      if (!open) setOpen(true);
-      setActiveIndex((current) => Math.max(current <= 0 ? enabledOptions.length - 1 : current - 1, -1));
+      setOpen(true);
+      setActiveIndex((current) => current <= 0 ? enabledOptions.length - 1 : current - 1);
     } else if (event.key === "Home" && open && enabledOptions.length > 0) {
       event.preventDefault();
       setActiveIndex(0);
@@ -126,10 +146,12 @@ export function Combobox({
     } else if (event.key === "Escape" && open) {
       event.preventDefault();
       setOpen(false);
+      setActiveIndex(-1);
       setQuery(selectedOption?.label ?? "");
-      inputRef.current?.blur();
-    } else if (event.key === "Tab") {
+    } else if (event.key === "Tab" && open) {
       setOpen(false);
+      setActiveIndex(-1);
+      setQuery(selectedOption?.label ?? "");
     }
   };
 
@@ -162,12 +184,13 @@ export function Combobox({
         {clearable && query && !disabled ? (
           <button
             type="button"
-            aria-label={`Clear ${label}`}
+            aria-label={"Clear " + label}
             onClick={() => {
               pendingValueRef.current = "";
               setQuery("");
               updateValue("");
               setOpen(true);
+              setActiveIndex(-1);
               inputRef.current?.focus();
             }}
             className="absolute inset-y-0 right-2 flex items-center text-foreground-tertiary hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"
@@ -183,7 +206,7 @@ export function Combobox({
         <input
           type="text"
           tabIndex={-1}
-          aria-label={`${label} selection is required`}
+          aria-label={label + " selection is required"}
           required
           value={selectedValue}
           onChange={() => undefined}
@@ -195,31 +218,29 @@ export function Combobox({
         <div className="absolute z-30 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-border bg-surface p-1 shadow-[var(--elevation-overlay)]">
           <div id={listboxId} role="listbox" aria-label={label}>
             {filteredOptions.length === 0 ? (
-              <p className="px-2.5 py-3 text-xs text-foreground-secondary">{emptyMessage}</p>
+              <p role="status" className="px-2.5 py-3 text-xs text-foreground-secondary">{emptyMessage}</p>
             ) : filteredOptions.map((option, index) => (
-              <button
+              <div
                 key={option.value}
-                id={`${listboxId}-option-${index}`}
-                type="button"
+                id={listboxId + "-option-" + index}
                 role="option"
-                tabIndex={-1}
                 aria-selected={option.value === selectedValue}
                 aria-disabled={option.disabled || undefined}
-                disabled={option.disabled}
                 onMouseDown={(event) => event.preventDefault()}
                 onMouseEnter={() => {
                   if (!option.disabled) setActiveIndex(enabledOptions.findIndex((item) => item.value === option.value));
                 }}
                 onClick={() => chooseOption(option)}
                 className={cn(
-                  "flex min-h-9 w-full items-center justify-between gap-3 rounded-md px-2.5 py-2 text-left text-xs transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-40",
+                  "flex min-h-9 w-full items-center justify-between gap-3 rounded-md px-2.5 py-2 text-left text-xs transition-colors hover:bg-surface-muted",
                   activeOption?.value === option.value && "bg-surface-muted",
+                  option.disabled && "cursor-not-allowed opacity-40",
                   option.value === selectedValue ? "font-semibold text-foreground" : "text-foreground-secondary",
                 )}
               >
                 {option.label}
                 {option.value === selectedValue && <span aria-hidden="true" className="material-symbols-rounded text-base text-primary">check</span>}
-              </button>
+              </div>
             ))}
           </div>
         </div>

@@ -1108,3 +1108,93 @@ test("Tabs keeps disabled tabs out of selection and exposes the active panel", a
   await expect(panel).toHaveAttribute("aria-labelledby", await billing.getAttribute("id"));
   await expect(page.getByRole("tabpanel").filter({visible:true})).toHaveCount(1);
 });
+
+
+test("Combobox skips disabled options, supports Home and End, and restores the committed value on Escape", async ({ page }) => {
+  await page.goto("/components/combobox");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+
+  const input = page.getByRole("combobox", { name: "Country" });
+  await input.fill("");
+  const listbox = page.getByRole("listbox", { name: "Country" });
+  const india = listbox.getByRole("option", { name: "India" });
+  const uk = listbox.getByRole("option", { name: "United Kingdom" });
+  const us = listbox.getByRole("option", { name: "United States" });
+  await expect(listbox.getByRole("option", { name: "Japan" })).toHaveAttribute("aria-disabled", "true");
+
+  await input.press("Home");
+  await expect(input).toHaveAttribute("aria-activedescendant", await india.getAttribute("id"));
+  await input.press("ArrowDown");
+  await expect(input).toHaveAttribute("aria-activedescendant", await uk.getAttribute("id"));
+  await input.press("End");
+  await expect(input).toHaveAttribute("aria-activedescendant", await us.getAttribute("id"));
+  await input.press("Enter");
+  await expect(input).toHaveValue("United States");
+  await expect(input).toBeFocused();
+
+  await input.fill("India");
+  await input.press("Escape");
+  await expect(input).toHaveValue("United States");
+  await expect(input).toBeFocused();
+});
+
+test("Combobox native form reset restores its initial value and required state", async ({ page }) => {
+  await page.goto("/components/combobox");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+
+  const input = page.getByRole("combobox", { name: "Country" });
+  const requiredField = page.locator('input[aria-label="Country selection is required"]');
+  await input.fill("India");
+  await input.press("ArrowDown");
+  await input.press("Enter");
+  await expect(requiredField).toHaveValue("in");
+  await page.getByRole("button", { name: "Reset selection" }).click();
+  await expect(input).toHaveValue("");
+  await expect(requiredField).toHaveValue("");
+  expect(await requiredField.evaluate((element) => (element as HTMLInputElement).validity.valid)).toBe(false);
+});
+
+test("MultiSelect navigates enabled options, exposes the active option and restores focus on Escape", async ({ page }) => {
+  await page.goto("/components/multi-select");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+
+  const trigger = page.getByRole("button", { name: "Product categories" });
+  await trigger.click();
+  const search = page.getByRole("combobox", { name: "Search Product categories" });
+  const listbox = page.getByRole("listbox", { name: "Product categories" });
+  const electronics = listbox.getByRole("option", { name: "Electronics" });
+  const fashion = listbox.getByRole("option", { name: "Fashion" });
+  const books = listbox.getByRole("option", { name: "Books" });
+  await expect(books).toHaveAttribute("aria-disabled", "true");
+
+  await search.press("End");
+  await expect(search).toHaveAttribute("aria-activedescendant", await fashion.getAttribute("id"));
+  await search.press("ArrowDown");
+  await expect(search).toHaveAttribute("aria-activedescendant", await electronics.getAttribute("id"));
+  await search.press("Enter");
+  await expect(trigger).toContainText("0 selected");
+  await search.press("End");
+  await search.press("Enter");
+  await expect(trigger).toContainText("1 selected");
+  await expect(page.getByRole("button", { name: "Remove Fashion" })).toBeVisible();
+
+  await search.press("Escape");
+  await expect(listbox).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
+test("MultiSelect native form reset restores default selections", async ({ page }) => {
+  await page.goto("/components/multi-select");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+
+  const trigger = page.getByRole("button", { name: "Product categories" });
+  await trigger.click();
+  const search = page.getByRole("combobox", { name: "Search Product categories" });
+  await search.fill("fashion");
+  await page.getByRole("option", { name: "Fashion" }).click();
+  await expect(trigger).toContainText("2 selected");
+  await page.getByRole("button", { name: "Reset selection" }).click();
+  await expect(trigger).toContainText("1 selected");
+  await expect(page.getByRole("button", { name: "Remove Electronics" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Remove Fashion" })).toHaveCount(0);
+});

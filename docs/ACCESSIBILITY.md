@@ -25,7 +25,9 @@ Accessibility is a component-level requirement, not a final visual polish task. 
 | --- | --- |
 | Button, link, checkbox, radio, switch | Native keyboard interaction |
 | Dialog | Focus enters the modal; Tab remains in the modal; Escape requests close; focus returns to the invoking control |
-| Tabs | Tab enters the active tab; arrow keys move between tabs; Home/End move to first/last |
+| Tabs | Tab enters the active tab; arrow keys move between enabled tabs; Home/End move to first/last enabled tab |
+| Combobox | Arrow keys move through enabled results; Home/End move to first/last; Enter selects; Escape closes without losing input focus; Tab closes and continues normal focus order |
+| MultiSelect | Search input exposes the active option; arrow keys skip disabled/unavailable options; Home/End move to first/last; Enter toggles; Escape closes and restores trigger focus |
 | Accordion | Native disclosure behaviour; Enter/Space toggles the summary |
 | Dropdown disclosure | Native summary/details keyboard behaviour; menu actions remain reachable with Tab |
 | Tooltip | Description is available when its trigger receives focus; tooltip is not a separate tab stop |
@@ -46,6 +48,7 @@ Run these checks on the portal and representative component examples before call
 | Contrast | Measure text, controls, focus indicators and status colours |
 | Dialog | Verify initial focus, Tab/Shift+Tab containment, Escape and focus return |
 | Forms | Verify labels, required state, errors and helper text |
+| Combobox / MultiSelect | Verify disabled options, active-descendant relationships, keyboard navigation, selection limits, Escape/focus behaviour, form submission and native form reset |
 
 ## Automated checks
 
