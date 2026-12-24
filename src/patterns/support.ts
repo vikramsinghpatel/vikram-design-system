@@ -37,6 +37,10 @@ export function parseCsv(text: string): string[][] {
       cell = "";
     } else cell += char;
   }
+  row.push(cell.trim());
+  if (row.some((value) => value.length > 0)) rows.push(row);
+  return rows;
+}
 
 export function csvCell(value: string) {
   return '"' + value.replace(/"/g, '""') + '"';

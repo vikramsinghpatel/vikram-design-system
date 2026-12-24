@@ -32,7 +32,7 @@ export const marketingSectionGroups: { label: string; items: { id: string; label
   { label: "Marketing sections", items: [
     { id: "marketing-hero", label: "Marketing hero" }, { id: "logo-cloud", label: "Customer logo cloud" },
     { id: "feature-grid", label: "Feature grid" }, { id: "testimonial-section", label: "Testimonial section" },
-    { id: "faq-section", label: "FAQ section" }, { id: "cta-band", label: "Call-to-action band" },
+    { id: "faq-section", label: "Frequently asked questions" }, { id: "cta-band", label: "Call-to-action band" },
     { id: "contact-form", label: "Contact form" }, { id: "multi-column-footer", label: "Multi-column footer" },
   ] },
 ];
