@@ -29,7 +29,7 @@ export const patternGroups: { label: string; items: { id: string; label: string 
     { id: "dashboard-overview", label: "Dashboard overview" },
     { id: "searchable-directory", label: "Searchable directory" },
     { id: "data-table-toolbar", label: "Data table with toolbar" },
-    { id: "form-validation", label: "Form layout & validation" },
+    { id: "form-validation", label: "Create / edit form" },
     { id: "empty-state-recovery", label: "Empty state & recovery" },
   ] },
   { label: "Account & team", items: [
