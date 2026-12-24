@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ChangeEvent, type CSSProperties } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ChangeEvent, type CSSProperties, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "../../../lib/cn";
 
@@ -107,7 +107,6 @@ export function DatePicker({
       maxHeight: Math.max(180, Math.min(340, placeAbove ? above : below)),
       zIndex: 1000,
     });
-    window.addEventListener("resize", () => undefined);
     const updatePosition = () => {
       const nextRect = triggerRef.current?.getBoundingClientRect();
       if (!nextRect) return;
@@ -150,7 +149,7 @@ export function DatePicker({
     setMonth(new Date(date.getFullYear(), date.getMonth(), 1));
   };
 
-  const handleDayKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, date: Date) => {
+  const handleDayKeyDown = (event: KeyboardEvent<HTMLButtonElement>, date: Date) => {
     let next: Date | undefined;
     if (event.key === "ArrowRight") next = new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1);
     if (event.key === "ArrowLeft") next = new Date(date.getFullYear(), date.getMonth(), date.getDate() - 1);
@@ -200,19 +199,19 @@ export function DatePicker({
     {required && <input type="text" tabIndex={-1} aria-label={`${label} is required`} required value={selectedValue} onChange={() => undefined} className="sr-only" />}
     {open && createPortal(<div ref={popupRef} id={`${id}-calendar`} role="dialog" aria-label={label} style={popupStyle} className="overflow-y-auto rounded-lg border border-border bg-surface p-3 shadow-[var(--elevation-overlay)]">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <button type="button" aria-label="Previous month" onClick={() => setMonth((current) => new Date(current.getFullYear(), current.getMonth() - 1, 1))} className="flex size-8 items-center justify-center rounded-md text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"><span aria-hidden="true" className="material-symbols-rounded text-lg">chevron_left</span></button>
+        <button type="button" aria-label="Previous month" onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() - 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"><span aria-hidden="true" className="material-symbols-rounded text-lg">chevron_left</span></button>
         <p aria-live="polite" aria-atomic="true" className="text-xs font-semibold">{monthLabel}</p>
-        <button type="button" aria-label="Next month" onClick={() => setMonth((current) => new Date(current.getFullYear(), current.getMonth() + 1, 1))} className="flex size-8 items-center justify-center rounded-md text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"><span aria-hidden="true" className="material-symbols-rounded text-lg">chevron_right</span></button>
+        <button type="button" aria-label="Next month" onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() + 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"><span aria-hidden="true" className="material-symbols-rounded text-lg">chevron_right</span></button>
       </div>
-      <div role="grid" aria-label={monthLabel} className="grid grid-cols-7 gap-1 text-center">
+      <div role="group" aria-label={monthLabel} className="grid grid-cols-7 gap-1 text-center">
         {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => <span key={day} role="columnheader" className="py-1 text-[10px] font-medium text-foreground-tertiary">{day}</span>)}
         {cells.map((date, index) => {
-          if (!date) return <span key={index} role="presentation" />;
+          if (!date) return <span key={index} aria-hidden="true" />;
           const key = dateKey(date);
           const isSelected = key === selectedValue;
           const isToday = key === todayKey;
           const isDisabled = isDateDisabled(key);
-          return <div key={key} role="gridcell" aria-selected={isSelected}>
+          return <div key={key}>
             <button
               ref={(node) => { if (node) dayRefs.current.set(key, node); else dayRefs.current.delete(key); }}
               type="button"
