@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { componentGroups } from "../../config/navigation";
-import { componentDocs } from "./ComponentLibraryPage";
+import { componentDocs } from "./componentDocs";
 
 const groupDescriptions: Record<string, string> = {
   Actions: "Trigger actions and expose focused commands.",
