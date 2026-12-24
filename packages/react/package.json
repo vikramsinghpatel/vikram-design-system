@@ -21,7 +21,11 @@
       "import": "./dist/patterns.js"
     },
     "./styles.css": "./dist/style.css",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./templates": {
+      "types": "./dist/types/packages/react/src/templates.d.ts",
+      "import": "./dist/templates.js"
+    }
   },
   "sideEffects": [
     "**/*.css"

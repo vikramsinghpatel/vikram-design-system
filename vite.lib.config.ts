@@ -9,6 +9,7 @@ export default defineConfig({
       entry: {
         index: "packages/react/src/index.ts",
         patterns: "packages/react/src/patterns.tsx",
+        templates: "packages/react/src/templates.tsx",
         styles: "packages/react/src/styles-entry.ts",
       },
       formats: ["es"],
