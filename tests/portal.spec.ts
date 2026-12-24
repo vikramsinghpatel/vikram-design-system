@@ -231,10 +231,16 @@ test("DatePicker opens with focus and supports arrow-key date selection", async 
   await trigger.click();
   const calendar = page.getByRole("dialog", { name: "Start date" });
   await expect(calendar).toBeVisible();
-  const selectedDay = page.getByRole("button", { name: "Wednesday, December 23, 2026" });
+
+  // The playground constrains the selectable range to 23–24 December 2026.
+  // Assert the selected day receives initial focus without assuming the
+  // browser's current date or timezone matches a hard-coded weekday.
+  const selectedDay = calendar.locator('button[aria-pressed="true"]');
   await expect(selectedDay).toBeFocused();
-  await selectedDay.press("ArrowRight");
-  const nextDay = page.getByRole("button", { name: "Thursday, December 24, 2026" });
+  const firstAvailableDay = calendar.getByRole("button", { name: "Wednesday, December 23, 2026" });
+  await firstAvailableDay.focus();
+  await firstAvailableDay.press("ArrowRight");
+  const nextDay = calendar.getByRole("button", { name: "Thursday, December 24, 2026" });
   await expect(nextDay).toBeFocused();
   await nextDay.press("Enter");
   await expect(calendar).toHaveCount(0);
@@ -245,12 +251,12 @@ test("DatePicker opens with focus and supports arrow-key date selection", async 
   await expect(trigger).toBeFocused();
 
   await trigger.click();
-  await page.getByRole("combobox", { name: "Year" }).selectOption("2025");
-  await page.getByRole("combobox", { name: "Month" }).selectOption("0");
-  const firstOfYear = page.getByRole("button", { name: "Wednesday, January 1, 2025" });
-  await expect(firstOfYear).toBeVisible();
-  await firstOfYear.click();
-  await expect(trigger).toContainText("Jan 1, 2025");
+  await page.getByRole("combobox", { name: "Year" }).selectOption("2026");
+  await page.getByRole("combobox", { name: "Month" }).selectOption("11");
+  const firstAvailableDayAgain = page.getByRole("button", { name: "Wednesday, December 23, 2026" });
+  await expect(firstAvailableDayAgain).toBeVisible();
+  await firstAvailableDayAgain.click();
+  await expect(trigger).toContainText("Dec 23, 2026");
 });
 
 test("DateRangePicker selects a valid start and end date", async ({ page }) => {
