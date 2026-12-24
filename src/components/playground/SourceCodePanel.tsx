@@ -2,11 +2,11 @@ import { useState, type KeyboardEvent } from "react";
 import { Check, Copy, FileCode2 } from "lucide-react";
 import { Button, Card } from "../ui";
 import { getSourceBundle } from "../../lib/sourceCatalog";
-import { Highlight, themes } from "prism-react-renderer";
+import { Highlight, themes, type Language } from "prism-react-renderer";
 
 type SourceCodePanelProps = { title: string; source: string; filename: string };
 
-function getLanguage(path: string) {
+function getLanguage(path: string): Language {
   const extension = path.split(".").pop()?.toLowerCase();
   if (extension === "css") return "css";
   if (extension === "json") return "json";
