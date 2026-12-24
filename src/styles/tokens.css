@@ -44,8 +44,17 @@
   --vds-color-success: var(--vds-primitive-color-green-700);
   --vds-color-warning: var(--vds-primitive-color-amber-700);
   --vds-color-danger: var(--vds-primitive-color-red-700);
+  --vds-color-surface-hover: var(--vds-primitive-color-neutral-50);
+  --vds-color-surface-selected: color-mix(in srgb, var(--vds-color-primary) 8%, var(--vds-color-surface));
+  --vds-color-primary-active: var(--vds-primitive-color-neutral-700);
+  --vds-color-secondary-active: var(--vds-primitive-color-neutral-300);
+  --vds-color-on-success: var(--vds-primitive-color-neutral-0);
+  --vds-color-on-warning: var(--vds-primitive-color-neutral-0);
+  --vds-color-on-danger: var(--vds-primitive-color-neutral-0);
+  --vds-color-selection: color-mix(in srgb, var(--vds-color-primary) 16%, transparent);
   --vds-brand-default-primary: var(--vds-primitive-color-neutral-900);
   --vds-brand-default-primary-hover: var(--vds-primitive-color-neutral-800);
+  --vds-brand-default-primary-active: var(--vds-primitive-color-neutral-700);
   --vds-brand-default-on-primary: var(--vds-primitive-color-neutral-0);
   --vds-brand-default-focus: var(--vds-primitive-color-blue-600);
   --vds-typography-font-family-sans: "DM Sans", sans-serif;
@@ -102,6 +111,8 @@
   --vds-opacity-disabled: 0.5;
   --vds-opacity-subtle: 0.08;
   --vds-opacity-muted: 0.6;
+  --vds-interaction-focus-ring-width: 2px;
+  --vds-interaction-focus-ring-offset: 2px;
   --vds-motion-duration-fast: 120ms;
   --vds-motion-duration-base: 200ms;
   --vds-motion-duration-slow: 300ms;
@@ -143,8 +154,17 @@
   --vds-color-success: var(--vds-primitive-color-green-700);
   --vds-color-warning: var(--vds-primitive-color-amber-700);
   --vds-color-danger: var(--vds-primitive-color-red-700);
+  --vds-color-surface-hover: var(--vds-primitive-color-neutral-50);
+  --vds-color-surface-selected: color-mix(in srgb, var(--vds-color-primary) 8%, var(--vds-color-surface));
+  --vds-color-primary-active: var(--vds-primitive-color-neutral-700);
+  --vds-color-secondary-active: var(--vds-primitive-color-neutral-300);
+  --vds-color-on-success: var(--vds-primitive-color-neutral-0);
+  --vds-color-on-warning: var(--vds-primitive-color-neutral-0);
+  --vds-color-on-danger: var(--vds-primitive-color-neutral-0);
+  --vds-color-selection: color-mix(in srgb, var(--vds-color-primary) 16%, transparent);
   --vds-brand-default-primary: var(--vds-primitive-color-neutral-900);
   --vds-brand-default-primary-hover: var(--vds-primitive-color-neutral-800);
+  --vds-brand-default-primary-active: var(--vds-primitive-color-neutral-700);
   --vds-brand-default-on-primary: var(--vds-primitive-color-neutral-0);
   --vds-brand-default-focus: var(--vds-primitive-color-blue-600);
 }
@@ -170,14 +190,24 @@
   --vds-color-success: var(--vds-primitive-color-green-400);
   --vds-color-warning: var(--vds-primitive-color-amber-300);
   --vds-color-danger: var(--vds-primitive-color-red-400);
+  --vds-color-surface-hover: #2a2a30;
+  --vds-color-surface-selected: color-mix(in srgb, var(--vds-color-primary) 16%, var(--vds-color-surface));
+  --vds-color-primary-active: #d4d4d8;
+  --vds-color-secondary-active: #52525b;
+  --vds-color-on-success: var(--vds-primitive-color-neutral-900);
+  --vds-color-on-warning: var(--vds-primitive-color-neutral-900);
+  --vds-color-on-danger: var(--vds-primitive-color-neutral-900);
+  --vds-color-selection: color-mix(in srgb, var(--vds-color-primary) 16%, transparent);
   --vds-brand-default-primary: #f4f4f5;
   --vds-brand-default-primary-hover: #dedee2;
+  --vds-brand-default-primary-active: #d4d4d8;
   --vds-brand-default-on-primary: var(--vds-primitive-color-neutral-900);
   --vds-brand-default-focus: var(--vds-primitive-color-blue-300);
 }
 [data-brand="default"] {
   --vds-color-primary: var(--vds-brand-default-primary);
   --vds-color-primary-hover: var(--vds-brand-default-primary-hover);
+  --vds-color-primary-active: var(--vds-brand-default-primary-active);
   --vds-color-on-primary: var(--vds-brand-default-on-primary);
   --vds-color-focus: var(--vds-brand-default-focus);
 }
@@ -186,12 +216,14 @@
   --vds-color-primary-hover: #1e40af;
   --vds-color-on-primary: #ffffff;
   --vds-color-focus: #2563eb;
+  --vds-color-primary-active: #1e3a8a;
 }
 [data-brand="forest"] {
   --vds-color-primary: #047857;
   --vds-color-primary-hover: #065f46;
   --vds-color-on-primary: #ffffff;
   --vds-color-focus: #059669;
+  --vds-color-primary-active: #064e3b;
 }
 :root, [data-theme], [data-brand] {
   --ds-background: var(--vds-color-background);
@@ -272,6 +304,8 @@
   --color-surface: var(--vds-color-surface);
   --color-surface-muted: var(--vds-color-surface-muted);
   --color-surface-subtle: var(--vds-color-surface-subtle);
+  --color-surface-hover: var(--vds-color-surface-hover);
+  --color-surface-selected: var(--vds-color-surface-selected);
   --color-foreground: var(--vds-color-foreground);
   --color-foreground-secondary: var(--vds-color-foreground-secondary);
   --color-foreground-tertiary: var(--vds-color-foreground-tertiary);
@@ -279,15 +313,21 @@
   --color-border-strong: var(--vds-color-border-strong);
   --color-primary: var(--vds-color-primary);
   --color-primary-hover: var(--vds-color-primary-hover);
+  --color-primary-active: var(--vds-color-primary-active);
   --color-on-primary: var(--vds-color-on-primary);
   --color-secondary: var(--vds-color-secondary);
   --color-secondary-hover: var(--vds-color-secondary-hover);
+  --color-secondary-active: var(--vds-color-secondary-active);
   --color-secondary-foreground: var(--vds-color-secondary-foreground);
   --color-focus: var(--vds-color-focus);
   --color-skeleton: var(--vds-color-skeleton);
   --color-success: var(--vds-color-success);
   --color-warning: var(--vds-color-warning);
   --color-danger: var(--vds-color-danger);
+  --color-on-success: var(--vds-color-on-success);
+  --color-on-warning: var(--vds-color-on-warning);
+  --color-on-danger: var(--vds-color-on-danger);
+  --color-selection: var(--vds-color-selection);
   --font-sans: var(--vds-typography-font-family-sans);
   --text-xs: var(--vds-typography-font-size-xs);
   --text-sm: var(--vds-typography-font-size-sm);
