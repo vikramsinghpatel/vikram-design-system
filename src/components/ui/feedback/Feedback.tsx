@@ -5,7 +5,7 @@ export type FeedbackTone = "neutral" | "success" | "warning" | "danger" | "info"
 type Tone = FeedbackTone;
 export type BadgeProps = HTMLAttributes<HTMLSpanElement> & { tone?: Tone };
 export type AlertProps = HTMLAttributes<HTMLDivElement> & { tone?: Tone; title?: string; children: ReactNode };
-export type TooltipProps = { content: string; children: ReactElement<any>; className?: string };
+export type TooltipProps = { content: string; children: ReactElement<HTMLAttributes<HTMLElement>>; className?: string };
 export type AvatarProps = { name: string; src?: string; size?: "sm" | "md" | "lg"; className?: string };
 const badgeTones: Record<Tone, string> = {
   neutral: "bg-surface-muted text-foreground-secondary",
