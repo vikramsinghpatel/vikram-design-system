@@ -84,6 +84,10 @@ export function CommandPalette({
       })
       .filter((entry) => entry.score < 99)
       .sort((a, b) => a.score - b.score)
+      .filter((entry, index, sorted) => {
+        const identity = entry.item.to ?? `${entry.item.group ?? "Commands"}:${entry.item.label}`;
+        return sorted.findIndex((candidate) => (candidate.item.to ?? `${candidate.item.group ?? "Commands"}:${candidate.item.label}`) === identity) === index;
+      })
       .slice(0, 12)
       .map((entry) => entry.item);
   }, [items, query]);
@@ -95,14 +99,9 @@ export function CommandPalette({
 
   const groupedResults = useMemo(() => {
     const groups = new Map<string, Array<{ item: CommandPaletteItem; index: number }>>();
-    const seen = new Set<string>();
 
     results.forEach((item, index) => {
       const groupLabel = item.group ?? "Commands";
-      const identity = item.to ?? `${groupLabel}:${item.label}`;
-      if (seen.has(identity)) return;
-      seen.add(identity);
-
       const groupItems = groups.get(groupLabel) ?? [];
       groupItems.push({ item, index });
       groups.set(groupLabel, groupItems);
