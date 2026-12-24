@@ -15,13 +15,32 @@ Start with one repository and one Vite portal application. Keep source boundarie
 
 These are logical boundaries initially. Create publishable workspace packages when real consumers and stable APIs justify extraction.
 
+## Token architecture
+
+`tokens/tokens.json` is the canonical, machine-readable source for the design system's primitive palette, semantic colour roles, brand overrides, typography, spacing, sizing, radius, borders, opacity, motion, elevation, z-index and breakpoint scales.
+
+- Primitive tokens describe raw palette values and are used only by theme definitions.
+- Semantic tokens describe UI intent (background, surface, foreground, border, action, focus and feedback). Components consume semantic tokens, never primitive palette values.
+- Brand overrides change brand identity roles without changing component source.
+- Appearance themes map semantic roles for light and dark modes independently of brand identity.
+- Component-specific tokens are intentionally not introduced by default. Add one only when a repeated component-level decision cannot be expressed clearly through a semantic token.
+
+Run `npm run tokens:build` after editing the JSON source. The deterministic generator writes `src/styles/tokens.css`; `npm run tokens:check` verifies that generated CSS is current, and the production build fails on drift.
+
+The generated stylesheet exposes the namespaced `--vds-*` contract. Existing `--ds-*`, `--space-*`, `--radius-*`, typography, elevation and z-index names remain as compatibility aliases mapped to the canonical tokens. New code must use the `--vds-*` contract or its semantic Tailwind utilities. Do not add new dependencies on legacy aliases.
+
 ## Theme contract
 
-The portal sets:
-- data-theme="light" | "dark" on the application theme boundary (provider wrapper or app root).
-- data-brand="<product-key>" for product-level overrides, scoped to the same boundary.
+Brand identity and appearance are independent axes:
+- `data-brand="<product-key>"` selects brand-level semantic overrides.
+- `data-theme="light" | "dark"` selects the appearance mapping.
+- Brand and appearance attributes are scoped to the same application boundary. Nested theme boundaries can override their own values without changing sibling product surfaces.
+- The portal supports the built-in `default`, `ocean` and `forest` brand previews. A consuming product can use a custom brand key with `ThemeProvider themeTokens` semantic colour overrides; it does not need a component fork or a new selector in the shared stylesheet.
+- `ThemeProvider` supports `defaultAppearance`, `defaultBrand`, `storageKey`, `persist` and typed `themeTokens`. Persistence can be disabled so the consuming application can own its own preference storage.
+- System appearance follows `prefers-color-scheme` and responds to operating-system changes.
+- The portal bootstraps saved appearance before the first paint. Consumers that need flash-free initial rendering must set their theme attributes before mounting React (or through their framework's server-rendered document).
 
-Product applications set these attributes at the application root to scope themes independently. Raw palette values feed semantic tokens; components consume semantic roles only. Shared scales include spacing (4px base), radius, elevation and motion. Theme tokens must be CSS variables; components consume semantic Tailwind utilities rather than hardcoded brand colors.
+Product applications set the theme attributes at their application root to scope themes independently. Raw palette values feed semantic tokens; components consume semantic roles only. The provider's inline semantic token overrides take precedence within its own boundary.
 
 ## Styling contract
 
