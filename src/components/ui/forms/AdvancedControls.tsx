@@ -86,7 +86,13 @@ export function DatePicker({
   const monthOptions = Array.from({ length: 12 }, (_, index) => ({
     value: String(index),
     label: new Intl.DateTimeFormat("en", { month: "long" }).format(new Date(2020, index, 1)),
-  }));
+  })).filter((option) => {
+    const firstDay = dateKey(new Date(month.getFullYear(), Number(option.value), 1));
+    const lastDay = dateKey(new Date(month.getFullYear(), Number(option.value) + 1, 0));
+    return (!min || lastDay >= min) && (!max || firstDay <= max);
+  });
+  const canGoPrevious = !min || dateKey(new Date(month.getFullYear(), month.getMonth(), 0)) >= min;
+  const canGoNext = !max || dateKey(new Date(month.getFullYear(), month.getMonth() + 1, 1)) <= max;
   const displayValue = selectedDate
     ? new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" }).format(selectedDate)
     : "Choose a date";
@@ -234,7 +240,7 @@ export function DatePicker({
     {required && <input type="text" tabIndex={-1} aria-label={`${label} is required`} required disabled={disabled} value={selectedValue} onChange={() => undefined} onInvalid={() => { setNativeInvalid(true); triggerRef.current?.focus(); }} className="sr-only" />}
     {open && createPortal(<div ref={popupRef} id={`${id}-calendar`} role="dialog" aria-label={label} style={popupStyle} className="overflow-y-auto rounded-lg border border-border bg-surface p-3 shadow-[var(--elevation-overlay)]">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <button type="button" aria-label="Previous month" onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() - 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"><ChevronLeft aria-hidden="true" className="size-4" /></button>
+        <button type="button" aria-label="Previous month" disabled={!canGoPrevious} onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() - 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-30"><ChevronLeft aria-hidden="true" className="size-4" /></button>
         <div className="flex min-w-0 items-center gap-1.5">
           <label className="sr-only" htmlFor={`${id}-month`}>Month</label>
           <select
@@ -265,7 +271,7 @@ export function DatePicker({
             {yearOptions.map((year) => <option key={year} value={year}>{year}</option>)}
           </select>
         </div>
-        <button type="button" aria-label="Next month" onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() + 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"><ChevronRight aria-hidden="true" className="size-4" /></button>
+        <button type="button" aria-label="Next month" disabled={!canGoNext} onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() + 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-30"><ChevronRight aria-hidden="true" className="size-4" /></button>
       </div>
       <div role="group" aria-label={monthLabel} className="grid grid-cols-7 gap-1 text-center">
         {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => <span key={day} className="py-1 text-xs font-medium text-foreground-tertiary">{day}</span>)}
