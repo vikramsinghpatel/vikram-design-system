@@ -496,6 +496,7 @@ test("CommandPalette responds to its shortcut and navigates with keyboard", asyn
 
   await expect(page).toHaveURL(/\/components\/combobox$/);
   await expect(dialog).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Open command palette" })).toBeFocused();
 });
 
 test("CommandPalette groups matching components once without duplicate results", async ({ page }) => {
