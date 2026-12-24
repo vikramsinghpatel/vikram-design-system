@@ -1,6 +1,5 @@
 import { useParams, Navigate, NavLink } from "react-router-dom";
-import { ArrowLeft, Code2, Info } from "lucide-react";
-import { Badge } from "../../components/ui";
+import { ArrowLeft, Code2 } from "lucide-react";
 import { ComponentPlayground } from "../../components/playground/ComponentPlayground";
 import { componentGroups } from "../../config/navigation";
 import { getComponentSource } from "../../lib/sourceCatalog";
