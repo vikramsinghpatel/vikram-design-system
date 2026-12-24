@@ -1,6 +1,17 @@
 name: CI
 
 on:
+  workflow_dispatch:
+    inputs:
+      test_scope:
+        description: Browser test scope (full at milestone completion)
+        type: choice
+        options: [full, targeted]
+        default: full
+      test_file:
+        description: Playwright test file for targeted runs
+        type: string
+        default: tests/portal.spec.ts
   push:
     branches: [main]
   pull_request:
@@ -23,9 +34,16 @@ jobs:
       - name: Verify package in an independent consumer application
         run: npm run test:consumer
       - name: Install Playwright browser
+        if: github.event_name != 'pull_request'
         run: npx playwright install --with-deps chromium
-      - name: Run browser and accessibility smoke tests
+      - name: Run full browser and accessibility suite
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.test_scope == 'full')
         run: npm run test:e2e
+      - name: Run targeted browser tests
+        if: github.event_name == 'workflow_dispatch' && inputs.test_scope == 'targeted'
+        env:
+          TEST_FILE: ${{ inputs.test_file }}
+        run: npx playwright test "$TEST_FILE"
       - name: Upload Playwright report
         if: always()
         uses: actions/upload-artifact@v4
