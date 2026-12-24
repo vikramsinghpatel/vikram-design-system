@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, type MouseEvent, type ReactNode, type RefObject } from "react";
 
 type DialogSize = "sm" | "md" | "lg";
+type DialogRole = "dialog" | "alertdialog";
 
 type DialogProps = {
   open: boolean;
@@ -9,6 +10,7 @@ type DialogProps = {
   description?: string;
   children: ReactNode;
   size?: DialogSize;
+  role?: DialogRole;
   closeLabel?: string;
   closeOnBackdrop?: boolean;
   showCloseButton?: boolean;
@@ -28,6 +30,7 @@ export function Dialog({
   description,
   children,
   size = "md",
+  role = "dialog",
   closeLabel = "Close dialog",
   closeOnBackdrop = true,
   showCloseButton = true,
@@ -60,6 +63,7 @@ export function Dialog({
   return (
     <dialog
       ref={ref}
+      role={role}
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
       onCancel={(event) => {
