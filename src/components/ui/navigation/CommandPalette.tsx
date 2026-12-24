@@ -37,14 +37,23 @@ export function CommandPalette({
     setShortcut(isMac ? "⌘ K" : "Ctrl K");
 
     const handleShortcut = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape" && dialogRef.current?.open) {
+        event.preventDefault();
+        event.stopPropagation();
+        setOpen(false);
+        setQuery("");
+        return;
+      }
+
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
+        event.stopPropagation();
         setOpen((current) => !current);
       }
     };
 
-    window.addEventListener("keydown", handleShortcut);
-    return () => window.removeEventListener("keydown", handleShortcut);
+    document.addEventListener("keydown", handleShortcut, true);
+    return () => document.removeEventListener("keydown", handleShortcut, true);
   }, []);
 
   useEffect(() => {
