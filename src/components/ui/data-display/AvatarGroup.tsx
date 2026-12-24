@@ -16,7 +16,7 @@ type AvatarGroupProps = {
 };
 
 const avatarSizes = {
-  sm: { avatar: "size-7 text-[10px]", overflow: "size-7 text-[10px]", overlap: "-ml-2" },
+  sm: { avatar: "size-7 text-2xs", overflow: "size-7 text-2xs", overlap: "-ml-2" },
   md: { avatar: "size-9 text-xs", overflow: "size-9 text-xs", overlap: "-ml-2.5" },
   lg: { avatar: "size-12 text-sm", overflow: "size-12 text-sm", overlap: "-ml-3" },
 } as const;
