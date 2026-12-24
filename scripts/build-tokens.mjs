@@ -35,10 +35,19 @@ for (const [brandName, brand] of Object.entries(tokens.brands)) {
   }
 }
 
-const toHex = (value) => {
+const toHex = (value, colors) => {
   const resolved = value.startsWith("$") ? tokens.primitives.color[value.slice(1)] : value;
-  if (!/^#[0-9a-fA-F]{6}$/.test(resolved)) return null;
-  return resolved;
+  if (/^#[0-9a-fA-F]{6}$/.test(resolved)) return resolved;
+  const mix = resolved.match(/^color-mix\\(in srgb,\\s*var\\(--vds-color-primary\\)\\s+(\\d+(?:\\.\\d+)?)%,\\s*var\\(--vds-color-surface\\)\\)$/);
+  if (!mix) return null;
+  const first = toHex(colors.primary, colors);
+  const second = toHex(colors.surface, colors);
+  if (!first || !second) return null;
+  const amount = Number(mix[1]) / 100;
+  const channels = [1, 3, 5].map((offset) =>
+    Math.round(parseInt(first.slice(offset, offset + 2), 16) * amount + parseInt(second.slice(offset, offset + 2), 16) * (1 - amount))
+  );
+  return "#" + channels.map((channel) => channel.toString(16).padStart(2, "0")).join("");
 };
 const luminance = (hex) => {
   const channels = [1, 3, 5].map((offset) => parseInt(hex.slice(offset, offset + 2), 16) / 255);
@@ -57,6 +66,7 @@ for (const [themeName, theme] of Object.entries(tokens.themes)) {
       ["foreground", "background", 4.5],
       ["foreground-secondary", "background", 4.5],
       ["foreground", "surface-hover", 4.5],
+      ["foreground", "surface-selected", 4.5],
       ["on-primary", "primary", 4.5],
       ["on-primary", "primary-hover", 4.5],
       ["on-primary", "primary-active", 4.5],
@@ -70,8 +80,8 @@ for (const [themeName, theme] of Object.entries(tokens.themes)) {
       ["focus", "surface-hover", 3],
     ];
     for (const [foregroundRole, backgroundRole, minimum] of checks) {
-      const foreground = toHex(colors[foregroundRole]);
-      const background = toHex(colors[backgroundRole]);
+      const foreground = toHex(colors[foregroundRole], colors);
+      const background = toHex(colors[backgroundRole], colors);
       if (!foreground || !background) throw new Error(`Contrast check requires direct hex or primitive values: ${themeName}/${brandName} ${foregroundRole} on ${backgroundRole}`);
       const ratio = contrast(foreground, background);
       if (ratio < minimum) {
