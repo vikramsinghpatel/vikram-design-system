@@ -46,10 +46,13 @@ export function Drawer({
     const node = ref.current;
     if (!node) return;
 
-    if (open && !node.open) {
-      openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      node.showModal();
+    if (open) {
+      if (!node.open) {
+        openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        node.showModal();
+      }
       const frame = requestAnimationFrame(() => {
+        if (!node.open) return;
         const requestedTarget = initialFocusRef?.current;
         if (requestedTarget && node.contains(requestedTarget)) requestedTarget.focus();
         else node.focus();
