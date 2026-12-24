@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { useParams } from "react-router-dom";
 import { Badge, Button, Card, Input, Progress, Select, Switch, AlertDialog } from "./ui";
 
@@ -746,7 +746,7 @@ function KanbanBoardPattern() {
   ]);
   const [newTask, setNewTask] = useState("");
   const columns = [{ id: "todo", title: "To do" }, { id: "progress", title: "In progress" }, { id: "done", title: "Done" }];
-  const addTask = (event: React.FormEvent<HTMLFormElement>) => {
+  const addTask = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const title = newTask.trim();
     if (!title) return;
@@ -803,7 +803,7 @@ function ProductCataloguePattern() {
     </div>
     <div className="flex items-center justify-between gap-3"><p className="text-[11px] text-foreground-secondary">{visible.length} of {products.length} products</p><Badge tone="info">Cart · {cartCount}</Badge></div>
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {visible.map((product, index) => <Card key={product.id} padding="sm">
+      {visible.map((product) => <Card key={product.id} padding="sm">
         <div className="flex aspect-[4/3] items-center justify-center rounded-md bg-surface-muted"><span aria-hidden="true" className="material-symbols-rounded text-4xl text-foreground-tertiary">{["backpack", "water_bottle", "luggage", "desk", "light", "bowl"][products.indexOf(product)]}</span></div>
         <div className="mt-3 flex items-start justify-between gap-2"><div className="min-w-0"><h3 className="text-xs font-semibold">{product.name}</h3><p className="mt-1 text-[11px] text-foreground-secondary">{product.detail}</p></div><Badge>{product.category}</Badge></div>
         <div className="mt-3 flex items-center justify-between gap-2"><span className="text-sm font-semibold tabular-nums">₹{product.price.toLocaleString("en-IN")}</span><Button size="sm" variant="outline" onClick={() => { setCartCount((count) => count + 1); setNotice(`${product.name} added to cart.`); }}>Add to cart</Button></div>
