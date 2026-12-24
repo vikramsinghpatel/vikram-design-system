@@ -23,7 +23,7 @@ import type {
   SpinnerProps, SwitchProps, TabItem, TableColumn, TableProps, TabsProps, TextareaProps,
   TimePickerProps, ToastProps, ToggleGroupOption, ToggleGroupProps, TooltipProps,
 } from "@vikram-singh-patel/design-system";
-import { SearchableDirectory, BulkSelectionList, ProductCatalogue, DataTable, ApprovalWorkflowCard, ListDetail, NotificationInbox } from "@vikram-singh-patel/design-system/patterns";
+import { SearchableDirectory, BulkSelectionList, ProductCatalogue, DataTable, ApprovalWorkflowCard, ListDetail, NotificationInbox, MultiStepForm } from "@vikram-singh-patel/design-system/patterns";
 import type { DataTableColumn, ApprovalDecision } from "@vikram-singh-patel/design-system/patterns";
 import { AuthenticationTemplate } from "@vikram-singh-patel/design-system/templates";
 import type { AuthTemplateField } from "@vikram-singh-patel/design-system/templates";
@@ -113,6 +113,7 @@ function ConsumerApp() {
           <BulkSelectionList items={demoRecords} getKey={(row) => row.id} actions={[{ id: "archive", label: "Archive", onAction: () => undefined }]} renderItem={(row) => <p>{row.name}</p>} />
           <ProductCatalogue products={demoRecords} getKey={(row) => row.id} getName={(row) => row.name} getSearchText={(row) => row.name} getCategory={(row) => row.category} renderProduct={(row) => <p>{row.name}</p>} onAddToCart={() => undefined} />
           <ListDetail items={demoRecords} getKey={(row) => row.id} getSearchText={(row) => row.name} renderListItem={(row) => <p className="text-sm font-medium">{row.name}</p>} renderDetail={(row) => <div><h3 className="font-semibold">{row.name}</h3><p className="text-sm">{row.category} · {row.amount}</p></div>} />
+          <MultiStepForm steps={[{ id: "details", title: "Details", content: <p>Enter your details.</p> }, { id: "review", title: "Review", content: <p>Review before submitting.</p> }]} onComplete={() => undefined} />
           <NotificationInbox items={[{ id: "n1", title: "New company registered", unread: true, timestamp: "Just now" }]} onMarkRead={() => undefined} onMarkAllRead={() => undefined} />
           <ApprovalWorkflowCard request={demoRecords[0]} title="Review company" status="Pending" summary="Consumer-owned approval example." decisions={approvalDecisions} onDecision={() => undefined} />
           <div className="flex flex-wrap gap-2">

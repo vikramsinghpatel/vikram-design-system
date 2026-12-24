@@ -138,6 +138,9 @@ Available patterns:
 - `ProductCatalogue` — searchable/filterable product cards with a consumer-owned add action.
 - `DataTable` — accessible tabular data with optional search, sorting and pagination.
 - `ApprovalWorkflowCard` — review/decision UI; the consumer owns workflow state and persistence.
+- `ListDetail` — searchable master/detail workspace with controlled or internal selection.
+- `NotificationInbox` — all/unread notification views with consumer-owned read and activation actions.
+- `MultiStepForm` — sequential form flow with optional synchronous/asynchronous step validation and consumer-owned completion.
 
 All five patterns require the consumer to supply stable keys and presentation callbacks. Import the package stylesheet as described above.
 
