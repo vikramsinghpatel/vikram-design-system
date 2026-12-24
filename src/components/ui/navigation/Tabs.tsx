@@ -19,13 +19,12 @@ export function Tabs({
 
   if (tabs.length === 0) return null;
 
-  const activeIndex = tabs.findIndex((tab) => tab.value === value);
+  const activeIndex = Math.max(0, tabs.findIndex((tab) => tab.value === value));
   const activeValue = tabs[activeIndex]?.value;
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
-    const currentIndex = activeIndex >= 0 ? activeIndex : 0;
     const next = event.key === "Home"
       ? 0
       : event.key === "End"
