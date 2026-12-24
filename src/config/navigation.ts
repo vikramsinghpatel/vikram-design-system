@@ -44,6 +44,8 @@ export const patternGroups: { label: string; items: { id: string; label: string 
     { id: "role-permissions", label: "Role & permission management" },
     { id: "settings-layout", label: "Settings layout" },
     { id: "user-management", label: "User management" },
+    { id: "workspace-switcher", label: "Workspace switcher" },
+    { id: "session-management", label: "Session management" },
     { id: "api-key-management", label: "API key management" },
   ] },
   { label: "Operations", items: [
@@ -53,6 +55,9 @@ export const patternGroups: { label: string; items: { id: string; label: string 
     { id: "file-upload", label: "File upload workflow" },
     { id: "activity-feed", label: "Activity feed" },
     { id: "audit-log", label: "Audit log" },
+    { id: "webhook-delivery", label: "Webhook delivery log" },
+    { id: "integration-connections", label: "Integration connections" },
+    { id: "privacy-requests", label: "Privacy requests" },
   ] },
   { label: "Website", items: [
     { id: "marketing-hero", label: "Marketing hero" },
