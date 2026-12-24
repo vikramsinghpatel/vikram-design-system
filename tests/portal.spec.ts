@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { patternGroups, templateGroups } from "../src/config/navigation";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
@@ -55,14 +56,7 @@ test("core portal has no critical automated accessibility violations", async ({ 
 
 
 test("every registered pattern has a dedicated preview route", async ({ page }) => {
-  const patternIds = [
-    "dashboard-overview", "searchable-directory", "data-table-toolbar", "form-validation",
-    "empty-state-recovery", "preference-controls", "invite-team", "notification-center",
-    "onboarding-checklist", "profile-summary", "checkout-flow", "support-inbox",
-    "approval-workflow", "file-upload", "activity-feed", "marketing-hero", "logo-cloud",
-    "feature-grid", "testimonial-section", "faq-section", "cta-band", "contact-form",
-    "multi-column-footer", "pricing-comparison",
-  ];
+  const patternIds = patternGroups.flatMap((group) => group.items.map((item) => item.id));
 
   for (const patternId of patternIds) {
     await page.goto(`/patterns/${patternId}`);
@@ -72,13 +66,7 @@ test("every registered pattern has a dedicated preview route", async ({ page }) 
 });
 
 test("template navigation exposes every implemented template", async ({ page }) => {
-  const templateIds = [
-    "admin-dashboard", "product-management", "order-management", "crm-contacts",
-    "project-board", "marketing-landing", "pricing-page", "ecommerce-storefront",
-    "authentication", "login", "mobile-login", "register", "otp-verification",
-    "forgot-password", "reset-password", "email-verification", "mfa-challenge",
-    "invite-acceptance", "account-settings", "customer-profile", "support-center",
-  ];
+  const templateIds = templateGroups.flatMap((group) => group.items.map((item) => item.id));
 
   for (const templateId of templateIds) {
     await page.goto(`/templates/${templateId}`);
