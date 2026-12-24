@@ -85,7 +85,9 @@ export function getComponentSource(id: string): SourceFile | null {
 }
 
 export function getPatternSource(id: string): SourceFile | null {
-  const filename = patternFilesById[id] ?? `${id}.tsx`;
+  const filename = Object.prototype.hasOwnProperty.call(patternFilesById, id)
+    ? patternFilesById[id as PatternId]
+    : `${id}.tsx`;
   const match = Object.entries(patternFiles).find(([path]) => path.endsWith(`/${filename}`));
   return match ? { path: normalizePath(match[0]), content: match[1] } : null;
 }
