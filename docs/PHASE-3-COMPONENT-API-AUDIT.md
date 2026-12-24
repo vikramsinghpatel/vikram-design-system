@@ -136,3 +136,20 @@ The current library already has a substantial and functioning component surface.
 - [x] Document keyboard and form behaviour in the component examples and accessibility standards.
 
 **Exit gate:** production build, independent consumer-package check, complete Playwright suite and CI accessibility smoke scan must pass. Manual screen-reader validation remains a separate release activity.
+
+
+## 9. Phase 3.10 — Date and time form controls
+
+**Scope:** DatePicker, DateRangePicker and TimePicker keyboard/focus behaviour, accessible state, controlled/uncontrolled semantics, form integration, public prop types, examples and browser regression coverage.
+
+- [x] DatePicker respects date bounds during keyboard navigation and uses the browser locale for formatted date labels.
+- [x] DatePicker closes on Tab without stealing focus and restores focus on Escape.
+- [x] DatePicker restores its uncontrolled default value and calendar month on native form reset.
+- [x] DateRangePicker restores both default dates on native form reset and exposes named start/end values.
+- [x] DateRangePicker exposes fieldset-level error and helper descriptions.
+- [x] TimePicker restores its uncontrolled default value on native form reset.
+- [x] Export DatePickerProps, DateRangePickerProps and TimePickerProps from the public forms entry point.
+- [x] Add reset, bounds, keyboard and form-contract Playwright regressions.
+- [x] Update component playground examples and accessibility standards.
+
+**Exit gate:** production build, independent consumer-package check, complete Playwright suite and CI accessibility smoke scan must pass. Manual screen-reader validation remains a separate release activity.

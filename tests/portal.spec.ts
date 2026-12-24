@@ -1199,3 +1199,66 @@ test("MultiSelect native form reset restores default selections", async ({ page 
   await expect(page.getByRole("button", { name: "Remove Electronics" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Remove Fashion" })).toHaveCount(0);
 });
+
+
+test("DatePicker respects date bounds during keyboard navigation and resets its default", async ({ page }) => {
+  await page.goto("/components/date-picker");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+
+  const trigger = page.getByRole("button", { name: /Start date/ });
+  await trigger.click();
+  const selectedDay = page.getByRole("button", { name: "Wednesday, December 23, 2026" });
+  await selectedDay.press("ArrowRight");
+  await expect(page.getByRole("button", { name: "Thursday, December 24, 2026" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+
+  await trigger.click();
+  await page.getByRole("button", { name: "Thursday, December 24, 2026" }).click();
+  await expect(trigger).toContainText("Dec 24, 2026");
+  await page.getByRole("button", { name: "Reset selection" }).click();
+  await expect(trigger).toContainText("Dec 23, 2026");
+});
+
+test("DatePicker exposes required state and a named form value", async ({ page }) => {
+  await page.goto("/components/date-picker");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+  const trigger = page.getByRole("button", { name: /Start date/ });
+  const form = trigger.locator("xpath=ancestor::form");
+  await expect(trigger).toHaveAttribute("aria-required", "true");
+  await expect(form.locator('input[aria-label="Start date is required"]')).toHaveCount(1);
+  await expect(form.locator('input[type="hidden"][name="startDate"]')).toHaveValue("2026-12-23");
+});
+
+test("DateRangePicker resets both dates and submits its named range values", async ({ page }) => {
+  await page.goto("/components/date-range-picker");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+
+  const startTrigger = page.getByRole("button", { name: /Start date/ });
+  const endTrigger = page.getByRole("button", { name: /End date/ });
+  await startTrigger.click();
+  await page.getByRole("button", { name: "Wednesday, December 2, 2026" }).click();
+  await expect(startTrigger).toContainText("Dec 2, 2026");
+  await expect(page.locator('input[name="period[start]"]')).toHaveValue("2026-12-02");
+  await page.getByRole("button", { name: "Reset selection" }).click();
+  await expect(startTrigger).toContainText("Dec 1, 2026");
+  await expect(endTrigger).toContainText("Dec 24, 2026");
+  await expect(page.locator('input[name="period[start]"]')).toHaveValue("2026-12-01");
+  await expect(page.locator('input[name="period[end]"]')).toHaveValue("2026-12-24");
+});
+
+test("TimePicker restores its default on native form reset", async ({ page }) => {
+  await page.goto("/components/time-picker");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+
+  const input = page.getByLabel("Appointment time");
+  await expect(input).toHaveValue("09:30");
+  await input.fill("10:15");
+  await expect(input).toHaveValue("10:15");
+  await page.getByRole("button", { name: "Reset selection" }).click();
+  await expect(input).toHaveValue("09:30");
+  await expect(input).toHaveAttribute("required", "");
+  await expect(input).toHaveAttribute("min", "08:00");
+  await expect(input).toHaveAttribute("max", "18:00");
+  await expect(input).toHaveAttribute("step", "900");
+});

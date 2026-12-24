@@ -1,10 +1,13 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { cn } from "../../../lib/cn";
 import { DatePicker } from "./AdvancedControls";
 
 export type DateRangeValue = {
   start: string;
   end: string;
 };
+
+export type DateRangePickerProps = { label?: string; value?: DateRangeValue; defaultValue?: DateRangeValue; onChange?: (value: DateRangeValue) => void; min?: string; max?: string; helperText?: string; error?: string; required?: boolean; disabled?: boolean; name?: string; };
 
 export function DateRangePicker({
   label = "Date range",
@@ -16,19 +19,19 @@ export function DateRangePicker({
   helperText,
   required,
   disabled,
-}: {
-  label?: string;
-  value?: DateRangeValue;
-  defaultValue?: DateRangeValue;
-  onChange?: (value: DateRangeValue) => void;
-  min?: string;
-  max?: string;
-  helperText?: string;
-  required?: boolean;
-  disabled?: boolean;
-}) {
+  name,
+}: DateRangePickerProps) {
+  const fieldsetRef = useRef<HTMLFieldSetElement>(null);
   const [internalValue, setInternalValue] = useState<DateRangeValue>(defaultValue);
   const selected = value ?? internalValue;
+
+  useEffect(() => {
+    const form = fieldsetRef.current?.closest("form");
+    if (!form) return;
+    const onReset = () => { if (value === undefined) setInternalValue({ ...defaultValue }); };
+    form.addEventListener("reset", onReset);
+    return () => form.removeEventListener("reset", onReset);
+  }, [defaultValue, value]);
 
   const update = (next: DateRangeValue) => {
     if (value === undefined) setInternalValue(next);
@@ -36,7 +39,7 @@ export function DateRangePicker({
   };
 
   return (
-    <fieldset disabled={disabled} className="min-w-0 space-y-3">
+    <fieldset ref={fieldsetRef} disabled={disabled} aria-describedby={helperText || error ? "date-range-hint" : undefined} aria-invalid={!!error || undefined} className="min-w-0 space-y-3">
       <legend className="mb-2 text-xs font-medium text-foreground">{label}</legend>
       <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
         <DatePicker
@@ -59,7 +62,8 @@ export function DateRangePicker({
           onChange={(end) => update({ ...selected, end })}
         />
       </div>
-      {helperText && <p className="text-xs text-foreground-secondary">{helperText}</p>}
+      {(helperText || error) && <p id="date-range-hint" className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}
+      {name && <><input type="hidden" name={`${name}[start]`} value={selected.start} /><input type="hidden" name={`${name}[end]`} value={selected.end} /></>}
     </fieldset>
   );
 }

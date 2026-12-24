@@ -28,6 +28,9 @@ Accessibility is a component-level requirement, not a final visual polish task. 
 | Tabs | Tab enters the active tab; arrow keys move between enabled tabs; Home/End move to first/last enabled tab |
 | Combobox | Arrow keys move through enabled results; Home/End move to first/last; Enter selects; Escape closes without losing input focus; Tab closes and continues normal focus order |
 | MultiSelect | Search input exposes the active option; arrow keys skip disabled/unavailable options; Home/End move to first/last; Enter toggles; Escape closes and restores trigger focus |
+| DatePicker | Arrow keys move by day/week; Home/End move to week boundaries; PageUp/PageDown change month; date bounds are respected; Escape restores trigger focus; Tab closes and continues focus order |
+| DateRangePicker | Each date field follows the DatePicker keyboard model; start/end bounds remain consistent; native form reset restores both default dates |
+| TimePicker | Uses the native time input keyboard model; min/max/step and required state remain native; native form reset restores defaultValue |
 | Accordion | Native disclosure behaviour; Enter/Space toggles the summary |
 | Dropdown disclosure | Native summary/details keyboard behaviour; menu actions remain reachable with Tab |
 | Tooltip | Description is available when its trigger receives focus; tooltip is not a separate tab stop |
@@ -49,6 +52,7 @@ Run these checks on the portal and representative component examples before call
 | Dialog | Verify initial focus, Tab/Shift+Tab containment, Escape and focus return |
 | Forms | Verify labels, required state, errors and helper text |
 | Combobox / MultiSelect | Verify disabled options, active-descendant relationships, keyboard navigation, selection limits, Escape/focus behaviour, form submission and native form reset |
+| Date/time controls | Verify date bounds, calendar focus entry/exit, required/error descriptions, controlled updates, named form values and native reset for DatePicker, DateRangePicker and TimePicker |
 
 ## Automated checks
 

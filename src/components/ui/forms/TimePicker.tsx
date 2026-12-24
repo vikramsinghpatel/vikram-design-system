@@ -1,5 +1,7 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "../../../lib/cn";
+
+export type TimePickerProps = { label: string; value?: string; defaultValue?: string; onChange?: (value: string) => void; min?: string; max?: string; step?: number; helperText?: string; error?: string; name?: string; required?: boolean; disabled?: boolean; className?: string; };
 
 export function TimePicker({
   label,
@@ -15,25 +17,20 @@ export function TimePicker({
   required,
   disabled,
   className,
-}: {
-  label: string;
-  value?: string;
-  defaultValue?: string;
-  onChange?: (value: string) => void;
-  min?: string;
-  max?: string;
-  step?: number;
-  helperText?: string;
-  error?: string;
-  name?: string;
-  required?: boolean;
-  disabled?: boolean;
-  className?: string;
-}) {
+}: TimePickerProps) {
   const id = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
   const hintId = `${id}-hint`;
   const [internalValue, setInternalValue] = useState(defaultValue);
   const selectedValue = value ?? internalValue;
+
+  useEffect(() => {
+    const form = inputRef.current?.closest("form");
+    if (!form) return;
+    const onReset = () => { if (value === undefined) setInternalValue(defaultValue); };
+    form.addEventListener("reset", onReset);
+    return () => form.removeEventListener("reset", onReset);
+  }, [defaultValue, value]);
 
   return (
     <div className="min-w-0 space-y-1.5">
@@ -41,6 +38,7 @@ export function TimePicker({
         {label}
       </label>
       <input
+        ref={inputRef}
         id={id}
         type="time"
         name={name}

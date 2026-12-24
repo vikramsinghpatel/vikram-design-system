@@ -11,6 +11,8 @@ function dateKey(date: Date) {
   return `${year}-${month}-${day}`;
 }
 
+export type DatePickerProps = { label: string; value?: string; defaultValue?: string; onChange?: (value: string) => void; min?: string; max?: string; helperText?: string; error?: string; name?: string; required?: boolean; disabled?: boolean; };
+
 export function DatePicker({
   label,
   value,
@@ -23,19 +25,7 @@ export function DatePicker({
   name,
   required,
   disabled,
-}: {
-  label: string;
-  value?: string;
-  defaultValue?: string;
-  onChange?: (value: string) => void;
-  min?: string;
-  max?: string;
-  helperText?: string;
-  error?: string;
-  name?: string;
-  required?: boolean;
-  disabled?: boolean;
-}) {
+}: DatePickerProps) {
   const id = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -54,6 +44,23 @@ export function DatePicker({
   const [popupStyle, setPopupStyle] = useState<CSSProperties>({});
   const hintId = `${id}-hint`;
 
+  useEffect(() => {
+    const form = rootRef.current?.closest("form");
+    if (!form) return;
+    const onReset = () => {
+      if (value !== undefined) return;
+      setInternalValue(defaultValue);
+      const parsed = defaultValue ? new Date(`${defaultValue}T12:00:00`) : new Date();
+      const initial = defaultValue && !Number.isNaN(parsed.getTime()) && dateKey(parsed) === defaultValue ? parsed : new Date();
+      setMonth(new Date(initial.getFullYear(), initial.getMonth(), 1));
+      setFocusedDate(defaultValue || dateKey(new Date()));
+      setNativeInvalid(false);
+      setOpen(false);
+    };
+    form.addEventListener("reset", onReset);
+    return () => form.removeEventListener("reset", onReset);
+  }, [defaultValue, value]);
+
   const isValidDate = (key: string) => {
     const parsed = new Date(`${key}T12:00:00`);
     return !Number.isNaN(parsed.getTime()) && dateKey(parsed) === key;
@@ -67,7 +74,7 @@ export function DatePicker({
     const day = index - firstWeekday + 1;
     return day > 0 && day <= daysInMonth ? new Date(month.getFullYear(), month.getMonth(), day) : null;
   });
-  const monthLabel = new Intl.DateTimeFormat("en", { month: "long", year: "numeric" }).format(month);
+  const monthLabel = new Intl.DateTimeFormat(undefined, { month: "long", year: "numeric" }).format(month);
   const currentYear = new Date().getFullYear();
   const minYear = min ? Number(min.slice(0, 4)) : currentYear - 100;
   const maxYear = max ? Number(max.slice(0, 4)) : currentYear + 100;
@@ -77,7 +84,7 @@ export function DatePicker({
     label: new Intl.DateTimeFormat("en", { month: "long" }).format(new Date(2020, index, 1)),
   }));
   const displayValue = selectedDate
-    ? new Intl.DateTimeFormat("en", { day: "numeric", month: "short", year: "numeric" }).format(selectedDate)
+    ? new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" }).format(selectedDate)
     : "Choose a date";
   const todayKey = dateKey(new Date());
 
@@ -174,7 +181,11 @@ export function DatePicker({
     if (event.key === "PageDown") next = new Date(date.getFullYear(), date.getMonth() + 1, date.getDate());
     if (!next) return;
     event.preventDefault();
-    if (!isDateDisabled(dateKey(next))) moveFocus(next);
+    const direction = next.getTime() < date.getTime() ? -1 : 1;
+    for (let attempt = 0; attempt < 366; attempt += 1) {
+      if (!isDateDisabled(dateKey(next))) { moveFocus(next); return; }
+      next = new Date(next.getFullYear(), next.getMonth(), next.getDate() + direction);
+    }
   };
 
   return <div ref={rootRef} className="min-w-0 space-y-1.5">
@@ -205,7 +216,7 @@ export function DatePicker({
     </button>
     {name && <input type="hidden" name={name} value={selectedValue} />}
     {required && <input type="text" tabIndex={-1} aria-label={`${label} is required`} required value={selectedValue} onChange={() => undefined} onInvalid={() => { setNativeInvalid(true); triggerRef.current?.focus(); }} className="sr-only" />}
-    {open && createPortal(<div ref={popupRef} id={`${id}-calendar`} role="dialog" aria-label={label} style={popupStyle} className="overflow-y-auto rounded-lg border border-border bg-surface p-3 shadow-[var(--elevation-overlay)]">
+    {open && createPortal(<div ref={popupRef} id={`${id}-calendar`} role="dialog" aria-label={label} style={popupStyle} onKeyDown={(event) => { if (event.key === "Tab") setOpen(false); }} className="overflow-y-auto rounded-lg border border-border bg-surface p-3 shadow-[var(--elevation-overlay)]">
       <div className="mb-3 flex items-center justify-between gap-2">
         <button type="button" aria-label="Previous month" onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() - 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"><span aria-hidden="true" className="material-symbols-rounded text-lg">chevron_left</span></button>
         <div className="flex min-w-0 items-center gap-1.5">
@@ -253,7 +264,7 @@ export function DatePicker({
               ref={(node) => { if (node) dayRefs.current.set(key, node); else dayRefs.current.delete(key); }}
               type="button"
               disabled={isDisabled}
-              aria-label={new Intl.DateTimeFormat("en", { weekday: "long", month: "long", day: "numeric", year: "numeric" }).format(date)}
+              aria-label={new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" }).format(date)}
               aria-current={isToday ? "date" : undefined}
               aria-pressed={isSelected}
               tabIndex={key === focusedDate ? 0 : -1}
