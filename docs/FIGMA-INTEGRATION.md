@@ -1,5 +1,7 @@
 # Figma integration
 
+> **Deferred:** Figma work is explicitly out of scope for the current release. Retain this specification for later; do not block production readiness on Figma variables, publication or Code Connect.
+
 ## Source of truth
 The repository owns production tokens, public React APIs and implementation. Figma owns the editable design library. Changes to either side must be reviewed together; do not silently overwrite production values.
 
@@ -28,4 +30,4 @@ Use the public package and generated tokens in a separate consumer. Verify impor
 - Run the full regression suite once at milestone completion; use targeted checks during development.
 
 ## Current status
-Figma file created; library contents, publication and Code Connect mappings are not yet verified. Figma integration remains incomplete until the above checks are satisfied.
+Deferred by decision. The Figma file exists, but library contents, publication and Code Connect mappings are not verified. Resume only when explicitly requested. The current release gate covers code, tokens, consumer integration and accessibility; Figma-specific checks are deferred.
