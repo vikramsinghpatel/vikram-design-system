@@ -15,7 +15,7 @@ export function ComponentPlayground({ code }: { code: string }) {
       <Suspense fallback={<div role="status" className="flex min-h-40 items-center justify-center text-xs text-foreground-secondary">Rendering component preview…</div>}>
         <ComponentPreview code={code} />
       </Suspense>
-      {editorOpen && <div className="border-t border-border"><Suspense fallback={<div role="status" className="flex min-h-40 items-center justify-center text-xs text-foreground-secondary">Loading JSX editor…</div>}><LiveComponentPlayground code={code} /></Suspense></div>}
+      {editorOpen && <div className="border-t border-border"><Suspense fallback={<div role="status" className="flex min-h-40 items-center justify-center text-xs text-foreground-secondary">Loading JSX editor…</div>}><LiveComponentPlayground code={code} showPreview={false} /></Suspense></div>}
     </div>
   );
 }

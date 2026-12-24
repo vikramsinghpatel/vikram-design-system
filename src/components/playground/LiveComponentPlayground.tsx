@@ -134,7 +134,7 @@ function formatJsx(source: string) {
   }).join("\n");
 }
 
-export function LiveComponentPlayground({ code }: { code: string }) {
+export function LiveComponentPlayground({ code, showPreview = true }: { code: string; showPreview?: boolean }) {
   const formattedCode = useMemo(() => formatJsx(code), [code]);
   const [value, setValue] = useState(formattedCode);
   const [resetVersion, setResetVersion] = useState(0);
