@@ -1,0 +1,218 @@
+import { useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { cn } from "../../../lib/cn";
+
+export type MultiSelectOption = {
+  label: string;
+  value: string;
+  disabled?: boolean;
+};
+
+type MultiSelectProps = {
+  label: string;
+  options: MultiSelectOption[];
+  value?: string[];
+  defaultValue?: string[];
+  onChange?: (value: string[]) => void;
+  name?: string;
+  placeholder?: string;
+  searchPlaceholder?: string;
+  helperText?: string;
+  error?: string;
+  disabled?: boolean;
+  required?: boolean;
+  maxSelected?: number;
+  className?: string;
+};
+
+export function MultiSelect({
+  label,
+  options,
+  value,
+  defaultValue = [],
+  onChange,
+  name,
+  placeholder = "Select options",
+  searchPlaceholder = "Search options…",
+  helperText,
+  error,
+  disabled = false,
+  required = false,
+  maxSelected,
+  className,
+}: MultiSelectProps) {
+  const id = useId();
+  const triggerId = `${id}-trigger`;
+  const listboxId = `${id}-listbox`;
+  const hintId = `${id}-hint`;
+  const searchRef = useRef<HTMLInputElement>(null);
+  const [internalValue, setInternalValue] = useState(defaultValue);
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [activeIndex, setActiveIndex] = useState(0);
+  const selected = value ?? internalValue;
+  const selectedSet = new Set(selected);
+  const filteredOptions = useMemo(
+    () => options.filter((option) => option.label.toLowerCase().includes(query.trim().toLowerCase())),
+    [options, query],
+  );
+  const canAdd = maxSelected === undefined || selected.length < maxSelected;
+  const hasError = !!error || (required && selected.length === 0);
+
+  const updateSelection = (next: string[]) => {
+    const unique = Array.from(new Set(next));
+    if (value === undefined) setInternalValue(unique);
+    onChange?.(unique);
+  };
+
+  const toggleOption = (option: MultiSelectOption) => {
+    if (option.disabled || disabled) return;
+    if (selectedSet.has(option.value)) {
+      updateSelection(selected.filter((item) => item !== option.value));
+    } else if (canAdd) {
+      updateSelection([...selected, option.value]);
+    }
+  };
+
+  const close = () => {
+    setOpen(false);
+    setQuery("");
+  };
+
+  const onTriggerKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      setOpen(true);
+      requestAnimationFrame(() => searchRef.current?.focus());
+    }
+    if (event.key === "Escape" && open) {
+      event.preventDefault();
+      close();
+    }
+    if (event.key === "Backspace" && selected.length > 0 && !open) {
+      updateSelection(selected.slice(0, -1));
+    }
+  };
+
+  const onSearchKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      close();
+      document.getElementById(triggerId)?.focus();
+    } else if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActiveIndex((index) => Math.min(index + 1, filteredOptions.length - 1));
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActiveIndex((index) => Math.max(index - 1, 0));
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      const option = filteredOptions[activeIndex];
+      if (option) toggleOption(option);
+    }
+  };
+
+  return (
+    <div className={cn("relative min-w-0 space-y-1.5", className)}>
+      <label htmlFor={triggerId} className="block text-xs font-medium text-foreground">{label}</label>
+      <button
+        id={triggerId}
+        type="button"
+        disabled={disabled}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listboxId}
+        aria-describedby={helperText || error ? hintId : undefined}
+        aria-invalid={hasError || undefined}
+        aria-required={required || undefined}
+        onClick={() => {
+          setOpen((current) => !current);
+          if (!open) requestAnimationFrame(() => searchRef.current?.focus());
+        }}
+        onKeyDown={onTriggerKeyDown}
+        className="flex min-h-10 w-full items-center justify-between gap-3 rounded-[var(--radius-control)] border border-border bg-surface px-3 py-2 text-left text-sm text-foreground outline-none transition-colors hover:bg-surface-muted focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/20 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-danger"
+      >
+        <span className={cn("min-w-0 truncate", selected.length === 0 && "text-foreground-tertiary")}>
+          {selected.length === 0 ? placeholder : `${selected.length} selected`}
+        </span>
+        <span aria-hidden="true" className={cn("material-symbols-rounded shrink-0 text-base text-foreground-tertiary transition-transform", open && "rotate-180")}>keyboard_arrow_down</span>
+      </button>
+
+      {selected.length > 0 && (
+        <ul aria-label={`Selected ${label}`} className="flex flex-wrap gap-1.5">
+          {selected.map((selectedValue) => {
+            const option = options.find((item) => item.value === selectedValue);
+            if (!option) return null;
+            return (
+              <li key={selectedValue}>
+                <span className="inline-flex items-center gap-1 rounded-md bg-surface-muted px-2 py-1 text-xs text-foreground">
+                  {option.label}
+                  <button
+                    type="button"
+                    disabled={disabled || option.disabled}
+                    aria-label={`Remove ${option.label}`}
+                    onClick={() => updateSelection(selected.filter((item) => item !== selectedValue))}
+                    className="rounded-sm text-foreground-tertiary hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus disabled:opacity-40"
+                  >
+                    <span aria-hidden="true" className="material-symbols-rounded text-sm">close</span>
+                  </button>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      {name && selected.map((item) => <input key={item} type="hidden" name={name} value={item} />)}
+      {required && <input className="sr-only" tabIndex={-1} aria-label={`${label} is required`} required value={selected.length ? "selected" : ""} onChange={() => undefined} />}
+
+      {open && (
+        <div className="absolute z-30 mt-1 w-full rounded-lg border border-border bg-surface p-2 shadow-[var(--elevation-overlay)]">
+          <input
+            ref={searchRef}
+            type="search"
+            value={query}
+            onChange={(event) => { setQuery(event.currentTarget.value); setActiveIndex(0); }}
+            onKeyDown={onSearchKeyDown}
+            placeholder={searchPlaceholder}
+            aria-label={`Search ${label}`}
+            aria-controls={listboxId}
+            className="mb-2 h-9 w-full rounded-md border border-border bg-surface px-2.5 text-xs text-foreground outline-none placeholder:text-foreground-tertiary focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/20"
+          />
+          <div id={listboxId} role="listbox" aria-label={label} aria-multiselectable="true" className="max-h-52 overflow-y-auto">
+            {filteredOptions.length === 0 && <p className="px-2.5 py-3 text-xs text-foreground-secondary">No matching options</p>}
+            {filteredOptions.map((option, index) => {
+              const isSelected = selectedSet.has(option.value);
+              const optionDisabled = !!option.disabled || (!isSelected && !canAdd);
+              return (
+                <button
+                  key={option.value}
+                  type="button"
+                  role="option"
+                  aria-selected={isSelected}
+                  aria-disabled={optionDisabled || undefined}
+                  disabled={optionDisabled}
+                  onMouseEnter={() => setActiveIndex(index)}
+                  onClick={() => toggleOption(option)}
+                  className={cn(
+                    "flex min-h-9 w-full items-center justify-between gap-3 rounded-md px-2.5 py-2 text-left text-xs transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-40",
+                    activeIndex === index && "bg-surface-muted",
+                    isSelected ? "font-semibold text-foreground" : "text-foreground-secondary",
+                  )}
+                >
+                  {option.label}
+                  <span aria-hidden="true" className="material-symbols-rounded text-base text-primary">{isSelected ? "check_box" : "check_box_outline_blank"}</span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="mt-2 flex items-center justify-between border-t border-border pt-2">
+            <span className="text-[10px] text-foreground-tertiary">{selected.length} selected</span>
+            <button type="button" onClick={close} className="rounded-md px-2 py-1 text-xs font-medium text-primary hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus">Done</button>
+          </div>
+        </div>
+      )}
+
+      {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}
+    </div>
+  );
+}
