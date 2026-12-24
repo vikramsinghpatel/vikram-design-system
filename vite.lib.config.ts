@@ -7,21 +7,16 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
     lib: {
-      entry: resolve(__dirname, "packages/react/src/index.ts"),
+      entry: resolve(process.cwd(), "packages/react/src/index.ts"),
       formats: ["es"],
       fileName: "index",
       cssFileName: "style",
     },
-    outDir: "packages/react/dist",
+    outDir: resolve(process.cwd(), "packages/react/dist"),
     emptyOutDir: true,
     rollupOptions: {
-      external: ["react", "react-dom", "clsx", "tailwind-merge"],
-      output: {
-        globals: {
-          react: "React",
-          "react-dom": "ReactDOM",
-        },
-      },
+      external: (id) =>
+        id.startsWith("react") || id === "clsx" || id === "tailwind-merge",
     },
   },
 });
