@@ -58,9 +58,8 @@ export function Select({
   const enabledOptions = useMemo(() => options.map((option, index) => ({ option, index })).filter(({ option }) => !option.disabled), [options]);
 
   useEffect(() => {
-    const form = triggerRef.current?.form;
-    if (!form) return;
     const reset = (event: Event) => {
+      if (event.target !== triggerRef.current?.form) return;
       // Wait until other reset listeners have had a chance to cancel the reset.
       queueMicrotask(() => {
         if (event.defaultPrevented) return;
@@ -69,8 +68,8 @@ export function Select({
         setOpen(false);
       });
     };
-    form.addEventListener("reset", reset);
-    return () => form.removeEventListener("reset", reset);
+    document.addEventListener("reset", reset, true);
+    return () => document.removeEventListener("reset", reset, true);
   }, [value]);
 
   useEffect(() => {
