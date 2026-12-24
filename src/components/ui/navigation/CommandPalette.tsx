@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 
 export type CommandPaletteItem = {
   label: string;
@@ -32,7 +32,7 @@ export function CommandPalette({
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const listId = useId();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
     setShortcut(isMac ? "⌘ K" : "Ctrl K");
 
