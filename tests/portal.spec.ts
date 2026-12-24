@@ -331,24 +331,21 @@ test("IconButton exposes its accessible label and native tooltip", async ({ page
 
 test("CommandPalette responds to its shortcut and navigates with keyboard", async ({ page }) => {
   await page.goto("/");
-  const shortcutDebug = await page.evaluate(() => {
+  // Wait for the lazy route content and its layout effects to mount before
+  // dispatching the app-level shortcut.
+  await expect(page.getByRole("button", { name: "Open command palette" })).toBeVisible();
+
+  const shortcutPreventedDefault = await page.evaluate(() => {
     const event = new KeyboardEvent("keydown", {
       key: "k",
       ctrlKey: true,
       bubbles: true,
       cancelable: true,
     });
-
-    const dispatched = window.dispatchEvent(event);
-
-    return {
-      dispatched,
-      defaultPrevented: event.defaultPrevented,
-      dialogOpen: document.querySelector("dialog")?.open ?? false,
-      dialogCount: document.querySelectorAll("dialog").length,
-    };
+    window.dispatchEvent(event);
+    return event.defaultPrevented;
   });
-  console.log("Command palette shortcut debug:", shortcutDebug);
+  expect(shortcutPreventedDefault).toBe(true);
   const dialog = page.getByRole("dialog", { name: "Command palette" });
   await expect(dialog).toBeVisible();
 
