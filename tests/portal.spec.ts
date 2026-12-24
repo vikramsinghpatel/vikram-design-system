@@ -400,3 +400,19 @@ test("CommandPalette supports arrow selection, empty results and Escape", async 
   await expect(page.getByRole("dialog", { name: "Command palette" })).toHaveCount(0);
   await expect(trigger).toBeFocused();
 });
+
+
+test("AvatarGroup shows a bounded set and announces remaining members", async ({ page }) => {
+  await page.goto("/components/avatar-group");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+
+  const group = page.getByRole("group", { name: "Project team" });
+  await expect(group).toBeVisible();
+  await expect(group.getByRole("img")).toHaveCount(4);
+  await expect(group.getByLabel("1 more member")).toBeVisible();
+  await expect(group.getByLabel("1 more member")).toHaveAttribute("title", "Dev Patel");
+
+  const compactGroup = page.getByRole("group", { name: "Design team" });
+  await expect(compactGroup.getByRole("img")).toHaveCount(3);
+  await expect(compactGroup.getByLabel("0 more members")).toHaveCount(0);
+});
