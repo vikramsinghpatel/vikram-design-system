@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 type SourceFile = { path: string; content: string };
 
 const componentFiles = import.meta.glob("../components/ui/**/*.tsx", {
