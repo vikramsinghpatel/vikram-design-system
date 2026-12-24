@@ -100,18 +100,6 @@ export function Combobox({
     if (selectedValue) updateValue("");
   };
 
-  const moveActive = (direction: 1 | -1) => {
-    if (enabledOptions.length === 0) {
-      setActiveIndex(-1);
-      return;
-    }
-    setActiveIndex((current) => {
-      const currentEnabledIndex = enabledOptions.findIndex((option) => option.value === filteredOptions[current]?.value);
-      const next = currentEnabledIndex + direction;
-      return (next + enabledOptions.length) % enabledOptions.length;
-    });
-  };
-
   const activeOption = enabledOptions[activeIndex];
   const activeOptionId = activeOption
     ? `${listboxId}-option-${filteredOptions.findIndex((option) => option.value === activeOption.value)}`
@@ -195,12 +183,12 @@ export function Combobox({
         <input
           type="text"
           tabIndex={-1}
-          aria-hidden="true"
+          aria-label={`${label} selection is required`}
           required
           value={selectedValue}
           onChange={() => undefined}
           onInvalid={() => inputRef.current?.focus()}
-          className="pointer-events-none absolute h-px w-px opacity-0"
+          className="sr-only"
         />
       )}
       {open && (
