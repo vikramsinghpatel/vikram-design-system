@@ -7,6 +7,34 @@ const sourcePath = path.join(root, "tokens/tokens.json");
 const outputPath = path.join(root, "src/styles/tokens.css");
 const tokens = JSON.parse(await readFile(sourcePath, "utf8"));
 
+const requiredGroups = ["primitives", "themes", "brands", "typography", "spacing", "sizing", "radius", "border-width", "opacity", "interaction", "motion", "elevation", "z-index", "breakpoints"];
+for (const group of requiredGroups) {
+  if (!tokens[group] || typeof tokens[group] !== "object") throw new Error(`Missing token group: ${group}`);
+}
+if (!tokens.themes.light?.color || !tokens.themes.dark?.color) {
+  throw new Error("Both light and dark semantic colour maps are required.");
+}
+const lightRoles = Object.keys(tokens.themes.light.color).sort();
+const darkRoles = Object.keys(tokens.themes.dark.color).sort();
+if (JSON.stringify(lightRoles) !== JSON.stringify(darkRoles)) {
+  throw new Error("Light and dark themes must define exactly the same semantic colour roles.");
+}
+const primitiveNames = new Set(Object.keys(tokens.primitives.color));
+for (const [themeName, theme] of Object.entries(tokens.themes)) {
+  for (const [role, value] of Object.entries(theme.color)) {
+    if (typeof value !== "string" || !value.trim()) throw new Error(`Invalid ${themeName} colour token: ${role}`);
+    if (value.startsWith("$") && !primitiveNames.has(value.slice(1))) {
+      throw new Error(`Unknown primitive colour reference in ${themeName}.${role}: ${value}`);
+    }
+  }
+}
+const semanticRoles = new Set(lightRoles);
+for (const [brandName, brand] of Object.entries(tokens.brands)) {
+  for (const role of Object.keys(brand.color ?? {})) {
+    if (!semanticRoles.has(role)) throw new Error(`Unknown semantic colour role in brand ${brandName}: ${role}`);
+  }
+}
+
 const kebab = (value) => value.replace(/[A-Z]/g, (letter) => "-" + letter.toLowerCase());
 const variable = (group, key) => `--vds-${group}-${kebab(key)}`;
 const primitive = (value) => value.startsWith("$")
