@@ -911,3 +911,40 @@ test("Privacy requests submits and tracks a data rights request", async ({ page 
   await expect(submittedRequest.getByText("Delete my data")).toBeVisible();
   await expect(submittedRequest.getByText("Received")).toBeVisible();
 });
+
+test("Select participates in native form reset and validation", async ({ page }) => {
+  await page.goto("/components/select");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+  const select = page.getByRole("combobox", { name: "Account status" });
+  await expect(select).toBeVisible();
+
+  // Associate the live control with a native form without changing its React state.
+  await select.evaluate((element) => {
+    const root = element.parentElement!;
+    const form = document.createElement("form");
+    form.id = "select-regression-form";
+    root.before(form);
+    form.append(root);
+    const hidden = root.querySelector<HTMLInputElement>('input[type="hidden"]');
+    if (hidden && !hidden.name) hidden.name = "status";
+  });
+  const form = page.locator("#select-regression-form");
+  const requiredField = form.locator('input[aria-label="Account status is required"]');
+  await expect(requiredField).toHaveCount(1);
+  await expect(select).toHaveAttribute("aria-required", "true");
+  await select.press("ArrowDown");
+  await select.press("ArrowDown");
+  await select.press("Enter");
+  await expect(select).toContainText("Pending");
+  await form.evaluate((element) => (element as HTMLFormElement).reset());
+  await expect(select).not.toContainText("Pending");
+  expect(await requiredField.evaluate((element) => (element as HTMLInputElement).validity.valid)).toBe(false);
+  await form.evaluate((element) => {
+    element.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+  });
+  await select.press("ArrowDown");
+  await select.press("ArrowDown");
+  await select.press("Enter");
+  await form.evaluate((element) => (element as HTMLFormElement).reset());
+  await expect(select).toContainText("Pending");
+});
