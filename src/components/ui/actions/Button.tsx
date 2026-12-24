@@ -1,15 +1,15 @@
-import type { ButtonHTMLAttributes } from "react";
+import type { ComponentPropsWithRef } from "react";
 import { cn } from "../../../lib/cn";
 
-type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "destructive" | "link";
-type ButtonSize = "sm" | "md" | "lg";
+export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "destructive" | "link";
+export type ButtonSize = "sm" | "md" | "lg";
 
-type ButtonBaseProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+type ButtonBaseProps = ComponentPropsWithRef<"button"> & {
   variant?: ButtonVariant;
   size?: ButtonSize;
 };
 
-type ButtonProps = ButtonBaseProps & (
+export type ButtonProps = ButtonBaseProps & (
   | { iconOnly?: false }
   | { iconOnly: true; "aria-label": string }
 );
