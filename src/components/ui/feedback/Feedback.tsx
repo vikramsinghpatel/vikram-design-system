@@ -52,17 +52,17 @@ export function Tooltip({ content, children, className }: TooltipProps) {
       children.props.onPointerDown?.(event);
       lastPointerType.current = event.pointerType;
     },
-    onPointerCancel: (event: ReactPointerEvent) => {
+    onPointerCancel: (event: ReactPointerEvent<HTMLElement>) => {
       children.props.onPointerCancel?.(event);
       lastPointerType.current = null;
       setHovered(false);
       setTouchOpen(false);
     },
-    onPointerEnter: (event: ReactPointerEvent) => {
+    onPointerEnter: (event: ReactPointerEvent<HTMLElement>) => {
       children.props.onPointerEnter?.(event);
       if (event.pointerType !== "touch") setHovered(true);
     },
-    onPointerLeave: (event: ReactPointerEvent) => {
+    onPointerLeave: (event: ReactPointerEvent<HTMLElement>) => {
       children.props.onPointerLeave?.(event);
       if (event.pointerType !== "touch") setHovered(false);
     },
@@ -70,7 +70,7 @@ export function Tooltip({ content, children, className }: TooltipProps) {
       children.props.onFocus?.(event);
       setFocused(true);
     },
-    onBlur: (event: React.FocusEvent) => {
+    onBlur: (event: React.FocusEvent<HTMLElement>) => {
       children.props.onBlur?.(event);
       setFocused(false);
     },
