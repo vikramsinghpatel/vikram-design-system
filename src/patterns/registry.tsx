@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import type { PatternId } from "./catalog";
+import { MarketingPatterns } from "../components/MarketingPatterns";
 import { SearchableDirectoryPattern } from "./modules/searchable-directory-pattern";
 import { DataTableToolbarPattern } from "./modules/data-table-toolbar-pattern";
 import { CreateEditFormPattern } from "./modules/create-edit-form-pattern";
@@ -70,6 +71,20 @@ export const patternRegistry: Record<PatternId, PatternModule> = {
   "kanban-board": { component: KanbanBoardPattern, framed: true },
   "product-catalogue": { component: ProductCataloguePattern, framed: true },
   "help-center": { component: HelpCenterPattern, framed: true },
+  "marketing-hero": { component: MarketingPatterns, framed: true },
+  "product-hero-split": { component: MarketingPatterns, framed: true },
+  "ecosystem-grid": { component: MarketingPatterns, framed: true },
+  "feature-story": { component: MarketingPatterns, framed: true },
+  "capability-grid": { component: MarketingPatterns, framed: true },
+  "pricing-plans": { component: MarketingPatterns, framed: true },
+  "security-trust": { component: MarketingPatterns, framed: true },
+  "logo-cloud": { component: MarketingPatterns, framed: true },
+  "feature-grid": { component: MarketingPatterns, framed: true },
+  "testimonial-section": { component: MarketingPatterns, framed: true },
+  "faq-section": { component: MarketingPatterns, framed: true },
+  "cta-band": { component: MarketingPatterns, framed: true },
+  "contact-form": { component: MarketingPatterns, framed: true },
+  "multi-column-footer": { component: MarketingPatterns, framed: true },
 };
 
 export function getPatternModule(id: string): PatternModule | undefined {

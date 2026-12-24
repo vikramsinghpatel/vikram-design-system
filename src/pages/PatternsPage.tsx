@@ -41,7 +41,7 @@ export function PatternsPage() {
             <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-foreground-tertiary">
               <span>{group?.label ?? pattern.group}</span>
               <span aria-hidden="true">·</span>
-              <span>Product workflow</span>
+              <span>{group?.label === "Marketing" ? "Marketing section" : "Product workflow"}</span>
             </div>
             <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{pattern.label}</h1>
             <p className="mt-3 max-w-3xl text-sm leading-6 text-foreground-secondary">{pattern.purpose}</p>
@@ -62,7 +62,7 @@ export function PatternsPage() {
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 className="text-xl font-semibold tracking-tight">Explore the workflow</h2>
-            <p className="mt-1 text-sm text-foreground-secondary">Try the example to understand the interaction and its states.</p>
+            <p className="mt-1 text-sm text-foreground-secondary">{group?.label === "Marketing" ? "Explore the section and how it fits into a complete website." : "Try the example to understand the interaction and its states."}</p>
           </div>
           <span className="text-xs text-foreground-tertiary">Interactive example · Sample data</span>
         </div>
@@ -73,8 +73,8 @@ export function PatternsPage() {
 
       <section id="usage-guidance" className="scroll-mt-24 space-y-4">
         <div>
-          <h2 className="text-xl font-semibold tracking-tight">Decide when to use it</h2>
-          <p className="mt-1 text-sm text-foreground-secondary">Keep the workflow focused on the job it is designed to do.</p>
+          <h2 className="text-xl font-semibold tracking-tight">{group?.label === "Marketing" ? "Use this section" : "Decide when to use it"}</h2>
+          <p className="mt-1 text-sm text-foreground-secondary">{group?.label === "Marketing" ? "Compose this section with other blocks to build a complete marketing page." : "Keep the workflow focused on the job it is designed to do."}</p>
         </div>
         <div className="grid gap-3 md:grid-cols-2">
           <div className="rounded-xl border border-border bg-surface p-4 sm:p-5">

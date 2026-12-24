@@ -24,11 +24,11 @@ export function PatternsIndexPage() {
     <header className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-3xl">
-          <p className="mb-2 text-xs font-medium text-foreground-tertiary">Library / Product workflows</p>
+          <p className="mb-2 text-xs font-medium text-foreground-tertiary">Library / Reusable UI patterns</p>
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Patterns</h1>
-          <p className="mt-3 text-sm leading-6 text-foreground-secondary">Explore reusable product workflows by purpose. Each pattern has a defined responsibility and boundary to keep the library distinct and composable.</p>
+          <p className="mt-3 text-sm leading-6 text-foreground-secondary">Explore reusable product workflows and website sections, organised by purpose. Each pattern has a clear responsibility and boundary.</p>
         </div>
-        <div className="flex items-baseline gap-2 rounded-xl bg-surface-muted px-4 py-3"><span className="text-2xl font-semibold tabular-nums">{count}</span><span className="text-xs text-foreground-secondary">patterns</span></div>
+        <div className="flex items-baseline gap-2 rounded-xl bg-surface-muted px-4 py-3"><span className="text-2xl font-semibold tabular-nums">{count}</span><span className="text-xs text-foreground-secondary">items</span></div>
       </div>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <label className="relative block min-w-0 flex-1">

@@ -4,9 +4,12 @@ type SourceFile = { path: string; content: string };
 export type SourceBundleFile = SourceFile;
 
 const componentFiles = import.meta.glob("../components/ui/**/*.tsx", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
-const patternFiles = import.meta.glob("../patterns/modules/*.tsx", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+const patternFiles = {
+  ...import.meta.glob("../patterns/modules/*.tsx", { query: "?raw", import: "default", eager: true }),
+  ...import.meta.glob("../components/MarketingPatterns.tsx", { query: "?raw", import: "default", eager: true }),
+} as Record<string, string>;
 const dependencyFiles = {
-  ...import.meta.glob("../components/ui/**/*.tsx", { query: "?raw", import: "default", eager: true }),
+  ...import.meta.glob("../components/**/*.{ts,tsx}", { query: "?raw", import: "default", eager: true }),
   ...import.meta.glob("../patterns/**/*.tsx", { query: "?raw", import: "default", eager: true }),
   ...import.meta.glob("../lib/**/*.{ts,tsx}", { query: "?raw", import: "default", eager: true }),
 } as Record<string, string>;
@@ -35,6 +38,20 @@ const patternFilesById: Record<PatternId, string> = {
   "webhook-delivery": "webhook-delivery-pattern.tsx", "privacy-requests": "privacy-requests-pattern.tsx",
   "kanban-board": "kanban-board-pattern.tsx", "product-catalogue": "product-catalogue-pattern.tsx",
   "help-center": "help-center-pattern.tsx",
+  "marketing-hero": "MarketingPatterns.tsx",
+  "product-hero-split": "MarketingPatterns.tsx",
+  "ecosystem-grid": "MarketingPatterns.tsx",
+  "feature-story": "MarketingPatterns.tsx",
+  "capability-grid": "MarketingPatterns.tsx",
+  "pricing-plans": "MarketingPatterns.tsx",
+  "security-trust": "MarketingPatterns.tsx",
+  "logo-cloud": "MarketingPatterns.tsx",
+  "feature-grid": "MarketingPatterns.tsx",
+  "testimonial-section": "MarketingPatterns.tsx",
+  "faq-section": "MarketingPatterns.tsx",
+  "cta-band": "MarketingPatterns.tsx",
+  "contact-form": "MarketingPatterns.tsx",
+  "multi-column-footer": "MarketingPatterns.tsx",
 };
 function toPascalCase(value: string) {
   return value.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join("");

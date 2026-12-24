@@ -40,11 +40,25 @@ export const patternDefinitions = [
   { id: "pricing-comparison", label: "Pricing comparison", group: "Commercial", purpose: "Compare commercial plans and included capabilities.", boundary: "Does not manage an active subscription or invoice." },
   { id: "billing-invoices", label: "Billing & invoices", group: "Commercial", purpose: "Review billing history, payment methods and invoices.", boundary: "Does not compare prospective plan tiers." },
   { id: "usage-limits", label: "Usage & limits", group: "Commercial", purpose: "Monitor consumption against quotas and reset periods.", boundary: "Does not own plan pricing." },
+  { id: "marketing-hero", label: "Marketing hero", group: "Marketing", purpose: "Introduce a product promise and one clear next step.", boundary: "A composable website section, not a complete page template." },
+  { id: "product-hero-split", label: "Product hero · split", group: "Marketing", purpose: "Pair product messaging with a contextual interface preview.", boundary: "A composable website section, not a complete page template." },
+  { id: "ecosystem-grid", label: "Product ecosystem", group: "Marketing", purpose: "Explain how a family of products works together.", boundary: "A composable website section, not a complete page template." },
+  { id: "feature-story", label: "Feature story", group: "Marketing", purpose: "Tell the story of one meaningful product capability.", boundary: "A composable website section, not a complete page template." },
+  { id: "capability-grid", label: "Capability grid", group: "Marketing", purpose: "Summarise platform-wide capabilities and outcomes.", boundary: "A composable website section, not a complete page template." },
+  { id: "pricing-plans", label: "Pricing plans", group: "Marketing", purpose: "Compare plan fit, value and important differences.", boundary: "A composable website section, not a complete page template." },
+  { id: "security-trust", label: "Security & trust", group: "Marketing", purpose: "Make safeguards and trust commitments easy to understand.", boundary: "A composable website section, not a complete page template." },
+  { id: "logo-cloud", label: "Customer logo cloud", group: "Marketing", purpose: "Reinforce credibility with customer or partner identities.", boundary: "A composable website section, not a complete page template." },
+  { id: "feature-grid", label: "Feature grid", group: "Marketing", purpose: "Present a set of concise product benefits.", boundary: "A composable website section, not a complete page template." },
+  { id: "testimonial-section", label: "Testimonial section", group: "Marketing", purpose: "Add a customer quote with clear attribution.", boundary: "A composable website section, not a complete page template." },
+  { id: "faq-section", label: "Frequently asked questions", group: "Marketing", purpose: "Answer common pre-purchase or adoption questions.", boundary: "A composable website section, not a complete page template." },
+  { id: "cta-band", label: "Call-to-action band", group: "Marketing", purpose: "Create a focused conversion moment within a longer page.", boundary: "A composable website section, not a complete page template." },
+  { id: "contact-form", label: "Contact form", group: "Marketing", purpose: "Collect an enquiry with a small, purposeful form.", boundary: "A composable website section, not a complete page template." },
+  { id: "multi-column-footer", label: "Multi-column footer", group: "Marketing", purpose: "Provide grouped utility, legal and product destinations.", boundary: "A composable website section, not a complete page template." },
  ] as const satisfies readonly PatternDefinition[];
 
 export type PatternId = (typeof patternDefinitions)[number]["id"];
 
-const groupOrder = ["Core product", "Collaboration", "Account & team", "Operations", "Commerce", "Support", "Commercial"];
+const groupOrder = ["Core product", "Collaboration", "Account & team", "Operations", "Commerce", "Support", "Commercial", "Marketing"];
 
 export const patternGroups: { label: string; items: { id: string; label: string }[] }[] = groupOrder.map((label) => ({
   label,

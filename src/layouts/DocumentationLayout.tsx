@@ -17,7 +17,6 @@ import {
   X,
   Monitor,
   Workflow,
-  Megaphone,
 } from "lucide-react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useTheme, type Appearance } from "../providers/ThemeProvider";
@@ -26,7 +25,6 @@ import {
   documentationNavigation,
   componentGroups,
   templateGroups,
-  marketingSectionGroups,
 } from "../config/navigation";
 import { patternDefinitions } from "../patterns/catalog";
 import { Select } from "../components/ui/forms/FormControls";
@@ -37,7 +35,6 @@ const primaryIcons = {
   components: Component,
   patterns: Workflow,
   templates: PanelsTopLeft,
-  sections: Megaphone,
 };
 
 const resourceIcons = {
@@ -178,22 +175,6 @@ export function DocumentationLayout() {
       "mfa-challenge": "Complete a second-factor sign-in challenge.",
       "invite-acceptance": "Accept a workspace invitation.",
     };
-    const sectionDescriptions: Record<string, string> = {
-      "marketing-hero": "Introduce a product promise and primary action.",
-      "product-hero-split": "Pair product messaging with an interface preview.",
-      "ecosystem-grid": "Explain how related products work together.",
-      "feature-story": "Tell the story of a product capability.",
-      "capability-grid": "Summarise platform capabilities.",
-      "pricing-plans": "Compare plans and included capabilities.",
-      "security-trust": "Explain product safeguards and trust.",
-      "logo-cloud": "Show customer or partner identities.",
-      "feature-grid": "Present product benefits.",
-      "testimonial-section": "Share a customer quote.",
-      "faq-section": "Answer common questions.",
-      "cta-band": "Present a focused conversion action.",
-      "contact-form": "Collect an enquiry.",
-      "multi-column-footer": "Provide grouped utility and legal links.",
-    };
     return [
       ...primaryNavigation.map((item) => ({
         label: item.label,
@@ -229,13 +210,6 @@ export function DocumentationLayout() {
         keywords: ["page", "journey", group.label],
         group: "Templates · " + group.label,
         to: "/templates/" + item.id,
-      }))),
-      ...marketingSectionGroups.flatMap((group) => group.items.map((item) => ({
-        label: item.label,
-        description: sectionDescriptions[item.id] ?? "Composable marketing page section.",
-        keywords: ["website", "landing page", "content block", group.label],
-        group: "Marketing · " + group.label,
-        to: "/sections/" + item.id,
       }))),
     ];
   }, []);
