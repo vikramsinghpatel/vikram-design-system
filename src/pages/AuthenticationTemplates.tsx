@@ -10,6 +10,9 @@ function AuthScreen({ mode, loginMethod = "email" }: { mode: AuthMode; loginMeth
   const [submitted, setSubmitted] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [remember, setRemember] = useState(true);
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [passwordError, setPasswordError] = useState("");
   const [code, setCode] = useState("");
   useEffect(() => {
     if (mode !== "otp" || typeof window === "undefined" || !("OTPCredential" in window)) return;
@@ -36,7 +39,18 @@ function AuthScreen({ mode, loginMethod = "email" }: { mode: AuthMode; loginMeth
     ? { ...copy.login, title: "Sign in with your phone", description: "Enter your mobile number and we’ll send you a one-time code.", action: "Send verification code" }
     : copy[mode];
   const [verificationError, setVerificationError] = useState(false);
-  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); if (mode === "otp" || mode === "mfa") { if (code !== "123456") { setVerificationError(true); return; } } setSubmitted(true); };
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (mode === "reset" && password !== confirmPassword) {
+      setPasswordError("Passwords do not match.");
+      return;
+    }
+    if (mode === "otp" || mode === "mfa") {
+      if (code !== "123456") { setVerificationError(true); return; }
+    }
+    setPasswordError("");
+    setSubmitted(true);
+  };
   return <div className="mx-auto grid w-full max-w-4xl overflow-hidden rounded-xl border border-border bg-surface md:grid-cols-[0.85fr_1.15fr]">
     <aside className="hidden flex-col justify-between bg-surface-muted p-8 md:flex">
       <div className="flex items-center gap-2 text-sm font-semibold"><Boxes aria-hidden="true" className="text-xl" /> Acme workspace</div>
@@ -53,9 +67,9 @@ function AuthScreen({ mode, loginMethod = "email" }: { mode: AuthMode; loginMeth
         {((mode === "login" && loginMethod === "email") || mode === "register" || mode === "forgot" || mode === "invite") && <Input label="Work email" type="email" placeholder="you@company.com" autoComplete="email" required />}
         {mode === "login" && loginMethod === "phone" && <div className="space-y-1.5"><label className="block text-xs font-medium text-foreground" htmlFor="login-phone">Mobile number</label><div className="flex h-10 overflow-hidden rounded-[var(--radius-control)] border border-border bg-surface focus-within:border-focus focus-within:ring-2 focus-within:ring-focus/20"><span className="flex items-center border-r border-border px-3 text-sm text-foreground-secondary">🇮🇳 +91</span><input id="login-phone" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="98765 43210" className="min-w-0 flex-1 bg-transparent px-3 text-sm outline-none" required /></div></div>}
         {mode === "login" && loginMethod === "email" && <><div className="relative"><Input label="Password" type={showPassword ? "text" : "password"} placeholder="Enter your password" autoComplete="current-password" required /><button type="button" aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword} onClick={() => setShowPassword((v) => !v)} className="absolute right-3 top-[34px] rounded-sm text-xs font-medium text-foreground-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">{showPassword ? "Hide" : "Show"}</button></div><div className="flex items-center justify-between gap-3"><Checkbox label="Remember me" checked={remember} onChange={(event) => setRemember(event.currentTarget.checked)} /><a href="/templates/forgot-password" className="text-xs font-medium text-primary hover:underline">Forgot password?</a></div></>}
-        {(mode === "register" || mode === "reset" || mode === "invite") && <Input label="Create password" type="password" placeholder="At least 8 characters" autoComplete="new-password" required />}
+        {(mode === "register" || mode === "reset" || mode === "invite") && <Input label="Create password" type="password" placeholder="At least 8 characters" autoComplete="new-password" minLength={8} required value={password} onChange={(event) => { setPassword(event.currentTarget.value); setPasswordError(""); }} />}
         {(mode === "otp" || mode === "mfa") && <VerificationCode value={code} onChange={(value) => { setCode(value); setVerificationError(false); }} error={verificationError} mode={mode} />}
-        {mode === "reset" && <Input label="Confirm new password" type="password" placeholder="Re-enter your password" autoComplete="new-password" required />}
+        {mode === "reset" && <Input label="Confirm new password" type="password" placeholder="Re-enter your password" autoComplete="new-password" minLength={8} required value={confirmPassword} onChange={(event) => { setConfirmPassword(event.currentTarget.value); setPasswordError(""); }} error={passwordError} /> }
         {mode === "email" && <div className="rounded-lg border border-border bg-surface-muted p-3"><p className="text-xs font-medium">alex@company.com</p><p className="mt-1 text-xs text-foreground-secondary">Didn't receive the email? Check spam or request another link.</p><Button type="button" variant="link" size="sm" className="mt-2" onClick={() => setSubmitted(true)}>Resend verification email</Button></div>}
         <Button type="submit" className="w-full" disabled={(mode === "otp" || mode === "mfa") && !/^[0-9]{6}$/.test(code)}>{current.action}<ArrowRight aria-hidden="true" className="size-4" /></Button>
         {((mode === "login" && loginMethod === "email") || mode === "register") && <><div className="relative py-1 text-center"><span className="bg-surface px-2 text-xs text-foreground-tertiary">OR CONTINUE WITH</span><span className="absolute inset-x-0 top-1/2 -z-10 border-t border-border" /></div><Button type="button" variant="outline" className="w-full"><UserCircle2 aria-hidden="true" className="size-4" /> Continue with Google</Button></>}
