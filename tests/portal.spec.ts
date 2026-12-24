@@ -105,31 +105,34 @@ test("core portal has no critical automated accessibility violations", async ({ 
 });
 
 
-test("Tooltip is available on pointer hover, keyboard focus and touch activation", async ({ page }) => {
-  await page.goto("/components/tooltip");
-  await page.getByRole("button", { name: "Load interactive playground" }).click();
+test.describe("Tooltip touch interaction", () => {
+  test.use({ hasTouch: true });
 
-  const trigger = page.getByRole("button", { name: "Hover or focus me" });
-  const tooltip = page.getByRole("tooltip");
-  await expect(trigger).toHaveAttribute("aria-describedby", /.+/);
-
-  await trigger.hover();
-  await expect(tooltip).toBeVisible();
-  await page.mouse.move(0, 0);
-  await expect(tooltip).toBeHidden();
-
-  await trigger.focus();
-  await expect(tooltip).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(tooltip).toBeHidden();
-
-  await page.setViewportSize({ width: 390, height: 844 });
-  await trigger.tap();
-  await expect(tooltip).toBeVisible();
-  await trigger.tap();
-  await expect(tooltip).toBeHidden();
+  test("Tooltip is available on pointer hover, keyboard focus and touch activation", async ({ page }) => {
+    await page.goto("/components/tooltip");
+    await page.getByRole("button", { name: "Load interactive playground" }).click();
+  
+    const trigger = page.getByRole("button", { name: "Hover or focus me" });
+    const tooltip = page.getByRole("tooltip");
+    await expect(trigger).toHaveAttribute("aria-describedby", /.+/);
+  
+    await trigger.hover();
+    await expect(tooltip).toBeVisible();
+    await page.mouse.move(0, 0);
+    await expect(tooltip).toBeHidden();
+  
+    await trigger.focus();
+    await expect(tooltip).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(tooltip).toBeHidden();
+  
+    await page.setViewportSize({ width: 390, height: 844 });
+    await trigger.tap();
+    await expect(tooltip).toBeVisible();
+    await trigger.tap();
+    await expect(tooltip).toBeHidden();
+  });
 });
-
 test("Select supports keyboard choice and native required validation", async ({ page }) => {
   await page.goto("/components/select");
   await page.getByRole("button", { name: "Load interactive playground" }).click();
