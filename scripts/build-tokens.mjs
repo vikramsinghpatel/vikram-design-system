@@ -17,7 +17,7 @@ const declarations = (group, values, transform = (value) => value) =>
   Object.entries(values).map(([key, value]) => `  ${variable(group, key)}: ${transform(value)};`).join("\n");
 
 const defaultBrandDeclarations = (theme) =>
-  ["primary", "primary-hover", "on-primary", "focus"]
+  ["primary", "primary-hover", "primary-active", "on-primary", "focus"]
     .map((key) => `  --vds-brand-default-${key}: ${primitive(theme.color[key])};`)
     .join("\n");
 
@@ -38,6 +38,7 @@ const lines = [
   declarations("radius", tokens.radius),
   declarations("border-width", tokens["border-width"]),
   declarations("opacity", tokens.opacity),
+  declarations("interaction", tokens.interaction),
   declarations("motion", tokens.motion),
   declarations("elevation", tokens.elevation),
   declarations("z-index", tokens["z-index"]),
@@ -56,6 +57,7 @@ const lines = [
   '[data-brand="default"] {',
   "  --vds-color-primary: var(--vds-brand-default-primary);",
   "  --vds-color-primary-hover: var(--vds-brand-default-primary-hover);",
+  "  --vds-color-primary-active: var(--vds-brand-default-primary-active);",
   "  --vds-color-on-primary: var(--vds-brand-default-on-primary);",
   "  --vds-color-focus: var(--vds-brand-default-focus);",
   "}",
@@ -113,11 +115,11 @@ const lines = [
   "}",
   "@theme inline {",
   ...Object.entries({
-    background:"background",surface:"surface","surface-muted":"surface-muted","surface-subtle":"surface-subtle",
+    background:"background",surface:"surface","surface-muted":"surface-muted","surface-subtle":"surface-subtle","surface-hover":"surface-hover","surface-selected":"surface-selected",
     foreground:"foreground","foreground-secondary":"foreground-secondary","foreground-tertiary":"foreground-tertiary",
-    border:"border","border-strong":"border-strong",primary:"primary","primary-hover":"primary-hover","on-primary":"on-primary",
-    secondary:"secondary","secondary-hover":"secondary-hover","secondary-foreground":"secondary-foreground",focus:"focus",
-    skeleton:"skeleton",success:"success",warning:"warning",danger:"danger"
+    border:"border","border-strong":"border-strong",primary:"primary","primary-hover":"primary-hover","primary-active":"primary-active","on-primary":"on-primary",
+    secondary:"secondary","secondary-hover":"secondary-hover","secondary-active":"secondary-active","secondary-foreground":"secondary-foreground",focus:"focus",
+    skeleton:"skeleton",success:"success",warning:"warning",danger:"danger","on-success":"on-success","on-warning":"on-warning","on-danger":"on-danger",selection:"selection"
   }).map(([name,key]) => `  --color-${name}: var(--vds-color-${key});`),
   '  --font-sans: var(--vds-typography-font-family-sans);',
   ...Object.keys(tokens.typography["font-size"]).map((key) => `  --text-${key}: var(--vds-typography-font-size-${key});`),
