@@ -22,6 +22,7 @@ const groups = [
   { title: "Radius", tokens: entries(tokens.radius, "--vds-radius-") },
   { title: "Border width", tokens: entries(tokens["border-width"], "--vds-border-width-") },
   { title: "Opacity", tokens: entries(tokens.opacity, "--vds-opacity-") },
+  { title: "Interaction", tokens: entries(tokens.interaction, "--vds-interaction-") },
   { title: "Motion", tokens: entries(tokens.motion, "--vds-motion-") },
   { title: "Elevation", tokens: entries(tokens.elevation, "--vds-elevation-") },
   { title: "Layering", tokens: entries(tokens["z-index"], "--vds-z-index-") },
