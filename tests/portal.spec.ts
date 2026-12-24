@@ -1048,3 +1048,63 @@ test("DropdownMenu selection closes the menu and restores trigger focus", async 
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
   await expect(trigger).toBeFocused();
 });
+
+
+test("Tabs supports arrow, Home and End navigation while skipping disabled tabs", async ({ page }) => {
+  await page.goto("/components/tabs");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+
+  const tablist = page.getByRole("tablist", { name: "Content sections" });
+  const profile = tablist.getByRole("tab", { name: "Profile" });
+  const billing = tablist.getByRole("tab", { name: "Billing" });
+  const security = tablist.getByRole("tab", { name: "Security" });
+  const archived = tablist.getByRole("tab", { name: "Archived" });
+
+  await expect(tablist).toHaveAttribute("aria-orientation", "horizontal");
+  await expect(profile).toHaveAttribute("aria-selected", "true");
+  await expect(profile).toHaveAttribute("tabindex", "0");
+  await expect(archived).toBeDisabled();
+
+  const profilePanelId = await profile.getAttribute("aria-controls");
+  await expect(page.locator(`#${profilePanelId}`)).toHaveAttribute("role", "tabpanel");
+  await expect(page.locator(`#${profilePanelId}`)).toBeVisible();
+
+  await profile.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(billing).toBeFocused();
+  await expect(billing).toHaveAttribute("aria-selected", "true");
+  await page.keyboard.press("ArrowRight");
+  await expect(security).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(profile).toBeFocused();
+
+  await page.keyboard.press("ArrowLeft");
+  await expect(security).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(profile).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(security).toBeFocused();
+  await expect(archived).not.toBeFocused();
+});
+
+test("Tabs keeps disabled tabs out of selection and exposes the active panel", async ({ page }) => {
+  await page.goto("/components/tabs");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+
+  const tablist = page.getByRole("tablist", { name: "Content sections" });
+  const profile = tablist.getByRole("tab", { name: "Profile" });
+  const billing = tablist.getByRole("tab", { name: "Billing" });
+  const security = tablist.getByRole("tab", { name: "Security" });
+  const archived = tablist.getByRole("tab", { name: "Archived" });
+
+  await billing.click();
+  await expect(billing).toHaveAttribute("aria-selected", "true");
+  await expect(profile).toHaveAttribute("aria-selected", "false");
+  await expect(archived).toBeDisabled();
+
+  const panelId = await billing.getAttribute("aria-controls");
+  const panel = page.locator(`#${panelId}`);
+  await expect(panel).toBeVisible();
+  await expect(panel).toHaveAttribute("aria-labelledby", await billing.getAttribute("id"));
+  await expect(page.getByRole("tabpanel").filter({visible:true})).toHaveCount(1);
+});
