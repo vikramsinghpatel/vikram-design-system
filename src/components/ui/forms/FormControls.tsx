@@ -7,7 +7,7 @@ const controlClass = "w-full rounded-[var(--radius-control)] border border-borde
 
 export function Input({ label, helperText, error, id, className, ...props }: InputHTMLAttributes<HTMLInputElement> & FieldBase) {
   const generatedId = useId(); const fieldId = id ?? generatedId; const hintId = `${fieldId}-hint`;
-  return <div className="space-y-1.5"><label htmlFor={fieldId} className="block text-xs font-medium text-foreground">{label}</label><input id={fieldId} aria-invalid={!!error || undefined} aria-describedby={helperText || error ? hintId : undefined} className={cn(controlClass, "h-10", className)} {...props} />{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}</div>;
+  return <div className="space-y-1.5"><label htmlFor={fieldId} className="block text-xs font-medium text-foreground">{label}</label><input id={fieldId} aria-invalid={!!error || nativeInvalid || undefined} aria-describedby={helperText || error ? hintId : undefined} className={cn(controlClass, "h-10", className)} {...props} />{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}</div>;
 }
 
 export function Textarea({ label, helperText, error, id, className, rows = 3, ...props }: TextareaHTMLAttributes<HTMLTextAreaElement> & FieldBase) {
@@ -51,6 +51,7 @@ export function Select({
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [typeahead, setTypeahead] = useState("");
+  const [nativeInvalid, setNativeInvalid] = useState(false);
   const selectedValue = value ?? uncontrolledValue;
   const selectedOption = options.find((option) => option.value === selectedValue);
   const enabledOptions = useMemo(() => options.map((option, index) => ({ option, index })).filter(({ option }) => !option.disabled), [options]);
@@ -96,6 +97,7 @@ export function Select({
     if (option.disabled) return;
     if (value === undefined) setUncontrolledValue(option.value);
     onChange?.({ target: { value: option.value }, currentTarget: { value: option.value } });
+    setNativeInvalid(false);
     setOpen(false);
     triggerRef.current?.focus();
   };
