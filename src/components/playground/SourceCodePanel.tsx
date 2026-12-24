@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { Check, Copy, FileCode2 } from "lucide-react";
 import { Button, Card } from "../ui";
 import { getSourceBundle } from "../../lib/sourceCatalog";
@@ -38,7 +38,7 @@ export function SourceCodePanel({ title, source, filename }: SourceCodePanelProp
     }
   };
 
-  const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex = index;
     if (event.key === "ArrowRight") nextIndex = (index + 1) % files.length;
     else if (event.key === "ArrowLeft") nextIndex = (index - 1 + files.length) % files.length;
