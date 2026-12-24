@@ -59,7 +59,7 @@ function AuthScreen({ mode }: { mode: AuthMode }) {
             pattern="[0-9]{6}"
             maxLength={6}
             value={code}
-            onChange={(event) => setCode(event.currentTarget.value.replace(/\\D/g, "").slice(0, 6))}
+            onChange={(event) => setCode(event.currentTarget.value.replace(/\D/g, "").slice(0, 6))}
             aria-describedby="verification-code-hint"
             className="block h-12 w-full max-w-xs rounded-[var(--radius-control)] border border-border-strong bg-surface px-4 text-lg font-semibold tracking-[0.25em] text-foreground tabular-nums outline-none focus:border-focus focus-visible:border-focus"
             required
