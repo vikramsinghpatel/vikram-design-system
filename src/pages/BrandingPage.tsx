@@ -48,7 +48,6 @@ export function BrandingPage() {
             "--vds-color-primary-hover": "#1e40af",
             "--vds-color-primary-active": "#1e3a8a",
             "--vds-color-on-primary": "#ffffff",
-            "--vds-color-focus": "#2563eb",
           }}
         >
           <div className="rounded-xl border border-border bg-background p-5 text-foreground">
@@ -69,7 +68,7 @@ export function BrandingPage() {
       <Card padding="md">
         <h2 className="text-sm font-semibold">Add a product brand</h2>
         <p className="mt-2 text-xs leading-5 text-foreground-secondary">
-          Pass a stable brand key and semantic overrides to ThemeProvider. Supply the complete set of brand-critical roles—primary, hover, on-primary and focus—and validate contrast in both appearances.
+          Pass a stable brand key and semantic overrides to ThemeProvider. Supply primary, hover, active and on-primary roles. Keep the appearance-specific focus role from the system unless you provide and validate separate accessible values for each appearance.
         </p>
         <pre className="mt-4 overflow-x-auto rounded-lg bg-surface-muted p-4 text-[11px] leading-5 text-foreground-secondary"><code>{`<ThemeProvider
   defaultBrand="acme"
@@ -79,7 +78,6 @@ export function BrandingPage() {
     "--vds-color-primary-hover": "#1e40af",
     "--vds-color-primary-active": "#1e3a8a",
     "--vds-color-on-primary": "#ffffff",
-    "--vds-color-focus": "#2563eb",
   }}
 >
   <ProductApp />
