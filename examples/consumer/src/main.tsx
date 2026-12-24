@@ -5,6 +5,10 @@ import {
   Button,
   Card,
   Input,
+  Textarea,
+  Checkbox,
+  RadioGroup,
+  Switch,
   ThemeProvider,
 } from "@vikram-singh-patel/design-system";
 import type { ButtonProps, ButtonVariant, IconButtonProps, SelectProps, RadioGroupProps, SwitchProps } from "@vikram-singh-patel/design-system";
@@ -20,6 +24,7 @@ const switchProps: SwitchProps = { label: "Enabled", checked: false, onChange: (
 void [iconProps, selectProps, radioProps, switchProps];
 
 function ConsumerApp() {
+  const [enabled, setEnabled] = React.useState(false);
   return (
     <ThemeProvider defaultAppearance="light" defaultBrand="ocean" persist={false}>
       <main className="mx-auto grid min-h-screen max-w-2xl content-center gap-6 p-8">
@@ -31,7 +36,11 @@ function ConsumerApp() {
           </p>
         </div>
         <Card className="grid gap-4">
-          <Input label="Company name" placeholder="Enter a company name" />
+          <Input label="Company name" placeholder="Enter a company name" helperText="Registered name" />
+          <Textarea label="Company description" helperText="Optional" />
+          <Checkbox label="Accept terms" description="Required for registration" required />
+          <RadioGroup label="Account type" name="accountType" required helperText="Choose one" options={[{ label: "Business", value: "business" }, { label: "Individual", value: "individual" }]} />
+          <Switch label="Notifications" description="Enable notifications" checked={enabled} onChange={setEnabled} />
           <div className="flex flex-wrap gap-2">
             <Button>Primary action</Button>
             <Button {...buttonProps}>Secondary action</Button>
