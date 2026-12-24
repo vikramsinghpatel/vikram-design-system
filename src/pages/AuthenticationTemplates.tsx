@@ -13,6 +13,7 @@ function AuthScreen({ mode, loginMethod = "email" }: { mode: AuthMode; loginMeth
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [passwordError, setPasswordError] = useState("");
+  const [socialNotice, setSocialNotice] = useState("");
   const [code, setCode] = useState("");
   useEffect(() => {
     if (mode !== "otp" || typeof window === "undefined" || !("OTPCredential" in window)) return;
@@ -72,7 +73,7 @@ function AuthScreen({ mode, loginMethod = "email" }: { mode: AuthMode; loginMeth
         {mode === "reset" && <Input label="Confirm new password" type="password" placeholder="Re-enter your password" autoComplete="new-password" minLength={8} required value={confirmPassword} onChange={(event) => { setConfirmPassword(event.currentTarget.value); setPasswordError(""); }} error={passwordError} /> }
         {mode === "email" && <div className="rounded-lg border border-border bg-surface-muted p-3"><p className="text-xs font-medium">alex@company.com</p><p className="mt-1 text-xs text-foreground-secondary">Didn't receive the email? Check spam or request another link.</p><Button type="button" variant="link" size="sm" className="mt-2" onClick={() => setSubmitted(true)}>Resend verification email</Button></div>}
         <Button type="submit" className="w-full" disabled={(mode === "otp" || mode === "mfa") && !/^[0-9]{6}$/.test(code)}>{current.action}<ArrowRight aria-hidden="true" className="size-4" /></Button>
-        {((mode === "login" && loginMethod === "email") || mode === "register") && <><div className="relative py-1 text-center"><span className="bg-surface px-2 text-xs text-foreground-tertiary">OR CONTINUE WITH</span><span className="absolute inset-x-0 top-1/2 -z-10 border-t border-border" /></div><Button type="button" variant="outline" className="w-full"><UserCircle2 aria-hidden="true" className="size-4" /> Continue with Google</Button></>}
+        {((mode === "login" && loginMethod === "email") || mode === "register") && <><div className="relative py-1 text-center"><span className="bg-surface px-2 text-xs text-foreground-tertiary">OR CONTINUE WITH</span><span className="absolute inset-x-0 top-1/2 -z-10 border-t border-border" /></div><Button type="button" variant="outline" className="w-full" onClick={() => setSocialNotice("Google sign-in is not connected in this preview.")}><UserCircle2 aria-hidden="true" className="size-4" /> Continue with Google</Button>{socialNotice && <p role="status" className="text-center text-xs text-foreground-secondary">{socialNotice}</p>}</>}
       </form>}
       <p className="mt-6 text-center text-xs text-foreground-tertiary">By continuing, you agree to the Terms and Privacy Policy.</p>
     </section>
