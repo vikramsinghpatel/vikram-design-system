@@ -114,6 +114,8 @@
 
 **Outcome:** Components are consistent, accessible, composable, typed and reliable in real application code.
 
+**Phase 3 audit:** [Component API and behaviour audit](./PHASE-3-COMPONENT-API-AUDIT.md). Baseline inventory and gap analysis are complete; remediation and exit criteria remain open.
+
 ## 3.1 API and composition
 - [ ] Define consistent prop naming and API conventions.
 - [ ] Prefer composition and slots/children where they improve flexibility; avoid excessive boolean-prop combinations.
