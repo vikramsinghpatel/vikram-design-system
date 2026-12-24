@@ -1,17 +1,91 @@
-import { useEffect, useId, useRef, type ReactNode } from "react";
-export function Dialog({ open, onClose, title, description, children }: { open: boolean; onClose: () => void; title: string; description?: string; children: ReactNode }) {
+import { useEffect, useId, useRef, type MouseEvent, type ReactNode, type RefObject } from "react";
+
+type DialogSize = "sm" | "md" | "lg";
+
+type DialogProps = {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  description?: string;
+  children: ReactNode;
+  size?: DialogSize;
+  closeLabel?: string;
+  closeOnBackdrop?: boolean;
+  showCloseButton?: boolean;
+  initialFocusRef?: RefObject<HTMLElement | null>;
+};
+
+const sizes: Record<DialogSize, string> = {
+  sm: "max-w-sm",
+  md: "max-w-lg",
+  lg: "max-w-2xl",
+};
+
+export function Dialog({
+  open,
+  onClose,
+  title,
+  description,
+  children,
+  size = "md",
+  closeLabel = "Close dialog",
+  closeOnBackdrop = true,
+  showCloseButton = true,
+  initialFocusRef,
+}: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   const titleId = `${id}-title`;
   const descriptionId = `${id}-description`;
+
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
-    if (open && !node.open) node.showModal();
-    if (!open && node.open) node.close();
-  }, [open]);
-  return <dialog ref={ref} aria-labelledby={titleId} aria-describedby={description ? descriptionId : undefined} onCancel={(event) => { event.preventDefault(); onClose(); }} onClose={() => { if (open) onClose(); }} className="m-auto w-[min(32rem,calc(100%-2rem))] rounded-xl border border-border bg-surface p-0 text-foreground shadow-2xl backdrop:bg-black/40">
-    <div className="border-b border-border px-5 py-4"><h2 id={titleId} className="text-base font-semibold">{title}</h2>{description && <p id={descriptionId} className="mt-1 text-xs text-foreground-secondary">{description}</p>}</div>
-    <div className="p-5">{children}</div>
-  </dialog>;
+
+    if (open && !node.open) {
+      node.showModal();
+      if (initialFocusRef?.current) {
+        const frame = requestAnimationFrame(() => initialFocusRef.current?.focus());
+        return () => cancelAnimationFrame(frame);
+      }
+    } else if (!open && node.open) {
+      node.close();
+    }
+  }, [open, initialFocusRef]);
+
+  const handleBackdropClick = (event: MouseEvent<HTMLDialogElement>) => {
+    if (closeOnBackdrop && event.target === event.currentTarget) onClose();
+  };
+
+  return (
+    <dialog
+      ref={ref}
+      aria-labelledby={titleId}
+      aria-describedby={description ? descriptionId : undefined}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={handleBackdropClick}
+      className={`m-auto w-[min(calc(100%-2rem),48rem)] ${sizes[size]} rounded-xl border border-border bg-surface p-0 text-foreground shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-[2px]`}
+    >
+      <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
+        <div className="min-w-0">
+          <h2 id={titleId} className="text-base font-semibold">{title}</h2>
+          {description && <p id={descriptionId} className="mt-1 text-xs leading-5 text-foreground-secondary">{description}</p>}
+        </div>
+        {showCloseButton && (
+          <button
+            type="button"
+            aria-label={closeLabel}
+            onClick={onClose}
+            className="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-foreground-secondary transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          >
+            <span aria-hidden="true" className="text-xl leading-none">×</span>
+          </button>
+        )}
+      </div>
+      <div className="p-5">{children}</div>
+    </dialog>
+  );
 }
