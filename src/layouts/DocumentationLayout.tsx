@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   BookOpen,
   Boxes,
@@ -89,7 +89,7 @@ export function DocumentationLayout() {
     const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : mobileTriggerRef.current;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const getFocusable = () => Array.from(
+    const getFocusable = (): HTMLElement[] => Array.from(
       mobileDrawerRef.current?.querySelectorAll<HTMLElement>(
         'a[href], button:not([disabled]), select:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
       ) ?? [],
