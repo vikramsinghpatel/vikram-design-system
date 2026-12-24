@@ -53,7 +53,7 @@ function AuthScreen({ mode }: { mode: AuthMode }) {
         {(mode === "otp" || mode === "mfa") && <VerificationCode value={code} onChange={(value) => { setCode(value); setVerificationError(false); }} error={verificationError} mode={mode} />}
         {mode === "reset" && <Input label="Confirm new password" type="password" placeholder="Re-enter your password" autoComplete="new-password" required />}
         {mode === "email" && <div className="rounded-lg border border-border bg-surface-muted p-3"><p className="text-xs font-medium">alex@company.com</p><p className="mt-1 text-[11px] text-foreground-secondary">Didn't receive the email? Check spam or request another link.</p><Button type="button" variant="link" size="sm" className="mt-2" onClick={() => setSubmitted(true)}>Resend verification email</Button></div>}
-        <Button type="submit" className="w-full" disabled={(mode === "otp" || mode === "mfa") && code.length !== 6}>{current.action}<span className="material-symbols-rounded text-base">arrow_forward</span></Button>
+        <Button type="submit" className="w-full" disabled={(mode === "otp" || mode === "mfa") && !/^[0-9]{6}$/.test(code)}>{current.action}<span className="material-symbols-rounded text-base">arrow_forward</span></Button>
         {(mode === "login" || mode === "mobile" || mode === "register") && <><div className="relative py-1 text-center"><span className="bg-surface px-2 text-[10px] text-foreground-tertiary">OR CONTINUE WITH</span><span className="absolute inset-x-0 top-1/2 -z-10 border-t border-border" /></div><Button type="button" variant="outline" className="w-full"><span className="material-symbols-rounded text-base">account_circle</span> Continue with Google</Button></>}
       </form>}
       <p className="mt-6 text-center text-[11px] text-foreground-tertiary">By continuing, you agree to the Terms and Privacy Policy.</p>
@@ -77,7 +77,7 @@ function VerificationCode({ value, onChange, error, mode }: {
   const insert = (index: number, text: string) => {
     const digits = text.replace(/\D/g, "").slice(0, 6 - index);
     if (!digits) return;
-    const cells = Array.from({ length: 6 }, (_, i) => value[i] || "");
+    const cells = Array.from({ length: 6 }, (_, i) => value[i] || " ");
     [...digits].forEach((digit, offset) => { cells[index + offset] = digit; });
     onChange(cells.join(""));
     setNotice("");
@@ -88,8 +88,10 @@ function VerificationCode({ value, onChange, error, mode }: {
     if (event.key === "ArrowRight" && index < 5) { event.preventDefault(); focus(index + 1); }
     if (event.key === "Backspace") {
       event.preventDefault();
-      const target = value[index] ? index : Math.max(0, index - 1);
-      onChange(value.slice(0, target) + value.slice(target + 1));
+      const target = value[index] && value[index] !== " " ? index : Math.max(0, index - 1);
+      const cells = Array.from({ length: 6 }, (_, i) => value[i] || " ");
+      cells[target] = " ";
+      onChange(cells.join(""));
       focus(target);
     }
   };
@@ -106,9 +108,9 @@ function VerificationCode({ value, onChange, error, mode }: {
         type="text" inputMode="numeric" autoComplete={index === 0 ? "one-time-code" : "off"}
         aria-label={`Digit ${index + 1} of 6`} aria-invalid={error || undefined}
         aria-describedby={error ? "verification-code-error" : "verification-code-hint"}
-        value={value[index] || ""} maxLength={6} tabIndex={index === 0 ? 0 : -1}
+        value={value[index] === " " ? "" : (value[index] || "")} maxLength={6} tabIndex={index === 0 ? 0 : -1}
         onFocus={(event) => event.currentTarget.select()}
-        onChange={(event) => { if (event.currentTarget.value) insert(index, event.currentTarget.value); }}
+        onChange={(event) => { if (event.currentTarget.value) insert(index, event.currentTarget.value); else { const cells = Array.from({ length: 6 }, (_, i) => value[i] || " "); cells[index] = " "; onChange(cells.join("")); } }}
         onKeyDown={(event) => keyDown(event, index)} onPaste={(event) => paste(event, index)}
         className="h-12 min-w-0 rounded-[var(--radius-control)] border border-border-strong bg-surface text-center text-lg font-semibold text-foreground outline-none focus:border-focus focus-visible:border-focus aria-invalid:border-danger"
       />)}
