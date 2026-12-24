@@ -4,11 +4,15 @@ import { cn } from "../../../lib/cn";
 type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "destructive" | "link";
 type ButtonSize = "sm" | "md" | "lg";
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+type ButtonBaseProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
   size?: ButtonSize;
-  iconOnly?: boolean;
 };
+
+type ButtonProps = ButtonBaseProps & (
+  | { iconOnly?: false }
+  | { iconOnly: true; "aria-label": string }
+);
 
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-primary text-on-primary hover:bg-primary-hover shadow-xs",
