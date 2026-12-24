@@ -64,7 +64,11 @@ export function MultiSelect({
   const activeOptionId = activeOption
     ? listboxId + "-option-" + filteredOptions.findIndex((option) => option.value === activeOption.value)
     : undefined;
-  const hasError = !!error || (required && selected.length === 0);
+  const hasError = !!error;
+
+  useEffect(() => {
+    if (open && activeOptionId) document.getElementById(activeOptionId)?.scrollIntoView({ block: "nearest" });
+  }, [open, activeOptionId]);
 
   useEffect(() => {
     if (!open) return;

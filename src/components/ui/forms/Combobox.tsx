@@ -64,7 +64,11 @@ export function Combobox({
   const activeOptionId = activeOption
     ? listboxId + "-option-" + filteredOptions.findIndex((option) => option.value === activeOption.value)
     : undefined;
-  const hasError = !!error || (required && !selectedValue);
+  const hasError = !!error;
+
+  useEffect(() => {
+    if (open && activeOptionId) document.getElementById(activeOptionId)?.scrollIntoView({ block: "nearest" });
+  }, [open, activeOptionId]);
 
   useEffect(() => {
     if (pendingValueRef.current !== null && selectedValue === pendingValueRef.current) {
@@ -205,7 +209,7 @@ export function Combobox({
           aria-describedby={helperText || error ? hintId : undefined}
           aria-invalid={hasError || undefined}
           aria-required={required || undefined}
-          onFocus={() => setOpen(true)}
+          onFocus={() => { setQuery(""); setActiveIndex(-1); setOpen(true); }}
           onChange={handleInputChange}
           onKeyDown={handleKeyDown}
           className="h-10 w-full rounded-[var(--radius-control)] border border-border bg-surface px-3 pr-9 text-sm text-foreground outline-none transition-colors placeholder:text-foreground-tertiary focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/20 disabled:cursor-not-allowed disabled:bg-surface-muted disabled:opacity-60 aria-[invalid=true]:border-danger"

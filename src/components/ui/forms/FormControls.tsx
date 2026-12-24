@@ -125,6 +125,11 @@ export function Select({
     }
   }, [open, enabledOptions, selectedValue]);
 
+  useEffect(() => {
+    const active = enabledOptions[activeIndex];
+    if (open && active) document.getElementById(`${listboxId}-option-${active.index}`)?.scrollIntoView({ block: "nearest" });
+  }, [open, activeIndex, enabledOptions, listboxId]);
+
   const choose = (option: SelectOption) => {
     if (option.disabled) return;
     if (value === undefined) setUncontrolledValue(option.value);
