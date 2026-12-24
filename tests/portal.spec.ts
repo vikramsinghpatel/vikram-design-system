@@ -17,13 +17,43 @@ test("portal routes between primary sections", async ({ page }) => {
 });
 
 test("appearance controls update the active theme", async ({ page }) => {
-  const root = page.locator("[data-theme]");
+  const root = page.locator("#root > div[data-theme]");
   for (const mode of ["light", "dark", "system"]) {
     const appearanceButton = page.getByRole("button", { name: `${mode} appearance` });
     await appearanceButton.click();
     await expect(appearanceButton).toHaveAttribute("aria-pressed", "true");
     if (mode !== "system") await expect(root).toHaveAttribute("data-theme", mode);
   }
+});
+
+test("brand token overrides stay scoped to their nearest theme boundary", async ({ page }) => {
+  const values = await page.evaluate(() => {
+    const outer = document.querySelector<HTMLElement>("#root > div[data-theme]");
+    if (!outer) throw new Error("ThemeProvider boundary was not rendered");
+    outer.dataset.brand = "ocean";
+    const nested = document.createElement("div");
+    nested.dataset.brand = "forest";
+    outer.appendChild(nested);
+    return {
+      outer: getComputedStyle(outer).getPropertyValue("--vds-color-primary").trim(),
+      nested: getComputedStyle(nested).getPropertyValue("--vds-color-primary").trim(),
+    };
+  });
+  expect(values.outer).toBe("#1d4ed8");
+  expect(values.nested).toBe("#047857");
+});
+
+test("dark appearance maps semantic surface and text tokens", async ({ page }) => {
+  await page.getByRole("button", { name: "dark appearance" }).click();
+  const values = await page.locator("#root > div[data-theme]").evaluate((element) => {
+    const styles = getComputedStyle(element);
+    return {
+      background: styles.getPropertyValue("--vds-color-background").trim(),
+      foreground: styles.getPropertyValue("--vds-color-foreground").trim(),
+    };
+  });
+  expect(values.background).toBe("#111113");
+  expect(values.foreground).toBe("#f4f4f5");
 });
 
 test("component navigation opens a dedicated reference page", async ({ page }) => {
