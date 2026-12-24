@@ -747,3 +747,50 @@ test("Usage limits changes reporting period and displays resource consumption", 
   await expect(page.getByRole("status")).toHaveText("Showing sample usage for: last month.");
   await expect(page.getByText("82,000 / 100,000 requests")).toBeVisible();
 });
+
+
+test("Workspace switcher changes context and creates a workspace", async ({ page }) => {
+  await page.goto("/patterns/workspace-switcher");
+  await page.getByLabel("Switch workspace").selectOption("Brightside Labs");
+  await expect(page.getByText("Brightside Labs", { exact: true }).first()).toBeVisible();
+  await page.getByLabel("New workspace name").fill("Northstar India");
+  await page.getByRole("button", { name: "Create workspace" }).click();
+  await expect(page.getByLabel("Switch workspace")).toHaveValue("Northstar India");
+  await expect(page.getByRole("status")).toHaveText("Workspace created and selected in this demo.");
+});
+
+test("Session management revokes non-current sessions", async ({ page }) => {
+  await page.goto("/patterns/session-management");
+  await expect(page.getByText("3 active")).toBeVisible();
+  await page.getByRole("button", { name: "Revoke session" }).first().click();
+  await expect(page.getByText("2 active")).toBeVisible();
+  await expect(page.getByText("Revoked")).toBeVisible();
+  await expect(page.getByText("This device")).toBeVisible();
+});
+
+test("Integration connections filters and toggles service connection states", async ({ page }) => {
+  await page.goto("/patterns/integration-connections");
+  await page.getByLabel("Integration filter").selectOption("Not connected");
+  await expect(page.getByText("GitHub")).toBeVisible();
+  await expect(page.getByText("Slack")).toHaveCount(0);
+  await page.getByRole("button", { name: "Connect" }).first().click();
+  await expect(page.getByText("Connected").first()).toBeVisible();
+});
+
+test("Webhook delivery log filters failures and queues a retry", async ({ page }) => {
+  await page.goto("/patterns/webhook-delivery");
+  await page.getByLabel("Delivery status filter").selectOption("Failed");
+  await expect(page.getByText("invoice.paid")).toBeVisible();
+  await page.getByRole("button", { name: "Retry" }).click();
+  await expect(page.getByText("Pending")).toBeVisible();
+  await expect(page.getByText("4 attempts")).toBeVisible();
+});
+
+test("Privacy requests submits and tracks a data rights request", async ({ page }) => {
+  await page.goto("/patterns/privacy-requests");
+  await page.getByLabel("Privacy request type").selectOption("Delete my data");
+  await page.getByRole("button", { name: "Submit request" }).click();
+  await expect(page.getByRole("status")).toHaveText("Privacy request submitted in this demo.");
+  await expect(page.getByText("Delete my data")).toBeVisible();
+  await expect(page.getByText("Received")).toBeVisible();
+});
