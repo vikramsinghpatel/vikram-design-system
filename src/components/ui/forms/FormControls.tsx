@@ -84,8 +84,17 @@ export function Select({
       if (rootRef.current?.contains(target) || listboxRef.current?.contains(target)) return;
       setOpen(false);
     };
+    const onFocusIn = (event: FocusEvent) => {
+      const target = event.target as Node;
+      if (rootRef.current?.contains(target) || listboxRef.current?.contains(target)) return;
+      setOpen(false);
+    };
     document.addEventListener("pointerdown", onPointerDown);
-    return () => document.removeEventListener("pointerdown", onPointerDown);
+    document.addEventListener("focusin", onFocusIn);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("focusin", onFocusIn);
+    };
   }, [open]);
 
   useLayoutEffect(() => {

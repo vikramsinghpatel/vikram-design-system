@@ -88,22 +88,38 @@ export function Combobox({
         setQuery(options.find((option) => option.value === restoredValue)?.label ?? "");
       }
     };
+    const handleFocusIn = (event: FocusEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+        setActiveIndex(-1);
+        const restoredValue = options.some((option) => option.value === committedValueRef.current) ? committedValueRef.current : "";
+        updateValue(restoredValue);
+        setQuery(options.find((option) => option.value === restoredValue)?.label ?? "");
+      }
+    };
     document.addEventListener("pointerdown", handlePointerDown);
-    return () => document.removeEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("focusin", handleFocusIn);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("focusin", handleFocusIn);
+    };
   }, [open, selectedOption?.label]);
 
   useEffect(() => {
     const form = rootRef.current?.closest("form");
     if (!form) return;
-    const handleReset = () => {
-      const nextValue = value !== undefined ? value : defaultValue;
-      const nextOption = options.find((option) => option.value === nextValue);
-      if (value === undefined) setInternalValue(defaultValue);
-      committedValueRef.current = nextValue;
-      pendingValueRef.current = null;
-      setQuery(nextOption?.label ?? "");
-      setOpen(false);
-      setActiveIndex(-1);
+    const handleReset = (event: Event) => {
+      queueMicrotask(() => {
+        if (event.defaultPrevented) return;
+        const nextValue = value !== undefined ? value : defaultValue;
+        const nextOption = options.find((option) => option.value === nextValue);
+        if (value === undefined) setInternalValue(defaultValue);
+        committedValueRef.current = nextValue;
+        pendingValueRef.current = null;
+        setQuery(nextOption?.label ?? "");
+        setOpen(false);
+        setActiveIndex(-1);
+      });
     };
     form.addEventListener("reset", handleReset);
     return () => form.removeEventListener("reset", handleReset);
@@ -221,6 +237,7 @@ export function Combobox({
           tabIndex={-1}
           aria-label={label + " selection is required"}
           required
+          disabled={disabled}
           value={selectedValue}
           onChange={() => undefined}
           onInvalid={() => inputRef.current?.focus()}

@@ -74,8 +74,19 @@ export function MultiSelect({
         setActiveIndex(0);
       }
     };
+    const handleFocusIn = (event: FocusEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+        setQuery("");
+        setActiveIndex(0);
+      }
+    };
     document.addEventListener("pointerdown", handlePointerDown);
-    return () => document.removeEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("focusin", handleFocusIn);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("focusin", handleFocusIn);
+    };
   }, [open]);
 
   useEffect(() => {
@@ -85,11 +96,14 @@ export function MultiSelect({
   useEffect(() => {
     const form = rootRef.current?.closest("form");
     if (!form) return;
-    const handleReset = () => {
-      if (value === undefined) setInternalValue(defaultValue);
-      setOpen(false);
-      setQuery("");
-      setActiveIndex(0);
+    const handleReset = (event: Event) => {
+      queueMicrotask(() => {
+        if (event.defaultPrevented) return;
+        if (value === undefined) setInternalValue(defaultValue);
+        setOpen(false);
+        setQuery("");
+        setActiveIndex(0);
+      });
     };
     form.addEventListener("reset", handleReset);
     return () => form.removeEventListener("reset", handleReset);
@@ -216,6 +230,7 @@ export function MultiSelect({
           aria-hidden="true"
           aria-label={label + " is required"}
           required
+          disabled={disabled}
           value={selected.length ? "selected" : ""}
           onChange={() => undefined}
           onInvalid={() => triggerRef.current?.focus()}
