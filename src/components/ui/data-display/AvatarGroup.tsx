@@ -1,0 +1,63 @@
+import { Avatar } from "../feedback/Feedback";
+import { cn } from "../../../lib/cn";
+
+export type AvatarGroupUser = {
+  id?: string;
+  name: string;
+  src?: string;
+};
+
+type AvatarGroupProps = {
+  users: AvatarGroupUser[];
+  max?: number;
+  size?: "sm" | "md" | "lg";
+  label?: string;
+  className?: string;
+};
+
+const avatarSizes = {
+  sm: { avatar: "size-7 text-[10px]", overflow: "size-7 text-[10px]", overlap: "-ml-2" },
+  md: { avatar: "size-9 text-xs", overflow: "size-9 text-xs", overlap: "-ml-2.5" },
+  lg: { avatar: "size-12 text-sm", overflow: "size-12 text-sm", overlap: "-ml-3" },
+} as const;
+
+export function AvatarGroup({
+  users,
+  max = 4,
+  size = "md",
+  label = "Team members",
+  className,
+}: AvatarGroupProps) {
+  if (!users.length) return null;
+
+  const visibleUsers = users.slice(0, Math.max(1, max));
+  const remainingCount = Math.max(0, users.length - visibleUsers.length);
+  const sizeClasses = avatarSizes[size];
+
+  return (
+    <div role="group" aria-label={label} className={cn("inline-flex items-center pl-2", className)}>
+      {visibleUsers.map((user, index) => (
+        <Avatar
+          key={user.id ?? `${user.name}-${index}`}
+          name={user.name}
+          src={user.src}
+          size={size}
+          className={cn("relative border-2 border-surface ring-0", sizeClasses.avatar, index > 0 && sizeClasses.overlap)}
+        />
+      ))}
+      {remainingCount > 0 && (
+        <span
+          aria-label={`${remainingCount} more ${remainingCount === 1 ? "member" : "members"}`}
+          title={users.slice(visibleUsers.length).map((user) => user.name).join(", ")}
+          className={cn(
+            "relative inline-flex shrink-0 items-center justify-center rounded-full border-2 border-surface bg-surface-muted font-semibold text-foreground-secondary",
+            sizeClasses.overflow,
+            sizeClasses.overlap,
+          )}
+        >
+          +{remainingCount}
+        </span>
+      )}
+    </div>
+  );
+}
