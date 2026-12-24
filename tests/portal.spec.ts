@@ -609,7 +609,7 @@ test("Import/export maps CSV columns, validates rows, imports valid records and 
   await page.getByLabel("Choose CSV file").setInputFiles({
     name: "team.csv",
     mimeType: "text/csv",
-    buffer: Buffer.from("email,full_name,role\\nvalid@example.com,Neha Verma,Editor\\nnot-an-email,Rahul Das,Viewer\\nmissing@example.com,,Admin"),
+    buffer: Buffer.from("email,full_name,role\nvalid@example.com,Neha Verma,Editor\nnot-an-email,Rahul Das,Viewer\nmissing@example.com,,Admin"),
   });
 
   await expect(page.getByText("3 rows detected")).toBeVisible();
