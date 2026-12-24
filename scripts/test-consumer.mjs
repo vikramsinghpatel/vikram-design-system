@@ -56,8 +56,8 @@ const archive = resolve(artifacts, packInfo.filename);
 console.log(`Installing package archive: ${packInfo.filename}`);
 console.log(`Verified archive contents (${packedPaths.length} files): ${requiredPaths.join(", ")}`);
 
-run(["install", "--workspaces=false", "--no-audit", "--no-fund"], consumer, "Consumer dependency install");
-run(["install", "--workspaces=false", "--no-save", "--no-audit", "--no-fund", archive], consumer, "Package archive install");
+run(["install", "--workspaces=false", "--package-lock=false", "--no-audit", "--no-fund"], consumer, "Consumer dependency install");
+run(["install", "--workspaces=false", "--package-lock=false", "--no-save", "--no-audit", "--no-fund", archive], consumer, "Package archive install");
 run(["run", "build"], consumer, "Independent consumer production build");
 
 console.log("Consumer verification passed using the packed library artifact.");
