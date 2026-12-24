@@ -27,7 +27,12 @@ export function TimePicker({
   useEffect(() => {
     const form = inputRef.current?.closest("form");
     if (!form) return;
-    const onReset = () => { if (value === undefined) setInternalValue(defaultValue); };
+    const onReset = (event: Event) => {
+      queueMicrotask(() => {
+        if (event.defaultPrevented || value !== undefined) return;
+        setInternalValue(defaultValue);
+      });
+    };
     form.addEventListener("reset", onReset);
     return () => form.removeEventListener("reset", onReset);
   }, [defaultValue, value]);

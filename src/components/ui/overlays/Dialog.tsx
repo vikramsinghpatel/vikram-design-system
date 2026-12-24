@@ -50,13 +50,14 @@ export function Dialog({
       openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       node.showModal();
       const frame = requestAnimationFrame(() => {
-        if (initialFocusRef?.current) initialFocusRef.current.focus();
+        const requestedTarget = initialFocusRef?.current;
+        if (requestedTarget && node.contains(requestedTarget)) requestedTarget.focus();
         else node.focus();
       });
       return () => cancelAnimationFrame(frame);
     } else if (!open && node.open) {
       node.close();
-      openerRef.current?.focus();
+      if (openerRef.current?.isConnected) openerRef.current.focus();
       openerRef.current = null;
     }
   }, [open, initialFocusRef]);
