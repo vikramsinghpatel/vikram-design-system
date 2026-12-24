@@ -11,7 +11,18 @@ import {
   Switch,
   ThemeProvider,
 } from "@vikram-singh-patel/design-system";
-import type { ButtonProps, ButtonVariant, IconButtonProps, SelectProps, RadioGroupProps, SwitchProps } from "@vikram-singh-patel/design-system";
+import type {
+  AccordionItem, AccordionProps, AlertDialogProps, AlertProps, AvatarGroupProps, AvatarGroupUser,
+  AvatarProps, BadgeProps, BreadcrumbItem, BreadcrumbsProps, ButtonProps, ButtonVariant,
+  CardProps, CheckboxProps, ComboboxOption, ComboboxProps, CommandPaletteItem, CommandPaletteProps,
+  DatePickerProps, DateRangePickerProps, DateRangeValue, DialogProps, DialogRole, DialogSize,
+  DrawerPlacement, DrawerProps, DrawerSize, DropdownItem, DropdownMenuProps, EmptyStateProps,
+  FeedbackTone, FieldBase, FileUploadProps, IconButtonProps, InputProps, MultiSelectOption,
+  MultiSelectProps, PaginationProps, ProgressProps, RadioGroupProps, RadioOption, SearchInputProps,
+  SelectOption, SelectProps, SeparatorProps, SkeletonProps, SkeletonTextProps, SliderProps,
+  SpinnerProps, SwitchProps, TabItem, TableColumn, TableProps, TabsProps, TextareaProps,
+  TimePickerProps, ToastProps, ToggleGroupOption, ToggleGroupProps, TooltipProps,
+} from "@vikram-singh-patel/design-system";
 import "@vikram-singh-patel/design-system/styles.css";
 
 // Compile against the published declaration surface, not source files.
@@ -22,9 +33,41 @@ const selectProps: SelectProps = { label: "Category", options: [] };
 const radioProps: RadioGroupProps = { label: "Choice", name: "choice", options: [] };
 const switchProps: SwitchProps = { label: "Enabled", checked: false, onChange: () => undefined };
 void [iconProps, selectProps, radioProps, switchProps];
+const publicTypeContracts: unknown[] = [
+  null as unknown as AccordionItem, null as unknown as AccordionProps,
+  null as unknown as AlertDialogProps, null as unknown as AlertProps,
+  null as unknown as AvatarGroupProps, null as unknown as AvatarGroupUser,
+  null as unknown as AvatarProps, null as unknown as BadgeProps,
+  null as unknown as BreadcrumbItem, null as unknown as BreadcrumbsProps,
+  null as unknown as CardProps, null as unknown as CheckboxProps,
+  null as unknown as ComboboxOption, null as unknown as ComboboxProps,
+  null as unknown as CommandPaletteItem, null as unknown as CommandPaletteProps,
+  null as unknown as DatePickerProps, null as unknown as DateRangePickerProps,
+  null as unknown as DateRangeValue, null as unknown as DialogProps,
+  null as unknown as DialogRole, null as unknown as DialogSize,
+  null as unknown as DrawerPlacement, null as unknown as DrawerProps,
+  null as unknown as DrawerSize, null as unknown as DropdownItem,
+  null as unknown as DropdownMenuProps, null as unknown as EmptyStateProps,
+  null as unknown as FeedbackTone, null as unknown as FieldBase,
+  null as unknown as FileUploadProps, null as unknown as PaginationProps,
+  null as unknown as ProgressProps, null as unknown as RadioOption,
+  null as unknown as SearchInputProps, null as unknown as SelectOption,
+  null as unknown as SeparatorProps, null as unknown as SkeletonProps,
+  null as unknown as SkeletonTextProps, null as unknown as SliderProps,
+  null as unknown as SpinnerProps, null as unknown as TabItem,
+  null as unknown as TableColumn<{ name: string }>,
+  null as unknown as TableProps<{ name: string }>, null as unknown as TabsProps,
+  null as unknown as TimePickerProps, null as unknown as ToastProps,
+  null as unknown as ToggleGroupOption, null as unknown as ToggleGroupProps,
+  null as unknown as TooltipProps, null as unknown as InputProps,
+  null as unknown as TextareaProps, null as unknown as MultiSelectOption,
+  null as unknown as MultiSelectProps,
+];
+void publicTypeContracts;
 
 function ConsumerApp() {
   const [enabled, setEnabled] = React.useState(false);
+  const companyNameRef = React.useRef<HTMLInputElement>(null);
   return (
     <ThemeProvider defaultAppearance="light" defaultBrand="ocean" persist={false}>
       <main className="mx-auto grid min-h-screen max-w-2xl content-center gap-6 p-8">
@@ -36,7 +79,7 @@ function ConsumerApp() {
           </p>
         </div>
         <Card className="grid gap-4">
-          <Input label="Company name" placeholder="Enter a company name" helperText="Registered name" />
+          <Input ref={companyNameRef} label="Company name" placeholder="Enter a company name" helperText="Registered name" />
           <Textarea label="Company description" helperText="Optional" />
           <Checkbox label="Accept terms" description="Required for registration" required />
           <RadioGroup label="Account type" name="accountType" required helperText="Choose one" options={[{ label: "Business", value: "business" }, { label: "Individual", value: "individual" }]} />
