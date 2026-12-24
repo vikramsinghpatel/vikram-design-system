@@ -16,6 +16,10 @@
       "types": "./dist/types/packages/react/src/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./patterns": {
+      "types": "./dist/types/packages/react/src/patterns.d.ts",
+      "import": "./dist/patterns.js"
+    },
     "./styles.css": "./dist/style.css",
     "./package.json": "./package.json"
   },

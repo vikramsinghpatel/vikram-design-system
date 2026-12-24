@@ -8,6 +8,7 @@ export default defineConfig({
     lib: {
       entry: {
         index: "packages/react/src/index.ts",
+        patterns: "packages/react/src/patterns.tsx",
         styles: "packages/react/src/styles-entry.ts",
       },
       formats: ["es"],
@@ -19,11 +20,11 @@ export default defineConfig({
     rollupOptions: {
       external: (id) =>
         id === "react" ||
-      id.startsWith("react/") ||
-      id === "react-dom" ||
-      id.startsWith("react-dom/") ||
-      id === "clsx" ||
-      id === "tailwind-merge",
+        id.startsWith("react/") ||
+        id === "react-dom" ||
+        id.startsWith("react-dom/") ||
+        id === "clsx" ||
+        id === "tailwind-merge",
     },
   },
 });
