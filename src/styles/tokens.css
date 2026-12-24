@@ -33,8 +33,8 @@
   --vds-color-foreground-tertiary: var(--vds-primitive-color-neutral-600);
   --vds-color-border: var(--vds-primitive-color-neutral-200);
   --vds-color-border-strong: var(--vds-primitive-color-neutral-300);
-  --vds-color-primary: var(--vds-primitive-color-neutral-900);
-  --vds-color-primary-hover: var(--vds-primitive-color-neutral-800);
+  --vds-color-primary: var(--vds-primitive-color-blue-600);
+  --vds-color-primary-hover: #1765cc;
   --vds-color-on-primary: var(--vds-primitive-color-neutral-0);
   --vds-color-secondary: #e8f0fe;
   --vds-color-secondary-hover: #d2e3fc;
@@ -46,15 +46,15 @@
   --vds-color-danger: var(--vds-primitive-color-red-700);
   --vds-color-surface-hover: var(--vds-primitive-color-neutral-50);
   --vds-color-surface-selected: color-mix(in srgb, var(--vds-color-primary) 8%, var(--vds-color-surface));
-  --vds-color-primary-active: var(--vds-primitive-color-neutral-700);
+  --vds-color-primary-active: #1558b0;
   --vds-color-secondary-active: var(--vds-primitive-color-neutral-300);
   --vds-color-on-success: var(--vds-primitive-color-neutral-0);
   --vds-color-on-warning: var(--vds-primitive-color-neutral-0);
   --vds-color-on-danger: var(--vds-primitive-color-neutral-0);
   --vds-color-selection: color-mix(in srgb, var(--vds-color-primary) 16%, transparent);
-  --vds-brand-default-primary: var(--vds-primitive-color-neutral-900);
-  --vds-brand-default-primary-hover: var(--vds-primitive-color-neutral-800);
-  --vds-brand-default-primary-active: var(--vds-primitive-color-neutral-700);
+  --vds-brand-default-primary: var(--vds-primitive-color-blue-600);
+  --vds-brand-default-primary-hover: #1765cc;
+  --vds-brand-default-primary-active: #1558b0;
   --vds-brand-default-on-primary: var(--vds-primitive-color-neutral-0);
   --vds-brand-default-focus: var(--vds-primitive-color-blue-600);
   --vds-typography-font-family-sans: "Roboto", "Arial", sans-serif;
@@ -143,8 +143,8 @@
   --vds-color-foreground-tertiary: var(--vds-primitive-color-neutral-600);
   --vds-color-border: var(--vds-primitive-color-neutral-200);
   --vds-color-border-strong: var(--vds-primitive-color-neutral-300);
-  --vds-color-primary: var(--vds-primitive-color-neutral-900);
-  --vds-color-primary-hover: var(--vds-primitive-color-neutral-800);
+  --vds-color-primary: var(--vds-primitive-color-blue-600);
+  --vds-color-primary-hover: #1765cc;
   --vds-color-on-primary: var(--vds-primitive-color-neutral-0);
   --vds-color-secondary: #e8f0fe;
   --vds-color-secondary-hover: #d2e3fc;
@@ -156,15 +156,15 @@
   --vds-color-danger: var(--vds-primitive-color-red-700);
   --vds-color-surface-hover: var(--vds-primitive-color-neutral-50);
   --vds-color-surface-selected: color-mix(in srgb, var(--vds-color-primary) 8%, var(--vds-color-surface));
-  --vds-color-primary-active: var(--vds-primitive-color-neutral-700);
+  --vds-color-primary-active: #1558b0;
   --vds-color-secondary-active: var(--vds-primitive-color-neutral-300);
   --vds-color-on-success: var(--vds-primitive-color-neutral-0);
   --vds-color-on-warning: var(--vds-primitive-color-neutral-0);
   --vds-color-on-danger: var(--vds-primitive-color-neutral-0);
   --vds-color-selection: color-mix(in srgb, var(--vds-color-primary) 16%, transparent);
-  --vds-brand-default-primary: var(--vds-primitive-color-neutral-900);
-  --vds-brand-default-primary-hover: var(--vds-primitive-color-neutral-800);
-  --vds-brand-default-primary-active: var(--vds-primitive-color-neutral-700);
+  --vds-brand-default-primary: var(--vds-primitive-color-blue-600);
+  --vds-brand-default-primary-hover: #1765cc;
+  --vds-brand-default-primary-active: #1558b0;
   --vds-brand-default-on-primary: var(--vds-primitive-color-neutral-0);
   --vds-brand-default-focus: var(--vds-primitive-color-blue-600);
 }
@@ -192,15 +192,15 @@
   --vds-color-danger: var(--vds-primitive-color-red-400);
   --vds-color-surface-hover: #2a2a30;
   --vds-color-surface-selected: color-mix(in srgb, var(--vds-color-primary) 12%, var(--vds-color-surface));
-  --vds-color-primary-active: #dadce0;
+  --vds-color-primary-active: #d3e3fd;
   --vds-color-secondary-active: #5f6368;
   --vds-color-on-success: var(--vds-primitive-color-neutral-900);
   --vds-color-on-warning: var(--vds-primitive-color-neutral-900);
   --vds-color-on-danger: var(--vds-primitive-color-neutral-900);
   --vds-color-selection: color-mix(in srgb, var(--vds-color-primary) 16%, transparent);
-  --vds-brand-default-primary: #f4f4f5;
-  --vds-brand-default-primary-hover: #dedee2;
-  --vds-brand-default-primary-active: #dadce0;
+  --vds-brand-default-primary: var(--vds-primitive-color-blue-300);
+  --vds-brand-default-primary-hover: #d3e3fd;
+  --vds-brand-default-primary-active: #d3e3fd;
   --vds-brand-default-on-primary: var(--vds-primitive-color-neutral-900);
   --vds-brand-default-focus: var(--vds-primitive-color-blue-300);
 }
@@ -218,8 +218,8 @@
   --vds-color-primary-active: #1e3a8a;
 }
 [data-brand="forest"] {
-  --vds-color-primary: #188038;
-  --vds-color-primary-hover: #137333;
+  --vds-color-primary: #047857;
+  --vds-color-primary-hover: #065f46;
   --vds-color-on-primary: #ffffff;
   --vds-color-primary-active: #064e3b;
 }
