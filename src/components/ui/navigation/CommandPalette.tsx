@@ -29,6 +29,7 @@ export function CommandPalette({
   const [shortcut, setShortcut] = useState("⌘ K");
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const listId = useId();
 
@@ -48,7 +49,12 @@ export function CommandPalette({
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         event.stopPropagation();
-        setOpen((current) => !current);
+        if (dialogRef.current?.open) {
+          setOpen(false);
+        } else {
+          openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+          setOpen(true);
+        }
       }
     };
 
@@ -65,7 +71,11 @@ export function CommandPalette({
       const frame = requestAnimationFrame(() => inputRef.current?.focus());
       return () => cancelAnimationFrame(frame);
     }
-    if (!open && dialog.open) dialog.close();
+    if (!open && dialog.open) {
+      dialog.close();
+      openerRef.current?.focus();
+      openerRef.current = null;
+    }
   }, [open]);
 
   const results = useMemo(() => {
@@ -145,7 +155,10 @@ export function CommandPalette({
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={(event) => {
+          openerRef.current = event.currentTarget;
+          setOpen(true);
+        }}
         aria-label={label}
         className="flex h-9 w-full min-w-0 items-center gap-2 rounded-md border border-border bg-background px-3 text-left text-xs text-foreground-tertiary transition-colors hover:border-foreground-tertiary hover:text-foreground-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:w-52 lg:w-60"
       >
