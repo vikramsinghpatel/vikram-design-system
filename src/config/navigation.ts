@@ -1,4 +1,3 @@
-import { patternGroups, patternItems } from "../patterns/catalog";
 export const primaryNavigation = [
   { label: "Get Started", to: "/", icon: "space_dashboard", key: "get-started" },
   { label: "Components", to: "/components/button", icon: "widgets", key: "components" },

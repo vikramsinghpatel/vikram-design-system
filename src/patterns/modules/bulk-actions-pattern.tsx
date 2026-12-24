@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Badge, Button, Select, AlertDialog } from "../../components/ui";
-import { type BulkRecord, initialBulkRecords } from "../support";
+import { Badge, Button, AlertDialog } from "../../components/ui";
+import { initialBulkRecords } from "../support";
 
 export function BulkActionsPattern() {
   const [records, setRecords] = useState(initialBulkRecords);

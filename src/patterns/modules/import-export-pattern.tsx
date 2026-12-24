@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "../../components/ui";
-import { type ImportRecord, type ImportField, parseCsv, csvCell, downloadCsv } from "../support";
+import { type ImportRecord, type ImportField, parseCsv, downloadCsv } from "../support";
 
 export function ImportExportPattern() {
   const [records, setRecords] = useState<ImportRecord[]>([
