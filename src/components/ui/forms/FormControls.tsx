@@ -7,7 +7,7 @@ const controlClass = "w-full rounded-[var(--radius-control)] border border-borde
 
 export function Input({ label, helperText, error, id, className, ...props }: InputHTMLAttributes<HTMLInputElement> & FieldBase) {
   const generatedId = useId(); const fieldId = id ?? generatedId; const hintId = `${fieldId}-hint`;
-  return <div className="space-y-1.5"><label htmlFor={fieldId} className="block text-xs font-medium text-foreground">{label}</label><input id={fieldId} aria-invalid={!!error || nativeInvalid || undefined} aria-describedby={helperText || error ? hintId : undefined} className={cn(controlClass, "h-10", className)} {...props} />{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}</div>;
+  return <div className="space-y-1.5"><label htmlFor={fieldId} className="block text-xs font-medium text-foreground">{label}</label><input id={fieldId} aria-invalid={!!error || undefined} aria-describedby={helperText || error ? hintId : undefined} className={cn(controlClass, "h-10", className)} {...props} />{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}</div>;
 }
 
 export function Textarea({ label, helperText, error, id, className, rows = 3, ...props }: TextareaHTMLAttributes<HTMLTextAreaElement> & FieldBase) {
@@ -154,7 +154,7 @@ export function Select({
       aria-expanded={open}
       aria-controls={listboxId}
       aria-activedescendant={open && enabledOptions[activeIndex] ? `${listboxId}-option-${enabledOptions[activeIndex].index}` : undefined}
-      aria-invalid={!!error || undefined}
+      aria-invalid={!!error || nativeInvalid || undefined}
       aria-describedby={helperText || error ? hintId : undefined}
       disabled={disabled}
       onClick={() => setOpen((current) => !current)}
@@ -165,7 +165,7 @@ export function Select({
       <span aria-hidden="true" className={cn("material-symbols-rounded shrink-0 text-base text-foreground-tertiary transition-transform", open && "rotate-180")}>keyboard_arrow_down</span>
     </button>
     {name && <input type="hidden" name={name} value={selectedValue} />}
-    {required && <input type="text" className="sr-only" tabIndex={-1} aria-label={`${label} is required`} required value={selectedValue} onChange={() => undefined} onInvalid={() => triggerRef.current?.focus()} />}
+    {required && <input type="text" className="sr-only" tabIndex={-1} aria-label={`${label} is required`} required value={selectedValue} onChange={() => undefined} onInvalid={() => { setNativeInvalid(true); triggerRef.current?.focus(); }} />}
     {open && createPortal(<div ref={listboxRef} id={listboxId} role="listbox" aria-label={label} style={popupStyle} className="overflow-y-auto rounded-lg border border-border bg-surface p-1 shadow-[var(--elevation-overlay)]">
       {options.length === 0 && <p className="px-2.5 py-3 text-xs text-foreground-secondary">No options available</p>}
       {options.map((option, optionIndex) => {
