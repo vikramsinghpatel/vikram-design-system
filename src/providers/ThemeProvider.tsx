@@ -7,6 +7,8 @@ export type ThemeColorToken =
   | "--vds-color-surface"
   | "--vds-color-surface-muted"
   | "--vds-color-surface-subtle"
+  | "--vds-color-surface-hover"
+  | "--vds-color-surface-selected"
   | "--vds-color-foreground"
   | "--vds-color-foreground-secondary"
   | "--vds-color-foreground-tertiary"
@@ -14,15 +16,21 @@ export type ThemeColorToken =
   | "--vds-color-border-strong"
   | "--vds-color-primary"
   | "--vds-color-primary-hover"
+  | "--vds-color-primary-active"
   | "--vds-color-on-primary"
   | "--vds-color-secondary"
   | "--vds-color-secondary-hover"
+  | "--vds-color-secondary-active"
   | "--vds-color-secondary-foreground"
   | "--vds-color-focus"
   | "--vds-color-skeleton"
   | "--vds-color-success"
   | "--vds-color-warning"
-  | "--vds-color-danger";
+  | "--vds-color-danger"
+  | "--vds-color-on-success"
+  | "--vds-color-on-warning"
+  | "--vds-color-on-danger"
+  | "--vds-color-selection";
 export type ThemeTokenOverrides = Partial<Record<ThemeColorToken, string>>;
 
 type ThemeContextValue = {
