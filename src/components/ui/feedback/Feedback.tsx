@@ -48,7 +48,7 @@ export function Tooltip({ content, children, className }: TooltipProps) {
 
   const trigger = cloneElement(children, {
     "aria-describedby": describedBy,
-    onPointerDown: (event: ReactPointerEvent) => {
+    onPointerDown: (event: ReactPointerEvent<HTMLElement>) => {
       children.props.onPointerDown?.(event);
       lastPointerType.current = event.pointerType;
     },
@@ -66,7 +66,7 @@ export function Tooltip({ content, children, className }: TooltipProps) {
       children.props.onPointerLeave?.(event);
       if (event.pointerType !== "touch") setHovered(false);
     },
-    onFocus: (event: React.FocusEvent) => {
+    onFocus: (event: React.FocusEvent<HTMLElement>) => {
       children.props.onFocus?.(event);
       setFocused(true);
     },
@@ -74,7 +74,7 @@ export function Tooltip({ content, children, className }: TooltipProps) {
       children.props.onBlur?.(event);
       setFocused(false);
     },
-    onClick: (event: React.MouseEvent) => {
+    onClick: (event: React.MouseEvent<HTMLElement>) => {
       children.props.onClick?.(event);
       if (lastPointerType.current === "touch") {
         setFocused(false);
@@ -82,7 +82,7 @@ export function Tooltip({ content, children, className }: TooltipProps) {
       }
       lastPointerType.current = null;
     },
-    onKeyDown: (event: React.KeyboardEvent) => {
+    onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => {
       children.props.onKeyDown?.(event);
       if (event.key === "Escape") {
         setTouchOpen(false);
