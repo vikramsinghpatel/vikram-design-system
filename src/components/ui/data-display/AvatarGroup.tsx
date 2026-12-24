@@ -30,8 +30,10 @@ export function AvatarGroup({
 }: AvatarGroupProps) {
   if (!users.length) return null;
 
-  const visibleUsers = users.slice(0, Math.max(1, max));
-  const remainingCount = Math.max(0, users.length - visibleUsers.length);
+  const visibleLimit = Number.isFinite(max) ? Math.max(0, Math.floor(max)) : 4;
+  const visibleUsers = users.slice(0, visibleLimit);
+  const remainingUsers = users.slice(visibleUsers.length);
+  const remainingCount = remainingUsers.length;
   const sizeClasses = avatarSizes[size];
 
   return (
@@ -48,11 +50,11 @@ export function AvatarGroup({
       {remainingCount > 0 && (
         <span
           aria-label={`${remainingCount} more ${remainingCount === 1 ? "member" : "members"}`}
-          title={users.slice(visibleUsers.length).map((user) => user.name).join(", ")}
+          title={remainingUsers.map((user) => user.name).join(", ")}
           className={cn(
             "relative inline-flex shrink-0 items-center justify-center rounded-full border-2 border-surface bg-surface-muted font-semibold text-foreground-secondary",
             sizeClasses.overflow,
-            sizeClasses.overlap,
+            (visibleUsers.length > 0 || remainingCount > 0) && sizeClasses.overlap,
           )}
         >
           +{remainingCount}

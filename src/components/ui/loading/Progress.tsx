@@ -22,7 +22,7 @@ export function Progress({ value, max = 100, label, labelId, showValue = true, c
       {(label || showValue) && (
         <div className="mb-2 flex items-center justify-between gap-3 text-xs">
           {label && <span id={accessibleLabelId ?? generatedLabelId} className="font-medium text-foreground">{label}</span>}
-          {showValue && <span className="tabular-nums text-foreground-secondary">{Math.round(percent)}%</span>}
+          {showValue && <span aria-hidden="true" className="tabular-nums text-foreground-secondary">{Math.round(percent)}%</span>}
         </div>
       )}
       <div
@@ -32,6 +32,7 @@ export function Progress({ value, max = 100, label, labelId, showValue = true, c
         aria-valuemin={0}
         aria-valuemax={safeMax}
         aria-valuenow={safeValue}
+        aria-valuetext={`${Math.round(percent)}%`}
         className="h-2 overflow-hidden rounded-full bg-surface-subtle"
       >
         <div className="h-full rounded-full bg-primary transition-[width] duration-200 motion-reduce:transition-none" style={{ width: percent + "%" }} />

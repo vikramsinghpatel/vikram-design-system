@@ -41,13 +41,22 @@ export function Tooltip({ content, children, className }: TooltipProps) {
   const [focused, setFocused] = useState(false);
   const [touchOpen, setTouchOpen] = useState(false);
   const lastPointerType = useRef<string | null>(null);
-  const isOpen = hovered || focused || touchOpen;
+  const isOpen = Boolean(content) && (hovered || focused || touchOpen);
+  const describedBy = [children.props["aria-describedby"], content ? id : undefined]
+    .filter(Boolean)
+    .join(" ") || undefined;
 
   const trigger = cloneElement(children, {
-    "aria-describedby": [children.props["aria-describedby"], id].filter(Boolean).join(" "),
+    "aria-describedby": describedBy,
     onPointerDown: (event: ReactPointerEvent) => {
       children.props.onPointerDown?.(event);
       lastPointerType.current = event.pointerType;
+    },
+    onPointerCancel: (event: ReactPointerEvent) => {
+      children.props.onPointerCancel?.(event);
+      lastPointerType.current = null;
+      setHovered(false);
+      setTouchOpen(false);
     },
     onPointerEnter: (event: ReactPointerEvent) => {
       children.props.onPointerEnter?.(event);
