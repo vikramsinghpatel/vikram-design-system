@@ -15,11 +15,14 @@ const sections = [
 const spacing = ["1", "2", "3", "4", "5", "6", "8", "10", "12"];
 const typography = [
   { size: "12px · XS", className: "text-xs", sample: "Compact labels and supporting interface text." },
-  { size: "14px · SM", className: "text-sm", sample: "Secondary content and dense interface controls." },
+  { size: "14px · SM", className: "text-sm", sample: "Secondary content and compact controls." },
   { size: "16px · BASE", className: "text-base", sample: "Default body text and primary reading content." },
-  { size: "18px · LG", className: "text-lg", sample: "Subsection headings and emphasized content." },
-  { size: "20px · XL", className: "text-xl", sample: "Card headings and smaller page titles." },
+  { size: "18px · LG", className: "text-lg", sample: "Emphasised body text and lead descriptions." },
+  { size: "20px · XL", className: "text-xl", sample: "Card headings and smaller section titles." },
   { size: "24px · 2XL", className: "text-2xl", sample: "Section headings and prominent content." },
+  { size: "30px · 3XL", className: "text-3xl", sample: "Page subheadings." },
+  { size: "36px · 4XL", className: "text-4xl", sample: "Page headings." },
+  { size: "48px · 5XL", className: "text-5xl", sample: "Hero and display headings." },
 ];
 
 export function FoundationsPage() {
@@ -52,7 +55,7 @@ export function FoundationsPage() {
 
       <Card padding="md">
         <h2 className="text-sm font-semibold">Typography scale</h2>
-        <p className="mt-1 text-xs text-foreground-secondary">12px is the minimum. Use the next step when content hierarchy or reading comfort requires it.</p>
+        <p className="mt-1 text-sm text-foreground-secondary">16px (1rem) is the default body size. Choose smaller or larger steps only when the content hierarchy and reading context call for them. 12px is the minimum.</p>
         <div className="mt-3 divide-y divide-border">
           {typography.map((item) => <div key={item.size} className="grid grid-cols-[88px_minmax(0,1fr)] items-center gap-3 py-3"><span className="text-xs font-medium tabular-nums text-foreground-secondary">{item.size}</span><p className={`${item.className} font-medium leading-snug`}>{item.sample}</p></div>)}
         </div>
