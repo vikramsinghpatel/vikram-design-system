@@ -1,5 +1,5 @@
 import { Card } from "../components/ui";
-import { useTheme } from "../providers/ThemeProvider";
+import { ThemeProvider, useTheme } from "../providers/ThemeProvider";
 
 export function BrandingPage() {
   const { brand } = useTheme();
@@ -34,6 +34,37 @@ export function BrandingPage() {
           </ul>
         </Card>
       </div>
+      <section aria-labelledby="custom-theme-title" className="space-y-3">
+        <div>
+          <h2 id="custom-theme-title" className="text-sm font-semibold">Independent product theme preview</h2>
+          <p className="mt-1 text-xs leading-5 text-foreground-secondary">This nested example applies its own brand and appearance without changing the portal theme around it.</p>
+        </div>
+        <ThemeProvider
+          defaultAppearance="light"
+          defaultBrand="acme"
+          persist={false}
+          themeTokens={{
+            "--vds-color-primary": "#1d4ed8",
+            "--vds-color-primary-hover": "#1e40af",
+            "--vds-color-on-primary": "#ffffff",
+            "--vds-color-focus": "#2563eb",
+          }}
+        >
+          <div className="rounded-xl border border-border bg-background p-5 text-foreground">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-foreground-tertiary">Acme product</p>
+                <h3 className="mt-1 text-base font-semibold">Independent brand surface</h3>
+              </div>
+              <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-semibold text-primary">Acme blue</span>
+            </div>
+            <p className="mt-2 max-w-xl text-xs leading-5 text-foreground-secondary">The nested theme uses the same shared semantic component styles while supplying its own brand colour values.</p>
+            <button type="button" className="mt-4 rounded-md bg-primary px-3 py-2 text-xs font-semibold text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+              Primary action
+            </button>
+          </div>
+        </ThemeProvider>
+      </section>
       <Card padding="md">
         <h2 className="text-sm font-semibold">Add a product brand</h2>
         <p className="mt-2 text-xs leading-5 text-foreground-secondary">
@@ -41,6 +72,7 @@ export function BrandingPage() {
         </p>
         <pre className="mt-4 overflow-x-auto rounded-lg bg-surface-muted p-4 text-[11px] leading-5 text-foreground-secondary"><code>{`<ThemeProvider
   defaultBrand="acme"
+  persist={false}
   themeTokens={{
     "--vds-color-primary": "#1d4ed8",
     "--vds-color-primary-hover": "#1e40af",
