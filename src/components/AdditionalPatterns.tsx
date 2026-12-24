@@ -202,7 +202,7 @@ function ImportExportPattern() {
     const record = { name: getValue("name"), email: getValue("email"), role: getValue("role") };
     const errors = [
       !record.name ? "Name is required" : "",
-      !record.email ? "Email is required" : !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(record.email) ? "Email is invalid" : "",
+      !record.email ? "Email is required" : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(record.email) ? "Email is invalid" : "",
       !record.role ? "Role is required" : "",
     ].filter(Boolean);
     return { ...record, index, errors };
