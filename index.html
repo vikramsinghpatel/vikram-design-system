@@ -8,6 +8,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=block" rel="stylesheet" />
+    <script>
+      try {
+        const appearance = localStorage.getItem("vds-theme:appearance") || "system";
+        const brand = localStorage.getItem("vds-theme:brand") || "default";
+        const resolved = appearance === "system"
+          ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+          : (appearance === "dark" ? "dark" : "light");
+        const root = document.getElementById("root");
+        if (root) {
+          root.dataset.theme = resolved;
+          root.dataset.brand = brand;
+        }
+      } catch {
+        // The application falls back to its configured default theme.
+      }
+    </script>
     <title>Vikram Design System</title>
   </head>
   <body>
