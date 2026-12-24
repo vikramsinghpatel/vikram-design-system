@@ -102,11 +102,18 @@ export function DatePicker({
         triggerRef.current?.focus();
       }
     };
+    const onFocusIn = (event: FocusEvent) => {
+      const target = event.target as Node;
+      if (rootRef.current?.contains(target) || popupRef.current?.contains(target)) return;
+      setOpen(false);
+    };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("focusin", onFocusIn);
     return () => {
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("focusin", onFocusIn);
     };
   }, [open]);
 
@@ -216,7 +223,7 @@ export function DatePicker({
     </button>
     {name && <input type="hidden" name={name} value={selectedValue} />}
     {required && <input type="text" tabIndex={-1} aria-label={`${label} is required`} required value={selectedValue} onChange={() => undefined} onInvalid={() => { setNativeInvalid(true); triggerRef.current?.focus(); }} className="sr-only" />}
-    {open && createPortal(<div ref={popupRef} id={`${id}-calendar`} role="dialog" aria-label={label} style={popupStyle} onKeyDown={(event) => { if (event.key === "Tab") setOpen(false); }} className="overflow-y-auto rounded-lg border border-border bg-surface p-3 shadow-[var(--elevation-overlay)]">
+    {open && createPortal(<div ref={popupRef} id={`${id}-calendar`} role="dialog" aria-label={label} style={popupStyle} className="overflow-y-auto rounded-lg border border-border bg-surface p-3 shadow-[var(--elevation-overlay)]">
       <div className="mb-3 flex items-center justify-between gap-2">
         <button type="button" aria-label="Previous month" onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() - 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"><span aria-hidden="true" className="material-symbols-rounded text-lg">chevron_left</span></button>
         <div className="flex min-w-0 items-center gap-1.5">
@@ -330,7 +337,25 @@ export function FileUpload({
 }) {
   const id = useId();
   const hintId = `${id}-hint`;
+  const inputRef = useRef<HTMLInputElement>(null);
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+
+  useEffect(() => {
+    const form = inputRef.current?.closest("form");
+    if (!form) return;
+
+    const handleReset = (event: Event) => {
+      queueMicrotask(() => {
+        if (event.defaultPrevented) return;
+        setSelectedFiles([]);
+        onFilesChange?.([]);
+      });
+    };
+
+    form.addEventListener("reset", handleReset);
+    return () => form.removeEventListener("reset", handleReset);
+  }, [onFilesChange]);
+
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.currentTarget.files ?? []);
     setSelectedFiles(files);
@@ -348,6 +373,7 @@ export function FileUpload({
         )}
       >
         <input
+          ref={inputRef}
           id={id}
           type="file"
           name={name}

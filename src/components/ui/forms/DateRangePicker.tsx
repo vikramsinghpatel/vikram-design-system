@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "../../../lib/cn";
 import { DatePicker } from "./AdvancedControls";
 
@@ -7,7 +7,19 @@ export type DateRangeValue = {
   end: string;
 };
 
-export type DateRangePickerProps = { label?: string; value?: DateRangeValue; defaultValue?: DateRangeValue; onChange?: (value: DateRangeValue) => void; min?: string; max?: string; helperText?: string; error?: string; required?: boolean; disabled?: boolean; name?: string; };
+export type DateRangePickerProps = {
+  label?: string;
+  value?: DateRangeValue;
+  defaultValue?: DateRangeValue;
+  onChange?: (value: DateRangeValue) => void;
+  min?: string;
+  max?: string;
+  helperText?: string;
+  error?: string;
+  required?: boolean;
+  disabled?: boolean;
+  name?: string;
+};
 
 export function DateRangePicker({
   label = "Date range",
@@ -22,6 +34,8 @@ export function DateRangePicker({
   disabled,
   name,
 }: DateRangePickerProps) {
+  const id = useId();
+  const hintId = `${id}-hint`;
   const fieldsetRef = useRef<HTMLFieldSetElement>(null);
   const [internalValue, setInternalValue] = useState<DateRangeValue>(defaultValue);
   const selected = value ?? internalValue;
@@ -29,7 +43,14 @@ export function DateRangePicker({
   useEffect(() => {
     const form = fieldsetRef.current?.closest("form");
     if (!form) return;
-    const onReset = () => { if (value === undefined) setInternalValue({ ...defaultValue }); };
+
+    const onReset = (event: Event) => {
+      queueMicrotask(() => {
+        if (event.defaultPrevented || value !== undefined) return;
+        setInternalValue({ ...defaultValue });
+      });
+    };
+
     form.addEventListener("reset", onReset);
     return () => form.removeEventListener("reset", onReset);
   }, [defaultValue, value]);
@@ -40,7 +61,13 @@ export function DateRangePicker({
   };
 
   return (
-    <fieldset ref={fieldsetRef} disabled={disabled} aria-describedby={helperText || error ? "date-range-hint" : undefined} aria-invalid={!!error || undefined} className="min-w-0 space-y-3">
+    <fieldset
+      ref={fieldsetRef}
+      disabled={disabled}
+      aria-describedby={helperText || error ? hintId : undefined}
+      aria-invalid={!!error || undefined}
+      className="min-w-0 space-y-3"
+    >
       <legend className="mb-2 text-xs font-medium text-foreground">{label}</legend>
       <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
         <DatePicker
@@ -49,6 +76,7 @@ export function DateRangePicker({
           min={min}
           max={selected.end || max}
           required={required}
+          disabled={disabled}
           onChange={(start) => update({
             start,
             end: selected.end && selected.end < start ? "" : selected.end,
@@ -60,11 +88,21 @@ export function DateRangePicker({
           min={selected.start || min}
           max={max}
           required={required}
+          disabled={disabled}
           onChange={(end) => update({ ...selected, end })}
         />
       </div>
-      {(helperText || error) && <p id="date-range-hint" className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}
-      {name && <><input type="hidden" name={`${name}[start]`} value={selected.start} /><input type="hidden" name={`${name}[end]`} value={selected.end} /></>}
+      {(helperText || error) && (
+        <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>
+          {error ?? helperText}
+        </p>
+      )}
+      {name && (
+        <>
+          <input type="hidden" name={`${name}[start]`} value={selected.start} disabled={disabled} />
+          <input type="hidden" name={`${name}[end]`} value={selected.end} disabled={disabled} />
+        </>
+      )}
     </fieldset>
   );
 }
