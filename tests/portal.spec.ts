@@ -974,7 +974,7 @@ test("Drawer closes with Escape and restores the opener", async ({ page }) => {
   await expect(trigger).toBeFocused();
 });
 
-test("Alert dialog requires an explicit decision and ignores backdrop dismissal", async ({ page }) => {
+test("Alert dialog supports Escape cancellation and ignores backdrop dismissal", async ({ page }) => {
   await page.goto("/components/alert-dialog");
   await page.getByRole("button", { name: "Load interactive playground" }).click();
   await page.getByRole("button", { name: "Delete workspace" }).click();
