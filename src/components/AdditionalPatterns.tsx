@@ -735,6 +735,114 @@ function PrivacyRequestsPattern() {
   </div>;
 }
 
+
+function KanbanBoardPattern() {
+  const [tasks, setTasks] = useState([
+    { id: 1, title: "Audit current experience", status: "todo", owner: "Aarav" },
+    { id: 2, title: "Prepare content outline", status: "todo", owner: "Maya" },
+    { id: 3, title: "Build responsive header", status: "progress", owner: "Rohan" },
+    { id: 4, title: "Review dashboard UI", status: "progress", owner: "Ishita" },
+    { id: 5, title: "Project kickoff", status: "done", owner: "Aarav" },
+  ]);
+  const [newTask, setNewTask] = useState("");
+  const columns = [{ id: "todo", title: "To do" }, { id: "progress", title: "In progress" }, { id: "done", title: "Done" }];
+  const addTask = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const title = newTask.trim();
+    if (!title) return;
+    setTasks((items) => [...items, { id: Math.max(0, ...items.map((item) => item.id)) + 1, title, status: "todo", owner: "You" }]);
+    setNewTask("");
+  };
+  return <div className="space-y-4">
+    <form onSubmit={addTask} className="flex flex-col gap-2 sm:flex-row">
+      <div className="min-w-0 flex-1"><Input label="New task" placeholder="Add a task to the board…" value={newTask} onChange={(event) => setNewTask(event.target.value)} /></div>
+      <Button type="submit" size="md" disabled={!newTask.trim()} className="self-end">Add task</Button>
+    </form>
+    <div className="grid gap-3 md:grid-cols-3">
+      {columns.map((column) => {
+        const columnTasks = tasks.filter((task) => task.status === column.id);
+        return <section key={column.id} aria-label={column.title} className="min-w-0 rounded-lg bg-surface-muted p-3">
+          <div className="mb-3 flex items-center justify-between"><h3 className="text-xs font-semibold">{column.title}</h3><Badge>{columnTasks.length}</Badge></div>
+          <ul className="space-y-2">
+            {columnTasks.map((task) => <li key={task.id} className="rounded-md border border-border bg-surface p-3">
+              <p className="text-xs font-medium">{task.title}</p>
+              <div className="mt-2 flex items-center justify-between gap-2"><span className="text-[10px] text-foreground-secondary">{task.owner}</span>
+                <label className="sr-only" htmlFor={`kanban-status-${task.id}`}>Move {task.title}</label>
+                <select id={`kanban-status-${task.id}`} aria-label={`Move ${task.title}`} value={task.status} onChange={(event) => setTasks((items) => items.map((item) => item.id === task.id ? { ...item, status: event.target.value } : item))} className="max-w-[125px] rounded-md border border-border bg-surface px-2 py-1 text-[10px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                  {columns.map((option) => <option key={option.id} value={option.id}>{option.title}</option>)}
+                </select>
+              </div>
+            </li>)}
+            {!columnTasks.length && <li className="rounded-md border border-dashed border-border px-3 py-5 text-center text-[11px] text-foreground-tertiary">No tasks in this stage.</li>}
+          </ul>
+        </section>;
+      })}
+    </div>
+    <p role="status" className="text-[11px] text-foreground-secondary">{tasks.length} tasks across {columns.length} workflow stages.</p>
+  </div>;
+}
+
+function ProductCataloguePattern() {
+  const products = [
+    { id: "P-101", name: "Everyday backpack", category: "Bags", price: 2499, detail: "Durable canvas · 20L" },
+    { id: "P-102", name: "Ceramic bottle", category: "Home", price: 899, detail: "Double-wall · 500 ml" },
+    { id: "P-103", name: "Travel pouch", category: "Bags", price: 699, detail: "Water-resistant · Compact" },
+    { id: "P-104", name: "Desk organiser", category: "Workspace", price: 1299, detail: "Recycled wood · Modular" },
+    { id: "P-105", name: "Task light", category: "Workspace", price: 1899, detail: "Adjustable · Warm LED" },
+    { id: "P-106", name: "Serving bowl", category: "Home", price: 1199, detail: "Stoneware · Handmade" },
+  ];
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("all");
+  const [cartCount, setCartCount] = useState(0);
+  const [notice, setNotice] = useState("");
+  const visible = products.filter((product) => (category === "all" || product.category === category) && (product.name + " " + product.detail).toLowerCase().includes(query.toLowerCase()));
+  return <div className="space-y-4">
+    <div className="flex flex-col gap-2 sm:flex-row">
+      <div className="min-w-0 flex-1"><Input label="Search products" placeholder="Search by product name or detail…" value={query} onChange={(event) => setQuery(event.target.value)} /></div>
+      <div className="sm:w-44"><Select label="Category" value={category} onChange={(event) => setCategory(event.target.value)} options={[{ label: "All categories", value: "all" }, { label: "Bags", value: "Bags" }, { label: "Home", value: "Home" }, { label: "Workspace", value: "Workspace" }]} /></div>
+    </div>
+    <div className="flex items-center justify-between gap-3"><p className="text-[11px] text-foreground-secondary">{visible.length} of {products.length} products</p><Badge tone="info">Cart · {cartCount}</Badge></div>
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {visible.map((product, index) => <Card key={product.id} padding="sm">
+        <div className="flex aspect-[4/3] items-center justify-center rounded-md bg-surface-muted"><span aria-hidden="true" className="material-symbols-rounded text-4xl text-foreground-tertiary">{["backpack", "water_bottle", "luggage", "desk", "light", "bowl"][products.indexOf(product)]}</span></div>
+        <div className="mt-3 flex items-start justify-between gap-2"><div className="min-w-0"><h3 className="text-xs font-semibold">{product.name}</h3><p className="mt-1 text-[11px] text-foreground-secondary">{product.detail}</p></div><Badge>{product.category}</Badge></div>
+        <div className="mt-3 flex items-center justify-between gap-2"><span className="text-sm font-semibold tabular-nums">₹{product.price.toLocaleString("en-IN")}</span><Button size="sm" variant="outline" onClick={() => { setCartCount((count) => count + 1); setNotice(`${product.name} added to cart.`); }}>Add to cart</Button></div>
+      </Card>)}
+      {!visible.length && <div className="sm:col-span-2 lg:col-span-3"><div className="rounded-lg border border-dashed border-border p-8 text-center"><h3 className="text-sm font-semibold">No products found</h3><p className="mt-1 text-xs text-foreground-secondary">Try another search or choose a different category.</p><Button className="mt-3" size="sm" variant="outline" onClick={() => { setQuery(""); setCategory("all"); }}>Clear filters</Button></div></div>}
+    </div>
+    {notice && <p role="status" className="text-[11px] text-foreground-secondary">{notice}</p>}
+  </div>;
+}
+
+function HelpCenterPattern() {
+  const topics = [{ id: "getting-started", title: "Getting started", icon: "rocket_launch" }, { id: "account-billing", title: "Account & billing", icon: "credit_card" }, { id: "troubleshooting", title: "Troubleshooting", icon: "build" }];
+  const articles = [
+    { title: "How do I reset my password?", topic: "account-billing", body: "Use the password reset link on the sign-in page. We will send a secure link to your registered email address." },
+    { title: "Where can I find invoices?", topic: "account-billing", body: "Open workspace settings and choose Billing and invoices to review your payment history." },
+    { title: "How do I invite a teammate?", topic: "getting-started", body: "Open Team settings, choose Invite member and enter the teammate's work email address." },
+    { title: "How do I create my first project?", topic: "getting-started", body: "Choose New project from your workspace and follow the setup steps." },
+    { title: "Why is my file upload failing?", topic: "troubleshooting", body: "Check the supported file type and size, then retry. If the issue continues, contact support with the error details." },
+  ];
+  const [query, setQuery] = useState("");
+  const [topic, setTopic] = useState("all");
+  const visible = articles.filter((article) => (topic === "all" || article.topic === topic) && (article.title + " " + article.body).toLowerCase().includes(query.toLowerCase()));
+  return <div className="space-y-4">
+    <div className="mx-auto max-w-xl text-center"><span aria-hidden="true" className="material-symbols-rounded text-3xl text-primary">support_agent</span><h3 className="mt-2 text-lg font-semibold">How can we help?</h3><p className="mt-1 text-xs text-foreground-secondary">Search answers or browse a topic to find the right guidance.</p></div>
+    <Input label="Search help articles" placeholder="Describe what you need help with…" value={query} onChange={(event) => setQuery(event.target.value)} />
+    <div className="grid gap-2 sm:grid-cols-3">
+      {topics.map((item) => <button type="button" key={item.id} aria-pressed={topic === item.id} onClick={() => setTopic((current) => current === item.id ? "all" : item.id)} className={`rounded-lg border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${topic === item.id ? "border-focus bg-primary/5" : "border-border bg-surface hover:bg-surface-muted"}`}>
+        <span aria-hidden="true" className="material-symbols-rounded text-lg text-primary">{item.icon}</span><span className="mt-2 block text-xs font-semibold">{item.title}</span><span className="mt-1 block text-[10px] text-foreground-secondary">{articles.filter((article) => article.topic === item.id).length} articles</span>
+      </button>)}
+    </div>
+    <div className="flex items-center justify-between gap-2"><h4 className="text-xs font-semibold">Helpful articles</h4><Button size="sm" variant="ghost" onClick={() => { setTopic("all"); setQuery(""); }}>Clear filters</Button></div>
+    <div className="divide-y divide-border rounded-lg border border-border">
+      {visible.map((article) => <details key={article.title} className="group p-3"><summary className="cursor-pointer list-none text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">{article.title}<span aria-hidden="true" className="material-symbols-rounded float-right text-base text-foreground-tertiary group-open:rotate-180">expand_more</span></summary><p className="mt-2 text-xs leading-5 text-foreground-secondary">{article.body}</p></details>)}
+      {!visible.length && <p className="p-5 text-center text-xs text-foreground-secondary">No articles match your search.</p>}
+    </div>
+    <p className="text-[11px] text-foreground-secondary">Can't find an answer? Contact the support team.</p>
+  </div>;
+}
+
 export function AdditionalPatterns() {
   return <div className="space-y-5">\n    <PatternFrame id="workspace-switcher" title="Workspace switcher" description="Switch the active organisation context and add a workspace in a compact product-level control."><WorkspaceSwitcherPattern /></PatternFrame>
     <PatternFrame id="session-management" title="Session management" description="Review signed-in devices and revoke sessions that should no longer have access."><SessionManagementPattern /></PatternFrame>
@@ -761,5 +869,8 @@ export function AdditionalPatterns() {
     <PatternFrame id="file-upload" title="File upload" description="Select multiple files, review the upload queue and remove items."><FileUploadFlow /></PatternFrame>
     <PatternFrame id="activity-feed" title="Activity feed" description="A chronological stream of meaningful events and system updates."><ActivityFeed /></PatternFrame>
     <PatternFrame id="profile-summary" title="Profile summary" description="A reusable profile header with identity, metadata and follow action."><ProfileSummary /></PatternFrame>
+    <PatternFrame id="kanban-board" title="Kanban board" description="Organise work into workflow stages and move tasks as their status changes."><KanbanBoardPattern /></PatternFrame>
+    <PatternFrame id="product-catalogue" title="Product catalogue" description="Help customers discover products through search, category filters and clear product actions."><ProductCataloguePattern /></PatternFrame>
+    <PatternFrame id="help-center" title="Help center discovery" description="A self-service support experience combining topic navigation, article search and expandable answers."><HelpCenterPattern /></PatternFrame>
   </div>;
 }
