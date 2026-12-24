@@ -1,7 +1,45 @@
 import { useState } from "react";
-import { Badge, Button, Card } from "../../components/ui";
+import { ApprovalWorkflowCard } from "../../../packages/react/src/patterns";
+
+type Decision = "approve" | "reject";
+
+type PurchaseRequest = {
+  id: string;
+  requester: string;
+  submitted: string;
+  amount: string;
+  department: string;
+};
+
+const request: PurchaseRequest = {
+  id: "PR-1048",
+  requester: "Maya Sharma",
+  submitted: "23 Dec 2026",
+  amount: "₹48,500",
+  department: "Operations",
+};
 
 export function ApprovalWorkflow() {
-  const [status, setStatus] = useState("Pending review");
-  return <div className="space-y-4"><Card variant="subtle"><div className="flex items-start justify-between gap-3"><div><p className="text-xs font-semibold">Purchase request · PR-1048</p><p className="mt-1 text-[11px] text-foreground-secondary">Submitted by Maya Sharma · 23 Dec 2026</p></div><Badge tone={status === "Approved" ? "success" : status === "Rejected" ? "danger" : "warning"}>{status}</Badge></div><div className="mt-4 grid grid-cols-2 gap-3"><div><p className="text-[10px] text-foreground-tertiary">Requested amount</p><p className="mt-1 text-lg font-semibold">₹48,500</p></div><div><p className="text-[10px] text-foreground-tertiary">Department</p><p className="mt-1 text-sm font-medium">Operations</p></div></div></Card><div className="flex flex-wrap gap-2"><Button size="sm" onClick={() => setStatus("Approved")} disabled={status === "Approved"}>Approve request</Button><Button size="sm" variant="outline" onClick={() => setStatus("Rejected")} disabled={status === "Rejected"}>Reject</Button><Button size="sm" variant="ghost" onClick={() => setStatus("Pending review")}>Reset</Button></div></div>;
+  const [status, setStatus] = useState<"Pending review" | "Approved" | "Rejected">("Pending review");
+
+  return (
+    <ApprovalWorkflowCard<PurchaseRequest, Decision>
+      request={request}
+      title={`Purchase request · ${request.id}`}
+      status={status}
+      statusTone={status === "Approved" ? "success" : status === "Rejected" ? "danger" : "warning"}
+      summary={<p>Submitted by {request.requester} · {request.submitted}</p>}
+      details={
+        <dl className="grid grid-cols-2 gap-3">
+          <div><dt className="text-xs text-foreground-secondary">Requested amount</dt><dd className="mt-1 text-lg font-semibold">{request.amount}</dd></div>
+          <div><dt className="text-xs text-foreground-secondary">Department</dt><dd className="mt-1 text-sm font-medium">{request.department}</dd></div>
+        </dl>
+      }
+      decisions={[
+        { id: "approve", label: "Approve request", disabled: status === "Approved" },
+        { id: "reject", label: "Reject", tone: "danger", disabled: status === "Rejected" },
+      ]}
+      onDecision={(_, decision) => setStatus(decision === "approve" ? "Approved" : "Rejected")}
+    />
+  );
 }
