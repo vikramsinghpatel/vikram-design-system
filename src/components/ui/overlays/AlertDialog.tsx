@@ -26,10 +26,12 @@ export function AlertDialog({
     <Dialog
       open={open}
       onClose={onClose}
+      role="alertdialog"
       title={title}
       description={description}
       size="sm"
       closeOnBackdrop={false}
+      showCloseButton={false}
     >
       <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
         <Button variant="outline" onClick={onClose}>{cancelLabel}</Button>
