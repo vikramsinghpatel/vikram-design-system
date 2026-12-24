@@ -36,7 +36,7 @@ Brand identity and appearance are independent axes:
 - `data-theme="light" | "dark"` selects the appearance mapping.
 - Brand and appearance attributes are scoped to the same application boundary. Nested theme boundaries can override their own values without changing sibling product surfaces.
 - The portal supports the built-in `default`, `ocean` and `forest` brand previews. A consuming product can use a custom brand key with `ThemeProvider themeTokens` semantic colour overrides; it does not need a component fork or a new selector in the shared stylesheet.
-- `ThemeProvider` supports `defaultAppearance`, `defaultBrand`, `storageKey`, `persist` and typed `themeTokens`. Persistence can be disabled so the consuming application can own its own preference storage.
+- `ThemeProvider` supports `defaultAppearance`, `defaultBrand`, `storageKey`, `persist` and typed `themeTokens`. Persistence can be disabled so the consuming application can own its own preference storage. Independently persisted theme boundaries must use unique storage keys; nested previews or embedded product surfaces should normally disable persistence.
 - System appearance follows `prefers-color-scheme` and responds to operating-system changes.
 - The portal bootstraps saved appearance before the first paint. Consumers that need flash-free initial rendering must set their theme attributes before mounting React (or through their framework's server-rendered document).
 
