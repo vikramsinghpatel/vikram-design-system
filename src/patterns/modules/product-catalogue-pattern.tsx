@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Badge } from "../../components/ui";
-import { ProductCatalogue } from "../../../packages/react/src/patterns";
+import { ProductCatalogue } from "../shared/ReusablePatterns";
 
 const products = [
   { id: "P-101", name: "Everyday backpack", category: "Bags", price: 2499, detail: "Durable canvas · 20L", icon: "backpack" },
