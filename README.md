@@ -1,6 +1,6 @@
 # Vikram Design System
 
-A code-first, multi-product design system and documentation portal.
+A code-first, multi-product design system with a documentation portal and a distributable React component package.
 
 ## Principles
 
@@ -9,11 +9,16 @@ A code-first, multi-product design system and documentation portal.
 - Semantic design tokens backed by CSS custom properties.
 - Light, dark, and system appearance modes.
 - Accessible, responsive, documented production components.
-- The portal documents and consumes the same components shipped to products.
+- The portal and external products consume the same component implementations.
 
-## Workspace
+## Repository structure
 
-The repository starts as a single Vite application while the component and token APIs are established. Shared packages will be extracted into a workspace when their boundaries are proven by real product integration.
+- `src/`: documentation portal and shared component implementations.
+- `packages/react/`: public React package entry point, package metadata and compiled output.
+- `tokens/`: canonical machine-readable token source.
+- `examples/consumer/`: independent application used to verify the built package artifact.
+
+The package entry point exposes public components, theme APIs and the stylesheet. Portal routes, demos and documentation dependencies are not part of the package entry graph.
 
 ## Development
 
@@ -23,8 +28,21 @@ npm run dev
 npm run build
 npm run preview
 npm run test:e2e
+npm run test:consumer
 ```
 
-## Portal architecture\n\nThe portal uses React Router for dedicated documentation URLs. The primary navigation is in the header; component categories and individual components are in the contextual sidebar. Each component reference includes an editable React playground, live output and a copy-code action.\n\nComponent implementations are organized by category under `src/components/ui/` and exposed through `src/components/ui/index.ts`.\n\n## Current status
+`npm run build` checks token drift, builds the distributable library (including declaration files), and builds the documentation portal.
 
-Phase 1 — portal foundation: in progress.
+`npm run test:consumer` builds the package, installs it into a separate Vite application from the local package directory, and runs that application's TypeScript and production build checks.
+
+## Package usage
+
+See [the React package README](./packages/react/README.md) for installation, stylesheet setup, component imports and theme configuration.
+
+## Portal architecture
+
+The portal uses React Router for dedicated documentation URLs. Component implementations are grouped by category under `src/components/ui/` and exposed through a single public library entry point at `packages/react/src/index.ts`.
+
+## Current status
+
+Phase 2 package extraction is in progress. The local package build and independent consumer verification are part of the repository build workflow.
