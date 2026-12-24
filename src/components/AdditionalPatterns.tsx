@@ -670,8 +670,78 @@ function UsageLimitsPattern() {
   </div>;
 }
 
+
+function WorkspaceSwitcherPattern() {
+  const [active, setActive] = useState("Northstar Studio");
+  const [workspaces, setWorkspaces] = useState(["Northstar Studio", "Brightside Labs", "Fieldwork Co."]);
+  const [name, setName] = useState("");
+  const [notice, setNotice] = useState("");
+  const add = () => { const value = name.trim(); if (!value) { setNotice("Enter a workspace name."); return; } if (workspaces.some((w) => w.toLowerCase() === value.toLowerCase())) { setNotice("That workspace already exists."); return; } setWorkspaces((items) => [...items, value]); setActive(value); setName(""); setNotice("Workspace created and selected in this demo."); };
+  return <div className="max-w-lg space-y-3">
+    <div className="rounded-lg border border-border p-3"><p className="text-[11px] text-foreground-secondary">Current workspace</p><p className="mt-1 text-sm font-semibold">{active}</p><p className="mt-1 text-[11px] text-foreground-secondary">Switch context without leaving the application.</p></div>
+    <label className="block space-y-1 text-xs font-medium">Switch workspace<select aria-label="Switch workspace" value={active} onChange={(e) => { setActive(e.target.value); setNotice("Workspace context switched."); }} className="h-9 w-full rounded-md border border-border bg-surface px-3 font-normal">{workspaces.map((w) => <option key={w}>{w}</option>)}</select></label>
+    <div className="flex flex-col gap-2 sm:flex-row"><input aria-label="New workspace name" value={name} onChange={(e) => setName(e.target.value)} placeholder="New workspace name" className="h-9 min-w-0 flex-1 rounded-md border border-border bg-surface px-3 text-xs" /><Button size="sm" onClick={add}>Create workspace</Button></div>
+    {notice && <p role="status" className="text-xs text-foreground-secondary">{notice}</p>}
+    <p className="text-[10px] text-foreground-tertiary">Demo context only; no organisation, membership or billing records are created.</p>
+  </div>;
+}
+
+function SessionManagementPattern() {
+  const [sessions, setSessions] = useState([
+    { id: 1, device: "MacBook Pro · Chrome", location: "Jaipur, India", last: "Active now", current: true, active: true },
+    { id: 2, device: "iPhone · Safari", location: "Jaipur, India", last: "2 hours ago", current: false, active: true },
+    { id: 3, device: "Windows · Edge", location: "Delhi, India", last: "Yesterday", current: false, active: true },
+  ]);
+  const revoke = (id: number) => setSessions((items) => items.map((s) => s.id === id ? { ...s, active: false } : s));
+  return <div className="space-y-3">
+    <div className="flex items-center justify-between gap-2"><p className="text-xs font-medium">Signed-in devices</p><Badge>{sessions.filter((s) => s.active).length} active</Badge></div>
+    <div className="divide-y divide-border rounded-lg border border-border">{sessions.map((s) => <div key={s.id} className="flex flex-wrap items-center justify-between gap-3 p-3"><div className="min-w-0"><p className="text-xs font-medium">{s.device} {s.current && <Badge>Current</Badge>}</p><p className="mt-1 text-[11px] text-foreground-secondary">{s.location} · {s.last}</p></div>{s.current ? <span className="text-[11px] text-foreground-secondary">This device</span> : s.active ? <button type="button" onClick={() => revoke(s.id)} className="text-xs underline">Revoke session</button> : <Badge>Revoked</Badge>}</div>)}</div>
+    <p role="status" className="text-[11px] text-foreground-secondary">Revoking a session updates this local demo only.</p>
+  </div>;
+}
+
+function IntegrationConnectionsPattern() {
+  const [items, setItems] = useState([{ id: "slack", name: "Slack", detail: "Team notifications", connected: true }, { id: "github", name: "GitHub", detail: "Repository activity", connected: false }, { id: "google", name: "Google Drive", detail: "File storage", connected: false }, { id: "stripe", name: "Stripe", detail: "Billing events", connected: true }]);
+  const [filter, setFilter] = useState("All");
+  const filtered = items.filter((item) => filter === "All" || (filter === "Connected" ? item.connected : !item.connected));
+  return <div className="space-y-3">
+    <div className="flex items-center justify-between gap-2"><p className="text-xs font-medium">Available integrations</p><select aria-label="Integration filter" value={filter} onChange={(e) => setFilter(e.target.value)} className="h-8 rounded-md border border-border bg-surface px-2 text-xs"><option>All</option><option>Connected</option><option>Not connected</option></select></div>
+    <div className="grid gap-2 sm:grid-cols-2">{filtered.map((item) => <div key={item.id} className="flex items-center justify-between gap-2 rounded-lg border border-border p-3"><div><p className="text-xs font-medium">{item.name}</p><p className="mt-1 text-[11px] text-foreground-secondary">{item.detail}</p><p className="mt-1 text-[10px] text-foreground-tertiary">{item.connected ? "Connected" : "Not connected"}</p></div><Button size="sm" variant="outline" onClick={() => setItems((all) => all.map((entry) => entry.id === item.id ? { ...entry, connected: !entry.connected } : entry))}>{item.connected ? "Disconnect" : "Connect"}</Button></div>)}</div>
+    <p className="text-[10px] text-foreground-tertiary">Connection states are simulated; OAuth and third-party permissions are not invoked.</p>
+  </div>;
+}
+
+function WebhookDeliveryPattern() {
+  const [events, setEvents] = useState([{ id: "evt_2048", event: "invoice.paid", endpoint: "https://api.example.com/hooks/billing", status: "Failed", attempts: 3 }, { id: "evt_2047", event: "user.created", endpoint: "https://api.example.com/hooks/users", status: "Delivered", attempts: 1 }, { id: "evt_2046", event: "order.updated", endpoint: "https://api.example.com/hooks/orders", status: "Pending", attempts: 0 }]);
+  const [filter, setFilter] = useState("All");
+  const visible = events.filter((e) => filter === "All" || e.status === filter);
+  return <div className="space-y-3">
+    <div className="flex items-center justify-between gap-2"><p className="text-xs font-medium">Recent deliveries</p><select aria-label="Delivery status filter" value={filter} onChange={(e) => setFilter(e.target.value)} className="h-8 rounded-md border border-border bg-surface px-2 text-xs"><option>All</option><option>Failed</option><option>Delivered</option><option>Pending</option></select></div>
+    <div className="divide-y divide-border rounded-lg border border-border">{visible.map((e) => <div key={e.id} className="flex flex-wrap items-center justify-between gap-2 p-3"><div className="min-w-0"><p className="text-xs font-medium">{e.event}</p><p className="mt-1 break-all text-[10px] text-foreground-secondary">{e.endpoint}</p><p className="mt-1 text-[10px] text-foreground-tertiary">{e.id} · {e.attempts} attempts</p></div><div className="flex items-center gap-2"><Badge>{e.status}</Badge>{e.status === "Failed" && <button type="button" className="text-xs underline" onClick={() => setEvents((all) => all.map((item) => item.id === e.id ? { ...item, status: "Pending", attempts: item.attempts + 1 } : item))}>Retry</button>}</div></div>)}</div>
+    <p className="text-[10px] text-foreground-tertiary">Sample delivery records; retries do not send real HTTP requests.</p>
+  </div>;
+}
+
+function PrivacyRequestsPattern() {
+  const [kind, setKind] = useState("Access my data");
+  const [requests, setRequests] = useState([{ id: "PR-1042", kind: "Correct my data", status: "In review" }]);
+  const [notice, setNotice] = useState("");
+  const submit = () => { const id = "PR-" + (1043 + requests.length - 1); setRequests((items) => [...items, { id, kind, status: "Received" }]); setNotice("Privacy request submitted in this demo."); };
+  return <div className="space-y-3">
+    <div className="rounded-lg border border-border p-3"><p className="text-xs font-medium">Your data rights</p><p className="mt-1 text-[11px] text-foreground-secondary">Submit a request to access, correct or delete personal data, or ask about processing.</p><label className="mt-3 block space-y-1 text-xs font-medium">Request type<select aria-label="Privacy request type" value={kind} onChange={(e) => setKind(e.target.value)} className="h-9 w-full rounded-md border border-border bg-surface px-3 font-normal"><option>Access my data</option><option>Correct my data</option><option>Delete my data</option><option>Ask about data processing</option></select></label><Button className="mt-3" size="sm" onClick={submit}>Submit request</Button></div>
+    <div className="space-y-2"><p className="text-xs font-medium">Request history</p>{requests.map((r) => <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border p-3 text-xs"><span>{r.kind} <span className="ml-2 text-foreground-tertiary">{r.id}</span></span><Badge>{r.status}</Badge></div>)}</div>
+    {notice && <p role="status" className="text-xs text-foreground-secondary">{notice}</p>}
+    <p className="text-[10px] text-foreground-tertiary">Request tracking prototype only; no identity verification or legal request processing is connected.</p>
+  </div>;
+}
+
 export function AdditionalPatterns() {
-  return <div className="space-y-5">
+  return <div className="space-y-5">\n    <PatternFrame id="workspace-switcher" title="Workspace switcher" description="Switch the active organisation context and add a workspace in a compact product-level control."><WorkspaceSwitcherPattern /></PatternFrame>
+    <PatternFrame id="session-management" title="Session management" description="Review signed-in devices and revoke sessions that should no longer have access."><SessionManagementPattern /></PatternFrame>
+    <PatternFrame id="integration-connections" title="Integration connections" description="Browse connected services and manage integration connection states."><IntegrationConnectionsPattern /></PatternFrame>
+    <PatternFrame id="webhook-delivery" title="Webhook delivery log" description="Inspect event delivery outcomes, filter failures and retry failed deliveries."><WebhookDeliveryPattern /></PatternFrame>
+    <PatternFrame id="privacy-requests" title="Privacy requests" description="Submit and track data access, correction, deletion and processing requests."><PrivacyRequestsPattern /></PatternFrame>
+
     <PatternFrame id="user-management" title="User management" description="Invite members, assign roles, search the team and suspend or reactivate access."><UserManagementPattern /></PatternFrame>
     <PatternFrame id="audit-log" title="Audit log" description="Search and filter a chronological record of workspace and access events."><AuditLogPattern /></PatternFrame>
     <PatternFrame id="api-key-management" title="API key management" description="Create named integration keys and revoke access with clear security boundaries."><ApiKeyManagementPattern /></PatternFrame>
