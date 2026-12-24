@@ -1,7 +1,7 @@
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, useState, type KeyboardEvent } from "react";
 import { Check, Copy, FileCode2 } from "lucide-react";
 import { Button, Card } from "../ui";
-import { getSourceBundle } from "../../lib/sourceCatalog";
+import { getSourceBundle, type SourceBundleFile } from "../../lib/sourceCatalog";
 import { Highlight, themes, type Language } from "prism-react-renderer";
 
 type SourceCodePanelProps = { title: string; source: string; filename: string };
@@ -18,9 +18,21 @@ function getLanguage(path: string): Language {
 }
 
 export function SourceCodePanel({ title, source, filename }: SourceCodePanelProps) {
-  const files = getSourceBundle({ path: filename, content: source });
+  const [files, setFiles] = useState<SourceBundleFile[]>([{ path: filename, content: source }]);
+  const [loading, setLoading] = useState(true);
   const [activePath, setActivePath] = useState(filename);
   const [copiedTarget, setCopiedTarget] = useState<"file" | "bundle" | null>(null);
+  useEffect(() => {
+    let active = true;
+    setFiles([{ path: filename, content: source }]);
+    setActivePath(filename);
+    setLoading(true);
+    getSourceBundle({ path: filename, content: source })
+      .then((bundle) => { if (active) setFiles(bundle); })
+      .catch(() => undefined)
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [filename, source]);
   const activeFile = files.find((file) => file.path === activePath) ?? files[0];
   const imports = files.flatMap((file) => [...file.content.matchAll(/(?:from\s*|import\s*(?:\(\s*)?)["']([^"']+)["']/g)].map((match) => match[1]));
   const externalImports = [...new Set(imports.filter((path) => !path.startsWith(".")))];
@@ -56,7 +68,7 @@ export function SourceCodePanel({ title, source, filename }: SourceCodePanelProp
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <h3 className="text-sm font-semibold">{title}</h3>
-          <p className="mt-1 text-xs text-foreground-tertiary">{files.length} source {files.length === 1 ? "file" : "files"} · TypeScript / React</p>
+          <p className="mt-1 text-xs text-foreground-tertiary">{loading ? "Loading source files…" : `${files.length} source ${files.length === 1 ? "file" : "files"} · TypeScript / React`}</p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <Button size="sm" variant="outline" onClick={() => copyText("file")}>

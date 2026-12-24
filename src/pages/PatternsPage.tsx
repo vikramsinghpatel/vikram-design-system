@@ -1,15 +1,23 @@
+import { useEffect, useState } from "react";
 import { NavLink, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Code2, Info, Lightbulb } from "lucide-react";
 import { getPatternDefinition, patternGroups } from "../patterns/catalog";
 import { getPatternModule } from "../patterns/registry";
 import { PatternFrame } from "../patterns/PatternFrame";
-import { getPatternSource } from "../lib/sourceCatalog";
+import { getPatternSource, type SourceFile } from "../lib/sourceCatalog";
 import { SourceCodePanel } from "../components/playground/SourceCodePanel";
 
 export function PatternsPage() {
   const { patternId } = useParams();
   const pattern = patternId ? getPatternDefinition(patternId) : undefined;
   const module = patternId ? getPatternModule(patternId) : undefined;
+  const [source, setSource] = useState<SourceFile | null>(null);
+  useEffect(() => {
+    let active = true;
+    setSource(null);
+    if (patternId) getPatternSource(patternId).then((value) => { if (active) setSource(value); });
+    return () => { active = false; };
+  }, [patternId]);
 
   if (!pattern || !module) {
     return (
@@ -24,7 +32,6 @@ export function PatternsPage() {
   }
 
   const Preview = module.component;
-  const source = getPatternSource(pattern.id);
   const group = patternGroups.find((entry) => entry.items.some((item) => item.id === pattern.id));
   const index = group?.items.findIndex((item) => item.id === pattern.id) ?? -1;
   const previous = index > 0 ? group?.items[index - 1] : undefined;

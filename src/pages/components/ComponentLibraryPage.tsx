@@ -1,8 +1,9 @@
+import { useEffect, useState } from "react";
 import { useParams, Navigate, NavLink } from "react-router-dom";
 import { ArrowLeft, Code2 } from "lucide-react";
 import { ComponentPlayground } from "../../components/playground/ComponentPlayground";
 import { componentGroups } from "../../config/navigation";
-import { getComponentSource } from "../../lib/sourceCatalog";
+import { getComponentSource, type SourceFile } from "../../lib/sourceCatalog";
 import { SourceCodePanel } from "../../components/playground/SourceCodePanel";
 
 import { componentDocs } from "./componentDocs";
@@ -10,10 +11,16 @@ import { componentDocs } from "./componentDocs";
 export function ComponentLibraryPage() {
   const { componentId = "button" } = useParams();
   const item = componentDocs[componentId];
+  const [source, setSource] = useState<SourceFile | null>(null);
+  useEffect(() => {
+    let active = true;
+    setSource(null);
+    getComponentSource(componentId).then((value) => { if (active) setSource(value); });
+    return () => { active = false; };
+  }, [componentId]);
   if (!item) return <Navigate to="/components/button" replace />;
 
   const group = componentGroups.find((entry) => entry.items.some((component) => component.id === componentId));
-  const source = getComponentSource(componentId);
   const componentIndex = group?.items.findIndex((component) => component.id === componentId) ?? -1;
   const previous = componentIndex > 0 ? group?.items[componentIndex - 1] : undefined;
   const next = group && componentIndex >= 0 ? group.items[componentIndex + 1] : undefined;
