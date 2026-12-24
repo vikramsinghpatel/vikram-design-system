@@ -37,6 +37,7 @@ export function Drawer({
   initialFocusRef,
 }: DrawerProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
   const id = useId();
   const titleId = `${id}-title`;
   const descriptionId = `${id}-description`;
@@ -46,13 +47,17 @@ export function Drawer({
     if (!node) return;
 
     if (open && !node.open) {
+      openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       node.showModal();
-      if (initialFocusRef?.current) {
-        const frame = requestAnimationFrame(() => initialFocusRef.current?.focus());
-        return () => cancelAnimationFrame(frame);
-      }
+      const frame = requestAnimationFrame(() => {
+        if (initialFocusRef?.current) initialFocusRef.current.focus();
+        else node.focus();
+      });
+      return () => cancelAnimationFrame(frame);
     } else if (!open && node.open) {
       node.close();
+      openerRef.current?.focus();
+      openerRef.current = null;
     }
   }, [open, initialFocusRef]);
 
@@ -69,6 +74,7 @@ export function Drawer({
       ref={ref}
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
+      tabIndex={-1}
       onCancel={(event) => {
         event.preventDefault();
         onClose();
