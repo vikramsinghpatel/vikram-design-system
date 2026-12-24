@@ -142,13 +142,7 @@ const lines = [
   ...Object.keys(tokens["z-index"]).map((key) => `  --z-${key}: var(--vds-z-index-${key});`),
   "}",
   "@theme inline {",
-  ...Object.entries({
-    background:"background",surface:"surface","surface-muted":"surface-muted","surface-subtle":"surface-subtle","surface-hover":"surface-hover","surface-selected":"surface-selected",
-    foreground:"foreground","foreground-secondary":"foreground-secondary","foreground-tertiary":"foreground-tertiary",
-    border:"border","border-strong":"border-strong",primary:"primary","primary-hover":"primary-hover","primary-active":"primary-active","on-primary":"on-primary",
-    secondary:"secondary","secondary-hover":"secondary-hover","secondary-active":"secondary-active","secondary-foreground":"secondary-foreground",focus:"focus",
-    skeleton:"skeleton",success:"success",warning:"warning",danger:"danger","on-success":"on-success","on-warning":"on-warning","on-danger":"on-danger",selection:"selection"
-  }).map(([name,key]) => `  --color-${name}: var(--vds-color-${key});`),
+  ...Object.keys(tokens.themes.light.color).map((name) => `  --color-${name}: var(--vds-color-${name});`),
   '  --font-sans: var(--vds-typography-font-family-sans);',
   ...Object.keys(tokens.typography["font-size"]).map((key) => `  --text-${key}: var(--vds-typography-font-size-${key});`),
   ...Object.keys(tokens.radius).map((key) => `  --radius-${key}: var(--vds-radius-${key});`),
