@@ -30,14 +30,14 @@
 
 **Outcome:** A verified picture of what exists, what is reusable, what is missing and what the design system promises to product teams.
 
-- [ ] Inventory foundations, tokens, themes, components, patterns, templates, documentation and tests.
-- [ ] Identify duplicated, overlapping, obsolete or portal-only implementations.
-- [ ] Confirm the distinction: components are building blocks; patterns solve reusable workflows; templates are complete page-level experiences.
-- [ ] Run a semantic purpose/overlap audit across every pattern and template. No two entries, or pattern-template pair, should serve substantially the same purpose.
-- [ ] Define the supported consumer environment: React, TypeScript, supported React versions, styling assumptions and browser support.
-- [ ] Define what belongs in the design system versus the consuming product (business rules, API calls, permissions, data persistence and domain validation stay in the product).
-- [ ] Define the public support promise: stable APIs, accessibility target, responsive expectations, theming and release compatibility.
-- [ ] Record baseline build, test, accessibility and bundle-size results.
+- [x] Inventory foundations, tokens, themes, components, patterns, templates, documentation and tests.
+- [x] Identify duplicated, overlapping, obsolete or portal-only implementations.
+- [x] Confirm the distinction: components are building blocks; patterns solve reusable workflows; templates are complete page-level experiences.
+- [x] Run a semantic purpose/overlap audit across every pattern and template. Record the sign-in template consolidation and near-boundary pattern decisions for their owning phases.
+- [x] Define the proposed v1 consumer support target (React 19, TypeScript 5.8+, Tailwind CSS v4, evergreen browser target); compatibility remains unverified until package and cross-browser phases.
+- [x] Define what belongs in the design system versus the consuming product (business rules, API calls, permissions, data persistence and domain validation stay in the product).
+- [x] Define the intended v1 public support promise and explicitly gate its publication on package, component and consumer verification.
+- [x] Record available baseline build, test and accessibility evidence; document bundle-size as not measured and without a budget.
 
 **Phase exit criteria**
 - [ ] Current state and gaps are documented against this checklist.
