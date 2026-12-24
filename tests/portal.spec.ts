@@ -439,3 +439,19 @@ test("AvatarGroup shows a bounded set and announces remaining members", async ({
   await expect(compactGroup.getByRole("img")).toHaveCount(3);
   await expect(compactGroup.getByLabel("0 more members")).toHaveCount(0);
 });
+
+
+test("TimePicker supports controlled form values, bounds and step intervals", async ({ page }) => {
+  await page.goto("/components/time-picker");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+
+  const time = page.getByLabel("Appointment time");
+  await expect(time).toHaveAttribute("type", "time");
+  await expect(time).toHaveValue("09:30");
+  await expect(time).toHaveAttribute("min", "08:00");
+  await expect(time).toHaveAttribute("max", "18:00");
+  await expect(time).toHaveAttribute("step", "900");
+  await time.fill("10:15");
+  await expect(time).toHaveValue("10:15");
+  await expect(page.getByText("Appointments are available every 15 minutes, from 8 AM to 6 PM.")).toBeVisible();
+});
