@@ -127,9 +127,9 @@ export function DocumentationLayout() {
     ...marketingSectionGroups.flatMap((group) => group.items.map((item) => ({ label: item.label, group: "Marketing · " + group.label, to: "/sections/" + item.id }))),
   ];
 
-  const renderSidebar = (collapsed = false) => (
+  const renderSidebar = (collapsed = false, showCollapseToggle = true) => (
     <div className={`flex min-h-full flex-col ${collapsed ? "items-center" : ""}`}>
-      <div className={`flex w-full items-center ${collapsed ? "justify-center px-2 py-4" : "justify-end px-4 py-3"}`}>
+      {showCollapseToggle && <div className={`flex w-full items-center ${collapsed ? "justify-center px-2 py-4" : "justify-end px-4 py-3"}`}>
         <button
           type="button"
           onClick={() => setSidebarCollapsed((value) => !value)}
@@ -140,7 +140,7 @@ export function DocumentationLayout() {
         >
           {collapsed ? <PanelLeftOpen aria-hidden="true" className="size-[18px]" /> : <PanelLeftClose aria-hidden="true" className="size-[18px]" />}
         </button>
-      </div>
+      </div>}
       <div className={`w-full pb-3 ${collapsed ? "px-2" : "px-4"}`}>
         {!collapsed && <p className="px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-foreground-tertiary">Explore</p>}
         <nav aria-label="Main navigation" className="mt-2 space-y-1">
@@ -351,7 +351,7 @@ export function DocumentationLayout() {
               aria-label="Mobile navigation"
               className="absolute inset-y-0 left-0 flex w-[min(88vw,340px)] flex-col overflow-y-auto border-r border-border bg-background shadow-xl"
             >
-              {renderSidebar()}
+              {renderSidebar(false, false)}
             </aside>
           </div>
         )}
