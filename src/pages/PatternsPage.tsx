@@ -1,23 +1,22 @@
 import { useParams } from "react-router-dom";
-import { PatternsShowcase } from "../components/PatternsShowcase";
-import { AdditionalPatterns } from "../components/AdditionalPatterns";
-import { MarketingPatterns } from "../components/MarketingPatterns";
-import { patternItems } from "../config/navigation";
+import { getPatternDefinition } from "../patterns/catalog";
+import { getPatternModule } from "../patterns/registry";
+import { PatternFrame } from "../patterns/PatternFrame";
 
 export function PatternsPage() {
   const { patternId } = useParams();
-  const pattern = patternItems.find((item) => item.id === patternId);
+  const pattern = patternId ? getPatternDefinition(patternId) : undefined;
+  const module = patternId ? getPatternModule(patternId) : undefined;
 
-  if (!pattern) return <p className="text-sm text-foreground-secondary">Pattern not found.</p>;
+  if (!pattern || !module) return <p className="text-sm text-foreground-secondary">Pattern not found.</p>;
 
+  const Preview = module.component;
   return <div className="space-y-6">
     <header className="border-b border-border pb-6">
-      <p className="text-[10px] font-semibold uppercase tracking-wider text-foreground-tertiary">Patterns</p>
+      <p className="text-[10px] font-semibold uppercase tracking-wider text-foreground-tertiary">Patterns / {pattern.group}</p>
       <h1 className="mt-2 text-3xl font-semibold">{pattern.label}</h1>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-foreground-secondary">A reusable, production-minded interface pattern built from shared design system components.</p>
+      <p className="mt-2 max-w-2xl text-sm leading-6 text-foreground-secondary">{pattern.purpose} {pattern.boundary}</p>
     </header>
-    <PatternsShowcase />
-    <AdditionalPatterns />
-    <MarketingPatterns />
+    {module.framed ? <PatternFrame id={pattern.id} title={pattern.label} description={pattern.purpose}><Preview /></PatternFrame> : <Preview />}
   </div>;
 }

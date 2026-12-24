@@ -1,9 +1,10 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { cn } from "../../../lib/cn";
 
-type DropdownItem = { label: string; onSelect?: () => void; disabled?: boolean; destructive?: boolean };
+export type DropdownItem = { label: string; onSelect?: () => void; disabled?: boolean; destructive?: boolean };
+export type DropdownMenuProps = { label: string; items: DropdownItem[] };
 
-export function DropdownMenu({ label, items }: { label: string; items: DropdownItem[] }) {
+export function DropdownMenu({ label, items }: DropdownMenuProps) {
   const [open, setOpen] = useState(false);
   const id = useId();
   const rootRef = useRef<HTMLDivElement>(null);

@@ -29,7 +29,9 @@ createRoot(document.getElementById("root")!).render(
 );
 ```
 
-## Components
+## Components and public types
+
+Components and their supported public TypeScript types are exported from the package root. Internal source paths are not public API.
 
 ```tsx
 import {
@@ -39,11 +41,22 @@ import {
   Card,
   Dialog,
   Input,
+  Select,
   Table,
+} from "@vikram-singh-patel/design-system";
+import type {
+  DialogProps,
+  InputProps,
+  SelectProps,
+  TableProps,
 } from "@vikram-singh-patel/design-system";
 ```
 
-All supported components and their public types are exported from the package root. Internal source paths are not public API.
+Native input, textarea, checkbox and button contracts accept their corresponding React attributes and refs. Composite controls expose purpose-specific props; do not assume that every component forwards a DOM ref.
+
+`Select.onChange` currently uses an event-shaped callback with `target.value` and `currentTarget.value`. Other custom selection controls generally report the selected value directly. Preserve this distinction when wrapping controls.
+
+See [Component API contracts](https://github.com/vikramsinghpatel/vikram-design-system/blob/main/docs/COMPONENT-API-CONTRACTS.md) for state ownership, callbacks, refs and accessibility responsibilities.
 
 ## Theming
 
@@ -80,3 +93,80 @@ Follow the package changelog and the repository's [release policy](https://githu
 ## Support
 
 The initial package support target is React 19 and modern evergreen browsers. SSR/hydration support is not currently part of the v1 support promise.
+
+
+## Reusable patterns
+
+Data-driven patterns are available from the `/patterns` entry point. They accept consumer-owned records, render functions and callbacks; they do not make assumptions about your API, router, persistence or business rules.
+
+```tsx
+import {
+  DataTable,
+  SearchableDirectory,
+  BulkSelectionList,
+  ProductCatalogue,
+  ApprovalWorkflowCard,
+} from "@vikram-singh-patel/design-system/patterns";
+import type { DataTableColumn } from "@vikram-singh-patel/design-system/patterns";
+
+type Customer = { id: string; name: string; plan: string };
+
+const columns: DataTableColumn<Customer>[] = [
+  {
+    id: "name",
+    header: "Customer",
+    renderCell: (customer) => customer.name,
+    getSortValue: (customer) => customer.name,
+    sortable: true,
+  },
+];
+
+<DataTable
+  rows={customers}
+  columns={columns}
+  getRowKey={(customer) => customer.id}
+  getSearchText={(customer) => customer.name + " " + customer.plan}
+  caption="Customers"
+  pageSize={10}
+/>;
+```
+
+Available patterns:
+
+- `SearchableDirectory` — searchable record lists with consumer-defined rendering.
+- `BulkSelectionList` — multi-selection with consumer-owned bulk actions.
+- `ProductCatalogue` — searchable/filterable product cards with a consumer-owned add action.
+- `DataTable` — accessible tabular data with optional search, sorting and pagination.
+- `ApprovalWorkflowCard` — review/decision UI; the consumer owns workflow state and persistence.
+- `ListDetail` — searchable master/detail workspace with controlled or internal selection.
+- `NotificationInbox` — all/unread notification views with consumer-owned read and activation actions.
+- `MultiStepForm` — sequential form flow with optional synchronous/asynchronous step validation and consumer-owned completion.
+
+All five patterns require the consumer to supply stable keys and presentation callbacks. Import the package stylesheet as described above.
+
+
+## Authentication template
+
+A configurable authentication layout is available from the `/templates` entry point. It provides accessible field rendering and layout only. Your application supplies the fields, identity provider, validation, routing, persistence and submit handler.
+
+```tsx
+import {
+  AuthenticationTemplate,
+  type AuthTemplateField,
+} from "@vikram-singh-patel/design-system/templates";
+
+const fields: AuthTemplateField[] = [
+  { id: "email", label: "Work email", type: "email", required: true, autoComplete: "email" },
+  { id: "password", label: "Password", type: "password", required: true, autoComplete: "current-password" },
+];
+
+<AuthenticationTemplate
+  variant="sign-in"
+  title="Sign in"
+  fields={fields}
+  submitLabel="Continue"
+  onSubmit={(values) => authClient.signIn(values)}
+/>;
+```
+
+Supported layout variants: `sign-in`, `sign-up`, `password-recovery`, `password-reset`, `email-verification`, `otp-verification`, `mfa-challenge` and `invitation-acceptance`. Variants identify the intended flow for styling and analytics; they do not activate an authentication flow by themselves.

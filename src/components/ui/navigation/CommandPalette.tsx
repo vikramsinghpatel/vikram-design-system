@@ -8,7 +8,7 @@ export type CommandPaletteItem = {
   keywords?: string[];
 };
 
-type CommandPaletteProps = {
+export type CommandPaletteProps = {
   items: readonly CommandPaletteItem[];
   onSelect: (item: CommandPaletteItem) => void;
   placeholder?: string;

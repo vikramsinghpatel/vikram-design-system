@@ -4,5 +4,7 @@
 
 @source "../../../src/components/ui";
 @source "../../../src/lib";
+@source "./patterns.tsx";
+@source "./templates.tsx";
 
 @import "../../../src/styles/tokens.css";

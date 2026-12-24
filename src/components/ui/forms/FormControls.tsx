@@ -1,18 +1,20 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type InputHTMLAttributes, type TextareaHTMLAttributes, type ButtonHTMLAttributes, type KeyboardEvent, type CSSProperties } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ComponentPropsWithRef, type ButtonHTMLAttributes, type KeyboardEvent, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "../../../lib/cn";
 
 const joinIds = (...ids: (string | undefined)[]) => ids.filter(Boolean).join(" ") || undefined;
 
-type FieldBase = { label: string; helperText?: string; error?: string; className?: string };
+export type FieldBase = { label: string; helperText?: string; error?: string; className?: string };
 const controlClass = "w-full rounded-[var(--radius-control)] border border-border bg-surface px-3 text-sm text-foreground placeholder:text-foreground-tertiary outline-none transition-colors focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/20 disabled:cursor-not-allowed disabled:bg-surface-muted disabled:opacity-60 aria-[invalid=true]:border-danger";
 
-export function Input({ label, helperText, error, id, className, "aria-describedby": describedBy, "aria-invalid": invalid, ...props }: InputHTMLAttributes<HTMLInputElement> & FieldBase) {
+export type InputProps = ComponentPropsWithRef<"input"> & FieldBase;
+export function Input({ label, helperText, error, id, className, "aria-describedby": describedBy, "aria-invalid": invalid, ...props }: InputProps) {
   const generatedId = useId(); const fieldId = id ?? generatedId; const hintId = `${fieldId}-hint`;
   return <div className="space-y-1.5"><label htmlFor={fieldId} className="block text-xs font-medium text-foreground">{label}</label><input id={fieldId} aria-invalid={error ? true : invalid} aria-describedby={joinIds(describedBy, helperText || error ? hintId : undefined)} className={cn(controlClass, "h-10", className)} {...props} />{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}</div>;
 }
 
-export function Textarea({ label, helperText, error, id, className, rows = 3, "aria-describedby": describedBy, "aria-invalid": invalid, ...props }: TextareaHTMLAttributes<HTMLTextAreaElement> & FieldBase) {
+export type TextareaProps = ComponentPropsWithRef<"textarea"> & FieldBase;
+export function Textarea({ label, helperText, error, id, className, rows = 3, "aria-describedby": describedBy, "aria-invalid": invalid, ...props }: TextareaProps) {
   const generatedId = useId(); const fieldId = id ?? generatedId; const hintId = `${fieldId}-hint`;
   return <div className="space-y-1.5"><label htmlFor={fieldId} className="block text-xs font-medium text-foreground">{label}</label><textarea id={fieldId} rows={rows} aria-invalid={error ? true : invalid} aria-describedby={joinIds(describedBy, helperText || error ? hintId : undefined)} className={cn(controlClass, "min-h-24 py-2.5 leading-5", className)} {...props} />{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}</div>;
 }
@@ -211,7 +213,7 @@ export function Select({
   </div>;
 }
 
-export type CheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & { label: string; description?: string };
+export type CheckboxProps = Omit<ComponentPropsWithRef<"input">, "type"> & { label: string; description?: string };
 export function Checkbox({ label, description, className, id, "aria-describedby": describedBy, ...props }: CheckboxProps) {
   const generatedId = useId(); const fieldId = id ?? generatedId; const descriptionId = `${fieldId}-description`;
   return <label htmlFor={fieldId} className={cn("flex cursor-pointer items-start gap-2.5", props.disabled && "cursor-not-allowed opacity-60", className)}><input id={fieldId} type="checkbox" aria-describedby={joinIds(describedBy, description ? descriptionId : undefined)} className="mt-0.5 size-4 shrink-0 rounded border-border accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" {...props} /><span className="space-y-0.5"><span className="block text-xs font-medium text-foreground">{label}</span>{description && <span id={descriptionId} className="block text-xs leading-5 text-foreground-secondary">{description}</span>}</span></label>;

@@ -1,9 +1,9 @@
 import { useEffect, useId, useRef, type MouseEvent, type ReactNode, type RefObject } from "react";
 
-type DialogSize = "sm" | "md" | "lg";
-type DialogRole = "dialog" | "alertdialog";
+export type DialogSize = "sm" | "md" | "lg";
+export type DialogRole = "dialog" | "alertdialog";
 
-type DialogProps = {
+export type DialogProps = {
   open: boolean;
   onClose: () => void;
   title: string;

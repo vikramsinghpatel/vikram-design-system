@@ -38,7 +38,7 @@ Accessibility is a component-level requirement, not a final visual polish task. 
 
 ## Manual validation matrix
 
-Run these checks on the portal and representative component examples before calling a release accessible.
+**Milestone D status: OWNER-APPROVED WAIVER (2026-12-24).** Hands-on checks below are deferred by explicit product-owner approval for this milestone. They have not been performed and are not marked as passed. Automated coverage is not a substitute, and this waiver does not authorize a WCAG conformance claim. Revisit these checks before claiming accessibility conformance or promising verified assistive-technology support.
 
 | Area | Validation |
 | --- | --- |
@@ -56,7 +56,7 @@ Run these checks on the portal and representative component examples before call
 
 ## Automated checks
 
-The GitHub Actions CI workflow runs TypeScript typechecking, a production build, Playwright browser tests and an axe-core accessibility smoke scan. These checks cover portal navigation, appearance controls, representative component documentation and responsive overflow. The axe scan currently runs against the initial portal view; it is not a full scan of every route or interactive state.
+The GitHub Actions workflow runs TypeScript typechecking, a production build and an independent packed-package consumer check on pull requests. The full Playwright browser suite and axe-core accessibility smoke scan run on pushes to `main` or through a manual full-suite workflow dispatch; targeted browser tests can be dispatched when needed. Browser coverage includes portal navigation, appearance controls, representative component documentation and selected component interactions. The axe scan currently runs against the initial portal view; it is not a full scan of every route or interactive state.
 
 Automated checks are regression signals, not WCAG conformance certification. They cannot validate every keyboard workflow, screen-reader announcement, focus transition, visual focus treatment, content quality or human usability. Expand route and component-state coverage as the library grows, and continue the manual checks above.
 
@@ -70,4 +70,4 @@ npm run test:e2e
 
 ## Release rule
 
-A component is not marked accessibility-validated solely because it uses semantic tags or ARIA attributes. Record manual validation separately from implementation status, and document known limitations honestly.
+A component is not marked accessibility-validated solely because it uses semantic tags or ARIA attributes. For Milestone D, manual validation is explicitly waived by the product owner (2026-12-24), not passed. Keep this limitation visible; do not claim WCAG conformance or completed screen-reader/visual verification until those checks are actually performed.

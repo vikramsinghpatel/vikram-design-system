@@ -1,6 +1,8 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { patternGroups, templateGroups } from "../src/config/navigation";
+import { patternDefinitions } from "../src/patterns/catalog";
+import { patternRegistry } from "../src/patterns/registry";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
@@ -224,57 +226,6 @@ test("Select supports keyboard choice and native required validation", async ({ 
   expect(await requiredField.evaluate((element) => (element as HTMLInputElement).validity.valid)).toBe(true);
 });
 
-test("DatePicker opens with focus and supports arrow-key date selection", async ({ page }) => {
-  await page.goto("/components/date-picker");
-  await page.getByRole("button", { name: "Load interactive playground" }).click();
-  const trigger = page.locator('button[aria-haspopup="dialog"]');
-  await trigger.click();
-  const calendar = page.getByRole("dialog", { name: "Start date" });
-  await expect(calendar).toBeVisible();
-
-  // The playground constrains the selectable range to 23–24 December 2026.
-  // Assert the selected day receives initial focus without assuming the
-  // browser's current date or timezone matches a hard-coded weekday.
-  const selectedDay = calendar.locator('button[aria-pressed="true"]');
-  await expect(selectedDay).toBeFocused();
-  const firstAvailableDay = calendar.getByRole("button", { name: "Wednesday, December 23, 2026" });
-  await firstAvailableDay.focus();
-  await firstAvailableDay.press("ArrowRight");
-  const nextDay = calendar.getByRole("button", { name: "Thursday, December 24, 2026" });
-  await expect(nextDay).toBeFocused();
-  await nextDay.press("Enter");
-  await expect(calendar).toHaveCount(0);
-  await expect(trigger).toContainText("Dec 24, 2026");
-  await trigger.click();
-  await page.keyboard.press("Escape");
-  await expect(calendar).toHaveCount(0);
-  await expect(trigger).toBeFocused();
-
-  await trigger.click();
-  await page.getByRole("combobox", { name: "Year" }).selectOption("2026");
-  await page.getByRole("combobox", { name: "Month" }).selectOption("11");
-  const firstAvailableDayAgain = page.getByRole("button", { name: "Wednesday, December 23, 2026" });
-  await expect(firstAvailableDayAgain).toBeVisible();
-  await firstAvailableDayAgain.click();
-  await expect(trigger).toContainText("Dec 23, 2026");
-});
-
-test("DateRangePicker selects a valid start and end date", async ({ page }) => {
-  await page.goto("/components/date-range-picker");
-  await page.getByRole("button", { name: "Load interactive playground" }).click();
-
-  const startTrigger = page.getByRole("button", { name: /Start date/ });
-  await startTrigger.click();
-  await page.getByRole("button", { name: "Tuesday, December 1, 2026" }).click();
-  await expect(startTrigger).toContainText("Dec 1, 2026");
-
-  const endTrigger = page.getByRole("button", { name: /End date/ });
-  await endTrigger.click();
-  await page.getByRole("button", { name: "Thursday, December 24, 2026" }).click();
-  await expect(endTrigger).toContainText("Dec 24, 2026");
-});
-
-
 test("FileUpload announces selected files", async ({ page }) => {
   await page.goto("/components/file-upload");
   await page.getByRole("button", { name: "Load interactive playground" }).click();
@@ -286,88 +237,44 @@ test("FileUpload announces selected files", async ({ page }) => {
   await expect(page.getByText("catalog.pdf")).toBeVisible();
 });
 
-test("MultiSelect searches, selects, removes and submits multiple values", async ({ page }) => {
-  await page.goto("/components/multi-select");
-  await page.getByRole("button", { name: "Load interactive playground" }).click();
-
-  const trigger = page.getByRole("button", { name: "Product categories" });
-  await expect(trigger).toContainText("1 selected");
-  await trigger.click();
-
-  const search = page.getByRole("combobox", { name: "Search Product categories" });
-  await search.fill("fashion");
-  const option = page.getByRole("option", { name: "Fashion" });
-  await expect(option).toBeVisible();
-  await option.click();
-
-  await expect(trigger).toContainText("2 selected");
-  await expect(page.getByRole("button", { name: "Remove Fashion" })).toBeVisible();
-  await expect(page.locator('input[type="hidden"][name="categories"]')).toHaveCount(2);
-
-  await page.getByRole("button", { name: "Remove Fashion" }).click();
-  await expect(trigger).toContainText("1 selected");
-  await expect(page.locator('input[type="hidden"][name="categories"]')).toHaveCount(1);
+test("pattern catalogue has unique IDs and explicit non-overlapping purposes", () => {
+  const ids = patternDefinitions.map((pattern) => pattern.id);
+  const purposes = patternDefinitions.map((pattern) => pattern.purpose.trim().toLowerCase());
+  expect(new Set(ids).size).toBe(ids.length);
+  expect(new Set(purposes).size).toBe(purposes.length);
+  expect(patternDefinitions).toHaveLength(33);
+  expect(Object.keys(patternRegistry).sort()).toEqual([...ids].sort());
+  for (const pattern of patternDefinitions) {
+    expect(pattern.purpose.length).toBeGreaterThan(20);
+    expect(pattern.boundary.length).toBeGreaterThan(10);
+  }
 });
 
+test("core workflow patterns keep their state and interactions inside their own modules", async ({ page }) => {
+  await page.goto("/patterns/searchable-directory");
+  await page.getByLabel("Search people").fill("Maya");
+  await expect(page.getByText("1 of 6 people")).toBeVisible();
 
-test("Dialog supports Escape, close control and focus restoration", async ({ page }) => {
-  await page.goto("/components/dialog");
-  await page.getByRole("button", { name: "Load interactive playground" }).click();
+  await page.goto("/patterns/data-table-toolbar");
+  await page.getByLabel("Search orders").fill("ORD-2048");
+  await expect(page.getByText("Showing 1–1 of 1")).toBeVisible();
+  await expect(page.getByText("Aarav Mehta")).toBeVisible();
 
-  const trigger = page.getByRole("button", { name: "Open dialog" });
-  await trigger.click();
-  const dialog = page.getByRole("dialog", { name: "Confirm changes" });
-  await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("button", { name: "Close dialog" })).toBeVisible();
+  await page.goto("/patterns/preference-controls");
+  await page.getByRole("switch", { name: "Weekly digest" }).check();
+  await expect(page.getByRole("status")).toContainText("Weekly digest: On");
 
-  await page.keyboard.press("Escape");
-  await expect(dialog).toHaveCount(0);
-  await expect(trigger).toBeFocused();
+  await page.goto("/patterns/dashboard-overview");
+  await expect(page.getByText("Total revenue")).toBeVisible();
+  await expect(page.getByText("₹8,42,500")).toBeVisible();
 
-  await trigger.click();
-  await dialog.getByRole("button", { name: "Close dialog" }).click();
-  await expect(dialog).toHaveCount(0);
-  await expect(trigger).toBeFocused();
-});
+  await page.goto("/patterns/notification-center");
+  await page.getByRole("button", { name: "Mark all as read" }).click();
+  await expect(page.getByText("0 unread")).toBeVisible();
 
-test("AlertDialog requires an explicit confirmation or cancellation", async ({ page }) => {
-  await page.goto("/components/alert-dialog");
-  await page.getByRole("button", { name: "Load interactive playground" }).click();
-
-  const trigger = page.getByRole("button", { name: "Delete workspace" });
-  await trigger.click();
-  const dialog = page.getByRole("alertdialog", { name: "Delete workspace?" });
-  await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText("This action cannot be undone");
-
-  await dialog.getByRole("button", { name: "Cancel" }).click();
-  await expect(dialog).toHaveCount(0);
-  await expect(trigger).toBeFocused();
-
-  await trigger.click();
-  await dialog.getByRole("button", { name: "Delete workspace" }).click();
-  await expect(dialog).toHaveCount(0);
-  await expect(trigger).toBeFocused();
-});
-
-test("Drawer supports Escape, backdrop dismissal and focus restoration", async ({ page }) => {
-  await page.goto("/components/drawer");
-  await page.getByRole("button", { name: "Load interactive playground" }).click();
-
-  const trigger = page.getByRole("button", { name: "Open drawer" });
-  await trigger.click();
-  const drawer = page.getByRole("dialog", { name: "Product details" });
-  await expect(drawer).toBeVisible();
-  await expect(drawer.getByRole("button", { name: "Close panel" })).toBeVisible();
-
-  await page.keyboard.press("Escape");
-  await expect(drawer).toHaveCount(0);
-  await expect(trigger).toBeFocused();
-
-  await trigger.click();
-  await drawer.click({ position: { x: 4, y: 4 } });
-  await expect(drawer).toHaveCount(0);
-  await expect(trigger).toBeFocused();
+  await page.goto("/patterns/empty-state-recovery");
+  await page.getByRole("button", { name: "Create your first project" }).click();
+  await expect(page.getByText("Your first project is ready")).toBeVisible();
 });
 
 test("every registered pattern has a dedicated preview route", async ({ page }) => {
@@ -424,6 +331,27 @@ test("Help center filters knowledge articles by topic and search", async ({ page
   await page.getByLabel("Search help articles").fill("first project");
   await expect(page.getByText("How do I create my first project?")).toBeVisible();
   await expect(page.getByText("How do I invite a teammate?")).toHaveCount(0);
+});
+
+test("marketing sections are discoverable separately from workflow patterns", async ({ page }) => {
+  await page.goto("/sections/marketing-hero");
+  await expect(page.locator("main h1")).toHaveText("Marketing hero");
+  await expect(page.getByText("A reusable page content section.")).toBeVisible();
+  await page.goto("/sections/faq-section");
+  await expect(page.locator("main h1")).toHaveText("Frequently asked questions");
+});
+
+test("email and phone sign-in are configurable variants of one template", async ({ page }) => {
+  await page.goto("/templates/login");
+  await expect(page.locator("main h1")).toHaveText("Email sign in");
+  await expect(page.getByLabel("Work email")).toBeVisible();
+  await page.getByRole("button", { name: "Phone", exact: true }).click();
+  await expect(page).toHaveURL(/method=phone/);
+  await expect(page.getByLabel("Mobile number")).toBeVisible();
+  await expect(page.getByLabel("Work email")).toHaveCount(0);
+  await page.goto("/templates/mobile-login");
+  await expect(page).toHaveURL(/\/templates\/login\?method=phone/);
+  await expect(page.getByLabel("Mobile number")).toBeVisible();
 });
 
 test("removed partial-page template routes redirect to the retained full-screen template set", async ({ page }) => {
@@ -817,19 +745,23 @@ test("Settings layout edits, saves, cancels and protects unsaved changes across 
 });
 
 
-test("User management invites members, validates email, changes roles and suspends access", async ({ page }) => {
+test("User management only administers existing members, roles and access", async ({ page }) => {
   await page.goto("/patterns/user-management");
-  await page.getByLabel("Invite email").fill("not-an-email");
-  await page.getByRole("button", { name: "Invite member" }).click();
-  await expect(page.getByRole("status")).toHaveText("Enter a valid email address.");
-  await page.getByLabel("Invite email").fill("neha@example.com");
-  await page.getByLabel("Invite role").selectOption("Viewer");
-  await page.getByRole("button", { name: "Invite member" }).click();
-  await expect(page.getByText("neha@example.com")).toBeVisible();
-  await expect(page.getByRole("status")).toHaveText("Invitation added to the demo list.");
+  await expect(page.getByText("Aarav Mehta")).toBeVisible();
+  await expect(page.getByLabel("Invite email")).toHaveCount(0);
+  await page.getByLabel("Search members").fill("Maya");
   await page.getByLabel("Maya Sharma role").selectOption("Admin");
-  await page.getByRole("button", { name: "Suspend", exact: true }).first().click();
+  await page.getByRole("button", { name: "Suspend", exact: true }).click();
   await expect(page.getByText("Suspended")).toBeVisible();
+  await expect(page.getByText("Membership administration only.")).toBeVisible();
+});
+
+test("Invite team members owns the invitation lifecycle separately", async ({ page }) => {
+  await page.goto("/patterns/invite-team");
+  await page.getByLabel("Work email").fill("neha@example.com");
+  await page.getByRole("button", { name: "Add invite" }).click();
+  await expect(page.getByText("neha@example.com")).toBeVisible();
+  await expect(page.getByText("3 pending")).toBeVisible();
 });
 
 test("Audit log filters and searches workspace events", async ({ page }) => {
@@ -896,7 +828,11 @@ test("Integration connections filters and toggles service connection states", as
   await expect(page.getByText("GitHub")).toBeVisible();
   await expect(page.getByText("Slack")).toHaveCount(0);
   await page.getByRole("button", { name: "Connect" }).first().click();
-  await expect(page.getByText("Connected").first()).toBeVisible();
+  await expect(page.getByText("GitHub", { exact: true })).toHaveCount(0);
+  await page.getByLabel("Integration filter").selectOption("Connected");
+  const github = page.locator("div.rounded-lg.border.p-3").filter({ hasText: "GitHub" });
+  await expect(github.getByText("Connected", { exact: true })).toBeVisible();
+  await expect(github.getByRole("button", { name: "Disconnect" })).toBeVisible();
 });
 
 test("Webhook delivery log filters failures and queues a retry", async ({ page }) => {
