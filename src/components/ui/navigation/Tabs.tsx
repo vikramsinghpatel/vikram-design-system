@@ -24,10 +24,16 @@ export function Tabs({
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key) || enabledTabs.length === 0) return;
+
+    const focusedTab = (event.target as HTMLElement).closest<HTMLButtonElement>('[role="tab"]');
+    const focusedIndex = refs.current.indexOf(focusedTab);
+    const currentPosition = enabledTabs.findIndex(({ index }) => index === focusedIndex);
+
+    // Ignore bubbled or programmatic key events that did not originate from an enabled tab.
+    if (currentPosition < 0) return;
+
     event.preventDefault();
 
-    const focusedIndex = refs.current.findIndex((node) => node === document.activeElement);
-    const currentPosition = Math.max(0, enabledTabs.findIndex(({ index }) => index === focusedIndex));
     const nextPosition = event.key === "Home"
       ? 0
       : event.key === "End"
