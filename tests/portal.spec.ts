@@ -693,3 +693,57 @@ test("Settings layout edits, saves, cancels and protects unsaved changes across 
   await expect(page.getByRole("button", { name: "Save changes" })).toBeDisabled();
   await expect(page.getByText("Not connected")).toBeVisible();
 });
+
+
+test("User management invites members, validates email, changes roles and suspends access", async ({ page }) => {
+  await page.goto("/patterns/user-management");
+  await page.getByLabel("Invite email").fill("not-an-email");
+  await page.getByRole("button", { name: "Invite member" }).click();
+  await expect(page.getByRole("status")).toHaveText("Enter a valid email address.");
+  await page.getByLabel("Invite email").fill("neha@example.com");
+  await page.getByLabel("Invite role").selectOption("Viewer");
+  await page.getByRole("button", { name: "Invite member" }).click();
+  await expect(page.getByText("neha@example.com")).toBeVisible();
+  await expect(page.getByRole("status")).toHaveText("Invitation added to the demo list.");
+  await page.getByLabel("Maya Sharma role").selectOption("Admin");
+  await page.getByRole("button", { name: "Suspend", exact: true }).first().click();
+  await expect(page.getByText("Suspended")).toBeVisible();
+});
+
+test("Audit log filters and searches workspace events", async ({ page }) => {
+  await page.goto("/patterns/audit-log");
+  await expect(page.getByText("Updated workspace settings")).toBeVisible();
+  await page.getByLabel("Audit event type").selectOption("Access");
+  await expect(page.getByText("Changed a role permission")).toBeVisible();
+  await expect(page.getByText("Updated workspace settings")).toHaveCount(0);
+  await page.getByLabel("Search audit events").fill("Maya Sharma");
+  await expect(page.getByText("Changed a role permission")).toBeVisible();
+  await page.getByLabel("Search audit events").fill("no-such-event");
+  await expect(page.getByText("No matching events.")).toBeVisible();
+});
+
+test("API key management creates named demo keys and revokes access", async ({ page }) => {
+  await page.goto("/patterns/api-key-management");
+  await page.getByLabel("API key name").fill("Analytics integration");
+  await page.getByRole("button", { name: "Create API key" }).click();
+  await expect(page.getByText("Analytics integration")).toBeVisible();
+  await expect(page.getByRole("status")).toContainText("Demo key created");
+  await page.getByRole("button", { name: "Revoke key" }).last().click();
+  await expect(page.getByText("Revoked")).toBeVisible();
+});
+
+test("Billing and invoices updates payment preference in the demo", async ({ page }) => {
+  await page.goto("/patterns/billing-invoices");
+  await expect(page.getByText("INV-2026-014")).toBeVisible();
+  await page.getByLabel("Payment method").selectOption({ label: "UPI · alex@okaxis" });
+  await page.getByRole("button", { name: "Save payment preference" }).click();
+  await expect(page.getByRole("status")).toHaveText("Payment method preference updated in this demo.");
+});
+
+test("Usage limits changes reporting period and displays resource consumption", async ({ page }) => {
+  await page.goto("/patterns/usage-limits");
+  await expect(page.getByText("8 / 10 members")).toBeVisible();
+  await page.getByLabel("Usage period").selectOption("Last month");
+  await expect(page.getByRole("status")).toHaveText("Showing sample usage for: last month.");
+  await expect(page.getByText("82,000 / 100,000 requests")).toBeVisible();
+});
