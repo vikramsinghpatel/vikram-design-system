@@ -1,0 +1,74 @@
+# @vikram-singh-patel/design-system
+
+Shared React component library and design tokens for independently branded products.
+
+## Requirements
+
+- React 19
+- React DOM 19
+- TypeScript 5.8+ (for TypeScript consumers)
+
+## Install
+
+```bash
+npm install @vikram-singh-patel/design-system
+```
+
+## Setup
+
+Import the compiled stylesheet once in your application entry point. It includes the design tokens, semantic theme variables and the utility styles required by the library components. It does not include Tailwind Preflight.
+
+```tsx
+import "@vikram-singh-patel/design-system/styles.css";
+import { ThemeProvider } from "@vikram-singh-patel/design-system";
+
+createRoot(document.getElementById("root")!).render(
+  <ThemeProvider defaultAppearance="system" defaultBrand="default">
+    <App />
+  </ThemeProvider>,
+);
+```
+
+## Components
+
+```tsx
+import {
+  Alert,
+  Badge,
+  Button,
+  Card,
+  Dialog,
+  Input,
+  Table,
+} from "@vikram-singh-patel/design-system";
+```
+
+All supported components and their public types are exported from the package root. Internal source paths are not public API.
+
+## Theming
+
+Use `ThemeProvider` to scope appearance and brand settings. Built-in brands are `default`, `ocean` and `forest`. A product can also provide typed semantic token overrides through `themeTokens`.
+
+```tsx
+<ThemeProvider
+  defaultAppearance="light"
+  defaultBrand="ocean"
+  persist={false}
+  themeTokens={{ "--vds-color-primary": "#174ea6" }}
+>
+  <App />
+</ThemeProvider>
+```
+
+The provider persists appearance and brand by default. Set a unique `storageKey` when an application intentionally mounts independently persisted providers.
+
+## Styling contract
+
+- Import `@vikram-singh-patel/design-system/styles.css` once.
+- Use the semantic `--vds-*` tokens for product styling.
+- The package stylesheet ships precompiled utility classes and does not require Tailwind in the consuming build.
+- The stylesheet intentionally omits Tailwind Preflight to avoid resetting the host application's global elements.
+
+## Support
+
+The initial package support target is React 19 and modern evergreen browsers. SSR/hydration support is not currently part of the v1 support promise.
