@@ -1,6 +1,6 @@
 # Vikram Design System
 
-A private, copy-paste-first UI kit for our own React projects, with the option to sell it later as a standalone UI kit.
+A private, copy-paste-first React UI foundation for our current and future products.
 
 ## What lives here
 

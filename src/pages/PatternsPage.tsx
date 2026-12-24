@@ -16,7 +16,7 @@ export function PatternsPage() {
   const source = getPatternSource(pattern.id);
   return <div className="space-y-6">
     <header className="border-b border-border pb-6">
-      <p className="text-[10px] font-semibold uppercase tracking-wider text-foreground-tertiary">Patterns / {pattern.group}</p>
+      <p className="text-xs font-semibold uppercase tracking-wider text-foreground-tertiary">Patterns / {pattern.group}</p>
       <h1 className="mt-2 text-3xl font-semibold">{pattern.label}</h1>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-foreground-secondary">{pattern.purpose} {pattern.boundary}</p>
     </header>

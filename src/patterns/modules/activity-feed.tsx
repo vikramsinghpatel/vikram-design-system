@@ -10,6 +10,6 @@ export function ActivityFeed() {
   ];
   return <ol className="space-y-4">{entries.map((entry, index) => {
     const Icon = entry.icon;
-    return <li key={entry.title} className="flex gap-3"><span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-muted"><Icon aria-hidden="true" className="size-4 text-foreground-secondary" /></span><div className="min-w-0 flex-1"><p className="text-xs font-medium">{entry.title}</p><p className="mt-1 text-[11px] text-foreground-secondary">{entry.detail}</p></div>{index === 0 && <Badge tone="info">New</Badge>}</li>;
+    return <li key={entry.title} className="flex gap-3"><span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-muted"><Icon aria-hidden="true" className="size-4 text-foreground-secondary" /></span><div className="min-w-0 flex-1"><p className="text-xs font-medium">{entry.title}</p><p className="mt-1 text-xs text-foreground-secondary">{entry.detail}</p></div>{index === 0 && <Badge tone="info">New</Badge>}</li>;
   })}</ol>;
 }

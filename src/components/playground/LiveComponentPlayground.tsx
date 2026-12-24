@@ -162,7 +162,7 @@ export function LiveComponentPlayground({ code, onCodeChange, showPreview = true
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <div>
           <p className="text-xs font-semibold">Usage example</p>
-          <p className="mt-0.5 text-[10px] text-foreground-tertiary">Edit the JSX to update the component preview.</p>
+          <p className="mt-0.5 text-xs text-foreground-tertiary">Edit the JSX to update the component preview.</p>
         </div>
         <div className="flex gap-2">
           <Button size="sm" variant="outline" onClick={reset}>Reset</Button>
@@ -175,8 +175,8 @@ export function LiveComponentPlayground({ code, onCodeChange, showPreview = true
     <LiveProvider key={resetVersion} code={value} scope={scope} transformCode={(source) => `<>\n${source}\n</>`}>
         <div className="min-w-0">
           <div className="flex items-center justify-between border-b border-border bg-[#15171b] px-4 py-2">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#a1a1aa]">Example.jsx</span>
-            <span className="text-[10px] text-[#71717a]">Editable usage JSX</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#a1a1aa]">Example.jsx</span>
+            <span className="text-xs text-[#71717a]">Editable usage JSX</span>
           </div>
           <section aria-label="Editable component code" className="min-w-0 overflow-x-auto bg-[#15171b]">
             <LiveEditor
@@ -188,8 +188,8 @@ export function LiveComponentPlayground({ code, onCodeChange, showPreview = true
           {showPreview && (
             <section aria-label="Component preview" className="border-t border-border">
               <div className="flex items-center justify-between border-b border-border bg-surface-muted px-4 py-2">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-foreground-secondary">Preview</span>
-                <span className="text-[10px] text-foreground-tertiary">Live component</span>
+                <span className="text-xs font-semibold uppercase tracking-wider text-foreground-secondary">Preview</span>
+                <span className="text-xs text-foreground-tertiary">Live component</span>
               </div>
               <div className="min-h-[180px] overflow-auto p-6">
                 <LivePreview className="min-h-[140px]" />

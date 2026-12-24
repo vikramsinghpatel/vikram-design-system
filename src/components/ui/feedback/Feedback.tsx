@@ -16,7 +16,7 @@ const badgeTones: Record<Tone, string> = {
 };
 
 export function Badge({ tone = "neutral", className, children, ...props }: BadgeProps) {
-  return <span className={cn("inline-flex items-center rounded-full px-2.5 py-1 text-xs-compact font-medium leading-none", badgeTones[tone], className)} {...props}>{children}</span>;
+  return <span className={cn("inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium leading-none", badgeTones[tone], className)} {...props}>{children}</span>;
 }
 
 const alertTones: Record<Tone, string> = {
@@ -99,7 +99,7 @@ export function Tooltip({ content, children, className }: TooltipProps) {
       role="tooltip"
       data-state={isOpen ? "open" : "closed"}
       className={cn(
-        "pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-max max-w-52 -translate-x-1/2 rounded-md bg-foreground px-2.5 py-1.5 text-xs-compact leading-4 text-background shadow-lg transition-opacity",
+        "pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-max max-w-52 -translate-x-1/2 rounded-md bg-foreground px-2.5 py-1.5 text-xs leading-4 text-background shadow-lg transition-opacity",
         isOpen ? "visible opacity-100" : "invisible opacity-0",
       )}
     >{content}</span>
@@ -107,7 +107,7 @@ export function Tooltip({ content, children, className }: TooltipProps) {
 }
 
 export function Avatar({ name, src, size = "md", className }: AvatarProps) {
-  const sizeClass = { sm: "size-7 text-2xs", md: "size-9 text-xs", lg: "size-12 text-sm" }[size];
+  const sizeClass = { sm: "size-7 text-xs", md: "size-9 text-xs", lg: "size-12 text-sm" }[size];
   const initials = name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
   return <span role="img" aria-label={name} className={cn("inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-subtle font-semibold text-foreground-secondary", sizeClass, className)}>
     {src ? <img src={src} alt="" loading="lazy" decoding="async" className="size-full object-cover" /> : <span aria-hidden="true">{initials || "?"}</span>}

@@ -29,7 +29,7 @@ export function ComponentOverviewPage() {
   return (
     <article className="space-y-10">
       <header className="border-b border-border pb-7">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground-tertiary">Design system / Library</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground-tertiary">Design system / Library</p>
         <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Components</h1>
@@ -60,7 +60,7 @@ export function ComponentOverviewPage() {
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {group.items.map((item) => <NavLink key={item.id} to={`/components/${item.id}`} className="group flex min-h-[92px] items-center justify-between gap-4 rounded-lg border border-border bg-surface px-4 py-4 transition-colors hover:border-focus/50 hover:bg-surface-muted/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
-              <span className="min-w-0"><span className="block text-sm font-medium text-foreground">{item.label}</span><span className="mt-1 block text-[11px] text-foreground-tertiary">{group.label}</span></span>
+              <span className="min-w-0"><span className="block text-sm font-medium text-foreground">{item.label}</span><span className="mt-1 block text-xs text-foreground-tertiary">{group.label}</span></span>
               <ArrowRight aria-hidden="true" size={16} className="shrink-0 text-foreground-tertiary transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
             </NavLink>)}
           </div>

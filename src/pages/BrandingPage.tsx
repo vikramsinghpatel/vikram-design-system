@@ -7,7 +7,7 @@ export function BrandingPage() {
   return (
     <div className="space-y-6">
       <header className="border-b border-border pb-6">
-        <p className="text-[10px] font-semibold uppercase tracking-wider text-foreground-tertiary">Identity</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-foreground-tertiary">Identity</p>
         <h1 className="mt-2 text-3xl font-semibold">Branding</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-foreground-secondary">
           Brand identity and light/dark appearance are independent. Product colours are applied through semantic tokens, so shared components do not need product-specific variants.
@@ -53,10 +53,10 @@ export function BrandingPage() {
           <div className="rounded-xl border border-border bg-background p-5 text-foreground">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-foreground-tertiary">Acme product</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-foreground-tertiary">Acme product</p>
                 <h3 className="mt-1 text-base font-semibold">Independent brand surface</h3>
               </div>
-              <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-semibold text-primary">Acme blue</span>
+              <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">Acme blue</span>
             </div>
             <p className="mt-2 max-w-xl text-xs leading-5 text-foreground-secondary">The nested theme uses the same shared semantic component styles while supplying its own brand colour values.</p>
             <button type="button" className="mt-4 rounded-md bg-primary px-3 py-2 text-xs font-semibold text-on-primary transition-colors hover:bg-primary-hover active:bg-primary-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
@@ -70,7 +70,7 @@ export function BrandingPage() {
         <p className="mt-2 text-xs leading-5 text-foreground-secondary">
           Pass a stable brand key and semantic overrides to ThemeProvider. Supply primary, hover, active and on-primary roles. Keep the appearance-specific focus role from the system unless you provide and validate separate accessible values for each appearance.
         </p>
-        <pre className="mt-4 overflow-x-auto rounded-lg bg-surface-muted p-4 text-[11px] leading-5 text-foreground-secondary"><code>{`<ThemeProvider
+        <pre className="mt-4 overflow-x-auto rounded-lg bg-surface-muted p-4 text-xs leading-5 text-foreground-secondary"><code>{`<ThemeProvider
   defaultBrand="acme"
   persist={false}
   themeTokens={{
@@ -82,7 +82,7 @@ export function BrandingPage() {
 >
   <ProductApp />
 </ThemeProvider>`}</code></pre>
-        <p className="mt-3 text-[11px] leading-5 text-foreground-tertiary">
+        <p className="mt-3 text-xs leading-5 text-foreground-tertiary">
           Set persist=false when the consuming application owns appearance preference storage. For flash-free startup, apply the resolved theme attributes before React mounts.
         </p>
       </Card>

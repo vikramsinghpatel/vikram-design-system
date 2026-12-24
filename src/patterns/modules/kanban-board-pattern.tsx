@@ -31,18 +31,18 @@ export function KanbanBoardPattern() {
           <ul className="space-y-2">
             {columnTasks.map((task) => <li key={task.id} className="rounded-md border border-border bg-surface p-3">
               <p className="text-xs font-medium">{task.title}</p>
-              <div className="mt-2 flex items-center justify-between gap-2"><span className="text-[10px] text-foreground-secondary">{task.owner}</span>
+              <div className="mt-2 flex items-center justify-between gap-2"><span className="text-xs text-foreground-secondary">{task.owner}</span>
                 <label className="sr-only" htmlFor={`kanban-status-${task.id}`}>Move {task.title}</label>
-                <select id={`kanban-status-${task.id}`} aria-label={`Move ${task.title}`} value={task.status} onChange={(event) => setTasks((items) => items.map((item) => item.id === task.id ? { ...item, status: event.target.value } : item))} className="max-w-[125px] rounded-md border border-border bg-surface px-2 py-1 text-[10px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                <select id={`kanban-status-${task.id}`} aria-label={`Move ${task.title}`} value={task.status} onChange={(event) => setTasks((items) => items.map((item) => item.id === task.id ? { ...item, status: event.target.value } : item))} className="max-w-[125px] rounded-md border border-border bg-surface px-2 py-1 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
                   {columns.map((option) => <option key={option.id} value={option.id}>{option.title}</option>)}
                 </select>
               </div>
             </li>)}
-            {!columnTasks.length && <li className="rounded-md border border-dashed border-border px-3 py-5 text-center text-[11px] text-foreground-tertiary">No tasks in this stage.</li>}
+            {!columnTasks.length && <li className="rounded-md border border-dashed border-border px-3 py-5 text-center text-xs text-foreground-tertiary">No tasks in this stage.</li>}
           </ul>
         </section>;
       })}
     </div>
-    <p role="status" className="text-[11px] text-foreground-secondary">{tasks.length} tasks across {columns.length} workflow stages.</p>
+    <p role="status" className="text-xs text-foreground-secondary">{tasks.length} tasks across {columns.length} workflow stages.</p>
   </div>;
 }

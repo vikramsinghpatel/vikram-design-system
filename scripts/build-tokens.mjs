@@ -11,6 +11,13 @@ const requiredGroups = ["primitives", "themes", "brands", "typography", "spacing
 for (const group of requiredGroups) {
   if (!tokens[group] || typeof tokens[group] !== "object") throw new Error(`Missing token group: ${group}`);
 }
+const fontSizes = tokens.typography?.["font-size"];
+if (!fontSizes || typeof fontSizes !== "object" || Array.isArray(fontSizes)) throw new Error("Typography font-size tokens are required.");
+for (const [name, value] of Object.entries(fontSizes)) {
+  if (typeof value !== "string" || !/^(?:\\d+(?:\\.\\d+)?)(?:px|rem)$/.test(value)) throw new Error(`Invalid font size token ${name}: ${value}`);
+  const pixels = value.endsWith("rem") ? Number.parseFloat(value) * 16 : Number.parseFloat(value);
+  if (pixels < 12) throw new Error(`Font size token ${name} is below the 12px minimum: ${value}`);
+}
 if (!tokens.themes.light?.color || !tokens.themes.dark?.color) {
   throw new Error("Both light and dark semantic colour maps are required.");
 }

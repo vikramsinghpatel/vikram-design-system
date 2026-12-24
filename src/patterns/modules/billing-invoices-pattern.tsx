@@ -11,6 +11,6 @@ export function BillingInvoicesPattern() {
     <div className="overflow-x-auto rounded-lg border border-border"><table className="w-full min-w-[440px] text-left text-xs"><thead className="bg-surface-muted"><tr><th className="p-3">Invoice</th><th className="p-3">Date</th><th className="p-3">Amount</th><th className="p-3">Status</th></tr></thead><tbody>{invoices.map((i) => <tr key={i.id} className="border-t border-border"><td className="p-3 font-medium">{i.id}</td><td className="p-3">{i.date}</td><td className="p-3">{i.amount}</td><td className="p-3">{i.status}</td></tr>)}</tbody></table></div>
     <Button size="sm" variant="outline" onClick={() => setNotice("Payment method preference updated in this demo.")}>Save payment preference</Button>
     {notice && <p role="status" className="text-xs text-foreground-secondary">{notice}</p>}
-    <p className="text-[10px] text-foreground-tertiary">Sample billing records only. No payment method or subscription is changed.</p>
+    <p className="text-xs text-foreground-tertiary">Sample billing records only. No payment method or subscription is changed.</p>
   </div>;
 }

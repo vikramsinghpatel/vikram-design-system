@@ -45,7 +45,7 @@ export function SearchableDirectoryPattern() {
           <div className="flex items-center justify-between gap-3 py-3">
             <div className="min-w-0">
               <p className="truncate text-xs font-medium">{person.name}</p>
-              <p className="mt-0.5 truncate text-[11px] text-foreground-secondary">
+              <p className="mt-0.5 truncate text-xs text-foreground-secondary">
                 {person.role} · {person.team} · {person.id}
               </p>
             </div>

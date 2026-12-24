@@ -71,40 +71,40 @@ export function ImportExportPattern() {
   return <div className="space-y-4">
     <section aria-labelledby="import-heading" className="space-y-3">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <div><h3 id="import-heading" className="text-xs font-semibold">Import records</h3><p className="mt-1 text-[11px] text-foreground-secondary">Upload a CSV, map its columns and validate rows before importing.</p></div>
+        <div><h3 id="import-heading" className="text-xs font-semibold">Import records</h3><p className="mt-1 text-xs text-foreground-secondary">Upload a CSV, map its columns and validate rows before importing.</p></div>
         <Button size="sm" variant="outline" onClick={() => downloadCsv("records-import-template.csv", [["name", "email", "role"], ["Neha Verma", "neha@example.com", "Editor"]])}>Download sample CSV</Button>
       </div>
       <label className="flex cursor-pointer flex-col items-center rounded-lg border border-dashed border-border bg-surface px-4 py-5 text-center hover:bg-surface-muted focus-within:outline-2 focus-within:outline-focus">
         <Upload aria-hidden="true" className="size-6 text-foreground-secondary" />
         <span className="mt-2 text-xs font-medium">Choose CSV file</span>
-        <span className="mt-1 text-[11px] text-foreground-secondary">CSV format · headers required</span>
+        <span className="mt-1 text-xs text-foreground-secondary">CSV format · headers required</span>
         <input ref={fileInputRef} aria-label="Choose CSV file" type="file" accept=".csv,text/csv" className="sr-only" onChange={(event) => { const input = event.currentTarget; void handleFile(input.files?.[0]).finally(() => { input.value = ""; }); }} />
       </label>
-      {fileName && <p className="text-[11px] text-foreground-secondary">Selected: <span className="font-medium text-foreground">{fileName}</span></p>}
+      {fileName && <p className="text-xs text-foreground-secondary">Selected: <span className="font-medium text-foreground">{fileName}</span></p>}
       {rows.length > 0 && !imported && <div className="space-y-3 rounded-lg border border-border p-3">
-        <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="text-xs font-semibold">Map columns</h4><span className="text-[10px] text-foreground-secondary">{rows.length} rows detected</span></div>
+        <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="text-xs font-semibold">Map columns</h4><span className="text-xs text-foreground-secondary">{rows.length} rows detected</span></div>
         <div className="grid gap-2 sm:grid-cols-3">
-          {(["name", "email", "role"] as ImportField[]).map((field) => <label key={field} className="space-y-1 text-[11px] font-medium capitalize">{field}<select aria-label={`Map ${field} column`} value={mapping[field]} onChange={(event) => setMapping((current) => ({ ...current, [field]: event.target.value }))} className="h-9 w-full rounded-md border border-border bg-surface px-2 text-xs"><option value="">Do not map</option>{headers.map((header) => <option key={header} value={header}>{header}</option>)}</select></label>)}
+          {(["name", "email", "role"] as ImportField[]).map((field) => <label key={field} className="space-y-1 text-xs font-medium capitalize">{field}<select aria-label={`Map ${field} column`} value={mapping[field]} onChange={(event) => setMapping((current) => ({ ...current, [field]: event.target.value }))} className="h-9 w-full rounded-md border border-border bg-surface px-2 text-xs"><option value="">Do not map</option>{headers.map((header) => <option key={header} value={header}>{header}</option>)}</select></label>)}
         </div>
         <div className="overflow-x-auto rounded-md border border-border">
-          <table className="w-full min-w-[480px] text-left text-[11px]">
+          <table className="w-full min-w-[480px] text-left text-xs">
             <thead className="bg-surface-muted"><tr><th scope="col" className="px-2 py-2 font-medium">Row</th><th scope="col" className="px-2 py-2 font-medium">Name</th><th scope="col" className="px-2 py-2 font-medium">Email</th><th scope="col" className="px-2 py-2 font-medium">Role</th><th scope="col" className="px-2 py-2 font-medium">Validation</th></tr></thead>
             <tbody className="divide-y divide-border">{preview.map((row) => <tr key={row.index}><td className="px-2 py-2 tabular-nums">{row.index + 1}</td><td className="px-2 py-2">{row.name || "—"}</td><td className="px-2 py-2">{row.email || "—"}</td><td className="px-2 py-2">{row.role || "—"}</td><td className="px-2 py-2">{row.errors.length ? <span className="text-danger">{row.errors.join(", ")}</span> : <span className="text-success">Valid</span>}</td></tr>)}</tbody>
           </table>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-[11px] text-foreground-secondary"><span className="font-medium text-success">{validRows.length} valid</span> · <span className="font-medium text-danger">{invalidRows.length} invalid</span></p><div className="flex gap-2"><Button size="sm" variant="outline" onClick={resetImport}>Cancel</Button><Button size="sm" disabled={!validRows.length} onClick={importValidRows}>Import {validRows.length} valid rows</Button></div></div>
+        <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs text-foreground-secondary"><span className="font-medium text-success">{validRows.length} valid</span> · <span className="font-medium text-danger">{invalidRows.length} invalid</span></p><div className="flex gap-2"><Button size="sm" variant="outline" onClick={resetImport}>Cancel</Button><Button size="sm" disabled={!validRows.length} onClick={importValidRows}>Import {validRows.length} valid rows</Button></div></div>
       </div>}
       {imported && <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-success/30 bg-surface-muted p-3"><p className="text-xs font-medium">Import complete</p><Button size="sm" variant="outline" onClick={resetImport}>Import another file</Button></div>}
     </section>
     <section aria-labelledby="export-heading" className="space-y-3 border-t border-border pt-4">
-      <div className="flex flex-wrap items-center justify-between gap-2"><div><h3 id="export-heading" className="text-xs font-semibold">Export records</h3><p className="mt-1 text-[11px] text-foreground-secondary">Download the current records as a CSV file.</p></div><Button size="sm" onClick={() => downloadCsv("records-export.csv", [["name", "email", "role"], ...records.map((record) => [record.name, record.email, record.role])])}>Export CSV</Button></div>
+      <div className="flex flex-wrap items-center justify-between gap-2"><div><h3 id="export-heading" className="text-xs font-semibold">Export records</h3><p className="mt-1 text-xs text-foreground-secondary">Download the current records as a CSV file.</p></div><Button size="sm" onClick={() => downloadCsv("records-export.csv", [["name", "email", "role"], ...records.map((record) => [record.name, record.email, record.role])])}>Export CSV</Button></div>
       <div className="overflow-hidden rounded-md border border-border">
-        <div className="grid grid-cols-3 bg-surface-muted px-3 py-2 text-[10px] font-medium text-foreground-secondary"><span>Name</span><span>Email</span><span>Role</span></div>
-        {records.map((record, index) => <div key={record.email + index} className="grid grid-cols-3 gap-2 border-t border-border px-3 py-2 text-[11px]"><span className="truncate">{record.name}</span><span className="truncate">{record.email}</span><span className="truncate">{record.role}</span></div>)}
-        <p className="border-t border-border px-3 py-2 text-[10px] text-foreground-tertiary">{records.length} records available to export</p>
+        <div className="grid grid-cols-3 bg-surface-muted px-3 py-2 text-xs font-medium text-foreground-secondary"><span>Name</span><span>Email</span><span>Role</span></div>
+        {records.map((record, index) => <div key={record.email + index} className="grid grid-cols-3 gap-2 border-t border-border px-3 py-2 text-xs"><span className="truncate">{record.name}</span><span className="truncate">{record.email}</span><span className="truncate">{record.role}</span></div>)}
+        <p className="border-t border-border px-3 py-2 text-xs text-foreground-tertiary">{records.length} records available to export</p>
       </div>
     </section>
     {message && <p role="status" className="rounded-md bg-surface-muted p-3 text-xs text-foreground-secondary">{message}</p>}
-    <p className="text-[10px] text-foreground-tertiary">This is a browser-only demo. Imports update this preview's local state; no server or database is connected.</p>
+    <p className="text-xs text-foreground-tertiary">This is a browser-only demo. Imports update this preview's local state; no server or database is connected.</p>
   </div>;
 }

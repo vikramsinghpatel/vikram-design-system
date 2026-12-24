@@ -28,7 +28,7 @@ export function FileUploadFlow() {
       <label className="flex cursor-pointer flex-col items-center rounded-lg border border-dashed border-border px-5 py-8 text-center hover:bg-surface-muted focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus">
         <Upload aria-hidden="true" className="size-6 text-foreground-secondary" />
         <span className="mt-2 text-xs font-medium">Choose files to upload</span>
-        <span className="mt-1 text-[11px] text-foreground-secondary">PDF, PNG or JPG · up to 10 MB each</span>
+        <span className="mt-1 text-xs text-foreground-secondary">PDF, PNG or JPG · up to 10 MB each</span>
         <input
           className="sr-only"
           type="file"
@@ -51,7 +51,7 @@ export function FileUploadFlow() {
           </button>
         </div>
       ))}
-      {files.length > 0 && <p role="status" className="text-[11px] text-foreground-secondary">{files.length} {files.length === 1 ? "file" : "files"} selected.</p>}
+      {files.length > 0 && <p role="status" className="text-xs text-foreground-secondary">{files.length} {files.length === 1 ? "file" : "files"} selected.</p>}
     </div>
   );
 }

@@ -41,8 +41,8 @@ export function ListDetailPattern() {
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
               <p className="truncate text-xs font-medium">{record.name}</p>
-              <p className="mt-1 truncate text-[11px] text-foreground-secondary">{record.company}</p>
-              <p className="mt-1 text-[10px] text-foreground-tertiary">{record.id}</p>
+              <p className="mt-1 truncate text-xs text-foreground-secondary">{record.company}</p>
+              <p className="mt-1 text-xs text-foreground-tertiary">{record.id}</p>
             </div>
             <Badge tone={record.status === "Active" ? "success" : record.status === "Pending" ? "warning" : "neutral"}>
               {record.status}
@@ -61,10 +61,10 @@ export function ListDetailPattern() {
               </Badge>
             </div>
             <dl className="grid gap-3 sm:grid-cols-2">
-              <div><dt className="text-[10px] text-foreground-tertiary">Customer ID</dt><dd className="mt-1 text-xs font-medium">{record.id}</dd></div>
-              <div><dt className="text-[10px] text-foreground-tertiary">Joined</dt><dd className="mt-1 text-xs font-medium">{record.joined}</dd></div>
-              <div><dt className="text-[10px] text-foreground-tertiary">Email</dt><dd className="mt-1 break-all text-xs font-medium"><a className="underline underline-offset-2" href={`mailto:${record.email}`}>{record.email}</a></dd></div>
-              <div><dt className="text-[10px] text-foreground-tertiary">Location</dt><dd className="mt-1 text-xs font-medium">{record.location}</dd></div>
+              <div><dt className="text-xs text-foreground-tertiary">Customer ID</dt><dd className="mt-1 text-xs font-medium">{record.id}</dd></div>
+              <div><dt className="text-xs text-foreground-tertiary">Joined</dt><dd className="mt-1 text-xs font-medium">{record.joined}</dd></div>
+              <div><dt className="text-xs text-foreground-tertiary">Email</dt><dd className="mt-1 break-all text-xs font-medium"><a className="underline underline-offset-2" href={`mailto:${record.email}`}>{record.email}</a></dd></div>
+              <div><dt className="text-xs text-foreground-tertiary">Location</dt><dd className="mt-1 text-xs font-medium">{record.location}</dd></div>
             </dl>
             <div className="border-t border-border pt-3">
               <h4 className="text-xs font-semibold">Notes</h4>
@@ -74,7 +74,7 @@ export function ListDetailPattern() {
           </div>
         )}
       />
-      <p className="text-[10px] text-foreground-tertiary">Select a customer to keep their details in context while browsing the list.</p>
+      <p className="text-xs text-foreground-tertiary">Select a customer to keep their details in context while browsing the list.</p>
     </div>
   );
 }

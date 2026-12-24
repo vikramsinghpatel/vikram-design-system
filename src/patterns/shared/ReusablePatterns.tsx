@@ -598,7 +598,7 @@ export function NotificationInbox<T extends NotificationRecord>({
                   <button type="button" onClick={() => onActivate(item)} className="text-left text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-color-focus)]">{item.title}</button>
                 ) : <p className="text-sm font-medium">{item.title}</p>}
                 {(renderDescription ? renderDescription(item) : item.description) && <div className="mt-1 text-xs text-[var(--vds-color-foreground-secondary)]">{renderDescription ? renderDescription(item) : item.description}</div>}
-                {item.timestamp && <p className="mt-1 text-[11px] text-[var(--vds-color-foreground-tertiary)]">{item.timestamp}</p>}
+                {item.timestamp && <p className="mt-1 text-xs text-[var(--vds-color-foreground-tertiary)]">{item.timestamp}</p>}
               </div>
               {item.unread && <button type="button" onClick={() => onMarkRead(item)} aria-label={"Mark " + item.title + " as read"}
                 className="shrink-0 rounded-md px-2 py-1 text-xs font-medium text-[var(--vds-color-foreground-secondary)] hover:bg-[var(--vds-color-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-color-focus)]">Mark read</button>}

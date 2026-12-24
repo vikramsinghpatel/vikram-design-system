@@ -57,16 +57,16 @@ export function SettingsLayoutPattern() {
           <label className="flex items-center justify-between gap-3 py-3 text-xs"><span><span className="block font-medium">Weekly digest</span><span className="mt-1 block text-foreground-secondary">A weekly summary of workspace activity.</span></span><input type="checkbox" checked={draft.weeklyDigest} onChange={(event) => update("weeklyDigest", event.currentTarget.checked)} className="size-4 accent-primary" /></label>
         </div>}
         {section === "security" && <div className="space-y-3 py-4">
-          <div className="rounded-md bg-surface-muted p-3"><p className="text-xs font-medium">Password</p><p className="mt-1 text-[11px] text-foreground-secondary">Use a unique password and enable multi-factor authentication where available.</p></div>
-          <div className="rounded-md border border-border p-3"><p className="text-xs font-medium">Two-factor authentication</p><p className="mt-1 text-[11px] text-foreground-secondary">Security controls are informational in this frontend demo.</p><Badge>Not connected</Badge></div>
+          <div className="rounded-md bg-surface-muted p-3"><p className="text-xs font-medium">Password</p><p className="mt-1 text-xs text-foreground-secondary">Use a unique password and enable multi-factor authentication where available.</p></div>
+          <div className="rounded-md border border-border p-3"><p className="text-xs font-medium">Two-factor authentication</p><p className="mt-1 text-xs text-foreground-secondary">Security controls are informational in this frontend demo.</p><Badge>Not connected</Badge></div>
         </div>}
         <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
-          <span className="text-[11px] text-foreground-secondary">{isDirty ? "You have unsaved changes." : "All changes saved."}</span>
+          <span className="text-xs text-foreground-secondary">{isDirty ? "You have unsaved changes." : "All changes saved."}</span>
           <div className="flex gap-2"><Button size="sm" variant="outline" onClick={cancel} disabled={!isDirty}>Cancel</Button><Button size="sm" onClick={save} disabled={!isDirty || section === "security"}>Save changes</Button></div>
         </footer>
       </section>
     </div>
     {message && <p role="status" className="rounded-md bg-surface-muted p-3 text-xs text-foreground-secondary">{message}</p>}
-    <p className="text-[10px] text-foreground-tertiary">Demo only: settings are held in local component state. No account, workspace or security service is connected.</p>
+    <p className="text-xs text-foreground-tertiary">Demo only: settings are held in local component state. No account, workspace or security service is connected.</p>
   </div>;
 }

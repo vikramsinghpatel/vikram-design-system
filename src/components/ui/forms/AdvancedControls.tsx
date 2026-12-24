@@ -262,7 +262,7 @@ export function DatePicker({
         <button type="button" aria-label="Next month" onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() + 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"><ChevronRight aria-hidden="true" className="size-4" /></button>
       </div>
       <div role="group" aria-label={monthLabel} className="grid grid-cols-7 gap-1 text-center">
-        {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => <span key={day} className="py-1 text-2xs font-medium text-foreground-tertiary">{day}</span>)}
+        {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => <span key={day} className="py-1 text-xs font-medium text-foreground-tertiary">{day}</span>)}
         {cells.map((date, index) => {
           if (!date) return <span key={index} aria-hidden="true" />;
           const key = dateKey(date);
@@ -289,8 +289,8 @@ export function DatePicker({
         })}
       </div>
       <div className="mt-3 flex items-center justify-between border-t border-border pt-2">
-        <button type="button" disabled={isDateDisabled(todayKey)} onClick={() => chooseDate(new Date())} className="rounded-md px-2 py-1.5 text-xs-compact font-medium text-primary hover:bg-primary/5 disabled:opacity-40">Today</button>
-        {selectedValue && <button type="button" onClick={() => { if (value === undefined) setInternalValue(""); onChange?.(""); setNativeInvalid(false); setOpen(false); triggerRef.current?.focus(); }} className="rounded-md px-2 py-1.5 text-xs-compact text-foreground-secondary hover:bg-surface-muted">Clear</button>}
+        <button type="button" disabled={isDateDisabled(todayKey)} onClick={() => chooseDate(new Date())} className="rounded-md px-2 py-1.5 text-xs font-medium text-primary hover:bg-primary/5 disabled:opacity-40">Today</button>
+        {selectedValue && <button type="button" onClick={() => { if (value === undefined) setInternalValue(""); onChange?.(""); setNativeInvalid(false); setOpen(false); triggerRef.current?.focus(); }} className="rounded-md px-2 py-1.5 text-xs text-foreground-secondary hover:bg-surface-muted">Clear</button>}
       </div>
     </div>, document.body)}
     {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}

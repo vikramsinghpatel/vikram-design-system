@@ -39,7 +39,7 @@ export function TokensPage() {
   return (
     <div className="space-y-6">
       <header className="border-b border-border pb-6">
-        <p className="text-[10px] font-semibold uppercase tracking-wider text-foreground-tertiary">System foundations</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-foreground-tertiary">System foundations</p>
         <h1 className="mt-2 text-3xl font-semibold">Design tokens</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-foreground-secondary">
           The canonical source is tokens/tokens.json. Generated CSS is consumed by the portal and checked during every production build.
@@ -53,8 +53,8 @@ export function TokensPage() {
             <div className="grid gap-x-6 gap-y-2 px-4 py-4 sm:grid-cols-2">
               {group.tokens.map(([name, value]) => (
                 <div key={name} className="min-w-0">
-                  <code className="block break-words text-[11px] font-medium text-foreground">{name}</code>
-                  <span className="mt-0.5 block break-words text-[10px] leading-4 text-foreground-tertiary">{value}</span>
+                  <code className="block break-words text-xs font-medium text-foreground">{name}</code>
+                  <span className="mt-0.5 block break-words text-xs leading-4 text-foreground-tertiary">{value}</span>
                 </div>
               ))}
             </div>

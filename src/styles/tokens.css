@@ -58,9 +58,6 @@
   --vds-brand-default-on-primary: var(--vds-primitive-color-neutral-0);
   --vds-brand-default-focus: var(--vds-primitive-color-blue-600);
   --vds-typography-font-family-sans: "Inter", sans-serif;
-  --vds-typography-font-size-3xs: 0.5625rem;
-  --vds-typography-font-size-2xs: 0.625rem;
-  --vds-typography-font-size-xs-compact: 0.6875rem;
   --vds-typography-font-size-xs: 0.75rem;
   --vds-typography-font-size-sm: 0.875rem;
   --vds-typography-font-size-base: 1rem;
@@ -247,9 +244,6 @@
   --ds-success: var(--vds-color-success);
   --ds-warning: var(--vds-color-warning);
   --ds-danger: var(--vds-color-danger);
-  --font-size-3xs: var(--vds-typography-font-size-3xs);
-  --font-size-2xs: var(--vds-typography-font-size-2xs);
-  --font-size-xs-compact: var(--vds-typography-font-size-xs-compact);
   --font-size-xs: var(--vds-typography-font-size-xs);
   --font-size-sm: var(--vds-typography-font-size-sm);
   --font-size-base: var(--vds-typography-font-size-base);
@@ -333,9 +327,6 @@
   --color-on-danger: var(--vds-color-on-danger);
   --color-selection: var(--vds-color-selection);
   --font-sans: var(--vds-typography-font-family-sans);
-  --text-3xs: var(--vds-typography-font-size-3xs);
-  --text-2xs: var(--vds-typography-font-size-2xs);
-  --text-xs-compact: var(--vds-typography-font-size-xs-compact);
   --text-xs: var(--vds-typography-font-size-xs);
   --text-sm: var(--vds-typography-font-size-sm);
   --text-base: var(--vds-typography-font-size-base);

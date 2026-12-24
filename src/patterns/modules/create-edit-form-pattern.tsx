@@ -60,7 +60,7 @@ export function CreateEditFormPattern() {
         </ul>
       </div>}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[11px] text-foreground-secondary">{isEditing ? "Editing an existing team member." : "Create a new team member profile."}</p>
+        <p className="text-xs text-foreground-secondary">{isEditing ? "Editing an existing team member." : "Create a new team member profile."}</p>
         <Button type="button" size="sm" variant="outline" onClick={() => {
           if (isEditing) resetForm();
           else {
@@ -76,14 +76,14 @@ export function CreateEditFormPattern() {
         }}>{isEditing ? "Switch to create mode" : "Load existing profile"}</Button>
       </div>
       <section aria-labelledby="profile-details-heading" className="space-y-3">
-        <div><h4 id="profile-details-heading" className="text-xs font-semibold">Personal details</h4><p className="mt-1 text-[11px] text-foreground-secondary">Basic information used in the team directory.</p></div>
+        <div><h4 id="profile-details-heading" className="text-xs font-semibold">Personal details</h4><p className="mt-1 text-xs text-foreground-secondary">Basic information used in the team directory.</p></div>
         <div className="grid gap-3 sm:grid-cols-2">
           <Input id="profile-full-name" label="Full name" placeholder="e.g. Aditi Sharma" value={fullName} error={errors.fullName} autoComplete="name" onChange={(event) => { setFullName(event.target.value); updateField("fullName"); }} />
           <Input id="profile-email" label="Work email" type="email" placeholder="name@company.com" value={email} error={errors.email} autoComplete="email" onChange={(event) => { setEmail(event.target.value); updateField("email"); }} />
         </div>
       </section>
       <section aria-labelledby="profile-work-heading" className="space-y-3 border-t border-border pt-4">
-        <div><h4 id="profile-work-heading" className="text-xs font-semibold">Work details</h4><p className="mt-1 text-[11px] text-foreground-secondary">Set the team member’s role and department.</p></div>
+        <div><h4 id="profile-work-heading" className="text-xs font-semibold">Work details</h4><p className="mt-1 text-xs text-foreground-secondary">Set the team member’s role and department.</p></div>
         <div className="grid gap-3 sm:grid-cols-2">
           <Select label="Primary role" value={role} onChange={(event) => setRole(event.target.value)} options={[{label:"Product designer",value:"designer"},{label:"Frontend engineer",value:"engineer"},{label:"Product manager",value:"manager"}]} />
           <Select id="profile-department" label="Department" value={department} error={errors.department} onChange={(event) => { setDepartment(event.target.value); updateField("department"); }} options={[{label:"Choose department",value:""},{label:"Design",value:"design"},{label:"Engineering",value:"engineering"},{label:"Product",value:"product"},{label:"Operations",value:"operations"}]} />
@@ -93,7 +93,7 @@ export function CreateEditFormPattern() {
         <Checkbox label="Send product and company updates" checked={updates} onChange={(event) => setUpdates(event.currentTarget.checked)} description="Optional. The team member can change this preference later." />
       </section>
       <div className="flex flex-col-reverse gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[11px] text-foreground-secondary">Fields without an optional label are required.</p>
+        <p className="text-xs text-foreground-secondary">Fields without an optional label are required.</p>
         <div className="flex justify-end gap-2"><Button type="button" size="sm" variant="outline" onClick={resetForm}>Cancel</Button><Button type="submit" size="sm">{isEditing ? "Save changes" : "Create profile"}</Button></div>
       </div>
       {status && <p role="status" className="rounded-lg border border-success/30 bg-surface-muted p-3 text-xs text-foreground">{status}</p>}

@@ -11,7 +11,7 @@ export function DevelopersPage() {
   return (
     <div className="space-y-6">
       <header className="border-b border-border pb-6">
-        <p className="text-[10px] font-semibold uppercase tracking-wider text-foreground-tertiary">Adoption</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-foreground-tertiary">Adoption</p>
         <h1 className="mt-2 text-3xl font-semibold">Copy into your project</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-foreground-secondary">
           Take the source code you need, add it to your own React project, and adapt it there.
