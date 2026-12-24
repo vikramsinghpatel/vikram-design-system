@@ -434,3 +434,171 @@ export function ApprovalWorkflowCard<T, D extends string>({
     </article>
   );
 }
+
+
+export type ListDetailProps<T> = {
+  items: readonly T[];
+  getKey: (item: T) => string;
+  getSearchText?: (item: T) => string;
+  renderListItem: (item: T, selected: boolean) => ReactNode;
+  renderDetail: (item: T) => ReactNode;
+  selectedKey?: string;
+  defaultSelectedKey?: string;
+  onSelectionChange?: (item: T) => void;
+  label?: string;
+  listLabel?: string;
+  detailLabel?: string;
+  searchPlaceholder?: string;
+  emptyList?: ReactNode;
+  emptyDetail?: ReactNode;
+  className?: string;
+};
+
+/** Master/detail workspace: selecting a record updates a dedicated detail panel. */
+export function ListDetail<T>({
+  items,
+  getKey,
+  getSearchText,
+  renderListItem,
+  renderDetail,
+  selectedKey,
+  defaultSelectedKey,
+  onSelectionChange,
+  label = "Records",
+  listLabel = "Record list",
+  detailLabel = "Record details",
+  searchPlaceholder = "Search records…",
+  emptyList = "No records to display.",
+  emptyDetail = "Select a record to view its details.",
+  className = "",
+}: ListDetailProps<T>) {
+  const searchId = useId();
+  const [query, setQuery] = useState("");
+  const [internalKey, setInternalKey] = useState(defaultSelectedKey ?? (items[0] ? getKey(items[0]) : ""));
+  const filteredItems = useMemo(() => {
+    const normalized = query.trim().toLocaleLowerCase();
+    if (!normalized || !getSearchText) return items;
+    return items.filter((item) => getSearchText(item).toLocaleLowerCase().includes(normalized));
+  }, [getSearchText, items, query]);
+  const activeKey = selectedKey === undefined ? internalKey : selectedKey;
+  const selectedItem = filteredItems.find((item) => getKey(item) === activeKey) ?? filteredItems[0];
+
+  const selectItem = (item: T) => {
+    if (selectedKey === undefined) setInternalKey(getKey(item));
+    onSelectionChange?.(item);
+  };
+
+  return (
+    <section className={"grid min-w-0 overflow-hidden rounded-lg border border-[var(--vds-color-border)] bg-[var(--vds-color-surface)] md:grid-cols-[minmax(13rem,0.8fr)_minmax(0,1.6fr)] " + className} aria-label={label}>
+      <div className="min-w-0 border-b border-[var(--vds-color-border)] md:border-b-0 md:border-r">
+        <div className="border-b border-[var(--vds-color-border)] p-3">
+          {getSearchText && (
+            <label htmlFor={searchId} className="block text-xs font-medium">
+              Search
+              <input id={searchId} type="search" value={query} onChange={(event) => setQuery(event.target.value)}
+                placeholder={searchPlaceholder}
+                className="mt-1 w-full rounded-md border border-[var(--vds-color-border)] bg-[var(--vds-color-surface)] px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--vds-color-focus)]" />
+            </label>
+          )}
+          <p className="mt-2 text-xs text-[var(--vds-color-foreground-secondary)]" aria-live="polite">{filteredItems.length} records</p>
+        </div>
+        {filteredItems.length ? (
+          <ul aria-label={listLabel} className="max-h-[32rem] divide-y divide-[var(--vds-color-border)] overflow-y-auto">
+            {filteredItems.map((item) => {
+              const key = getKey(item);
+              const selected = selectedItem ? getKey(selectedItem) === key : false;
+              return <li key={key}>
+                <button type="button" aria-pressed={selected} onClick={() => selectItem(item)}
+                  className={"w-full px-3 py-3 text-left transition-colors hover:bg-[var(--vds-color-surface-hover)] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[var(--vds-color-focus)] " + (selected ? "bg-[var(--vds-color-surface-selected)]" : "")}>
+                  {renderListItem(item, selected)}
+                </button>
+              </li>;
+            })}
+          </ul>
+        ) : (
+          <div className="p-4 text-sm text-[var(--vds-color-foreground-secondary)]">{emptyList}</div>
+        )}
+      </div>
+      <section aria-label={detailLabel} aria-live="polite" className="min-w-0 p-4">
+        {selectedItem ? renderDetail(selectedItem) : <div className="flex min-h-48 items-center justify-center text-center text-sm text-[var(--vds-color-foreground-secondary)]">{emptyDetail}</div>}
+      </section>
+    </section>
+  );
+}
+
+export type NotificationRecord = {
+  id: string;
+  title: string;
+  unread: boolean;
+  description?: ReactNode;
+  timestamp?: ReactNode;
+  category?: string;
+};
+
+export type NotificationInboxProps<T extends NotificationRecord> = {
+  items: readonly T[];
+  getKey?: (item: T) => string;
+  onMarkRead: (item: T) => void;
+  onMarkAllRead: (unreadItems: readonly T[]) => void;
+  onActivate?: (item: T) => void;
+  renderDescription?: (item: T) => ReactNode;
+  emptyState?: ReactNode;
+  className?: string;
+};
+
+/** Notification inbox with unread filtering and consumer-owned read/activation actions. */
+export function NotificationInbox<T extends NotificationRecord>({
+  items,
+  getKey = (item) => item.id,
+  onMarkRead,
+  onMarkAllRead,
+  onActivate,
+  renderDescription,
+  emptyState = "You're all caught up.",
+  className = "",
+}: NotificationInboxProps<T>) {
+  const [filter, setFilter] = useState<"all" | "unread">("all");
+  const unreadItems = items.filter((item) => item.unread);
+  const visibleItems = filter === "unread" ? unreadItems : items;
+
+  return (
+    <section className={"overflow-hidden rounded-lg border border-[var(--vds-color-border)] bg-[var(--vds-color-surface)] " + className} aria-label="Notification inbox">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--vds-color-border)] p-3">
+        <div>
+          <h2 className="text-sm font-semibold">Notifications</h2>
+          <p className="mt-0.5 text-xs text-[var(--vds-color-foreground-secondary)]" aria-live="polite">{unreadItems.length} unread</p>
+        </div>
+        <button type="button" disabled={unreadItems.length === 0} onClick={() => onMarkAllRead(unreadItems)}
+          className="rounded-md px-2 py-1.5 text-xs font-medium text-[var(--vds-color-foreground-secondary)] hover:bg-[var(--vds-color-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-color-focus)] disabled:cursor-not-allowed disabled:opacity-50">
+          Mark all as read
+        </button>
+      </header>
+      <div className="flex gap-1 border-b border-[var(--vds-color-border)] px-3 pt-2">
+        {(["all", "unread"] as const).map((value) => (
+          <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}
+            className={"rounded-t-md border-b-2 px-3 py-2 text-xs font-medium capitalize focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--vds-color-focus)] " + (filter === value ? "border-[var(--vds-color-primary)] text-[var(--vds-color-foreground)]" : "border-transparent text-[var(--vds-color-foreground-secondary)]")}>
+            {value}{value === "unread" ? " (" + unreadItems.length + ")" : ""}
+          </button>
+        ))}
+      </div>
+      {visibleItems.length ? (
+        <ul className="divide-y divide-[var(--vds-color-border)]">
+          {visibleItems.map((item) => (
+            <li key={getKey(item)} className={"flex items-start gap-3 p-3 " + (item.unread ? "bg-[var(--vds-color-surface-selected)]" : "")}>
+              <span aria-hidden="true" className={"mt-1 size-2 shrink-0 rounded-full " + (item.unread ? "bg-[var(--vds-color-primary)]" : "bg-transparent")} />
+              <div className="min-w-0 flex-1">
+                {onActivate ? (
+                  <button type="button" onClick={() => onActivate(item)} className="text-left text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-color-focus)]">{item.title}</button>
+                ) : <p className="text-sm font-medium">{item.title}</p>}
+                {(renderDescription ? renderDescription(item) : item.description) && <div className="mt-1 text-xs text-[var(--vds-color-foreground-secondary)]">{renderDescription ? renderDescription(item) : item.description}</div>}
+                {item.timestamp && <p className="mt-1 text-[11px] text-[var(--vds-color-foreground-tertiary)]">{item.timestamp}</p>}
+              </div>
+              {item.unread && <button type="button" onClick={() => onMarkRead(item)} aria-label={"Mark " + item.title + " as read"}
+                className="shrink-0 rounded-md px-2 py-1 text-xs font-medium text-[var(--vds-color-foreground-secondary)] hover:bg-[var(--vds-color-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-color-focus)]">Mark read</button>}
+            </li>
+          ))}
+        </ul>
+      ) : <div className="p-6 text-center text-sm text-[var(--vds-color-foreground-secondary)]">{emptyState}</div>}
+    </section>
+  );
+}
