@@ -782,8 +782,9 @@ test("Webhook delivery log filters failures and queues a retry", async ({ page }
   await page.getByLabel("Delivery status filter").selectOption("Failed");
   await expect(page.getByText("invoice.paid")).toBeVisible();
   await page.getByRole("button", { name: "Retry" }).click();
-  await expect(page.getByText("Pending")).toBeVisible();
-  await expect(page.getByText("4 attempts")).toBeVisible();
+  const retriedEvent = page.getByTestId("webhook-event-evt_2048");
+  await expect(retriedEvent.getByText("Pending")).toBeVisible();
+  await expect(retriedEvent.getByText("4 attempts")).toBeVisible();
 });
 
 test("Privacy requests submits and tracks a data rights request", async ({ page }) => {
@@ -791,6 +792,7 @@ test("Privacy requests submits and tracks a data rights request", async ({ page 
   await page.getByLabel("Privacy request type").selectOption("Delete my data");
   await page.getByRole("button", { name: "Submit request" }).click();
   await expect(page.getByRole("status")).toHaveText("Privacy request submitted in this demo.");
-  await expect(page.getByText("Delete my data")).toBeVisible();
-  await expect(page.getByText("Received")).toBeVisible();
+  const submittedRequest = page.getByTestId("privacy-request-PR-1043");
+  await expect(submittedRequest.getByText("Delete my data")).toBeVisible();
+  await expect(submittedRequest.getByText("Received")).toBeVisible();
 });
