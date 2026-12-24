@@ -95,6 +95,7 @@ export function AuthenticationTemplate({
         </aside>
       )}
       <section className="min-w-0 p-6 sm:p-9" aria-labelledby={idPrefix + "-title"}>
+        {aside && <div className="mb-6 rounded-lg bg-[var(--vds-color-surface-muted)] p-4 md:hidden">{brand && <div className="mb-3 text-sm font-semibold">{brand}</div>}{aside}</div>}
         {brand && !aside && <div className="mb-7 text-sm font-semibold">{brand}</div>}
         {eyebrow && <p className="text-[10px] font-semibold tracking-[0.14em] text-[var(--vds-color-foreground-secondary)]">{eyebrow}</p>}
         <h2 id={idPrefix + "-title"} className="mt-2 text-2xl font-semibold tracking-tight text-[var(--vds-color-foreground)]">{title}</h2>
@@ -115,6 +116,7 @@ export function AuthenticationTemplate({
                     <input id={inputId} type="checkbox" checked={Boolean(value)}
                       onChange={(event) => updateValue(field, event.target.checked)}
                       required={field.required} disabled={field.disabled}
+                      aria-describedby={helperId}
                       className="mt-0.5 accent-[var(--vds-color-primary)]" />
                     <span>{field.label}</span>
                   </label>
@@ -145,7 +147,7 @@ export function AuthenticationTemplate({
                   {isPassword && (
                     <button type="button" onClick={() => setVisiblePasswords((current) => ({ ...current, [field.id]: !current[field.id] }))}
                       aria-label={(visiblePasswords[field.id] ? "Hide " : "Show ") + field.label}
-                      className="absolute inset-y-0 right-3 text-xs font-medium text-[var(--vds-color-foreground-secondary)]">
+                      className="absolute inset-y-0 right-3 rounded-sm px-1 text-xs font-medium text-[var(--vds-color-foreground-secondary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-color-focus)]">
                       {visiblePasswords[field.id] ? "Hide" : "Show"}
                     </button>
                   )}

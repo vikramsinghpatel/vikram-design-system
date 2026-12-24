@@ -1,4 +1,4 @@
-import { useId, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useState, type FormEvent, type ReactNode } from "react";
 
 /** A searchable, data-driven directory. Supply the record shape and its presentation. */
 export type SearchableDirectoryProps<T> = {
@@ -92,7 +92,14 @@ export function BulkSelectionList<T>({
   className = "",
 }: BulkSelectionListProps<T>) {
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(() => new Set());
-  const visibleKeys = items.map(getKey);
+  const visibleKeys = useMemo(() => items.map(getKey), [getKey, items]);
+  useEffect(() => {
+    const availableKeys = new Set(visibleKeys);
+    setSelectedKeys((current) => {
+      const next = new Set([...current].filter((key) => availableKeys.has(key)));
+      return next.size === current.size ? current : next;
+    });
+  }, [visibleKeys]);
   const selectedItems = items.filter((item) => selectedKeys.has(getKey(item)));
   const allSelected = visibleKeys.length > 0 && visibleKeys.every((key) => selectedKeys.has(key));
 
