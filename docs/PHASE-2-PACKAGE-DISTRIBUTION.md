@@ -66,8 +66,8 @@ The test is designed to catch missing files, broken package exports, missing dec
 
 ## Evidence
 
-GitHub Actions run [#51563016687](https://github.com/vikramsinghpatel/vikram-design-system/actions/runs/51563016687) passed the full CI workflow: token drift check, portal build, distributable library build, TypeScript declaration generation, npm archive content assertions, clean installation of the packed archive into the separate consumer, consumer TypeScript/production build, and the portal Playwright suite. The package build emitted an 82.25 kB ES module bundle (17.59 kB gzip) and a 57.81 kB stylesheet (11.35 kB gzip).
+GitHub Actions run [#51563194637](https://github.com/vikramsinghpatel/vikram-design-system/actions/runs/51563194637) passed the full CI workflow: token drift check, portal build, distributable library build, TypeScript declaration generation, npm archive content assertions, clean installation of the packed archive into the separate consumer, consumer TypeScript/production build, and the portal Playwright suite. The package build emitted an 82.25 kB ES module bundle (17.59 kB gzip) and a 57.81 kB stylesheet (11.35 kB gzip).
 
-The archive test verifies that public JavaScript, CSS, declarations, README and package metadata are present, and rejects source, examples, docs, tests and scripts from the published file set. A follow-up run also verifies the same workflow with consumer package-lock generation disabled.
+The archive test verifies that public JavaScript, CSS, declarations, README and package metadata are present, and rejects source, examples, docs, tests and scripts from the published file set. The passing run also verifies the isolated consumer workflow with package-lock generation disabled.
 
 The package remains unpublished until the component API and real-product integration release gates are satisfied.
