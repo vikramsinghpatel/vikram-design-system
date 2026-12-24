@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Badge, Button, Select } from "../../components/ui";
-import { ListDetail } from "../../../packages/react/src/patterns";
+import { ListDetail } from "../shared/ReusablePatterns";
 import { directoryRecords } from "../support";
 
 export function ListDetailPattern() {
