@@ -25,7 +25,7 @@ export function ComponentPlayground({ code }: { code: string }) {
           <p className="mt-0.5 text-xs text-foreground-tertiary">Try the component, then edit the example to explore variations.</p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          {hasChanges && (
+          {hasChanges && !editorOpen && (
             <Button size="sm" variant="ghost" onClick={() => { setEditedCode(code); setEditorResetVersion((version) => version + 1); }}>
               <RotateCcw aria-hidden="true" size={14} /> Reset
             </Button>

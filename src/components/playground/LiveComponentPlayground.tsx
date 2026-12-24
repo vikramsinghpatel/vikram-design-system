@@ -83,7 +83,45 @@ function DrawerDemo() {
   );
 }
 
-const scope = { ...UI, Button, Dialog, Drawer, React, DialogDemo, AlertDialogDemo, DrawerDemo, TabsDemo, Check, Copy, MoreHorizontal, Pencil, Plus };
+
+function SwitchDemo() {
+  const [enabled, setEnabled] = useState(true);
+  return (
+    <div className="max-w-sm space-y-3">
+      <UI.Switch checked={enabled} onChange={setEnabled} label="Email notifications" description="Receive updates about important activity." />
+      <p className="text-xs text-foreground-secondary" aria-live="polite">{enabled ? "Notifications are enabled." : "Notifications are paused."}</p>
+    </div>
+  );
+}
+
+function PaginationDemo() {
+  const [page, setPage] = useState(2);
+  return (
+    <div className="space-y-3">
+      <UI.Pagination page={page} totalPages={8} onChange={setPage} />
+      <p className="text-xs text-foreground-secondary" aria-live="polite">Showing page {page} of 8.</p>
+    </div>
+  );
+}
+
+function CommandPaletteDemo() {
+  const [selected, setSelected] = useState("No command selected");
+  return (
+    <div className="max-w-sm space-y-3">
+      <UI.CommandPalette
+        items={[
+          { label: "Overview", group: "Pages", description: "View the project overview" },
+          { label: "Button", group: "Components", description: "Explore button variants" },
+          { label: "Admin dashboard", group: "Templates", description: "Open the dashboard template" },
+        ]}
+        onSelect={(item) => setSelected(item.label)}
+      />
+      <p className="text-xs text-foreground-secondary" aria-live="polite">Selected: {selected}</p>
+    </div>
+  );
+}
+
+const scope = { ...UI, Button, Dialog, Drawer, React, DialogDemo, AlertDialogDemo, DrawerDemo, TabsDemo, SwitchDemo, PaginationDemo, CommandPaletteDemo, Check, Copy, MoreHorizontal, Pencil, Plus };
 
 export function ComponentPreview({ code }: { code: string }) {
   return (
@@ -188,19 +226,12 @@ export function LiveComponentPlayground({ code, onCodeChange, resetVersion = 0, 
             </div>
             <span className="shrink-0 text-[11px] text-[#858585]">VS Code style</span>
           </div>
-          <div role="tablist" aria-label="Example files" className="flex border-b border-[#34363b] bg-[#252526]">
-            <div
-              id="example-jsx-tab"
-              role="tab"
-              aria-selected="true"
-              className="flex items-center gap-2 border-r border-[#34363b] border-t-2 border-t-[#8ab4f8] bg-[#1e1e1e] px-3 py-2 text-xs text-[#e4e4e7]"
-            >
-              <span aria-hidden="true" className="font-semibold text-[#e5c07b]">JSX</span>
-              <span>Example.jsx</span>
-              {value !== formattedCode && <span aria-label="Unsaved changes" className="size-1.5 rounded-full bg-[#e5c07b]" />}
-            </div>
+          <div className="flex items-center gap-2 border-b border-[#34363b] border-t-2 border-t-[#8ab4f8] bg-[#1e1e1e] px-3 py-2 text-xs text-[#e4e4e7]">
+            <span aria-hidden="true" className="font-semibold text-[#e5c07b]">JSX</span>
+            <span>Example.jsx</span>
+            {value !== formattedCode && <span aria-label="Unsaved changes" className="size-1.5 rounded-full bg-[#e5c07b]" />}
           </div>
-          <section aria-label="Editable component code" aria-labelledby="example-jsx-tab" className="min-w-0 overflow-x-auto bg-[#1e1e1e] focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#8ab4f8]">
+          <section aria-label="Editable component code" className="min-w-0 overflow-x-auto bg-[#1e1e1e] focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#8ab4f8]">
             <LiveEditor
               onChange={(nextValue) => { setValue(nextValue); onCodeChange?.(nextValue); }}
               className="min-h-[240px] min-w-full whitespace-pre px-5 py-4 font-mono text-[13px] leading-[1.7] text-[#d4d4d4] outline-none"
