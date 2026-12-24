@@ -47,7 +47,8 @@ export function Select({
   const rootRef = useRef<HTMLDivElement>(null);
   const listboxRef = useRef<HTMLDivElement>(null);
   const [popupStyle, setPopupStyle] = useState<CSSProperties>({});
-  const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue ?? "");
+  const initialValue = useRef(defaultValue ?? "");
+  const [uncontrolledValue, setUncontrolledValue] = useState(initialValue.current);
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [typeahead, setTypeahead] = useState("");
@@ -55,6 +56,22 @@ export function Select({
   const selectedValue = value ?? uncontrolledValue;
   const selectedOption = options.find((option) => option.value === selectedValue);
   const enabledOptions = useMemo(() => options.map((option, index) => ({ option, index })).filter(({ option }) => !option.disabled), [options]);
+
+  useEffect(() => {
+    const form = triggerRef.current?.form;
+    if (!form) return;
+    const reset = (event: Event) => {
+      // Wait until other reset listeners have had a chance to cancel the reset.
+      queueMicrotask(() => {
+        if (event.defaultPrevented) return;
+        if (value === undefined) setUncontrolledValue(initialValue.current);
+        setNativeInvalid(false);
+        setOpen(false);
+      });
+    };
+    form.addEventListener("reset", reset);
+    return () => form.removeEventListener("reset", reset);
+  }, [value]);
 
   useEffect(() => {
     if (!open) return;
@@ -152,6 +169,7 @@ export function Select({
       aria-label={ariaLabel ?? label}
       aria-haspopup="listbox"
       aria-expanded={open}
+      aria-required={required || undefined}
       aria-controls={listboxId}
       aria-activedescendant={open && enabledOptions[activeIndex] ? `${listboxId}-option-${enabledOptions[activeIndex].index}` : undefined}
       aria-invalid={!!error || nativeInvalid || undefined}
@@ -164,8 +182,8 @@ export function Select({
       <span className={cn("min-w-0 truncate", !selectedOption && "text-foreground-tertiary")}>{selectedOption?.label ?? placeholder}</span>
       <span aria-hidden="true" className={cn("material-symbols-rounded shrink-0 text-base text-foreground-tertiary transition-transform", open && "rotate-180")}>keyboard_arrow_down</span>
     </button>
-    {name && <input type="hidden" name={name} value={selectedValue} />}
-    {required && <input type="text" className="sr-only" tabIndex={-1} aria-label={`${label} is required`} required value={selectedValue} onChange={() => undefined} onInvalid={() => { setNativeInvalid(true); triggerRef.current?.focus(); }} />}
+    {name && <input type="hidden" name={name} value={selectedValue} disabled={disabled} />}
+    {required && !disabled && <input type="text" className="sr-only" tabIndex={-1} aria-label={`${label} is required`} required value={selectedValue} onChange={() => undefined} onInvalid={() => { setNativeInvalid(true); triggerRef.current?.focus(); }} />}
     {open && createPortal(<div ref={listboxRef} id={listboxId} role="listbox" aria-label={label} style={popupStyle} className="overflow-y-auto rounded-lg border border-border bg-surface p-1 shadow-[var(--elevation-overlay)]">
       {options.length === 0 && <p className="px-2.5 py-3 text-xs text-foreground-secondary">No options available</p>}
       {options.map((option, optionIndex) => {
