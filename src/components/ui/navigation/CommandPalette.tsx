@@ -104,7 +104,7 @@ export function CommandPalette({
 
   const results = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
-    if (!normalizedQuery) return items.slice(0, 12);
+    if (!normalizedQuery) return items.slice(0, 10);
 
     return items
       .map((item) => {
@@ -122,7 +122,6 @@ export function CommandPalette({
         const identity = entry.item.to ?? `${entry.item.group ?? "Commands"}:${entry.item.label}`;
         return sorted.findIndex((candidate) => (candidate.item.to ?? `${candidate.item.group ?? "Commands"}:${candidate.item.label}`) === identity) === index;
       })
-      .slice(0, 12)
       .map((entry) => entry.item);
   }, [items, query]);
 
@@ -215,8 +214,8 @@ export function CommandPalette({
             role="combobox"
             aria-label="Search commands"
             aria-autocomplete="list"
-            aria-expanded={results.length > 0}
-            aria-controls={results.length ? listId : undefined}
+            aria-expanded={open}
+            aria-controls={listId}
             aria-activedescendant={activeOptionId}
             aria-describedby={instructionsId}
             autoComplete="off"

@@ -25,10 +25,10 @@ import {
   primaryNavigation,
   documentationNavigation,
   componentGroups,
-  patternGroups,
   templateGroups,
   marketingSectionGroups,
 } from "../config/navigation";
+import { patternDefinitions } from "../patterns/catalog";
 import { Select } from "../components/ui/forms/FormControls";
 import { CommandPalette } from "../components/ui/navigation/CommandPalette";
 
@@ -91,14 +91,119 @@ export function DocumentationLayout() {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [mobileOpen]);
 
-  const searchItems = [
-    ...primaryNavigation.map((item) => ({ label: item.label, group: "Explore", to: item.to })),
-    ...documentationNavigation.filter((item) => item.to !== "/").map((item) => ({ label: item.label, group: "Resources", to: item.to })),
-    ...componentGroups.flatMap((group) => group.items.map((item) => ({ label: item.label, group: "Components · " + group.label, to: "/components/" + item.id }))),
-    ...patternGroups.flatMap((group) => group.items.map((item) => ({ label: item.label, group: "Patterns · " + group.label, to: "/patterns/" + item.id }))),
-    ...templateGroups.flatMap((group) => group.items.map((item) => ({ label: item.label, group: "Templates · " + group.label, to: "/templates/" + item.id }))),
-    ...marketingSectionGroups.flatMap((group) => group.items.map((item) => ({ label: item.label, group: "Marketing · " + group.label, to: "/sections/" + item.id }))),
-  ];
+  const searchItems = useMemo(() => {
+    const componentInfo: Record<string, { description: string; keywords: string[] }> = {
+      button: { description: "Trigger an action or submit a decision.", keywords: ["action", "submit", "cta"] },
+      "icon-button": { description: "Compact icon-only action with an accessible name.", keywords: ["icon", "toolbar", "action"] },
+      "dropdown-menu": { description: "Show a contextual list of actions.", keywords: ["menu", "overflow", "more"] },
+      input: { description: "Collect a single-line value.", keywords: ["text field", "form"] },
+      textarea: { description: "Collect longer multi-line text.", keywords: ["form", "field"] },
+      select: { description: "Choose one value from a short option list.", keywords: ["dropdown", "form"] },
+      combobox: { description: "Search and choose one option.", keywords: ["autocomplete", "typeahead"] },
+      "multi-select": { description: "Search and choose multiple options.", keywords: ["tags", "chips"] },
+      checkbox: { description: "Choose independent options.", keywords: ["form", "selection"] },
+      "radio-group": { description: "Choose one option from a visible set.", keywords: ["form", "selection"] },
+      switch: { description: "Turn an immediate setting on or off.", keywords: ["toggle", "settings"] },
+      "date-picker": { description: "Choose a calendar date.", keywords: ["calendar", "form"] },
+      "date-range-picker": { description: "Choose a start and end date.", keywords: ["calendar", "filter"] },
+      "time-picker": { description: "Choose a time of day.", keywords: ["clock", "form"] },
+      slider: { description: "Choose a numeric value in a range.", keywords: ["range", "input"] },
+      "search-input": { description: "Search a collection of content.", keywords: ["find", "query", "filter"] },
+      "file-upload": { description: "Select files and communicate accepted formats.", keywords: ["attachment", "import"] },
+      "toggle-group": { description: "Switch between a small set of modes.", keywords: ["segmented control", "view"] },
+      badge: { description: "Show compact status or category metadata.", keywords: ["tag", "label", "status"] },
+      alert: { description: "Communicate important system feedback.", keywords: ["message", "notification"] },
+      toast: { description: "Show brief feedback after an action.", keywords: ["snackbar", "notification"] },
+      tooltip: { description: "Reveal supplementary information on hover or focus.", keywords: ["hint", "help"] },
+      avatar: { description: "Represent a person or entity.", keywords: ["profile", "user"] },
+      "avatar-group": { description: "Represent a collection of people.", keywords: ["team", "users"] },
+      table: { description: "Present structured records in rows and columns.", keywords: ["grid", "records", "data"] },
+      pagination: { description: "Navigate a multi-page result set.", keywords: ["pages", "next", "previous"] },
+      card: { description: "Group related content and actions.", keywords: ["container", "surface"] },
+      separator: { description: "Visually separate related content.", keywords: ["divider", "line"] },
+      tabs: { description: "Switch between related content panels.", keywords: ["navigation", "tab bar"] },
+      accordion: { description: "Expand and collapse related content.", keywords: ["disclosure", "collapse"] },
+      breadcrumbs: { description: "Show the current location in a hierarchy.", keywords: ["navigation", "location"] },
+      "command-palette": { description: "Search and navigate with the keyboard.", keywords: ["quick navigation", "shortcut", "⌘k", "ctrl k"] },
+      "empty-state": { description: "Explain an empty context and the next useful action.", keywords: ["no results", "zero data"] },
+      dialog: { description: "Present a focused task or decision.", keywords: ["modal", "popup"] },
+      "alert-dialog": { description: "Confirm a consequential action.", keywords: ["confirmation", "delete"] },
+      drawer: { description: "Show contextual content beside the current page.", keywords: ["side panel", "sheet"] },
+      skeleton: { description: "Represent content while it loads.", keywords: ["loading", "placeholder"] },
+      spinner: { description: "Communicate an active loading state.", keywords: ["loading", "wait"] },
+      progress: { description: "Show task completion.", keywords: ["loading", "status"] },
+    };
+    const templateDescriptions: Record<string, string> = {
+      login: "Sign in to an existing account.",
+      register: "Create an account.",
+      "otp-verification": "Verify identity with a one-time code.",
+      "forgot-password": "Start a secure password recovery.",
+      "reset-password": "Set a new account password.",
+      "email-verification": "Confirm an email address.",
+      "mfa-challenge": "Complete a second-factor sign-in challenge.",
+      "invite-acceptance": "Accept a workspace invitation.",
+    };
+    const sectionDescriptions: Record<string, string> = {
+      "marketing-hero": "Introduce a product promise and primary action.",
+      "product-hero-split": "Pair product messaging with an interface preview.",
+      "ecosystem-grid": "Explain how related products work together.",
+      "feature-story": "Tell the story of a product capability.",
+      "capability-grid": "Summarise platform capabilities.",
+      "pricing-plans": "Compare plans and included capabilities.",
+      "security-trust": "Explain product safeguards and trust.",
+      "logo-cloud": "Show customer or partner identities.",
+      "feature-grid": "Present product benefits.",
+      "testimonial-section": "Share a customer quote.",
+      "faq-section": "Answer common questions.",
+      "cta-band": "Present a focused conversion action.",
+      "contact-form": "Collect an enquiry.",
+      "multi-column-footer": "Provide grouped utility and legal links.",
+    };
+    return [
+      ...primaryNavigation.map((item) => ({
+        label: item.label,
+        description: item.key === "get-started" ? "System overview and library entry points." : "Browse the " + item.label.toLowerCase() + " library.",
+        keywords: ["library", "browse", item.key],
+        group: "Explore",
+        to: item.to,
+      })),
+      ...documentationNavigation.filter((item) => item.to !== "/").map((item) => ({
+        label: item.label,
+        description: "System documentation and guidance.",
+        keywords: ["docs", "documentation", "reference"],
+        group: "Resources",
+        to: item.to,
+      })),
+      ...componentGroups.flatMap((group) => group.items.map((item) => ({
+        label: item.label,
+        description: componentInfo[item.id]?.description ?? "Reusable interface building block.",
+        keywords: [...(componentInfo[item.id]?.keywords ?? []), group.label],
+        group: "Components · " + group.label,
+        to: "/components/" + item.id,
+      }))),
+      ...patternDefinitions.map((item) => ({
+        label: item.label,
+        description: item.purpose,
+        keywords: [item.group, item.boundary, "workflow", "product pattern"],
+        group: "Patterns · " + item.group,
+        to: "/patterns/" + item.id,
+      })),
+      ...templateGroups.flatMap((group) => group.items.map((item) => ({
+        label: item.label,
+        description: templateDescriptions[item.id] ?? "Complete page-level experience.",
+        keywords: ["page", "journey", group.label],
+        group: "Templates · " + group.label,
+        to: "/templates/" + item.id,
+      }))),
+      ...marketingSectionGroups.flatMap((group) => group.items.map((item) => ({
+        label: item.label,
+        description: sectionDescriptions[item.id] ?? "Composable marketing page section.",
+        keywords: ["website", "landing page", "content block", group.label],
+        group: "Marketing · " + group.label,
+        to: "/sections/" + item.id,
+      }))),
+    ];
+  }, []);
 
   const renderSidebar = (collapsed = false, showCollapseToggle = true) => (
     <div className={`flex min-h-full flex-col ${collapsed ? "items-center" : ""}`}>
