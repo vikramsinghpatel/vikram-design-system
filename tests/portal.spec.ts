@@ -169,6 +169,29 @@ test("DatePicker opens with focus and supports arrow-key date selection", async 
   await page.keyboard.press("Escape");
   await expect(calendar).toHaveCount(0);
   await expect(trigger).toBeFocused();
+
+  await trigger.click();
+  await page.getByRole("combobox", { name: "Year" }).selectOption("2025");
+  await page.getByRole("combobox", { name: "Month" }).selectOption("0");
+  const firstOfYear = page.getByRole("button", { name: "Wednesday, January 1, 2025" });
+  await expect(firstOfYear).toBeVisible();
+  await firstOfYear.click();
+  await expect(trigger).toContainText("Jan 1, 2025");
+});
+
+test("DateRangePicker selects a valid start and end date", async ({ page }) => {
+  await page.goto("/components/date-range-picker");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+
+  const startTrigger = page.getByRole("button", { name: /Start date/ });
+  await startTrigger.click();
+  await page.getByRole("button", { name: "Tuesday, December 1, 2026" }).click();
+  await expect(startTrigger).toContainText("Dec 1, 2026");
+
+  const endTrigger = page.getByRole("button", { name: /End date/ });
+  await endTrigger.click();
+  await page.getByRole("button", { name: "Thursday, December 24, 2026" }).click();
+  await expect(endTrigger).toContainText("Dec 24, 2026");
 });
 
 
