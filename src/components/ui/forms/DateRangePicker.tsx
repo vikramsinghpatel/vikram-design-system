@@ -17,6 +17,7 @@ export function DateRangePicker({
   min,
   max,
   helperText,
+  error,
   required,
   disabled,
   name,
