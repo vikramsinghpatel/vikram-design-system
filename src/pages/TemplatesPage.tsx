@@ -1,10 +1,9 @@
 import type { ComponentType } from "react";
-import { Navigate, useParams } from "react-router-dom";
+import { Navigate, useParams, useSearchParams } from "react-router-dom";
 import { Badge } from "../components/ui";
 import { templateGroups } from "../config/navigation";
 import {
   LoginTemplate,
-  MobileLoginTemplate,
   RegisterTemplate,
   OtpVerificationTemplate,
   ForgotPasswordTemplate,
@@ -13,10 +12,10 @@ import {
   MfaChallengeTemplate,
   InviteAcceptanceTemplate,
 } from "./AuthenticationTemplates";
+import type { AuthLoginMethod } from "./AuthenticationTemplates";
 
-const previews: Record<string, { title: string; description: string; component: ComponentType }> = {
+const previews: Record<string, { title: string; description: string; component: ComponentType<{ loginMethod?: AuthLoginMethod }> }> = {
   login: { title: "Email sign in", description: "A complete sign-in experience for returning users.", component: LoginTemplate },
-  "mobile-login": { title: "Mobile number sign in", description: "A complete phone-based sign-in experience with one-time verification.", component: MobileLoginTemplate },
   register: { title: "Registration", description: "A complete account creation experience with identity and password fields.", component: RegisterTemplate },
   "otp-verification": { title: "OTP verification", description: "A full verification step for a one-time code delivered to a trusted channel.", component: OtpVerificationTemplate },
   "forgot-password": { title: "Forgot password", description: "A complete account recovery request experience.", component: ForgotPasswordTemplate },
@@ -28,6 +27,9 @@ const previews: Record<string, { title: string; description: string; component: 
 
 export function TemplatesPage() {
   const { templateId = "login" } = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const loginMethod: AuthLoginMethod = searchParams.get("method") === "phone" ? "phone" : "email";
+  if (templateId === "mobile-login") return <Navigate to="/templates/login?method=phone" replace />;
   const template = templateGroups.flatMap((group) => group.items).find((item) => item.id === templateId);
   const preview = previews[templateId];
   if (!template || !preview) return <Navigate to="/templates/login" replace />;
@@ -35,6 +37,6 @@ export function TemplatesPage() {
   const category = templateGroups.find((group) => group.items.some((item) => item.id === templateId));
   return <article className="space-y-6">
     <header className="border-b border-border pb-6"><p className="text-[10px] font-semibold uppercase tracking-wider text-foreground-tertiary">Templates / {category?.label}</p><h1 className="mt-2 text-3xl font-semibold tracking-tight">{preview.title}</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-foreground-secondary">{preview.description}</p></header>
-    <section className="space-y-3"><div className="flex flex-wrap items-center justify-between gap-2"><div><h2 className="text-sm font-semibold">Full-screen experience preview</h2><p className="mt-1 text-xs text-foreground-secondary">Explore the complete authentication experience and its interactions.</p></div><Badge tone="success">Interactive preview</Badge></div><div className="overflow-hidden rounded-xl border border-border bg-background"><Preview /></div></section>
+    <section className="space-y-3"><div className="flex flex-wrap items-center justify-between gap-2"><div><h2 className="text-sm font-semibold">Full-screen experience preview</h2><p className="mt-1 text-xs text-foreground-secondary">Explore the complete authentication experience and its interactions.</p></div><Badge tone="success">Interactive preview</Badge></div>{templateId === "login" && <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Sign-in method"><span className="text-xs text-foreground-secondary">Sign-in method</span><button type="button" aria-pressed={loginMethod === "email"} onClick={() => { const value = new URLSearchParams(searchParams); value.set("method", "email"); setSearchParams(value, { replace: true }); }} className={`rounded-md border px-3 py-1.5 text-xs ${loginMethod === "email" ? "border-primary bg-primary/10 font-semibold text-foreground" : "border-border text-foreground-secondary"}`}>Email</button><button type="button" aria-pressed={loginMethod === "phone"} onClick={() => { const value = new URLSearchParams(searchParams); value.set("method", "phone"); setSearchParams(value, { replace: true }); }} className={`rounded-md border px-3 py-1.5 text-xs ${loginMethod === "phone" ? "border-primary bg-primary/10 font-semibold text-foreground" : "border-border text-foreground-secondary"}`}>Phone</button></div>}<div className="overflow-hidden rounded-xl border border-border bg-background"><Preview {...(templateId === "login" ? { loginMethod } : {})} /></div></section>
   </article>;
 }

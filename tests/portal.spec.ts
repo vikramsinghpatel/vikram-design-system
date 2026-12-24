@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { patternGroups, templateGroups } from "../src/config/navigation";
+import { patternDefinitions } from "../src/patterns/catalog";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
@@ -370,6 +371,18 @@ test("Drawer supports Escape, backdrop dismissal and focus restoration", async (
   await expect(trigger).toBeFocused();
 });
 
+test("pattern catalogue has unique IDs and explicit non-overlapping purposes", () => {
+  const ids = patternDefinitions.map((pattern) => pattern.id);
+  const purposes = patternDefinitions.map((pattern) => pattern.purpose.trim().toLowerCase());
+  expect(new Set(ids).size).toBe(ids.length);
+  expect(new Set(purposes).size).toBe(purposes.length);
+  expect(patternDefinitions).toHaveLength(33);
+  for (const pattern of patternDefinitions) {
+    expect(pattern.purpose.length).toBeGreaterThan(20);
+    expect(pattern.boundary.length).toBeGreaterThan(10);
+  }
+});
+
 test("every registered pattern has a dedicated preview route", async ({ page }) => {
   const patternIds = patternGroups.flatMap((group) => group.items.map((item) => item.id));
 
@@ -424,6 +437,27 @@ test("Help center filters knowledge articles by topic and search", async ({ page
   await page.getByLabel("Search help articles").fill("first project");
   await expect(page.getByText("How do I create my first project?")).toBeVisible();
   await expect(page.getByText("How do I invite a teammate?")).toHaveCount(0);
+});
+
+test("marketing sections are discoverable separately from workflow patterns", async ({ page }) => {
+  await page.goto("/sections/marketing-hero");
+  await expect(page.locator("main h1")).toHaveText("Marketing hero");
+  await expect(page.getByText("A reusable page content section.")).toBeVisible();
+  await page.goto("/sections/faq-section");
+  await expect(page.locator("main h1")).toHaveText("Frequently asked questions");
+});
+
+test("email and phone sign-in are configurable variants of one template", async ({ page }) => {
+  await page.goto("/templates/login");
+  await expect(page.locator("main h1")).toHaveText("Email sign in");
+  await expect(page.getByLabel("Work email")).toBeVisible();
+  await page.getByRole("button", { name: "Phone", exact: true }).click();
+  await expect(page).toHaveURL(/method=phone/);
+  await expect(page.getByLabel("Mobile number")).toBeVisible();
+  await expect(page.getByLabel("Work email")).toHaveCount(0);
+  await page.goto("/templates/mobile-login");
+  await expect(page).toHaveURL(/\/templates\/login\?method=phone/);
+  await expect(page.getByLabel("Mobile number")).toBeVisible();
 });
 
 test("removed partial-page template routes redirect to the retained full-screen template set", async ({ page }) => {
@@ -817,19 +851,23 @@ test("Settings layout edits, saves, cancels and protects unsaved changes across 
 });
 
 
-test("User management invites members, validates email, changes roles and suspends access", async ({ page }) => {
+test("User management only administers existing members, roles and access", async ({ page }) => {
   await page.goto("/patterns/user-management");
-  await page.getByLabel("Invite email").fill("not-an-email");
-  await page.getByRole("button", { name: "Invite member" }).click();
-  await expect(page.getByRole("status")).toHaveText("Enter a valid email address.");
-  await page.getByLabel("Invite email").fill("neha@example.com");
-  await page.getByLabel("Invite role").selectOption("Viewer");
-  await page.getByRole("button", { name: "Invite member" }).click();
-  await expect(page.getByText("neha@example.com")).toBeVisible();
-  await expect(page.getByRole("status")).toHaveText("Invitation added to the demo list.");
+  await expect(page.getByText("Aarav Mehta")).toBeVisible();
+  await expect(page.getByLabel("Invite email")).toHaveCount(0);
+  await page.getByLabel("Search members").fill("Maya");
   await page.getByLabel("Maya Sharma role").selectOption("Admin");
-  await page.getByRole("button", { name: "Suspend", exact: true }).first().click();
+  await page.getByRole("button", { name: "Suspend", exact: true }).click();
   await expect(page.getByText("Suspended")).toBeVisible();
+  await expect(page.getByText("Membership administration only.")).toBeVisible();
+});
+
+test("Invite team members owns the invitation lifecycle separately", async ({ page }) => {
+  await page.goto("/patterns/invite-team");
+  await page.getByLabel("Work email").fill("neha@example.com");
+  await page.getByRole("button", { name: "Add invite" }).click();
+  await expect(page.getByText("neha@example.com")).toBeVisible();
+  await expect(page.getByText("3 pending")).toBeVisible();
 });
 
 test("Audit log filters and searches workspace events", async ({ page }) => {

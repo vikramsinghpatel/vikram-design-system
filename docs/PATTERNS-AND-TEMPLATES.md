@@ -1,56 +1,84 @@
 # Pattern and template classification
 
-## Purpose
+## Purpose and boundaries
 
-This design system prioritises reusable product patterns. Patterns are the primary bridge between the shared component library and the workflows used across products. Templates are intentionally limited until complete product page structures are defined from real product requirements.
+The design system separates four reusable levels. A component is a single UI building block. A pattern solves a recurring product workflow. A marketing section is a content block used inside a marketing page, not a product workflow pattern. A template is a complete page-level experience with its own page shell and configuration contract.
 
-## Definitions
+Patterns and templates are audited by user purpose and outcome—not by route names or component count. Each retained entry must have one distinct primary job. If two entries solve substantially the same problem, consolidate them or narrow one to a clearly different responsibility.
 
-### Component
-A discrete UI building block with a defined API and states (for example, Button, Dialog, Table, Search input).
+## Pattern classification
 
-### Pattern
-A reusable solution to a recurring user interaction or workflow. A pattern combines components, content structure, interaction rules, accessibility behaviour, and relevant states. It should be reusable in more than one product context and have a distinct purpose.
+| Pattern | Distinct purpose | Explicit boundary |
+|---|---|---|
+| Dashboard overview | Summarise operational health and next actions | Not a generic analytics report builder |
+| Searchable directory | Find and filter records in a collection | Does not administer member access |
+| Data table with toolbar | Inspect, sort, filter and paginate tabular records | Bulk selection/actions are a separate extension |
+| List–detail | Keep a selected record's context beside a navigable collection | Not a generic directory without a detail pane |
+| Bulk actions | Apply one guarded operation to a selected record set | Does not own table search/sort/pagination |
+| Import / export | Transform external tabular data through mapping and validation | Not a generic file upload queue |
+| Create / edit form | Capture and validate one record | Not a full settings page shell |
+| Empty state & recovery | Help a user recover from a genuinely empty context | Not a generic error page |
+| Kanban board | Move work between visual workflow stages | Not a generic task list |
+| Preference controls | Change a focused group of personal preferences | Not the settings navigation/page shell |
+| Invite team members | Create, track and revoke pending invitations | Does not administer existing members |
+| Notification center | Review actionable unread notifications | Not a passive event timeline |
+| Onboarding checklist | Guide a new user through setup milestones | Not a generic task-management board |
+| Role & permission management | Define role capabilities and protect system roles | Does not manage individual member lifecycle |
+| Settings layout | Provide settings navigation, draft changes and save/cancel behaviour | Not the individual preference controls themselves |
+| User management | Search existing members, change assigned roles and suspend/reactivate access | Does not create invitations |
+| Workspace switcher | Change the active workspace context | Not workspace administration |
+| Session management | Inspect and revoke active authenticated sessions | Not an audit history |
+| API key management | Create, label and revoke machine credentials | Not third-party OAuth connections |
+| Checkout flow | Collect and confirm a customer's order and payment details | Not an internal approval process |
+| Support inbox | Triage and respond to customer support cases | Not customer self-service article discovery |
+| Approval workflow | Review a submitted request and record a decision | Not a generic multi-step customer checkout |
+| File upload | Queue, inspect and remove uploaded files | CSV mapping and validation belong to Import / export |
+| Activity feed | Present a human-readable timeline of relevant product events | Not a compliance-grade audit trail |
+| Audit log | Search attributable, security-relevant workspace events | Not a general activity feed or webhook delivery log |
+| Webhook delivery log | Inspect endpoint delivery attempts and retry failures | Not an audit trail of user actions |
+| Integration connections | Connect/disconnect third-party services and show connection state | API key lifecycle is separate |
+| Privacy requests | Submit and track data-subject requests | Not a generic support ticket |
+| Product catalogue | Discover purchasable products by category and search | Not a generic record directory |
+| Help center discovery | Find self-service help topics and articles | Not the support-agent inbox |
+| Pricing comparison | Compare commercial plans and included capabilities | Does not manage an active subscription or invoice |
+| Billing & invoices | Review billing history, payment methods and invoices | Does not compare prospective plan tiers |
+| Usage & limits | Monitor consumption against quotas and reset periods | Does not own plan pricing |
 
-Examples: searchable directory, list–detail, bulk actions, approval workflow, Kanban board, product catalogue discovery, help-center discovery.
+### Removed or reclassified entries
 
-### Template
-A complete page-level experience or reusable page structure. It must show the page context, not only the central content region. Include the page header/branding, navigation or menus where the experience requires them, the complete main content, and footer or supporting page regions where appropriate. Authentication screens are a valid exception to conventional site navigation when a focused, standalone auth experience is the intended design.
+- **Profile summary** is a profile-header composition, not a distinct workflow pattern. It is removed from the pattern catalogue rather than kept to inflate pattern count.
+- The eight website blocks are reclassified as **Marketing sections** and moved to their own library navigation. Hero, logo cloud, feature grid, testimonial, FAQ, CTA, contact form and footer are page content blocks—not product workflow patterns.
+- User management no longer creates invitations. That lifecycle belongs to Invite team members; User management now only operates on existing member records.
+- The `file-upload` pattern remains distinct from CSV import/export: one manages a file queue, the other maps and validates structured data.
 
-A template is not a card, section, form, table, dashboard widget, or isolated workflow. It should be usable as a starting point for a complete product page.
+## Authentication template contract
 
-## Classification rules
+Authentication is a page-level template family. Email and phone sign-in are configuration variants of one **Sign-in** template, not two separate templates. The sign-in page exposes a typed `loginMethod` configuration (`email` or `phone`) and the documentation preview lets consumers switch between them.
 
-1. Classify by user purpose and level of composition, not by label or route.
-2. Do not create a pattern that substantially duplicates another pattern's problem, workflow, or outcome.
-3. Do not keep a partial page under Templates merely because it has a route or page heading.
-4. If a screen is a composition of existing patterns, reuse those patterns rather than registering another overlapping pattern.
-5. Promote a screen to Templates only after the full page structure and responsive behaviour are designed.
-6. Keep page-specific patterns generic enough to work with different domain content.
-7. Every pattern must document its purpose, key states, interactions, and accessibility expectations.
+The remaining distinct authentication page purposes are:
+- Registration
+- One-time code verification
+- Password recovery request
+- Password reset
+- Email verification
+- Multi-factor challenge
+- Invitation acceptance
 
-## Current classification decisions
+The former `/templates/mobile-login` route remains a compatibility redirect to `/templates/login?method=phone`; it is not a separately registered template.
 
-- Dashboard overview remains a pattern; the partial admin dashboard preview is not a separate template.
-- Product and order management screens are covered by data-table and directory patterns; they are not separate templates.
-- CRM contacts is covered by searchable-directory and list–detail patterns.
-- Pricing comparison remains a pattern; a complete pricing page template is deferred.
-- Settings layout remains a pattern; a complete account settings page template is deferred.
-- Profile summary and list–detail remain patterns; the partial customer profile preview is not a separate template.
-- Project board is represented as a Kanban board pattern.
-- Storefront product discovery is represented as a product catalogue pattern.
-- Help article discovery is represented as a help-center pattern.
-- Marketing page sections remain patterns; a complete landing page template is deferred until its header, navigation, full content structure, and footer are included.
-- Dedicated sign-in, registration, verification, recovery, MFA, and invitation acceptance experiences remain full-screen authentication templates. The generic combined authentication preview is removed because it overlaps dedicated flows.
+## Template standards
 
-## Review gate for new entries
-
-Before adding an entry, record:
-- The distinct user problem it solves.
-- Why existing components and patterns do not already solve it.
-- Its reusable scope and intended product contexts.
-- The key interaction, loading, empty, error, success, and permission states that apply.
+Every template must define:
+- A complete page-level experience, not an isolated card or form.
+- Typed configuration for content, brand, layout and supported authentication/workflow variants.
+- Explicit state ownership and callback contracts; no hidden network or persistence behaviour.
+- Responsive behaviour and meaningful loading, error, empty and success states.
 - Keyboard and assistive-technology behaviour.
-- For templates, the complete page regions and responsive page shell.
 
-Do not use entry counts as a quality target.
+## Pattern quality gate
+
+Before adding or retaining a pattern, record its user problem, expected outcome, non-overlapping boundary, reusable contexts, state model, interactions and accessibility expectations. A pattern should be removed or reclassified if its value is only visual composition.
+
+## Current implementation note
+
+The portal still contains grouped legacy pattern showcase modules. This milestone is extracting those entries into independent modules and a typed registry. Do not treat a catalogue entry as production-ready until its implementation is isolated, documented and tested independently.

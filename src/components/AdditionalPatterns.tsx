@@ -582,36 +582,20 @@ function SettingsLayoutPattern() {
   </div>;
 }
 
-function ProfileSummary() {
-  const [following, setFollowing] = useState(false);
-  return <Card padding="md"><div className="flex items-start gap-4"><div className="flex size-14 items-center justify-center rounded-full bg-primary/10 text-lg font-semibold text-primary">AM</div><div className="min-w-0 flex-1"><h3 className="text-sm font-semibold">Alex Morgan</h3><p className="mt-1 text-xs text-foreground-secondary">Product designer · Design team</p><p className="mt-2 text-[11px] text-foreground-tertiary">San Francisco, CA · Joined March 2024</p></div><Button size="sm" variant={following ? "outline" : "primary"} onClick={() => setFollowing((v) => !v)}>{following ? "Following" : "Follow"}</Button></div><div className="mt-5 grid grid-cols-3 border-t border-border pt-4 text-center"><div><p className="text-lg font-semibold">24</p><p className="text-[10px] text-foreground-secondary">Projects</p></div><div><p className="text-lg font-semibold">1.8k</p><p className="text-[10px] text-foreground-secondary">Followers</p></div><div><p className="text-lg font-semibold">12</p><p className="text-[10px] text-foreground-secondary">Teams</p></div></div></Card>;
-}
-
-
-type MemberRecord = { id: number; name: string; email: string; role: string; status: "Active" | "Invited" | "Suspended" };
+type MemberRecord = { id: number; name: string; email: string; role: string; status: "Active" | "Suspended" };
 function UserManagementPattern() {
   const [members, setMembers] = useState<MemberRecord[]>([
     { id: 1, name: "Aarav Mehta", email: "aarav@example.com", role: "Admin", status: "Active" },
     { id: 2, name: "Maya Sharma", email: "maya@example.com", role: "Editor", status: "Active" },
-    { id: 3, name: "Rohan Kapoor", email: "rohan@example.com", role: "Viewer", status: "Invited" },
+    { id: 3, name: "Rohan Kapoor", email: "rohan@example.com", role: "Viewer", status: "Active" },
   ]);
   const [query, setQuery] = useState("");
-  const [email, setEmail] = useState("");
-  const [role, setRole] = useState("Editor");
-  const [message, setMessage] = useState("");
-  const visible = members.filter((m) => `${m.name} ${m.email}`.toLowerCase().includes(query.toLowerCase()));
-  const invite = () => {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setMessage("Enter a valid email address."); return; }
-    if (members.some((m) => m.email.toLowerCase() === email.toLowerCase())) { setMessage("This member already exists."); return; }
-    setMembers((items) => [...items, { id: Date.now(), name: email.split("@")[0], email, role, status: "Invited" }]);
-    setEmail(""); setMessage("Invitation added to the demo list.");
-  };
+  const visible = members.filter((member) => `${member.name} ${member.email}`.toLowerCase().includes(query.toLowerCase()));
   return <div className="space-y-3">
-    <div className="grid gap-2 sm:grid-cols-[1fr_auto]"><input aria-label="Search members" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search members" className="h-9 rounded-md border border-border bg-surface px-3 text-xs" /><span className="self-center text-xs text-foreground-secondary">{members.length} members</span></div>
-    <div className="grid gap-2 rounded-lg border border-border p-3 sm:grid-cols-[1fr_130px_auto]"><input aria-label="Invite email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@company.com" className="h-9 min-w-0 rounded-md border border-border bg-surface px-3 text-xs" /><select aria-label="Invite role" value={role} onChange={(e) => setRole(e.target.value)} className="h-9 rounded-md border border-border bg-surface px-2 text-xs"><option>Admin</option><option>Editor</option><option>Viewer</option></select><Button size="sm" onClick={invite}>Invite member</Button></div>
-    <div className="overflow-x-auto rounded-lg border border-border"><table className="w-full min-w-[540px] text-left text-xs"><thead className="bg-surface-muted text-foreground-secondary"><tr><th className="p-3">Member</th><th className="p-3">Role</th><th className="p-3">Status</th><th className="p-3">Action</th></tr></thead><tbody>{visible.map((m) => <tr key={m.id} className="border-t border-border"><td className="p-3"><span className="block font-medium">{m.name}</span><span className="text-foreground-secondary">{m.email}</span></td><td className="p-3"><select aria-label={`${m.name} role`} value={m.role} onChange={(e) => setMembers((items) => items.map((item) => item.id === m.id ? { ...item, role: e.target.value } : item))} className="rounded border border-border bg-surface p-1"><option>Admin</option><option>Editor</option><option>Viewer</option></select></td><td className="p-3">{m.status}</td><td className="p-3"><button type="button" className="text-foreground-secondary underline" onClick={() => setMembers((items) => items.map((item) => item.id === m.id ? { ...item, status: item.status === "Suspended" ? "Active" : "Suspended" } : item))}>{m.status === "Suspended" ? "Reactivate" : "Suspend"}</button></td></tr>)}</tbody></table></div>
-    {message && <p role="status" className="text-xs text-foreground-secondary">{message}</p>}
-    <p className="text-[10px] text-foreground-tertiary">Demo only. Invitations and member access are not sent to a backend.</p>
+    <div className="grid gap-2 sm:grid-cols-[1fr_auto]"><input aria-label="Search members" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search members" className="h-9 rounded-md border border-border bg-surface px-3 text-xs" /><span className="self-center text-xs text-foreground-secondary">{members.length} members</span></div>
+    <div className="overflow-x-auto rounded-lg border border-border"><table className="w-full min-w-[540px] text-left text-xs"><thead className="bg-surface-muted text-foreground-secondary"><tr><th scope="col" className="p-3">Member</th><th scope="col" className="p-3">Role</th><th scope="col" className="p-3">Status</th><th scope="col" className="p-3">Access</th></tr></thead><tbody>{visible.map((member) => <tr key={member.id} className="border-t border-border"><td className="p-3"><span className="block font-medium">{member.name}</span><span className="text-foreground-secondary">{member.email}</span></td><td className="p-3"><select aria-label={`${member.name} role`} value={member.role} onChange={(event) => setMembers((items) => items.map((item) => item.id === member.id ? { ...item, role: event.target.value } : item))} className="rounded border border-border bg-surface p-1"><option>Admin</option><option>Editor</option><option>Viewer</option></select></td><td className="p-3"><Badge tone={member.status === "Active" ? "success" : "danger"}>{member.status}</Badge></td><td className="p-3"><button type="button" className="text-foreground-secondary underline" onClick={() => setMembers((items) => items.map((item) => item.id === member.id ? { ...item, status: item.status === "Suspended" ? "Active" : "Suspended" } : item))}>{member.status === "Suspended" ? "Reactivate" : "Suspend"}</button></td></tr>)}</tbody></table></div>
+    {!visible.length && <p className="rounded-md bg-surface-muted p-4 text-center text-xs text-foreground-secondary">No members match your search.</p>}
+    <p className="text-[10px] text-foreground-tertiary">Membership administration only. Use the Invite team members pattern for invitations; this view manages existing access and roles.</p>
   </div>;
 }
 
@@ -869,7 +853,6 @@ export function AdditionalPatterns() {
     <PatternFrame id="approval-workflow" title="Approval workflow" description="Review a request and move it through an explicit approval state."><ApprovalWorkflow /></PatternFrame>
     <PatternFrame id="file-upload" title="File upload" description="Select multiple files, review the upload queue and remove items."><FileUploadFlow /></PatternFrame>
     <PatternFrame id="activity-feed" title="Activity feed" description="A chronological stream of meaningful events and system updates."><ActivityFeed /></PatternFrame>
-    <PatternFrame id="profile-summary" title="Profile summary" description="A reusable profile header with identity, metadata and follow action."><ProfileSummary /></PatternFrame>
     <PatternFrame id="kanban-board" title="Kanban board" description="Organise work into workflow stages and move tasks as their status changes."><KanbanBoardPattern /></PatternFrame>
     <PatternFrame id="product-catalogue" title="Product catalogue" description="Help customers discover products through search, category filters and clear product actions."><ProductCataloguePattern /></PatternFrame>
     <PatternFrame id="help-center" title="Help center discovery" description="A self-service support experience combining topic navigation, article search and expandable answers."><HelpCenterPattern /></PatternFrame>

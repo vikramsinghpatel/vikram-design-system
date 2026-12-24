@@ -1,8 +1,10 @@
+import { patternGroups, patternItems } from "../patterns/catalog";
 export const primaryNavigation = [
   { label: "Get Started", to: "/", icon: "space_dashboard", key: "get-started" },
   { label: "Components", to: "/components/button", icon: "widgets", key: "components" },
   { label: "Patterns", to: "/patterns/searchable-directory", icon: "dashboard_customize", key: "patterns" },
   { label: "Templates", to: "/templates/login", icon: "web", key: "templates" },
+  { label: "Marketing sections", to: "/sections/marketing-hero", icon: "view_quilt", key: "sections" },
 ];
 
 export const documentationNavigation = [
@@ -24,73 +26,20 @@ export const componentGroups = [
   { label: "Loading", items: [{ id: "skeleton", label: "Skeleton" }, { id: "spinner", label: "Spinner" }, { id: "progress", label: "Progress" }] },
 ] as const;
 
-export const patternGroups: { label: string; items: { id: string; label: string }[] }[] = [
-  { label: "Core product", items: [
-    { id: "dashboard-overview", label: "Dashboard overview" },
-    { id: "searchable-directory", label: "Searchable directory" },
-    { id: "data-table-toolbar", label: "Data table with toolbar" },
-    { id: "list-detail", label: "List–detail" },
-    { id: "bulk-actions", label: "Bulk actions" },
-    { id: "import-export", label: "Import / export" },
-    { id: "form-validation", label: "Create / edit form" },
-    { id: "empty-state-recovery", label: "Empty state & recovery" },
-  ] },
-  { label: "Collaboration", items: [
-    { id: "kanban-board", label: "Kanban board" },
-  ] },
-  { label: "Account & team", items: [
-    { id: "preference-controls", label: "Preference controls" },
-    { id: "invite-team", label: "Invite team members" },
-    { id: "notification-center", label: "Notification center" },
-    { id: "onboarding-checklist", label: "Onboarding checklist" },
-    { id: "profile-summary", label: "Profile summary" },
-    { id: "role-permissions", label: "Role & permission management" },
-    { id: "settings-layout", label: "Settings layout" },
-    { id: "user-management", label: "User management" },
-    { id: "workspace-switcher", label: "Workspace switcher" },
-    { id: "session-management", label: "Session management" },
-    { id: "api-key-management", label: "API key management" },
-  ] },
-  { label: "Operations", items: [
-    { id: "checkout-flow", label: "Multi-step checkout" },
-    { id: "support-inbox", label: "Support inbox" },
-    { id: "approval-workflow", label: "Approval workflow" },
-    { id: "file-upload", label: "File upload workflow" },
-    { id: "activity-feed", label: "Activity feed" },
-    { id: "audit-log", label: "Audit log" },
-    { id: "webhook-delivery", label: "Webhook delivery log" },
-    { id: "integration-connections", label: "Integration connections" },
-    { id: "privacy-requests", label: "Privacy requests" },
-  ] },
-  { label: "Website", items: [
-    { id: "marketing-hero", label: "Marketing hero" },
-    { id: "logo-cloud", label: "Customer logo cloud" },
-    { id: "feature-grid", label: "Feature grid" },
-    { id: "testimonial-section", label: "Testimonial section" },
-    { id: "faq-section", label: "FAQ section" },
-    { id: "cta-band", label: "Call-to-action band" },
-    { id: "contact-form", label: "Contact form" },
-    { id: "multi-column-footer", label: "Multi-column footer" },
-  ] },
-  { label: "Commerce", items: [
-    { id: "product-catalogue", label: "Product catalogue" },
-  ] },
-  { label: "Support", items: [
-    { id: "help-center", label: "Help center discovery" },
-  ] },
-  { label: "Commercial", items: [
-    { id: "pricing-comparison", label: "Pricing comparison" },
-    { id: "billing-invoices", label: "Billing & invoices" },
-    { id: "usage-limits", label: "Usage & limits" },
+export { patternGroups, patternItems } from "../patterns/catalog";
+
+export const marketingSectionGroups: { label: string; items: { id: string; label: string }[] }[] = [
+  { label: "Marketing sections", items: [
+    { id: "marketing-hero", label: "Marketing hero" }, { id: "logo-cloud", label: "Customer logo cloud" },
+    { id: "feature-grid", label: "Feature grid" }, { id: "testimonial-section", label: "Testimonial section" },
+    { id: "faq-section", label: "FAQ section" }, { id: "cta-band", label: "Call-to-action band" },
+    { id: "contact-form", label: "Contact form" }, { id: "multi-column-footer", label: "Multi-column footer" },
   ] },
 ];
-
-export const patternItems: { id: string; label: string }[] = patternGroups.flatMap((group) => group.items);
 
 export const templateGroups: { label: string; items: { id: string; label: string }[] }[] = [
   { label: "Authentication", items: [
     { id: "login", label: "Email sign in" },
-    { id: "mobile-login", label: "Mobile number sign in" },
     { id: "register", label: "Registration" },
     { id: "otp-verification", label: "OTP verification" },
     { id: "forgot-password", label: "Forgot password" },
