@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import type { PatternId } from "../patterns/catalog";
 type SourceFile = { path: string; content: string };
 
 const componentFiles = import.meta.glob("../components/ui/**/*.tsx", {
@@ -30,7 +31,7 @@ const componentNames: Record<string, string> = {
   "toggle-group": "ToggleGroup",
 };
 
-const patternFilesById: Record<string, string> = {
+const patternFilesById: Record<PatternId, string> = {
   "dashboard-overview": "dashboard-overview-pattern.tsx",
   "searchable-directory": "searchable-directory-pattern.tsx",
   "data-table-toolbar": "data-table-toolbar-pattern.tsx",

@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import type { PatternId } from "./catalog";
 import { SearchableDirectoryPattern } from "./modules/searchable-directory-pattern";
 import { DataTableToolbarPattern } from "./modules/data-table-toolbar-pattern";
 import { CreateEditFormPattern } from "./modules/create-edit-form-pattern";
@@ -35,7 +36,7 @@ import { HelpCenterPattern } from "./modules/help-center-pattern";
 
 export type PatternModule = { component: ComponentType; framed: boolean };
 
-export const patternRegistry = {
+export const patternRegistry: Record<PatternId, PatternModule> = {
   "dashboard-overview": { component: DashboardOverviewPattern, framed: true },
   "searchable-directory": { component: SearchableDirectoryPattern, framed: true },
   "data-table-toolbar": { component: DataTableToolbarPattern, framed: true },
@@ -69,7 +70,7 @@ export const patternRegistry = {
   "kanban-board": { component: KanbanBoardPattern, framed: true },
   "product-catalogue": { component: ProductCataloguePattern, framed: true },
   "help-center": { component: HelpCenterPattern, framed: true },
-} satisfies Record<string, PatternModule>;
+};
 
 export function getPatternModule(id: string): PatternModule | undefined {
   return patternRegistry[id as keyof typeof patternRegistry];

@@ -40,7 +40,9 @@ export const patternDefinitions = [
   { id: "pricing-comparison", label: "Pricing comparison", group: "Commercial", purpose: "Compare commercial plans and included capabilities.", boundary: "Does not manage an active subscription or invoice." },
   { id: "billing-invoices", label: "Billing & invoices", group: "Commercial", purpose: "Review billing history, payment methods and invoices.", boundary: "Does not compare prospective plan tiers." },
   { id: "usage-limits", label: "Usage & limits", group: "Commercial", purpose: "Monitor consumption against quotas and reset periods.", boundary: "Does not own plan pricing." },
-] as const satisfies readonly PatternDefinition[];
+ ] as const satisfies readonly PatternDefinition[];
+
+export type PatternId = (typeof patternDefinitions)[number]["id"];
 
 const groupOrder = ["Core product", "Collaboration", "Account & team", "Operations", "Commerce", "Support", "Commercial"];
 
