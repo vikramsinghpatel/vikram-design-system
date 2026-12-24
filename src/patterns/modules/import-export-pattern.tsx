@@ -41,7 +41,14 @@ export function ImportExportPattern() {
     setImported(false);
     setMessage("");
     if (!file.name.toLowerCase().endsWith(".csv")) { setMessage("Choose a .csv file to continue."); return; }
-    const parsed = parseCsv(await file.text());
+    if (file.size > 10 * 1024 * 1024) { setMessage("Choose a CSV file smaller than 10 MB."); return; }
+    let parsed: string[][];
+    try {
+      parsed = parseCsv(await file.text());
+    } catch {
+      setMessage("The CSV could not be read. Check its formatting and try again.");
+      return;
+    }
     if (parsed.length < 2) { setMessage("The CSV needs a header row and at least one data row."); return; }
     const nextHeaders = parsed[0].map((header) => header.trim());
     if (!nextHeaders.length || nextHeaders.some((header) => !header)) {
@@ -51,6 +58,10 @@ export function ImportExportPattern() {
     const normalizedHeaders = nextHeaders.map((header) => header.toLocaleLowerCase());
     if (new Set(normalizedHeaders).size !== normalizedHeaders.length) {
       setMessage("The CSV contains duplicate column headers. Rename them and try again.");
+      return;
+    }
+    if (parsed.slice(1).some((row) => row.length !== nextHeaders.length)) {
+      setMessage("Every CSV data row must have the same number of columns as the header.");
       return;
     }
     setHeaders(nextHeaders);
