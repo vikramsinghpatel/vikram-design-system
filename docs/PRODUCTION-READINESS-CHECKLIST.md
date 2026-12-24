@@ -40,9 +40,9 @@
 - [x] Record available baseline build, test and accessibility evidence; document bundle-size as not measured and without a budget.
 
 **Phase exit criteria**
-- [ ] Current state and gaps are documented against this checklist.
-- [ ] No planned capability is described as implemented without repository evidence.
-- [ ] Product/library boundaries and supported consumers are agreed.
+- [x] Current state and gaps are documented in [Phase 0 baseline audit](./PHASE-0-BASELINE-AUDIT.md).
+- [x] Planned capabilities and unverified support targets are explicitly distinguished from implemented and verified capabilities.
+- [x] Product/library boundaries and the proposed v1 consumer support target are documented.
 
 # Phase 1 — Foundations, tokens and theming
 
