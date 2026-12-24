@@ -13,7 +13,7 @@ export function PatternsPage() {
   if (!pattern || !module) return <p className="text-sm text-foreground-secondary">Pattern not found.</p>;
 
   const Preview = module.component;
-  const source = getPatternSource(patternId);
+  const source = getPatternSource(pattern.id);
   return <div className="space-y-6">
     <header className="border-b border-border pb-6">
       <p className="text-[10px] font-semibold uppercase tracking-wider text-foreground-tertiary">Patterns / {pattern.group}</p>
