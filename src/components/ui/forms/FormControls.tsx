@@ -53,7 +53,7 @@ export function Select({
   const [typeahead, setTypeahead] = useState("");
   const selectedValue = value ?? uncontrolledValue;
   const selectedOption = options.find((option) => option.value === selectedValue);
-  const enabledOptions = useMemo(() => options.filter((option) => !option.disabled), [options]);
+  const enabledOptions = useMemo(() => options.map((option, index) => ({ option, index })).filter(({ option }) => !option.disabled), [options]);
 
   useEffect(() => {
     if (!open) return;
@@ -85,8 +85,8 @@ export function Select({
 
   useEffect(() => {
     if (open) {
-      const selectedIndex = enabledOptions.findIndex((option) => option.value === selectedValue);
-      setActiveIndex(selectedIndex >= 0 ? selectedIndex : 0);
+      const selectedIndex = enabledOptions.findIndex(({ option }) => option.value === selectedValue);
+      setActiveIndex(selectedIndex >= 0 ? selectedIndex : enabledOptions.length > 0 ? 0 : -1);
     } else {
       setTypeahead("");
     }
@@ -109,19 +109,19 @@ export function Select({
         return;
       }
       const direction = event.key === "ArrowDown" ? 1 : -1;
-      setActiveIndex((index) => (index + direction + enabledOptions.length) % enabledOptions.length);
+      if (enabledOptions.length > 0) setActiveIndex((index) => (index + direction + enabledOptions.length) % enabledOptions.length);
       return;
     }
     if (event.key === "Home" || event.key === "End") {
       if (!open) return;
       event.preventDefault();
-      setActiveIndex(event.key === "Home" ? 0 : Math.max(0, enabledOptions.length - 1));
+      if (enabledOptions.length > 0) setActiveIndex(event.key === "Home" ? 0 : enabledOptions.length - 1);
       return;
     }
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       if (!open) setOpen(true);
-      else if (enabledOptions[activeIndex]) choose(enabledOptions[activeIndex]);
+      else if (enabledOptions[activeIndex]) choose(enabledOptions[activeIndex].option);
       return;
     }
     if (event.key === "Escape" && open) {
@@ -132,7 +132,7 @@ export function Select({
     if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
       const next = (typeahead + event.key).toLowerCase();
       setTypeahead(next);
-      const match = enabledOptions.findIndex((option) => option.label.toLowerCase().startsWith(next));
+      const match = enabledOptions.findIndex(({ option }) => option.label.toLowerCase().startsWith(next));
       if (match >= 0) {
         if (!open) setOpen(true);
         setActiveIndex(match);
@@ -151,7 +151,7 @@ export function Select({
       aria-haspopup="listbox"
       aria-expanded={open}
       aria-controls={listboxId}
-      aria-activedescendant={open && enabledOptions[activeIndex] ? `${listboxId}-${enabledOptions[activeIndex].value}` : undefined}
+      aria-activedescendant={open && enabledOptions[activeIndex] ? `${listboxId}-option-${enabledOptions[activeIndex].index}` : undefined}
       aria-invalid={!!error || undefined}
       aria-describedby={helperText || error ? hintId : undefined}
       disabled={disabled}
@@ -171,8 +171,8 @@ export function Select({
         const active = index === activeIndex;
         const selected = option.value === selectedValue;
         return <div
-          key={option.value}
-          id={`${listboxId}-${option.value}`}
+          key={`${option.value}-${optionIndex}`}
+          id={`${listboxId}-option-${optionIndex}`}
           role="option"
           aria-selected={selected}
           aria-disabled={option.disabled || undefined}
