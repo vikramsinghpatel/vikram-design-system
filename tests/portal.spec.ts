@@ -219,6 +219,26 @@ test("AlertDialog requires an explicit confirmation or cancellation", async ({ p
   await expect(trigger).toBeFocused();
 });
 
+test("Drawer supports Escape, backdrop dismissal and focus restoration", async ({ page }) => {
+  await page.goto("/components/drawer");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+
+  const trigger = page.getByRole("button", { name: "Open drawer" });
+  await trigger.click();
+  const drawer = page.getByRole("dialog", { name: "Product details" });
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByRole("button", { name: "Close panel" })).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(drawer).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+
+  await trigger.click();
+  await drawer.click({ position: { x: 4, y: 4 } });
+  await expect(drawer).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
 test("every registered pattern has a dedicated preview route", async ({ page }) => {
   const patternIds = patternGroups.flatMap((group) => group.items.map((item) => item.id));
 
