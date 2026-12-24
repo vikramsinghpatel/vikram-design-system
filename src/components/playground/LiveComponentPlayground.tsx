@@ -134,7 +134,7 @@ function formatJsx(source: string) {
   }).join("\n");
 }
 
-export function LiveComponentPlayground({ code, showPreview = true }: { code: string; showPreview?: boolean }) {
+export function LiveComponentPlayground({ code, onCodeChange, showPreview = true }: { code: string; onCodeChange?: (code: string) => void; showPreview?: boolean }) {
   const formattedCode = useMemo(() => formatJsx(code), [code]);
   const [value, setValue] = useState(formattedCode);
   const [resetVersion, setResetVersion] = useState(0);
@@ -142,6 +142,7 @@ export function LiveComponentPlayground({ code, showPreview = true }: { code: st
 
   const reset = () => {
     setValue(formattedCode);
+    onCodeChange?.(formattedCode);
     setResetVersion((version) => version + 1);
     setCopied(false);
   };
@@ -179,7 +180,7 @@ export function LiveComponentPlayground({ code, showPreview = true }: { code: st
           </div>
           <section aria-label="Editable component code" className="min-w-0 overflow-x-auto bg-[#15171b]">
             <LiveEditor
-              onChange={setValue}
+              onChange={(nextValue) => { setValue(nextValue); onCodeChange?.(nextValue); }}
               className="min-h-[240px] min-w-full whitespace-pre p-5 font-mono text-[13px] leading-6 text-[#e4e4e7] outline-none"
             />
           </section>
