@@ -1,4 +1,4 @@
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -32,11 +32,7 @@ if (!packInfo?.filename || !Array.isArray(packInfo.files)) {
 }
 
 const packedPaths = packInfo.files.map((file) => file.path);
-const packageManifest = JSON.parse(
-  (await import("node:fs/promises")).readFile
-    ? (await import("node:fs/promises")).readFile(resolve(root, "packages/react/package.json"), "utf8")
-    : "{}",
-);
+const packageManifest = JSON.parse(readFileSync(resolve(root, "packages/react/package.json"), "utf8"));
 if (packageManifest.exports?.["./patterns"]?.import !== "./dist/patterns.js") {
   throw new Error("The public patterns export does not point to the built patterns entry.");
 }
