@@ -21,6 +21,7 @@ const request: PurchaseRequest = {
 
 export function ApprovalWorkflow() {
   const [status, setStatus] = useState<"Pending review" | "Approved" | "Rejected">("Pending review");
+  const isPending = status === "Pending review";
 
   return (
     <ApprovalWorkflowCard<PurchaseRequest, Decision>
@@ -36,10 +37,13 @@ export function ApprovalWorkflow() {
         </dl>
       }
       decisions={[
-        { id: "approve", label: "Approve request", disabled: status === "Approved" },
-        { id: "reject", label: "Reject", tone: "danger", disabled: status === "Rejected" },
+        { id: "approve", label: "Approve request", disabled: !isPending },
+        { id: "reject", label: "Reject", tone: "danger", disabled: !isPending },
       ]}
-      onDecision={(_, decision) => setStatus(decision === "approve" ? "Approved" : "Rejected")}
+      onDecision={(_, decision) => {
+        if (!isPending) return;
+        setStatus(decision === "approve" ? "Approved" : "Rejected");
+      }}
     />
   );
 }
