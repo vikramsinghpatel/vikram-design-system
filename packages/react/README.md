@@ -62,6 +62,14 @@ Use `ThemeProvider` to scope appearance and brand settings. Built-in brands are 
 
 The provider persists appearance and brand by default. Set a unique `storageKey` when an application intentionally mounts independently persisted providers.
 
+## Icons and assets
+
+The current public component package does not bundle icon fonts or image assets. Consumers can provide icon React elements as part of component content. If a product uses the Material Symbols font elsewhere in its UI, that font remains a product-level asset and must be loaded by the consuming application.
+
+## Upgrading
+
+Follow the package changelog and the repository's [release policy](../../docs/PACKAGE-RELEASES.md). Pin or update the package version through the consuming application's package manager; review breaking-change notes before moving to a new major version.
+
 ## Styling contract
 
 - Import `@vikram-singh-patel/design-system/styles.css` once.
