@@ -13,7 +13,9 @@ const PatternsIndexPage = lazy(() => import("../pages/PatternsIndexPage").then((
 const GuidelinesPage = lazy(() => import("../pages/GuidelinesPage").then((module) => ({ default: module.GuidelinesPage })));
 const DevelopersPage = lazy(() => import("../pages/DevelopersPage").then((module) => ({ default: module.DevelopersPage })));
 const TemplatesPage = lazy(() => import("../pages/TemplatesPage").then((module) => ({ default: module.TemplatesPage })));
+const TemplatesIndexPage = lazy(() => import("../pages/TemplatesIndexPage").then((module) => ({ default: module.TemplatesIndexPage })));
 const MarketingSectionsPage = lazy(() => import("../pages/MarketingSectionsPage").then((module) => ({ default: module.MarketingSectionsPage })));
+const SectionsIndexPage = lazy(() => import("../pages/SectionsIndexPage").then((module) => ({ default: module.SectionsIndexPage })));
 
 function RouteLoading() {
   return <div role="status" aria-live="polite" className="mx-auto flex min-h-40 max-w-[1120px] items-center justify-center px-6 text-sm text-foreground-secondary">Loading page…</div>;
@@ -30,9 +32,9 @@ export function AppRoutes() {
       <Route path="components/:componentId" element={<ComponentLibraryPage />} />
       <Route path="patterns" element={<PatternsIndexPage />} />
       <Route path="patterns/:patternId" element={<PatternsPage />} />
-      <Route path="templates" element={<Navigate to="/templates/login" replace />} />
+      <Route path="templates" element={<TemplatesIndexPage />} />
       <Route path="templates/:templateId" element={<TemplatesPage />} />
-      <Route path="sections" element={<Navigate to="/sections/marketing-hero" replace />} />
+      <Route path="sections" element={<SectionsIndexPage />} />
       <Route path="sections/:sectionId" element={<MarketingSectionsPage />} />
       <Route path="guidelines" element={<GuidelinesPage />} />
       <Route path="developers" element={<DevelopersPage />} />

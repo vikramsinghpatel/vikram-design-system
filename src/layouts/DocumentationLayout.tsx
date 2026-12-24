@@ -73,19 +73,9 @@ export function DocumentationLayout() {
 
   const pathname = location.pathname;
   const isComponents = pathname.startsWith("/components");
-  const isPatterns = pathname.startsWith("/patterns");
-  const isTemplates = pathname.startsWith("/templates");
-  const isSections = pathname.startsWith("/sections");
   const detailPath = pathname.split("/")[2];
-  const activeGroup = isPatterns
-    ? patternGroups.find((group) => group.items.some((item) => item.id === detailPath))
-    : isTemplates
-      ? templateGroups.find((group) => group.items.some((item) => item.id === detailPath))
-      : isSections
-        ? marketingSectionGroups.find((group) => group.items.some((item) => item.id === detailPath))
-        : undefined;
   const showOnThisPage = isComponents && pathname !== "/components";
-  const showRightRail = showOnThisPage || (!!detailPath && !!activeGroup);
+  const showRightRail = showOnThisPage;
   const activeSection = getActiveSection(pathname);
 
   useEffect(() => {
@@ -311,29 +301,13 @@ export function DocumentationLayout() {
         {showRightRail && (
           <aside className="hidden border-l border-border bg-background 2xl:block">
             <div className="sticky top-16 px-4 py-7">
-              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-foreground-tertiary">
-                {showOnThisPage ? "On this page" : "Related pages"}
-              </p>
-              {showOnThisPage ? (
-                <nav aria-label="On this page" className="space-y-1 text-xs">
-                  <a href="#component-overview" className="block rounded-lg px-3 py-2 font-medium text-foreground hover:bg-surface-muted">Overview</a>
-                  <a href="#interactive-example" className="block rounded-lg px-3 py-2 text-foreground-secondary hover:bg-surface-muted hover:text-foreground">Examples</a>
-                  <a href="#usage-guidance" className="block rounded-lg px-3 py-2 text-foreground-secondary hover:bg-surface-muted hover:text-foreground">Usage & accessibility</a>
-                  <a href="#implementation-notes" className="block rounded-lg px-3 py-2 text-foreground-secondary hover:bg-surface-muted hover:text-foreground">Implementation & API</a>
-                </nav>
-              ) : (
-                <nav aria-label="Related pages" className="space-y-1 text-xs">
-                  {activeGroup?.items.map((item) => (
-                    <NavLink
-                      key={item.id}
-                      to={`${isPatterns ? "/patterns/" : isTemplates ? "/templates/" : "/sections/"}${item.id}`}
-                      className={({ isActive }) => `block rounded-lg px-3 py-2 transition-colors ${isActive ? "bg-secondary font-medium text-secondary-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}
-                    >
-                      {item.label}
-                    </NavLink>
-                  ))}
-                </nav>
-              )}
+              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-foreground-tertiary">On this page</p>
+              <nav aria-label="On this page" className="space-y-1 text-xs">
+                <a href="#component-overview" className="block rounded-lg px-3 py-2 font-medium text-foreground hover:bg-surface-muted">Overview</a>
+                <a href="#interactive-example" className="block rounded-lg px-3 py-2 text-foreground-secondary hover:bg-surface-muted hover:text-foreground">Examples</a>
+                <a href="#usage-guidance" className="block rounded-lg px-3 py-2 text-foreground-secondary hover:bg-surface-muted hover:text-foreground">Usage & accessibility</a>
+                <a href="#implementation-notes" className="block rounded-lg px-3 py-2 text-foreground-secondary hover:bg-surface-muted hover:text-foreground">Implementation & API</a>
+              </nav>
             </div>
           </aside>
         )}

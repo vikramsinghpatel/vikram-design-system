@@ -2,8 +2,8 @@ export const primaryNavigation = [
   { label: "Get Started", to: "/", icon: "space_dashboard", key: "get-started" },
   { label: "Components", to: "/components", icon: "widgets", key: "components" },
   { label: "Patterns", to: "/patterns", icon: "dashboard_customize", key: "patterns" },
-  { label: "Templates", to: "/templates/login", icon: "web", key: "templates" },
-  { label: "Marketing sections", to: "/sections/marketing-hero", icon: "view_quilt", key: "sections" },
+  { label: "Templates", to: "/templates", icon: "web", key: "templates" },
+  { label: "Marketing sections", to: "/sections", icon: "view_quilt", key: "sections" },
 ];
 
 export const documentationNavigation = [
