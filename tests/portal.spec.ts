@@ -654,7 +654,7 @@ test("Role and permission management creates roles and saves configurable access
   await expect(page.getByRole("region", { name: "Editor permissions" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Billing manager", exact: true })).toHaveCount(0);
 
-  await page.getByRole("button", { name: "Owner", exact: true }).click();
+  await page.getByRole("button", { name: /^Owner/ }).click();
   const owner = page.getByRole("region", { name: "Owner permissions" });
   await expect(owner.getByRole("button", { name: "Save permissions" })).toBeDisabled();
   await expect(owner.getByLabel("Delete content")).toBeDisabled();
