@@ -83,14 +83,12 @@ export function DocumentationLayout() {
             }}
             type="search"
             aria-label="Search the design system"
-            aria-expanded={globalSearch.trim().length > 0}
-            aria-controls="global-search-results"
             placeholder="Search library…"
             className="h-9 w-full rounded-md border border-border bg-background pl-9 pr-14 text-xs outline-none transition-colors placeholder:text-foreground-tertiary focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/15 sm:w-52 lg:w-60"
           />
           {!globalSearch && <kbd className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded border border-border bg-surface-muted px-1.5 py-0.5 text-[9px] text-foreground-tertiary">{shortcut}</kbd>}
-          {globalSearch.trim().length > 0 && <div id="global-search-results" role="menu" aria-label="Search results" className="absolute right-0 top-11 z-50 max-h-[min(70vh,420px)] w-[min(340px,calc(100vw-32px))] overflow-y-auto rounded-lg border border-border bg-surface p-1.5 shadow-xl">
-            {searchResults.length > 0 ? searchResults.map((item) => <NavLink key={item.to} to={item.to} role="menuitem" onClick={() => setGlobalSearch("")} className="flex flex-col rounded-md px-3 py-2 text-left hover:bg-surface-muted focus-visible:bg-surface-muted focus-visible:outline-none">
+          {globalSearch.trim().length > 0 && <div id="global-search-results" role="region" aria-label="Search suggestions" className="absolute right-0 top-11 z-50 max-h-[min(70vh,420px)] w-[min(340px,calc(100vw-32px))] overflow-y-auto rounded-lg border border-border bg-surface p-1.5 shadow-xl">
+            {searchResults.length > 0 ? searchResults.map((item) => <NavLink key={item.to} to={item.to} onClick={() => setGlobalSearch("")} className="flex flex-col rounded-md px-3 py-2 text-left hover:bg-surface-muted focus-visible:bg-surface-muted focus-visible:outline-none">
               <span className="text-xs font-medium text-foreground">{item.label}</span>
               <span className="mt-0.5 text-[10px] text-foreground-tertiary">{item.group}</span>
             </NavLink>) : <p role="status" className="px-3 py-4 text-xs text-foreground-tertiary">No matching components, patterns or templates.</p>}
