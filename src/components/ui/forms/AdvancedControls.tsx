@@ -310,14 +310,13 @@ export function FileUpload({
         />
         <span aria-hidden="true" className="material-symbols-rounded text-2xl text-foreground-secondary">upload_file</span>
         <span className="mt-2 text-xs font-medium">{label}</span>
-        {helperText && <span className="mt-1 text-[11px] text-foreground-secondary">{helperText}</span>}
       </label>
       {selectedFiles.length > 0 && (
         <ul aria-live="polite" className="space-y-1 text-xs text-foreground-secondary">
           {selectedFiles.map((file, index) => <li key={`${file.name}-${index}`}>{file.name}</li>)}
         </ul>
       )}
-      {error && <p id={hintId} className="text-xs text-danger">{error}</p>}
+      {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}
     </div>
   );
 }
