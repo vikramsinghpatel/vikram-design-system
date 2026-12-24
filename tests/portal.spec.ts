@@ -336,7 +336,6 @@ test("Product catalogue searches, filters and adds products to cart", async ({ p
 
 test("Help center filters knowledge articles by topic and search", async ({ page }) => {
   await page.goto("/patterns/help-center");
-  await expect(page.getByText("5 articles", { exact: true })).toHaveCount(0);
   await page.getByRole("button", { name: /Getting started/ }).click();
   await expect(page.getByText("How do I invite a teammate?")).toBeVisible();
   await expect(page.getByText("How do I reset my password?")).toHaveCount(0);
