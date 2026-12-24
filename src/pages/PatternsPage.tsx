@@ -16,7 +16,7 @@ export function PatternsPage() {
       <div className="mx-auto max-w-xl py-16 text-center">
         <h1 className="text-xl font-semibold">Pattern not found</h1>
         <p className="mt-2 text-sm text-foreground-secondary">This pattern may have moved or is no longer available.</p>
-        <NavLink to="/patterns/searchable-directory" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
+        <NavLink to="/patterns" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
           <ArrowLeft aria-hidden="true" size={16} /> Browse patterns
         </NavLink>
       </div>
@@ -33,7 +33,7 @@ export function PatternsPage() {
   return (
     <article className="space-y-9">
       <header id="pattern-overview" className="scroll-mt-24 space-y-5">
-        <NavLink to="/patterns/searchable-directory" className="inline-flex items-center gap-2 text-sm font-medium text-foreground-secondary transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus">
+        <NavLink to="/patterns" className="inline-flex items-center gap-2 text-sm font-medium text-foreground-secondary transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus">
           <ArrowLeft aria-hidden="true" size={16} /> Patterns
         </NavLink>
         <div className="flex flex-wrap items-start justify-between gap-4">
@@ -126,7 +126,7 @@ export function PatternsPage() {
             <span className="mb-1 block text-xs text-foreground-tertiary">Next in {group?.label}</span>
             <span className="flex items-center justify-end gap-2">{next.label}<ArrowRight aria-hidden="true" size={14} /></span>
           </NavLink>
-        ) : <NavLink to="/patterns/searchable-directory" className="text-sm font-medium text-primary hover:underline">Browse patterns</NavLink>}
+        ) : <NavLink to="/patterns" className="text-sm font-medium text-primary hover:underline">Browse patterns</NavLink>}
       </footer>
     </article>
   );

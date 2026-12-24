@@ -9,6 +9,7 @@ const TokensPage = lazy(() => import("../pages/TokensPage").then((module) => ({ 
 const ComponentOverviewPage = lazy(() => import("../pages/components/ComponentOverviewPage").then((module) => ({ default: module.ComponentOverviewPage })));
 const ComponentLibraryPage = lazy(() => import("../pages/components/ComponentLibraryPage").then((module) => ({ default: module.ComponentLibraryPage })));
 const PatternsPage = lazy(() => import("../pages/PatternsPage").then((module) => ({ default: module.PatternsPage })));
+const PatternsIndexPage = lazy(() => import("../pages/PatternsIndexPage").then((module) => ({ default: module.PatternsIndexPage })));
 const GuidelinesPage = lazy(() => import("../pages/GuidelinesPage").then((module) => ({ default: module.GuidelinesPage })));
 const DevelopersPage = lazy(() => import("../pages/DevelopersPage").then((module) => ({ default: module.DevelopersPage })));
 const TemplatesPage = lazy(() => import("../pages/TemplatesPage").then((module) => ({ default: module.TemplatesPage })));
@@ -27,7 +28,7 @@ export function AppRoutes() {
       <Route path="tokens" element={<TokensPage />} />
       <Route path="components" element={<ComponentOverviewPage />} />
       <Route path="components/:componentId" element={<ComponentLibraryPage />} />
-      <Route path="patterns" element={<Navigate to="/patterns/searchable-directory" replace />} />
+      <Route path="patterns" element={<PatternsIndexPage />} />
       <Route path="patterns/:patternId" element={<PatternsPage />} />
       <Route path="templates" element={<Navigate to="/templates/login" replace />} />
       <Route path="templates/:templateId" element={<TemplatesPage />} />

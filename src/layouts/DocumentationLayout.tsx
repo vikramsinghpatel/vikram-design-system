@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   BookOpen,
   Boxes,
@@ -13,7 +13,6 @@ import {
   Palette,
   PanelLeftClose,
   PanelLeftOpen,
-  Search,
   Sun,
   X,
   Monitor,
@@ -69,7 +68,6 @@ export function DocumentationLayout() {
   const { appearance, setAppearance, brand, setBrand } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
-  const [query, setQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
@@ -78,10 +76,6 @@ export function DocumentationLayout() {
   const isPatterns = pathname.startsWith("/patterns");
   const isTemplates = pathname.startsWith("/templates");
   const isSections = pathname.startsWith("/sections");
-  const isLibrary = isComponents || isPatterns || isTemplates || isSections;
-  const libraryType = isComponents ? "component" : isPatterns ? "pattern" : isTemplates ? "template" : "marketing section";
-  const libraryPath = isComponents ? "/components/" : isPatterns ? "/patterns/" : isTemplates ? "/templates/" : "/sections/";
-  const sidebarGroups = isComponents ? componentGroups : isPatterns ? patternGroups : isTemplates ? templateGroups : marketingSectionGroups;
   const detailPath = pathname.split("/")[2];
   const activeGroup = isPatterns
     ? patternGroups.find((group) => group.items.some((item) => item.id === detailPath))
@@ -96,7 +90,6 @@ export function DocumentationLayout() {
 
   useEffect(() => {
     setMobileOpen(false);
-    setQuery("");
   }, [pathname]);
 
   useEffect(() => {
@@ -107,16 +100,6 @@ export function DocumentationLayout() {
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [mobileOpen]);
-
-  const filteredGroups = useMemo(
-    () => sidebarGroups
-      .map((group) => ({
-        ...group,
-        items: group.items.filter((item) => item.label.toLowerCase().includes(query.trim().toLowerCase())),
-      }))
-      .filter((group) => group.items.length),
-    [sidebarGroups, query],
-  );
 
   const searchItems = [
     ...primaryNavigation.map((item) => ({ label: item.label, group: "Explore", to: item.to })),
@@ -186,49 +169,6 @@ export function DocumentationLayout() {
           })}
         </nav>
       </div>
-
-      {!collapsed && isLibrary && (
-        <>
-          <div className="mx-5 border-t border-border" />
-          <div className="flex min-h-0 flex-1 flex-col px-4 pb-3 pt-4">
-            <div className="flex items-center justify-between px-3">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-foreground-tertiary">Browse {libraryType}s</p>
-              <span className="text-[11px] tabular-nums text-foreground-tertiary">
-                {sidebarGroups.reduce((total, group) => total + group.items.length, 0)}
-              </span>
-            </div>
-            <label className="relative mt-3 block">
-              <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-foreground-tertiary" />
-              <input
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder={`Find a ${libraryType}…`}
-                aria-label={`Find a ${libraryType}`}
-                className="h-10 w-full rounded-full border border-border bg-surface-muted pl-9 pr-3 text-sm outline-none transition-colors placeholder:text-foreground-tertiary focus-visible:border-primary focus-visible:bg-surface focus-visible:ring-2 focus-visible:ring-focus"
-              />
-            </label>
-            <nav aria-label={`${libraryType} navigation`} className="mt-3 pb-4">
-              {filteredGroups.map((group) => (
-                <div key={group.label} className="mb-4">
-                  <p className="px-3 pb-1.5 pt-2 text-xs font-medium text-foreground-tertiary">{group.label}</p>
-                  <div className="space-y-0.5">
-                    {group.items.map((item) => (
-                      <NavLink
-                        key={item.id}
-                        to={libraryPath + item.id}
-                        className={({ isActive }) => `block min-h-9 rounded-full px-3.5 py-2 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${isActive ? "bg-secondary font-medium text-secondary-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}
-                      >
-                        {item.label}
-                      </NavLink>
-                    ))}
-                  </div>
-                </div>
-              ))}
-              {!filteredGroups.length && <p className="px-3 py-6 text-sm text-foreground-tertiary">No matching items.</p>}
-            </nav>
-          </div>
-        </>
-      )}
 
       {!collapsed && <div className="mt-auto border-t border-border px-5 py-4">
         <div className="md:hidden">
