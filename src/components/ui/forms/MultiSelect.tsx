@@ -228,7 +228,6 @@ export function MultiSelect({
         <input
           className="sr-only"
           tabIndex={-1}
-          aria-hidden="true"
           aria-label={label + " is required"}
           required
           disabled={disabled}
