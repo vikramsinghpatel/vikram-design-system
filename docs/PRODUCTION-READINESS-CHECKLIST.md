@@ -49,40 +49,41 @@
 **Outcome:** A single source of truth for visual decisions that can be consumed independently by multiple products.
 
 ## 1.1 Token architecture
-- [ ] Define token layers: primitive/core, semantic and (only where justified) component tokens.
-- [ ] Define consistent naming, namespaces, units and token conventions.
-- [ ] Cover colour, typography, spacing, sizing, radius, borders, elevation/shadows, opacity, motion, breakpoints and layering/z-index where applicable.
-- [ ] Remove or formally map duplicate/legacy token systems.
-- [ ] Ensure components use semantic tokens rather than hardcoded product colours or arbitrary values.
-- [ ] Define token defaults and fallback behaviour.
-- [ ] Establish a machine-readable token source and a repeatable generation/export process.
-- [ ] Document token intent and usage, not just token values.
+- [x] Define token layers: primitive/core, semantic and (only where justified) component tokens.
+- [x] Define consistent naming, namespaces, units and token conventions.
+- [x] Cover colour, typography, spacing, sizing, radius, borders, elevation/shadows, opacity, motion, breakpoints and layering/z-index where applicable.
+- [x] Remove or formally map duplicate/legacy token systems. Existing aliases map to the canonical `--vds-*` source; new code uses canonical tokens.
+- [x] Ensure components use semantic tokens rather than hardcoded product colours or arbitrary values. Audit covered all 33 shared UI implementation files: no raw hex colours or arbitrary colour utilities remain; compact typography and spinner border values were migrated. Contextual dimensions remain where no shared semantic token exists.
+- [x] Define token defaults and fallback behaviour.
+- [x] Establish a machine-readable token source and a repeatable generation/export process. `tokens/tokens.json` generates `src/styles/tokens.css`; production build checks generated drift.
+- [x] Document token intent and usage, not just token values.
 
 ## 1.2 Themes and brands
-- [ ] Separate brand identity from light/dark appearance.
-- [ ] Support product-level brand overrides without editing shared component source.
-- [ ] Define semantic colour roles including foreground/on-colour, surfaces, borders, actions, feedback and focus.
-- [ ] Support light and dark modes with complete semantic mappings.
-- [ ] Define system preference behaviour and persistence responsibility.
-- [ ] Ensure theme switching does not cause unacceptable flashes or hydration issues in supported consumers.
-- [ ] Ensure multiple product themes can coexist without global CSS leakage.
-- [ ] Validate colour contrast for every supported theme and interactive state.
-- [ ] Document how a new product adds a brand safely.
+- [x] Separate brand identity from light/dark appearance.
+- [x] Support product-level brand overrides without editing shared component source through typed `ThemeProvider themeTokens`.
+- [x] Define semantic colour roles including foreground/on-colour, surfaces, borders, actions, feedback and focus.
+- [x] Support light and dark modes with complete semantic mappings; generator enforces role parity.
+- [x] Define system preference behaviour and persistence responsibility.
+- [x] Ensure theme switching does not cause unacceptable flashes or hydration issues in supported consumers. Portal pre-paint bootstrap is implemented and tested; consumers must bootstrap before React mount. SSR is not in the current support target.
+- [x] Ensure multiple product themes can coexist without global CSS leakage; nested light/dark and brand boundaries are tested.
+- [x] Validate colour contrast for every supported theme and interactive state at the semantic-token level. Build checks body/secondary text, selected/hover surfaces, primary/secondary default/hover/pressed states, status on-colours and focus contrast across all built-in brands and appearances. Component-level contrast review remains in Phases 3 and 7.
+- [x] Document how a new product adds a brand safely.
 
 ## 1.3 Foundations and guidance
-- [ ] Finalise typography scale, weights, line heights and text roles.
-- [ ] Finalise spacing and layout principles, responsive breakpoints and container guidance.
-- [ ] Define icon sizing, stroke/fill conventions and icon usage rules.
-- [ ] Define motion principles, reduced-motion behaviour and duration/easing tokens.
-- [ ] Define focus, selection, disabled, hover, pressed and validation visual conventions.
-- [ ] Document content, localisation, long-text and number/date formatting guidance.
+- [x] Finalise typography scale, weights, line heights and text roles.
+- [x] Finalise spacing and layout principles, responsive breakpoints and container guidance.
+- [x] Define icon sizing, stroke/fill conventions and icon usage rules.
+- [x] Define motion principles, reduced-motion behaviour and duration/easing tokens.
+- [x] Define focus, selection, disabled, hover, pressed and validation visual conventions.
+- [x] Document content, localisation, long-text and number/date formatting guidance.
 
 **Phase exit criteria**
-- [ ] Tokens can be consumed without importing the documentation portal's global stylesheet.
-- [ ] A sample product can apply its own brand and appearance theme without modifying library source.
-- [ ] Theme isolation, contrast and responsive foundations have automated and manual evidence.
-- [ ] There is one documented source of truth for each design decision.
+- [x] Tokens can be consumed without importing the documentation portal's global stylesheet.
+- [x] A sample product can apply its own brand and appearance theme without modifying library source. Nested Acme theme preview and isolation test are included.
+- [ ] Theme isolation, contrast and responsive foundations have automated and manual evidence. Automated CI evidence is green; manual visual review is still pending.
+- [x] There is one documented source of truth for each design decision.
 
+**Phase evidence:** [Phase 1 foundations audit](./PHASE-1-FOUNDATIONS-AUDIT.md). Code verification: CI run #469, 48 Playwright tests passed. Phase 1 remains open only for the manual visual review in the audit document.
 # Phase 2 — Shared library and package distribution
 
 **Outcome:** A real versioned library that a separate product can install and consume.
