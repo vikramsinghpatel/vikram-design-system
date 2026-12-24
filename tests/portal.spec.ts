@@ -33,7 +33,7 @@ test("component navigation opens a dedicated reference page", async ({ page }) =
   await expect(page).toHaveURL(new RegExp("/components/input$"));
   await expect(page.getByRole("heading", { name: "Input", exact: true })).toBeVisible();
   await expect(page.getByText("Code playground")).toBeVisible();
-  await expect(page.getByText("Live output")).toBeVisible();
+  await expect(page.getByText("Preview", { exact: true })).toBeVisible();
 });
 
 test("layout does not overflow at mobile and desktop viewports", async ({ page }) => {
