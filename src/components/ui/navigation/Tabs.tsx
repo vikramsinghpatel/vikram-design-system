@@ -19,17 +19,18 @@ export function Tabs({
 
   if (tabs.length === 0) return null;
 
-  const activeIndex = Math.max(0, tabs.findIndex((tab) => tab.value === value));
+  const activeIndex = tabs.findIndex((tab) => tab.value === value);
   const activeValue = tabs[activeIndex]?.value;
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
+    const currentIndex = activeIndex >= 0 ? activeIndex : 0;
     const next = event.key === "Home"
       ? 0
       : event.key === "End"
         ? tabs.length - 1
-        : (activeIndex + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+        : (currentIndex + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
     onChange(tabs[next].value);
     refs.current[next]?.focus();
   };
