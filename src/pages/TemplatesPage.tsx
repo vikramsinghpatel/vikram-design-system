@@ -1,4 +1,4 @@
-import { useState, type ComponentType } from "react";
+import type { ComponentType } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import { Badge } from "../components/ui";
 import { templateGroups } from "../config/navigation";
