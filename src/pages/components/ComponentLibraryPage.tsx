@@ -68,7 +68,7 @@ export function ComponentLibraryPage() {
               <Code2 aria-hidden="true" size={17} className="text-foreground-secondary" />
               <h2 id="source-heading" className="text-lg font-semibold tracking-tight">Source</h2>
             </div>
-            <p className="text-sm text-foreground-secondary">Copy the implementation into your project. Resolve the listed dependencies or replace them with your own utilities.</p>
+            <p className="text-sm text-foreground-secondary">Copy the implementation and included local dependencies into your project. Install the listed packages and import tokens.css in your global stylesheet.</p>
           </div>
           <SourceCodePanel title={item.title} filename={source.path} source={source.content} />
         </section>

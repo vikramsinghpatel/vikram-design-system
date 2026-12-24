@@ -115,7 +115,7 @@ export function PatternsPage() {
               <Code2 aria-hidden="true" size={18} className="text-foreground-secondary" />
               <h2 className="text-xl font-semibold tracking-tight">Build from the example</h2>
             </div>
-            <p className="mt-1 text-sm leading-6 text-foreground-secondary">Copy the pattern source into your project, then resolve its local component and utility imports. The example is a starting point; keep business rules and data access in your application layer.</p>
+            <p className="mt-1 text-sm leading-6 text-foreground-secondary">Copy the source files and included local dependencies into your project. Install the listed packages and import tokens.css; connect business rules and data access in your application layer.</p>
           </div>
           <SourceCodePanel title={pattern.label + " source"} filename={source.path} source={source.content} />
         </section>
