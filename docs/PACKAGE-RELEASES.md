@@ -28,7 +28,7 @@ Before a breaking change, provide a migration note and a deprecation path where 
 7. Publish with `npm publish --access public` only from an approved release commit.
 8. Verify installation from the registry in a clean consumer project and create a Git tag/release note.
 
-Do not publish the initial package merely because the package build works. Phase 3 component API/accessibility verification and Phase 6 real consumer integration remain release gates.
+Do not publish the initial package merely because the package build works. The production-readiness checklist in [PRODUCTION-READINESS.md](./PRODUCTION-READINESS.md) remains the release gate. The packed-package consumer fixture is automated; a clean external consumer and manual accessibility sign-off remain explicit checks.
 
 ## Rollback and incident handling
 
