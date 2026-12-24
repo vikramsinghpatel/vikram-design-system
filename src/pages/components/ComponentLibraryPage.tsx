@@ -2,6 +2,8 @@ import { useParams, Navigate } from "react-router-dom";
 import { Badge, Card } from "../../components/ui";
 import { ComponentPlayground } from "../../components/playground/ComponentPlayground";
 import { componentGroups } from "../../config/navigation";
+import { getComponentSource } from "../../lib/sourceCatalog";
+import { SourceCodePanel } from "../../components/playground/SourceCodePanel";
 
 const docs: Record<string, { title: string; description: string; since: string; code: string; guidance: string[] }> = {
   button: { title: "Button", description: "Triggers an action or submits a decision. Use clear, action-oriented labels and reserve the primary style for the most important action.", since: "0.1.0", code: `<div className="flex flex-wrap items-center gap-2"><Button>Continue</Button><Button variant="secondary">Secondary</Button><Button variant="outline">Outline</Button><Button variant="ghost">Quiet action</Button><Button variant="destructive">Delete</Button><Button variant="link">Learn more</Button></div>`, guidance: ["Use one primary action per focused region. Use the six visual variants to establish action hierarchy: primary, secondary, outline, ghost, destructive and link.", "Use labels that describe the outcome, not the control.", "Disable actions only when the reason is clear to the user."] },
@@ -50,12 +52,14 @@ export function ComponentLibraryPage() {
   const item = docs[componentId];
   if (!item) return <Navigate to="/components/button" replace />;
   const group = componentGroups.find((entry) => entry.items.some((component) => component.id === componentId));
+  const source = getComponentSource(componentId);
   return <article className="space-y-8">
     <div id="component-overview" className="scroll-mt-24 border-b border-border pb-6">
       <div className="mb-3 flex items-center gap-2 text-[11px] text-foreground-tertiary"><span>Components</span><span>/</span><span>{group?.label}</span></div>
       <div className="flex flex-wrap items-start justify-between gap-3"><div><h1 className="text-3xl font-semibold tracking-tight">{item.title}</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-foreground-secondary">{item.description}</p></div><Badge tone="success">Available · {item.since}</Badge></div>
     </div>
     <section id="interactive-example" className="scroll-mt-24"><div className="mb-3"><h2 className="text-sm font-semibold">Interactive example</h2><p className="mt-1 text-xs text-foreground-secondary">Experiment with the component and inspect the rendered result.</p></div><ComponentPlayground key={componentId} code={item.code} /></section>
+    {source && <SourceCodePanel title="Component source" filename={source.path} source={source.content} />}
     <section className="space-y-4">
       <Card id="usage-guidance" padding="md"><h2 className="text-sm font-semibold">Usage guidance</h2><ul className="mt-4 space-y-3">{item.guidance.map((tip) => <li key={tip} className="flex gap-2 text-xs leading-5 text-foreground-secondary"><span className="material-symbols-rounded text-base text-success">check</span>{tip}</li>)}</ul></Card>
       <Card id="implementation-notes" padding="md"><h2 className="text-sm font-semibold">Implementation notes</h2><p className="mt-3 text-xs leading-5 text-foreground-secondary">Copy this component source and its required dependencies into your product. Your product owns the copied implementation; do not import it from this repository.</p><p className="mt-4 rounded-md bg-surface-muted p-3 font-mono text-[11px] text-foreground-secondary">Source: src/components/ui/</p></Card>
