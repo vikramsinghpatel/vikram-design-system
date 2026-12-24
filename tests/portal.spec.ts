@@ -30,6 +30,17 @@ test("a product can preview a custom brand without changing the portal theme", a
   await expect(outer).toHaveAttribute("data-brand", outerBrandBefore ?? "default");
 });
 
+test("saved appearance is applied before the portal mounts", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("vds-theme:appearance", "dark");
+    localStorage.setItem("vds-theme:brand", "ocean");
+  });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("html")).toHaveAttribute("data-brand", "ocean");
+  await expect(page.locator("#root > div[data-theme='dark'][data-brand='ocean']")).toHaveCount(1);
+});
+
 test("appearance controls update the active theme", async ({ page }) => {
   const root = page.locator("#root > div[data-theme]");
   for (const mode of ["light", "dark", "system"]) {
