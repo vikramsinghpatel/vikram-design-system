@@ -14,6 +14,46 @@ for (const group of requiredGroups) {
 if (!tokens.themes.light?.color || !tokens.themes.dark?.color) {
   throw new Error("Both light and dark semantic colour maps are required.");
 }
+const primitiveColors = tokens.primitives.color;
+if (!primitiveColors || typeof primitiveColors !== "object" || Array.isArray(primitiveColors) || Object.keys(primitiveColors).length === 0) {
+  throw new Error("At least one primitive colour token is required.");
+}
+for (const [name, value] of Object.entries(primitiveColors)) {
+  if (typeof value !== "string" || !/^#[0-9a-fA-F]{6}$/.test(value)) {
+    throw new Error(`Primitive colour ${name} must be a six-digit hex value.`);
+  }
+}
+if (!tokens.brands || typeof tokens.brands !== "object" || !tokens.brands.default) {
+  throw new Error("A default brand definition is required.");
+}
+const allowedColorValues = (value, path) => {
+  if (typeof value !== "string" || !value.trim()) throw new Error(`Invalid colour token value: ${path}`);
+  if (value.startsWith("$") && !Object.hasOwn(primitiveColors, value.slice(1))) {
+    throw new Error(`Unknown primitive colour reference at ${path}: ${value}`);
+  }
+  if (value.startsWith("#") && !/^#[0-9a-fA-F]{6}$/.test(value)) {
+    throw new Error(`Invalid hex colour at ${path}: ${value}`);
+  }
+};
+for (const [themeName, theme] of Object.entries(tokens.themes)) {
+  if (!theme.color || typeof theme.color !== "object" || Array.isArray(theme.color)) {
+    throw new Error(`Theme ${themeName} must define a semantic colour map.`);
+  }
+  for (const [role, value] of Object.entries(theme.color)) allowedColorValues(value, `themes.${themeName}.color.${role}`);
+}
+for (const [brandName, brand] of Object.entries(tokens.brands)) {
+  if (!brand.color || typeof brand.color !== "object" || Array.isArray(brand.color)) {
+    throw new Error(`Brand ${brandName} must define a colour override map.`);
+  }
+  for (const [role, value] of Object.entries(brand.color)) allowedColorValues(value, `brands.${brandName}.color.${role}`);
+  if (brandName !== "default" && Object.hasOwn(brand.color, "primary")) {
+    for (const role of ["primary-hover", "primary-active", "on-primary"]) {
+      if (!Object.hasOwn(brand.color, role)) {
+        throw new Error(`Brand ${brandName} defines primary but is missing its ${role} state.`);
+      }
+    }
+  }
+}
 const lightRoles = Object.keys(tokens.themes.light.color).sort();
 const darkRoles = Object.keys(tokens.themes.dark.color).sort();
 if (JSON.stringify(lightRoles) !== JSON.stringify(darkRoles)) {
