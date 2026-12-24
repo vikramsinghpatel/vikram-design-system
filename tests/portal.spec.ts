@@ -360,6 +360,20 @@ test("CommandPalette responds to its shortcut and navigates with keyboard", asyn
   await expect(dialog).toHaveCount(0);
 });
 
+test("CommandPalette groups matching components once without duplicate results", async ({ page }) => {
+  await page.goto("/");
+  const trigger = page.getByRole("button", { name: "Open command palette" });
+  await trigger.click();
+
+  const dialog = page.getByRole("dialog", { name: "Command palette" });
+  const input = dialog.getByRole("combobox", { name: "Search commands" });
+  await input.fill("Input");
+
+  await expect(dialog.getByRole("option", { name: "Input", exact: true })).toHaveCount(1);
+  await expect(dialog.getByRole("option", { name: "Search input", exact: true })).toHaveCount(1);
+  await expect(dialog.locator('[role="group"][aria-label="Components · Forms"]')).toHaveCount(1);
+});
+
 test("CommandPalette supports arrow selection, empty results and Escape", async ({ page }) => {
   await page.goto("/");
   const trigger = page.getByRole("button", { name: "Open command palette" });
