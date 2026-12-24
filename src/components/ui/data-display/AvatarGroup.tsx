@@ -7,7 +7,7 @@ export type AvatarGroupUser = {
   src?: string;
 };
 
-type AvatarGroupProps = {
+export type AvatarGroupProps = {
   users: AvatarGroupUser[];
   max?: number;
   size?: "sm" | "md" | "lg";
