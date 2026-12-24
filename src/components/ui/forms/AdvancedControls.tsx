@@ -45,6 +45,7 @@ export function DatePicker({
   const selectedValue = value ?? internalValue;
   const [open, setOpen] = useState(false);
   const [focusedDate, setFocusedDate] = useState("");
+  const [nativeInvalid, setNativeInvalid] = useState(false);
   const [month, setMonth] = useState(() => {
     const initial = selectedValue ? new Date(`${selectedValue}T12:00:00`) : new Date();
     return new Date(initial.getFullYear(), initial.getMonth(), 1);
@@ -60,6 +61,7 @@ export function DatePicker({
   const selectedDate = isValidDate(selectedValue) ? new Date(`${selectedValue}T12:00:00`) : undefined;
   const firstWeekday = new Date(month.getFullYear(), month.getMonth(), 1).getDay();
   const daysInMonth = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+  const firstEnabledDate = Array.from({ length: daysInMonth }, (_, index) => dateKey(new Date(month.getFullYear(), month.getMonth(), index + 1))).find((key) => !isDateDisabled(key));
   const cells = Array.from({ length: 42 }, (_, index) => {
     const day = index - firstWeekday + 1;
     return day > 0 && day <= daysInMonth ? new Date(month.getFullYear(), month.getMonth(), day) : null;
@@ -126,19 +128,21 @@ export function DatePicker({
 
   useEffect(() => {
     if (!open) return;
-    const target = focusedDate && !isDateDisabled(focusedDate) ? focusedDate : selectedValue && !isDateDisabled(selectedValue) ? selectedValue : !isDateDisabled(todayKey) ? todayKey : "";
+    const focusedDateInMonth = focusedDate.startsWith(`${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, "0")}`);
+    const target = focusedDateInMonth && !isDateDisabled(focusedDate) ? focusedDate : selectedValue && !isDateDisabled(selectedValue) ? selectedValue : !isDateDisabled(todayKey) && todayKey.startsWith(`${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, "0")}`) ? todayKey : firstEnabledDate ?? "";
     const frame = requestAnimationFrame(() => {
       if (target) dayRefs.current.get(target)?.focus();
       else popupRef.current?.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus();
     });
     return () => cancelAnimationFrame(frame);
-  }, [open, month, focusedDate, selectedValue, min, max, todayKey]);
+  }, [open, month, focusedDate, selectedValue, min, max, todayKey, firstEnabledDate]);
 
   const chooseDate = (date: Date) => {
     const next = dateKey(date);
     if (isDateDisabled(next)) return;
     if (value === undefined) setInternalValue(next);
     onChange?.(next);
+    setNativeInvalid(false);
     setOpen(false);
     triggerRef.current?.focus();
   };
@@ -161,12 +165,7 @@ export function DatePicker({
     if (event.key === "PageDown") next = new Date(date.getFullYear(), date.getMonth() + 1, date.getDate());
     if (!next) return;
     event.preventDefault();
-    let candidate = next;
-    const direction = next.getTime() >= date.getTime() ? 1 : -1;
-    while (isDateDisabled(dateKey(candidate)) && dateKey(candidate) !== dateKey(date)) {
-      candidate = new Date(candidate.getFullYear(), candidate.getMonth(), candidate.getDate() + direction);
-    }
-    if (!isDateDisabled(dateKey(candidate))) moveFocus(candidate);
+    if (!isDateDisabled(dateKey(next))) moveFocus(next);
   };
 
   return <div ref={rootRef} className="min-w-0 space-y-1.5">
@@ -179,7 +178,7 @@ export function DatePicker({
       aria-haspopup="dialog"
       aria-expanded={open}
       aria-controls={`${id}-calendar`}
-      aria-invalid={!!error || undefined}
+      aria-invalid={!!error || nativeInvalid || undefined}
       aria-required={required || undefined}
       aria-describedby={helperText || error ? hintId : undefined}
       onClick={() => {
@@ -196,7 +195,7 @@ export function DatePicker({
       <span aria-hidden="true" className="material-symbols-rounded shrink-0 text-base text-foreground-tertiary">calendar_today</span>
     </button>
     {name && <input type="hidden" name={name} value={selectedValue} />}
-    {required && <input type="text" tabIndex={-1} aria-label={`${label} is required`} required value={selectedValue} onChange={() => undefined} className="sr-only" />}
+    {required && <input type="text" tabIndex={-1} aria-label={`${label} is required`} required value={selectedValue} onChange={() => undefined} onInvalid={() => { setNativeInvalid(true); triggerRef.current?.focus(); }} className="sr-only" />}
     {open && createPortal(<div ref={popupRef} id={`${id}-calendar`} role="dialog" aria-label={label} style={popupStyle} className="overflow-y-auto rounded-lg border border-border bg-surface p-3 shadow-[var(--elevation-overlay)]">
       <div className="mb-3 flex items-center justify-between gap-2">
         <button type="button" aria-label="Previous month" onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() - 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"><span aria-hidden="true" className="material-symbols-rounded text-lg">chevron_left</span></button>
@@ -204,7 +203,7 @@ export function DatePicker({
         <button type="button" aria-label="Next month" onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() + 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"><span aria-hidden="true" className="material-symbols-rounded text-lg">chevron_right</span></button>
       </div>
       <div role="group" aria-label={monthLabel} className="grid grid-cols-7 gap-1 text-center">
-        {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => <span key={day} role="columnheader" className="py-1 text-[10px] font-medium text-foreground-tertiary">{day}</span>)}
+        {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => <span key={day} className="py-1 text-[10px] font-medium text-foreground-tertiary">{day}</span>)}
         {cells.map((date, index) => {
           if (!date) return <span key={index} aria-hidden="true" />;
           const key = dateKey(date);
@@ -232,7 +231,7 @@ export function DatePicker({
       </div>
       <div className="mt-3 flex items-center justify-between border-t border-border pt-2">
         <button type="button" disabled={isDateDisabled(todayKey)} onClick={() => chooseDate(new Date())} className="rounded-md px-2 py-1.5 text-[11px] font-medium text-primary hover:bg-primary/5 disabled:opacity-40">Today</button>
-        {selectedValue && <button type="button" onClick={() => { if (value === undefined) setInternalValue(""); onChange?.(""); setOpen(false); triggerRef.current?.focus(); }} className="rounded-md px-2 py-1.5 text-[11px] text-foreground-secondary hover:bg-surface-muted">Clear</button>}
+        {selectedValue && <button type="button" onClick={() => { if (value === undefined) setInternalValue(""); onChange?.(""); setNativeInvalid(false); setOpen(false); triggerRef.current?.focus(); }} className="rounded-md px-2 py-1.5 text-[11px] text-foreground-secondary hover:bg-surface-muted">Clear</button>}
       </div>
     </div>, document.body)}
     {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}
