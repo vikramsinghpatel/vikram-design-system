@@ -49,9 +49,17 @@ Run these checks on the portal and representative component examples before call
 
 ## Automated checks
 
-The current CI gate runs TypeScript typechecking and a production Vite build. It does not yet run browser-based accessibility tests. Do not treat a passing build as an accessibility audit.
+The GitHub Actions CI workflow runs TypeScript typechecking, a production build, Playwright browser tests and an axe-core accessibility smoke scan. These checks cover portal navigation, appearance controls, representative component documentation and responsive overflow. The axe scan currently runs against the initial portal view; it is not a full scan of every route or interactive state.
 
-Next automation candidate: add a browser test runner and axe-based checks for the portal's core routes and representative component states. Keep manual keyboard and screen-reader checks in the release checklist because automated scans cannot validate all interaction quality.
+Automated checks are regression signals, not WCAG conformance certification. They cannot validate every keyboard workflow, screen-reader announcement, focus transition, visual focus treatment, content quality or human usability. Expand route and component-state coverage as the library grows, and continue the manual checks above.
+
+Run locally:
+
+```bash
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
 
 ## Release rule
 
