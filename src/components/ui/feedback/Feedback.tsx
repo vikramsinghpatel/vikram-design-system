@@ -1,4 +1,4 @@
-import { cloneElement, useId, useRef, useState, type HTMLAttributes, type PointerEvent as ReactPointerEvent, type ReactElement, type ReactNode } from "react";
+import { cloneElement, useId, useRef, useState, useEffect, type HTMLAttributes, type PointerEvent as ReactPointerEvent, type ReactElement, type ReactNode } from "react";
 import { cn } from "../../../lib/cn";
 
 export type FeedbackTone = "neutral" | "success" | "warning" | "danger" | "info";
@@ -108,8 +108,10 @@ export function Tooltip({ content, children, className }: TooltipProps) {
 
 export function Avatar({ name, src, size = "md", className }: AvatarProps) {
   const sizeClass = { sm: "size-7 text-xs", md: "size-9 text-xs", lg: "size-12 text-sm" }[size];
+  const [failedSrc, setFailedSrc] = useState<string | undefined>();
+  useEffect(() => { setFailedSrc(undefined); }, [src]);
   const initials = name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
   return <span role="img" aria-label={name} className={cn("inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-subtle font-semibold text-foreground-secondary", sizeClass, className)}>
-    {src ? <img src={src} alt="" loading="lazy" decoding="async" className="size-full object-cover" /> : <span aria-hidden="true">{initials || "?"}</span>}
+    {src && failedSrc !== src ? <img src={src} alt="" loading="lazy" decoding="async" onError={() => setFailedSrc(src)} className="size-full object-cover" /> : <span aria-hidden="true">{initials || "?"}</span>}
   </span>;
 }
