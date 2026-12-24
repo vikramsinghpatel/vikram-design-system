@@ -29,7 +29,7 @@ export { patternGroups, patternItems } from "../patterns/catalog";
 
 export const marketingSectionGroups: { label: string; items: { id: string; label: string }[] }[] = [
   { label: "Marketing sections", items: [
-    { id: "marketing-hero", label: "Marketing hero" }, { id: "logo-cloud", label: "Customer logo cloud" },
+    { id: "marketing-hero", label: "Marketing hero" }, { id: "product-hero-split", label: "Product hero · split" }, { id: "ecosystem-grid", label: "Product ecosystem" }, { id: "feature-story", label: "Feature story" }, { id: "capability-grid", label: "Capability grid" }, { id: "pricing-plans", label: "Pricing plans" }, { id: "security-trust", label: "Security & trust" }, { id: "logo-cloud", label: "Customer logo cloud" },
     { id: "feature-grid", label: "Feature grid" }, { id: "testimonial-section", label: "Testimonial section" },
     { id: "faq-section", label: "Frequently asked questions" }, { id: "cta-band", label: "Call-to-action band" },
     { id: "contact-form", label: "Contact form" }, { id: "multi-column-footer", label: "Multi-column footer" },
