@@ -178,6 +178,47 @@ test("MultiSelect searches, selects, removes and submits multiple values", async
   await expect(page.locator('input[type="hidden"][name="categories"]')).toHaveCount(1);
 });
 
+
+test("Dialog supports Escape, close control and focus restoration", async ({ page }) => {
+  await page.goto("/components/dialog");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+
+  const trigger = page.getByRole("button", { name: "Open dialog" });
+  await trigger.click();
+  const dialog = page.getByRole("dialog", { name: "Confirm changes" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Close dialog" })).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+
+  await trigger.click();
+  await dialog.getByRole("button", { name: "Close dialog" }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
+test("AlertDialog requires an explicit confirmation or cancellation", async ({ page }) => {
+  await page.goto("/components/alert-dialog");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+
+  const trigger = page.getByRole("button", { name: "Delete workspace" });
+  await trigger.click();
+  const dialog = page.getByRole("dialog", { name: "Delete workspace?" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText("This action cannot be undone");
+
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+
+  await trigger.click();
+  await dialog.getByRole("button", { name: "Delete workspace" }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
 test("every registered pattern has a dedicated preview route", async ({ page }) => {
   const patternIds = patternGroups.flatMap((group) => group.items.map((item) => item.id));
 
