@@ -27,22 +27,22 @@ export function KanbanBoardPattern() {
       {columns.map((column) => {
         const columnTasks = tasks.filter((task) => task.status === column.id);
         return <section key={column.id} aria-label={column.title} className="min-w-0 rounded-lg bg-surface-muted p-3">
-          <div className="mb-3 flex items-center justify-between"><h3 className="text-xs font-semibold">{column.title}</h3><Badge>{columnTasks.length}</Badge></div>
+          <div className="mb-3 flex items-center justify-between"><h3 className="text-sm font-semibold">{column.title}</h3><Badge>{columnTasks.length}</Badge></div>
           <ul className="space-y-2">
             {columnTasks.map((task) => <li key={task.id} className="rounded-md border border-border bg-surface p-3">
-              <p className="text-xs font-medium">{task.title}</p>
-              <div className="mt-2 flex items-center justify-between gap-2"><span className="text-xs text-foreground-secondary">{task.owner}</span>
+              <p className="text-sm font-medium">{task.title}</p>
+              <div className="mt-2 flex items-center justify-between gap-2"><span className="text-sm text-foreground-secondary">{task.owner}</span>
                 <label className="sr-only" htmlFor={`kanban-status-${task.id}`}>Move {task.title}</label>
-                <select id={`kanban-status-${task.id}`} aria-label={`Move ${task.title}`} value={task.status} onChange={(event) => setTasks((items) => items.map((item) => item.id === task.id ? { ...item, status: event.target.value } : item))} className="max-w-[125px] rounded-md border border-border bg-surface px-2 py-1 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                <select id={`kanban-status-${task.id}`} aria-label={`Move ${task.title}`} value={task.status} onChange={(event) => setTasks((items) => items.map((item) => item.id === task.id ? { ...item, status: event.target.value } : item))} className="max-w-[125px] rounded-md border border-border bg-surface px-2 py-1 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
                   {columns.map((option) => <option key={option.id} value={option.id}>{option.title}</option>)}
                 </select>
               </div>
             </li>)}
-            {!columnTasks.length && <li className="rounded-md border border-dashed border-border px-3 py-5 text-center text-xs text-foreground-tertiary">No tasks in this stage.</li>}
+            {!columnTasks.length && <li className="rounded-md border border-dashed border-border px-3 py-5 text-center text-sm text-foreground-tertiary">No tasks in this stage.</li>}
           </ul>
         </section>;
       })}
     </div>
-    <p role="status" className="text-xs text-foreground-secondary">{tasks.length} tasks across {columns.length} workflow stages.</p>
+    <p role="status" className="text-sm text-foreground-secondary">{tasks.length} tasks across {columns.length} workflow stages.</p>
   </div>;
 }

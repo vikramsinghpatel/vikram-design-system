@@ -31,8 +31,8 @@ export function ApprovalWorkflow() {
       summary={<p>Submitted by {request.requester} · {request.submitted}</p>}
       details={
         <dl className="grid grid-cols-2 gap-3">
-          <div><dt className="text-xs text-foreground-secondary">Requested amount</dt><dd className="mt-1 text-lg font-semibold">{request.amount}</dd></div>
-          <div><dt className="text-xs text-foreground-secondary">Department</dt><dd className="mt-1 text-sm font-medium">{request.department}</dd></div>
+          <div><dt className="text-sm text-foreground-secondary">Requested amount</dt><dd className="mt-1 text-lg font-semibold">{request.amount}</dd></div>
+          <div><dt className="text-sm text-foreground-secondary">Department</dt><dd className="mt-1 text-sm font-medium">{request.department}</dd></div>
         </dl>
       }
       decisions={[

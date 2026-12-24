@@ -51,8 +51,8 @@ export function ProductCataloguePattern() {
             </div>
             <div className="mt-3 flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <h3 className="text-xs font-semibold">{product.name}</h3>
-                <p className="mt-1 text-xs text-foreground-secondary">{product.detail}</p>
+                <h3 className="text-sm font-semibold">{product.name}</h3>
+                <p className="mt-1 text-sm text-foreground-secondary">{product.detail}</p>
               </div>
               <Badge>{product.category}</Badge>
             </div>
@@ -60,7 +60,7 @@ export function ProductCataloguePattern() {
           </>;
         }}
       />
-      {notice && <p role="status" className="text-xs text-foreground-secondary">{notice}</p>}
+      {notice && <p role="status" className="text-sm text-foreground-secondary">{notice}</p>}
     </div>
   );
 }

@@ -37,7 +37,7 @@ export function BulkActionsPattern() {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs text-foreground-secondary">{records.length} users</p>
+        <p className="text-sm text-foreground-secondary">{records.length} users</p>
         <Button size="sm" variant="outline" onClick={reset}>Reset demo</Button>
       </div>
       <BulkSelectionList
@@ -60,17 +60,17 @@ export function BulkActionsPattern() {
         renderItem={(record) => (
           <div className="flex flex-wrap items-center gap-3 py-1">
             <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-medium">{record.name}</p>
-              <p className="mt-0.5 truncate text-xs text-foreground-secondary">{record.email} · {record.id}</p>
+              <p className="truncate text-sm font-medium">{record.name}</p>
+              <p className="mt-0.5 truncate text-sm text-foreground-secondary">{record.email} · {record.id}</p>
             </div>
-            <span className="hidden text-xs text-foreground-secondary sm:block">{record.role}</span>
+            <span className="hidden text-sm text-foreground-secondary sm:block">{record.role}</span>
             <Badge tone={record.status === "Active" ? "success" : "neutral"}>{record.status}</Badge>
           </div>
         )}
         emptyState="No users remain. Reset the demo to restore the sample records."
       />
-      {message && <p role="status" className="rounded-md bg-surface-muted p-3 text-xs text-foreground-secondary">{message}</p>}
-      <p className="text-xs text-foreground-tertiary">Selection and bulk updates are local demo interactions; no real user accounts are changed.</p>
+      {message && <p role="status" className="rounded-md bg-surface-muted p-3 text-sm text-foreground-secondary">{message}</p>}
+      <p className="text-sm text-foreground-tertiary">Selection and bulk updates are local demo interactions; no real user accounts are changed.</p>
       <AlertDialog
         open={confirmDelete}
         onClose={() => { setConfirmDelete(false); setPendingDelete([]); }}

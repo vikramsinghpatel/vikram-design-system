@@ -16,7 +16,7 @@ const columns = [
     id: "order",
     header: "Order",
     renderCell: (order: (typeof orders)[number]) => (
-      <div className="font-medium">{order.id}<p className="mt-0.5 text-xs font-normal text-foreground-tertiary">{order.date}</p></div>
+      <div className="font-medium">{order.id}<p className="mt-0.5 text-sm font-normal text-foreground-tertiary">{order.date}</p></div>
     ),
   },
   {

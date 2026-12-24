@@ -50,37 +50,37 @@ export function RolePermissionsPattern() {
   return <div className="space-y-4">
     <div className="grid gap-4 md:grid-cols-[minmax(170px,0.75fr)_minmax(0,1.6fr)]">
       <section aria-label="Roles" className="space-y-3">
-        <div className="flex items-center justify-between gap-2"><h3 className="text-xs font-semibold">Roles <span className="font-normal text-foreground-tertiary">({roles.length})</span></h3></div>
+        <div className="flex items-center justify-between gap-2"><h3 className="text-sm font-semibold">Roles <span className="font-normal text-foreground-tertiary">({roles.length})</span></h3></div>
         <ul className="space-y-1">
-          {roles.map((role) => <li key={role.id}><button type="button" aria-pressed={role.id === selectedId} onClick={() => selectRole(role)} className={`flex w-full items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-xs focus-visible:outline-2 focus-visible:outline-focus ${role.id === selectedId ? "bg-surface-muted font-semibold text-foreground" : "text-foreground-secondary hover:bg-surface-muted"}`}><span className="truncate">{role.name}</span>{role.system && <span className="text-xs font-normal text-foreground-tertiary">Default</span>}</button></li>)}
+          {roles.map((role) => <li key={role.id}><button type="button" aria-pressed={role.id === selectedId} onClick={() => selectRole(role)} className={`flex w-full items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-sm focus-visible:outline-2 focus-visible:outline-focus ${role.id === selectedId ? "bg-surface-muted font-semibold text-foreground" : "text-foreground-secondary hover:bg-surface-muted"}`}><span className="truncate">{role.name}</span>{role.system && <span className="text-sm font-normal text-foreground-tertiary">Default</span>}</button></li>)}
         </ul>
         <div className="space-y-2 border-t border-border pt-3">
-          <label className="block text-xs font-medium" htmlFor="new-role-name">Create a role</label>
-          <input id="new-role-name" value={newRoleName} onChange={(event) => setNewRoleName(event.target.value)} placeholder="e.g. Billing manager" className="h-9 w-full rounded-md border border-border bg-surface px-3 text-xs focus-visible:outline-2 focus-visible:outline-focus" />
+          <label className="block text-sm font-medium" htmlFor="new-role-name">Create a role</label>
+          <input id="new-role-name" value={newRoleName} onChange={(event) => setNewRoleName(event.target.value)} placeholder="e.g. Billing manager" className="h-9 w-full rounded-md border border-border bg-surface px-3 text-sm focus-visible:outline-2 focus-visible:outline-focus" />
           <Button size="sm" variant="outline" className="w-full" onClick={createRole}>Add role</Button>
         </div>
       </section>
       <section aria-label={`${selectedRole.name} permissions`} className="min-w-0 space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <div><div className="flex items-center gap-2"><h3 className="text-xs font-semibold">{selectedRole.name}</h3>{selectedRole.system && <Badge>Default role</Badge>}</div><p className="mt-1 text-xs text-foreground-secondary">{selectedRole.description}</p></div>
+          <div><div className="flex items-center gap-2"><h3 className="text-sm font-semibold">{selectedRole.name}</h3>{selectedRole.system && <Badge>Default role</Badge>}</div><p className="mt-1 text-sm text-foreground-secondary">{selectedRole.description}</p></div>
           <Badge tone="info">{draftPermissions.length} of {allPermissionIds.length} enabled</Badge>
         </div>
         {permissionGroups.map((group) => <fieldset key={group.label} disabled={isLocked} className="rounded-lg border border-border">
-          <legend className="px-2 text-xs font-semibold">{group.label}</legend>
+          <legend className="px-2 text-sm font-semibold">{group.label}</legend>
           <div className="divide-y divide-border px-3">
-            {group.items.map((permission) => <label key={permission.id} className="flex cursor-pointer items-center justify-between gap-3 py-2.5 text-xs">
+            {group.items.map((permission) => <label key={permission.id} className="flex cursor-pointer items-center justify-between gap-3 py-2.5 text-sm">
               <span>{permission.label}</span>
               <input type="checkbox" aria-label={permission.label} checked={draftPermissions.includes(permission.id)} disabled={isLocked} onChange={(event) => togglePermission(permission.id, event.currentTarget.checked)} className="size-4 shrink-0 accent-primary" />
             </label>)}
           </div>
         </fieldset>)}
         <div className="flex flex-wrap items-center justify-between gap-2">
-          {selectedRole.system ? <p className="text-xs text-foreground-tertiary">Default roles are protected in this demo.</p> : <Button size="sm" variant="outline" onClick={deleteRole}>Delete role</Button>}
+          {selectedRole.system ? <p className="text-sm text-foreground-tertiary">Default roles are protected in this demo.</p> : <Button size="sm" variant="outline" onClick={deleteRole}>Delete role</Button>}
           <Button size="sm" onClick={savePermissions} disabled={isLocked}>Save permissions</Button>
         </div>
       </section>
     </div>
-    {message && <p role="status" className="rounded-md bg-surface-muted p-3 text-xs text-foreground-secondary">{message}</p>}
-    <p className="text-xs text-foreground-tertiary">Demo only: role and permission changes stay in local component state. No users, APIs or production access rules are changed.</p>
+    {message && <p role="status" className="rounded-md bg-surface-muted p-3 text-sm text-foreground-secondary">{message}</p>}
+    <p className="text-sm text-foreground-tertiary">Demo only: role and permission changes stay in local component state. No users, APIs or production access rules are changed.</p>
   </div>;
 }

@@ -40,9 +40,9 @@ export function ListDetailPattern() {
         renderListItem={(record) => (
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <p className="truncate text-xs font-medium">{record.name}</p>
-              <p className="mt-1 truncate text-xs text-foreground-secondary">{record.company}</p>
-              <p className="mt-1 text-xs text-foreground-tertiary">{record.id}</p>
+              <p className="truncate text-sm font-medium">{record.name}</p>
+              <p className="mt-1 truncate text-sm text-foreground-secondary">{record.company}</p>
+              <p className="mt-1 text-sm text-foreground-tertiary">{record.id}</p>
             </div>
             <Badge tone={record.status === "Active" ? "success" : record.status === "Pending" ? "warning" : "neutral"}>
               {record.status}
@@ -54,27 +54,27 @@ export function ListDetailPattern() {
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h3 className="text-sm font-semibold">{record.name}</h3>
-                <p className="mt-1 text-xs text-foreground-secondary">{record.role} · {record.company}</p>
+                <p className="mt-1 text-sm text-foreground-secondary">{record.role} · {record.company}</p>
               </div>
               <Badge tone={record.status === "Active" ? "success" : record.status === "Pending" ? "warning" : "neutral"}>
                 {record.status}
               </Badge>
             </div>
             <dl className="grid gap-3 sm:grid-cols-2">
-              <div><dt className="text-xs text-foreground-tertiary">Customer ID</dt><dd className="mt-1 text-xs font-medium">{record.id}</dd></div>
-              <div><dt className="text-xs text-foreground-tertiary">Joined</dt><dd className="mt-1 text-xs font-medium">{record.joined}</dd></div>
-              <div><dt className="text-xs text-foreground-tertiary">Email</dt><dd className="mt-1 break-all text-xs font-medium"><a className="underline underline-offset-2" href={`mailto:${record.email}`}>{record.email}</a></dd></div>
-              <div><dt className="text-xs text-foreground-tertiary">Location</dt><dd className="mt-1 text-xs font-medium">{record.location}</dd></div>
+              <div><dt className="text-sm text-foreground-tertiary">Customer ID</dt><dd className="mt-1 text-sm font-medium">{record.id}</dd></div>
+              <div><dt className="text-sm text-foreground-tertiary">Joined</dt><dd className="mt-1 text-sm font-medium">{record.joined}</dd></div>
+              <div><dt className="text-sm text-foreground-tertiary">Email</dt><dd className="mt-1 break-all text-sm font-medium"><a className="underline underline-offset-2" href={`mailto:${record.email}`}>{record.email}</a></dd></div>
+              <div><dt className="text-sm text-foreground-tertiary">Location</dt><dd className="mt-1 text-sm font-medium">{record.location}</dd></div>
             </dl>
             <div className="border-t border-border pt-3">
-              <h4 className="text-xs font-semibold">Notes</h4>
-              <p className="mt-1 text-xs leading-5 text-foreground-secondary">{record.notes}</p>
+              <h4 className="text-sm font-semibold">Notes</h4>
+              <p className="mt-1 text-sm leading-5 text-foreground-secondary">{record.notes}</p>
             </div>
             <Button size="sm" onClick={() => window.location.href = `mailto:${record.email}`}>Contact customer</Button>
           </div>
         )}
       />
-      <p className="text-xs text-foreground-tertiary">Select a customer to keep their details in context while browsing the list.</p>
+      <p className="text-sm text-foreground-tertiary">Select a customer to keep their details in context while browsing the list.</p>
     </div>
   );
 }

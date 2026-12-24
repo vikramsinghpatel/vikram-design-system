@@ -44,8 +44,8 @@ export function SearchableDirectoryPattern() {
         renderItem={(person) => (
           <div className="flex items-center justify-between gap-3 py-3">
             <div className="min-w-0">
-              <p className="truncate text-xs font-medium">{person.name}</p>
-              <p className="mt-0.5 truncate text-xs text-foreground-secondary">
+              <p className="truncate text-sm font-medium">{person.name}</p>
+              <p className="mt-0.5 truncate text-sm text-foreground-secondary">
                 {person.role} · {person.team} · {person.id}
               </p>
             </div>

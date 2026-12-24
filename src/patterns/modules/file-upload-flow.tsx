@@ -27,8 +27,8 @@ export function FileUploadFlow() {
     <div className="space-y-3">
       <label className="flex cursor-pointer flex-col items-center rounded-lg border border-dashed border-border px-5 py-8 text-center hover:bg-surface-muted focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus">
         <Upload aria-hidden="true" className="size-6 text-foreground-secondary" />
-        <span className="mt-2 text-xs font-medium">Choose files to upload</span>
-        <span className="mt-1 text-xs text-foreground-secondary">PDF, PNG or JPG · up to 10 MB each</span>
+        <span className="mt-2 text-sm font-medium">Choose files to upload</span>
+        <span className="mt-1 text-sm text-foreground-secondary">PDF, PNG or JPG · up to 10 MB each</span>
         <input
           className="sr-only"
           type="file"
@@ -37,10 +37,10 @@ export function FileUploadFlow() {
           onChange={handleFiles}
         />
       </label>
-      {error && <p role="alert" className="text-xs text-danger">{error}</p>}
+      {error && <p role="alert" className="text-sm text-danger">{error}</p>}
       {files.map((file, index) => (
         <div key={`${file.name}-${file.lastModified}-${index}`} className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2">
-          <span className="min-w-0 truncate text-xs">{file.name}</span>
+          <span className="min-w-0 truncate text-sm">{file.name}</span>
           <button
             type="button"
             aria-label={`Remove ${file.name}`}
@@ -51,7 +51,7 @@ export function FileUploadFlow() {
           </button>
         </div>
       ))}
-      {files.length > 0 && <p role="status" className="text-xs text-foreground-secondary">{files.length} {files.length === 1 ? "file" : "files"} selected.</p>}
+      {files.length > 0 && <p role="status" className="text-sm text-foreground-secondary">{files.length} {files.length === 1 ? "file" : "files"} selected.</p>}
     </div>
   );
 }

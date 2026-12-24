@@ -30,7 +30,7 @@ export function CheckoutFlow() {
       <div className="rounded-lg border border-success/30 bg-surface-muted p-5 text-center" role="status">
         <CheckCircle2 aria-hidden="true" className="mx-auto size-8 text-success" />
         <h3 className="mt-2 text-sm font-semibold">Order preview confirmed</h3>
-        <p className="mt-1 text-xs text-foreground-secondary">This demo has completed the checkout flow. No payment was processed.</p>
+        <p className="mt-1 text-sm text-foreground-secondary">This demo has completed the checkout flow. No payment was processed.</p>
         <Button className="mt-4" size="sm" variant="outline" onClick={() => {
           setFullName("");
           setEmail("");
@@ -86,9 +86,9 @@ export function CheckoutFlow() {
                 { label: "Cash on delivery", value: "cod" },
               ]} />
               <Card variant="subtle">
-                <p className="text-xs font-medium">Delivery summary</p>
-                <p className="mt-1 text-xs text-foreground-secondary">{fullName} · {address}</p>
-                <p className="mt-1 text-xs text-foreground-secondary">{email}</p>
+                <p className="text-sm font-medium">Delivery summary</p>
+                <p className="mt-1 text-sm text-foreground-secondary">{fullName} · {address}</p>
+                <p className="mt-1 text-sm text-foreground-secondary">{email}</p>
               </Card>
             </div>
           ),
@@ -99,16 +99,16 @@ export function CheckoutFlow() {
           description: "Check the details before confirming this demo order.",
           content: (
             <Card variant="subtle">
-              <p className="text-xs font-semibold">Delivery</p>
-              <p className="mt-2 text-xs">{fullName}</p>
-              <p className="text-xs text-foreground-secondary">{email}</p>
-              <p className="text-xs text-foreground-secondary">{address}</p>
-              <p className="mt-1 text-xs text-foreground-secondary">{delivery === "express" ? "Express delivery" : "Standard delivery"}</p>
+              <p className="text-sm font-semibold">Delivery</p>
+              <p className="mt-2 text-sm">{fullName}</p>
+              <p className="text-sm text-foreground-secondary">{email}</p>
+              <p className="text-sm text-foreground-secondary">{address}</p>
+              <p className="mt-1 text-sm text-foreground-secondary">{delivery === "express" ? "Express delivery" : "Standard delivery"}</p>
               <div className="mt-3 border-t border-border pt-3">
-                <p className="text-xs font-semibold">Payment</p>
-                <p className="mt-1 text-xs text-foreground-secondary">{payment === "card" ? "Card ending in 4242" : payment === "upi" ? "UPI" : "Cash on delivery"}</p>
+                <p className="text-sm font-semibold">Payment</p>
+                <p className="mt-1 text-sm text-foreground-secondary">{payment === "card" ? "Card ending in 4242" : payment === "upi" ? "UPI" : "Cash on delivery"}</p>
               </div>
-              <div className="mt-3 space-y-2 border-t border-border pt-3 text-xs">
+              <div className="mt-3 space-y-2 border-t border-border pt-3 text-sm">
                 <div className="flex justify-between"><span>Subtotal</span><span>₹2,499</span></div>
                 <div className="flex justify-between"><span>Delivery</span><span>{deliveryFee ? "₹99" : "Free"}</span></div>
                 <div className="flex justify-between border-t border-border pt-2 text-sm font-semibold"><span>Total</span><span>₹{total.toLocaleString("en-IN")}</span></div>
