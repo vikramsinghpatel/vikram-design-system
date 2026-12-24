@@ -4,8 +4,8 @@ import { ArrowRight, Boxes, ChartNoAxesCombined, Check, ChevronDown, Clock3, Clo
 import { Badge, Button, Card, Input, Textarea } from "./ui";
 
 function Block({ id, title, description, children }: { id: string; title: string; description: string; children: ReactNode }) {
-  const { sectionId } = useParams<{ sectionId: string }>();
-  if (sectionId !== id) return null;
+  const { sectionId, patternId } = useParams<{ sectionId?: string; patternId?: string }>();
+  if ((patternId ?? sectionId) !== id) return null;
   return <article className="rounded-xl border border-border bg-surface p-5"><header className="mb-5"><h2 className="text-sm font-semibold">{title}</h2><p className="mt-1 text-xs leading-5 text-foreground-secondary">{description}</p></header>{children}</article>;
 }
 
