@@ -43,7 +43,7 @@ function normalizePath(path: string) { return path.replace(/^\.\.\//, "src/"); }
 
 export function getComponentSource(id: string): SourceFile | null {
   const name = componentNames[id] ?? toPascalCase(id);
-  const declaration = new RegExp(`export\s+(?:function|const|class)\s+${name}\\b`);
+  const declaration = new RegExp(`export\\s+(?:function|const|class)\\s+${name}\\b`);
   const match = Object.entries(componentFiles).find(([path, content]) => !path.endsWith("/index.tsx") && declaration.test(content));
   return match ? { path: normalizePath(match[0]), content: match[1] } : null;
 }
@@ -63,7 +63,7 @@ function resolveLocalImport(fromPath: string, request: string, available: Record
   }
   const base = parts.join("/");
   const candidates = [base, `${base}.ts`, `${base}.tsx`, `${base}.css`, `${base}/index.ts`, `${base}/index.tsx`];
-  return candidates.find((candidate) => available[`../${candidate.replace(/^src\//, "")}`] !== undefined);
+  return candidates.find((candidate) => available[candidate] !== undefined);
 }
 
 export function getSourceBundle(source: SourceFile): SourceBundleFile[] {
