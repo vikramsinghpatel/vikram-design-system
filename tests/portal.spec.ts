@@ -331,16 +331,24 @@ test("IconButton exposes its accessible label and native tooltip", async ({ page
 
 test("CommandPalette responds to its shortcut and navigates with keyboard", async ({ page }) => {
   await page.goto("/");
-  // Ctrl+K is reserved by desktop browsers, so dispatch the shortcut event
-  // directly to verify the app-level handler without invoking browser chrome.
-  await page.evaluate(() => {
-    window.dispatchEvent(new KeyboardEvent("keydown", {
+  const shortcutDebug = await page.evaluate(() => {
+    const event = new KeyboardEvent("keydown", {
       key: "k",
       ctrlKey: true,
       bubbles: true,
       cancelable: true,
-    }));
+    });
+
+    const dispatched = window.dispatchEvent(event);
+
+    return {
+      dispatched,
+      defaultPrevented: event.defaultPrevented,
+      dialogOpen: document.querySelector("dialog")?.open ?? false,
+      dialogCount: document.querySelectorAll("dialog").length,
+    };
   });
+  console.log("Command palette shortcut debug:", shortcutDebug);
   const dialog = page.getByRole("dialog", { name: "Command palette" });
   await expect(dialog).toBeVisible();
 
