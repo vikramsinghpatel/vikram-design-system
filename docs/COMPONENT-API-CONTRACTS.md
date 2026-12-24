@@ -4,16 +4,7 @@
 
 ## Source-copy contract
 
-```tsx
-import {
-  Button, Input, Select, Tabs, Dialog, Table,
-} from "@vikram-singh-patel/design-system";
-import type {
-  ButtonProps, InputProps, SelectProps, TabsProps, DialogProps, TableProps,
-} from "@vikram-singh-patel/design-system";
-```
-
-Each component family re-exports its value and supported prop/data types through `src/components/ui/<family>/index.ts`. The canonical component source lives under `src/components/ui/`. Keep the family-level source and documentation in sync when a component contract changes.
+Copy the implementation from `src/components/ui/` together with its internal dependencies and required token CSS. Keep product imports local to the destination product's source tree. Do not create an alias or runtime dependency pointing back to this repository.
 
 ## State ownership
 
