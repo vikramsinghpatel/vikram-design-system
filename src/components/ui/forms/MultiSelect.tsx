@@ -207,7 +207,7 @@ export function MultiSelect({
             })}
           </div>
           <div className="mt-2 flex items-center justify-between border-t border-border pt-2">
-            <span className="text-[10px] text-foreground-tertiary">{selected.length} selected</span>
+            <span className="text-2xs text-foreground-tertiary">{selected.length} selected</span>
             <button type="button" onClick={close} className="rounded-md px-2 py-1 text-xs font-medium text-primary hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus">Done</button>
           </div>
         </div>
