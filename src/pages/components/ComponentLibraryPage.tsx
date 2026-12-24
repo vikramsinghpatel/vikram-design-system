@@ -15,7 +15,7 @@ export function ComponentLibraryPage() {
   useEffect(() => {
     let active = true;
     setSource(null);
-    getComponentSource(componentId).then((value) => { if (active) setSource(value); });
+    if (item) getComponentSource(componentId).then((value) => { if (active) setSource(value); });
     return () => { active = false; };
   }, [componentId]);
   if (!item) return <Navigate to="/components/button" replace />;

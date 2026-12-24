@@ -5,20 +5,20 @@ export type SourceFile = { path: string; content: string };
 export type SourceBundleFile = SourceFile;
 type SourceLoader = () => Promise<string>;
 
-const componentFiles = import.meta.glob("../components/ui/**/*.tsx", { query: "?raw", import: "default" }) as Record<string, SourceLoader>;
+const componentFiles = import.meta.glob<string>("../components/ui/**/*.tsx", { query: "?raw", import: "default" }) as Record<string, SourceLoader>;
 const patternFiles = {
-  ...import.meta.glob("../patterns/modules/*.tsx", { query: "?raw", import: "default" }),
-  ...import.meta.glob("../components/MarketingPatterns.tsx", { query: "?raw", import: "default" }),
+  ...import.meta.glob<string>("../patterns/modules/*.tsx", { query: "?raw", import: "default" }),
+  ...import.meta.glob<string>("../components/MarketingPatterns.tsx", { query: "?raw", import: "default" }),
 } as Record<string, SourceLoader>;
 const dependencyFiles = {
-  ...import.meta.glob("../components/**/*.{ts,tsx}", { query: "?raw", import: "default" }),
-  ...import.meta.glob("../patterns/**/*.{ts,tsx}", { query: "?raw", import: "default" }),
-  ...import.meta.glob("../lib/**/*.{ts,tsx}", { query: "?raw", import: "default" }),
-  ...import.meta.glob("../styles/**/*.css", { query: "?raw", import: "default" }),
+  ...import.meta.glob<string>("../components/**/*.{ts,tsx}", { query: "?raw", import: "default" }),
+  ...import.meta.glob<string>("../patterns/**/*.{ts,tsx}", { query: "?raw", import: "default" }),
+  ...import.meta.glob<string>("../lib/**/*.{ts,tsx}", { query: "?raw", import: "default" }),
+  ...import.meta.glob<string>("../styles/**/*.css", { query: "?raw", import: "default" }),
 } as Record<string, SourceLoader>;
 
 const templateIds = new Set(["login", "register", "otp-verification", "forgot-password", "reset-password", "email-verification", "mfa-challenge", "invite-acceptance"]);
-const templateFiles = import.meta.glob("../pages/AuthenticationTemplates.tsx", { query: "?raw", import: "default" }) as Record<string, SourceLoader>;
+const templateFiles = import.meta.glob<string>("../pages/AuthenticationTemplates.tsx", { query: "?raw", import: "default" }) as Record<string, SourceLoader>;
 
 const componentNames: Record<string, string> = {
   "alert-dialog": "AlertDialog", "avatar-group": "AvatarGroup", "command-palette": "CommandPalette",
