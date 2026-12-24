@@ -282,7 +282,7 @@ export function DatePicker({
               aria-label={new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" }).format(date)}
               aria-current={isToday ? "date" : undefined}
               aria-pressed={isSelected}
-              tabIndex={key === focusedDate ? 0 : -1}
+              tabIndex={key === (focusedDate && !isDateDisabled(focusedDate) ? focusedDate : firstEnabledDate) ? 0 : -1}
               onFocus={() => setFocusedDate(key)}
               onKeyDown={(event) => handleDayKeyDown(event, date)}
               onClick={() => chooseDate(date)}

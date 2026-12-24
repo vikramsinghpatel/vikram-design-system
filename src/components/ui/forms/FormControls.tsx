@@ -56,7 +56,8 @@ export function Select({
   const [uncontrolledValue, setUncontrolledValue] = useState(initialValue.current);
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [typeahead, setTypeahead] = useState("");
+  const typeaheadRef = useRef({ text: "", time: 0 });
+  const pendingIndexRef = useRef<number | null>(null);
   const [nativeInvalid, setNativeInvalid] = useState(false);
   const selectedValue = value !== undefined ? value : uncontrolledValue;
   const selectedOption = options.find((option) => option.value === selectedValue);
@@ -117,9 +118,10 @@ export function Select({
   useEffect(() => {
     if (open) {
       const selectedIndex = enabledOptions.findIndex(({ option }) => option.value === selectedValue);
-      setActiveIndex(selectedIndex >= 0 ? selectedIndex : enabledOptions.length > 0 ? 0 : -1);
+      setActiveIndex(pendingIndexRef.current ?? (selectedIndex >= 0 ? selectedIndex : enabledOptions.length > 0 ? 0 : -1));
+      pendingIndexRef.current = null;
     } else {
-      setTypeahead("");
+      typeaheadRef.current = { text: "", time: 0 };
     }
   }, [open, enabledOptions, selectedValue]);
 
@@ -162,11 +164,13 @@ export function Select({
       return;
     }
     if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
-      const next = (typeahead + event.key).toLowerCase();
-      setTypeahead(next);
+      const now = Date.now();
+      const previous = now - typeaheadRef.current.time < 700 ? typeaheadRef.current.text : "";
+      const next = (previous + event.key).toLowerCase();
+      typeaheadRef.current = { text: next, time: now };
       const match = enabledOptions.findIndex(({ option }) => option.label.toLowerCase().startsWith(next));
       if (match >= 0) {
-        if (!open) setOpen(true);
+        if (!open) { pendingIndexRef.current = match; setOpen(true); }
         setActiveIndex(match);
       }
     }
