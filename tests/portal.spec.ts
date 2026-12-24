@@ -143,6 +143,18 @@ test("DatePicker opens with focus and supports arrow-key date selection", async 
   await expect(trigger).toBeFocused();
 });
 
+
+test("FileUpload announces selected files", async ({ page }) => {
+  await page.goto("/components/file-upload");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "catalog.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("sample file"),
+  });
+  await expect(page.getByText("catalog.pdf")).toBeVisible();
+});
+
 test("every registered pattern has a dedicated preview route", async ({ page }) => {
   const patternIds = patternGroups.flatMap((group) => group.items.map((item) => item.id));
 
