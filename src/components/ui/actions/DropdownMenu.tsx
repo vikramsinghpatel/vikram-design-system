@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { ChevronDown } from "lucide-react";
 import { cn } from "../../../lib/cn";
 
 export type DropdownItem = { label: string; onSelect?: () => void; disabled?: boolean; destructive?: boolean };
@@ -83,7 +84,7 @@ export function DropdownMenu({ label, items }: DropdownMenuProps) {
         className="flex h-9 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-xs font-medium transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
       >
         {label}
-        <span aria-hidden="true" className={cn("material-symbols-rounded text-base transition-transform", open && "rotate-180")}>keyboard_arrow_down</span>
+        <ChevronDown aria-hidden="true" size={16} className={cn("shrink-0 transition-transform", open && "rotate-180")} />
       </button>
       {open && (
         <div
