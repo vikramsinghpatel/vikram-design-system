@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ChangeEvent, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { createPortal } from "react-dom";
+import { CalendarDays, ChevronLeft, ChevronRight, Search, Upload } from "lucide-react";
 import { cn } from "../../../lib/cn";
 
 export type ToggleGroupOption = { label: string; value: string; disabled?: boolean };
@@ -219,13 +220,13 @@ export function DatePicker({
       className={cn("flex h-10 w-full items-center justify-between gap-3 rounded-[var(--radius-control)] border border-border bg-surface px-3 text-left text-sm text-foreground outline-none transition-colors hover:bg-surface-muted focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/20 disabled:cursor-not-allowed disabled:opacity-50", error && "border-danger")}
     >
       <span className={selectedDate ? "min-w-0 truncate" : "min-w-0 truncate text-foreground-tertiary"}>{displayValue}</span>
-      <span aria-hidden="true" className="material-symbols-rounded shrink-0 text-base text-foreground-tertiary">calendar_today</span>
+      <CalendarDays aria-hidden="true" className="size-4 shrink-0 text-foreground-tertiary" />
     </button>
     {name && <input type="hidden" name={name} value={selectedValue} />}
     {required && <input type="text" tabIndex={-1} aria-label={`${label} is required`} required value={selectedValue} onChange={() => undefined} onInvalid={() => { setNativeInvalid(true); triggerRef.current?.focus(); }} className="sr-only" />}
     {open && createPortal(<div ref={popupRef} id={`${id}-calendar`} role="dialog" aria-label={label} style={popupStyle} className="overflow-y-auto rounded-lg border border-border bg-surface p-3 shadow-[var(--elevation-overlay)]">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <button type="button" aria-label="Previous month" onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() - 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"><span aria-hidden="true" className="material-symbols-rounded text-lg">chevron_left</span></button>
+        <button type="button" aria-label="Previous month" onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() - 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"><ChevronLeft aria-hidden="true" className="size-4" /></button>
         <div className="flex min-w-0 items-center gap-1.5">
           <label className="sr-only" htmlFor={`${id}-month`}>Month</label>
           <select
@@ -256,7 +257,7 @@ export function DatePicker({
             {yearOptions.map((year) => <option key={year} value={year}>{year}</option>)}
           </select>
         </div>
-        <button type="button" aria-label="Next month" onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() + 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"><span aria-hidden="true" className="material-symbols-rounded text-lg">chevron_right</span></button>
+        <button type="button" aria-label="Next month" onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() + 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"><ChevronRight aria-hidden="true" className="size-4" /></button>
       </div>
       <div role="group" aria-label={monthLabel} className="grid grid-cols-7 gap-1 text-center">
         {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => <span key={day} className="py-1 text-2xs font-medium text-foreground-tertiary">{day}</span>)}
@@ -307,7 +308,7 @@ export function SearchInput({ label = "Search", value, defaultValue = "", onChan
   const id = useId();
   const [internalValue, setInternalValue] = useState(defaultValue);
   const selectedValue = value ?? internalValue;
-  return <div className={cn("relative", className)}><label htmlFor={id} className="sr-only">{label}</label><span aria-hidden="true" className="material-symbols-rounded pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-foreground-tertiary">search</span><input id={id} type="search" value={selectedValue} onChange={(event) => { if (value === undefined) setInternalValue(event.currentTarget.value); onChange?.(event.currentTarget.value); }} placeholder={placeholder} className="h-10 w-full rounded-[var(--radius-control)] border border-border bg-surface py-2 pl-9 pr-3 text-sm text-foreground outline-none placeholder:text-foreground-tertiary focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/20" /></div>;
+  return <div className={cn("relative", className)}><label htmlFor={id} className="sr-only">{label}</label><Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-foreground-tertiary" /><input id={id} type="search" value={selectedValue} onChange={(event) => { if (value === undefined) setInternalValue(event.currentTarget.value); onChange?.(event.currentTarget.value); }} placeholder={placeholder} className="h-10 w-full rounded-[var(--radius-control)] border border-border bg-surface py-2 pl-9 pr-3 text-sm text-foreground outline-none placeholder:text-foreground-tertiary focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/20" /></div>;
 }
 
 export type FileUploadProps = { label: string; accept?: string; multiple?: boolean; helperText?: string; error?: string; name?: string; required?: boolean; onFilesChange?: (files: File[]) => void; disabled?: boolean; className?: string };
@@ -386,7 +387,7 @@ export function FileUpload({
           onChange={handleChange}
           className="sr-only"
         />
-        <span aria-hidden="true" className="material-symbols-rounded text-2xl text-foreground-secondary">upload_file</span>
+        <Upload aria-hidden="true" className="size-6 text-foreground-secondary" />
         <span className="mt-2 text-xs font-medium">{label}</span>
       </label>
       {selectedFiles.length > 0 && (

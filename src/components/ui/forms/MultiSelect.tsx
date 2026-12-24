@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { cn } from "../../../lib/cn";
+import { Check, ChevronDown, Square, X } from "lucide-react";
 
 export type MultiSelectOption = {
   label: string;
@@ -192,7 +193,7 @@ export function MultiSelect({
         <span className={cn("min-w-0 truncate", selected.length === 0 && "text-foreground-tertiary")}>
           {selected.length === 0 ? placeholder : selected.length + " selected"}
         </span>
-        <span aria-hidden="true" className={cn("material-symbols-rounded shrink-0 text-base text-foreground-tertiary transition-transform", open && "rotate-180")}>keyboard_arrow_down</span>
+        <ChevronDown aria-hidden="true" className={cn("size-4 shrink-0 text-foreground-tertiary transition-transform", open && "rotate-180")} />
       </button>
 
       <span className="sr-only" aria-live="polite" aria-atomic="true">{selected.length} selected</span>
@@ -213,7 +214,7 @@ export function MultiSelect({
                     onClick={() => updateSelection(selected.filter((item) => item !== selectedValue))}
                     className="rounded-sm text-foreground-tertiary hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus disabled:opacity-40"
                   >
-                    <span aria-hidden="true" className="material-symbols-rounded text-sm">close</span>
+                    <X aria-hidden="true" className="size-4" />
                   </button>
                 </span>
               </li>
@@ -280,7 +281,7 @@ export function MultiSelect({
                   )}
                 >
                   {option.label}
-                  <span aria-hidden="true" className="material-symbols-rounded text-base text-primary">{isSelected ? "check_box" : "check_box_outline_blank"}</span>
+                  {isSelected ? <Check aria-hidden="true" className="size-4 text-primary" /> : <Square aria-hidden="true" className="size-4 text-foreground-tertiary" />}
                 </div>
               );
             })}

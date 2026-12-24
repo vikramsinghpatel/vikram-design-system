@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { CornerDownLeft, Search } from "lucide-react";
 
 export type CommandPaletteItem = {
   label: string;
@@ -185,7 +186,7 @@ export function CommandPalette({
         aria-label={label}
         className="flex h-9 w-full min-w-0 items-center gap-2 rounded-md border border-border bg-background px-3 text-left text-xs text-foreground-tertiary transition-colors hover:border-foreground-tertiary hover:text-foreground-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:w-52 lg:w-60"
       >
-        <span aria-hidden="true" className="material-symbols-rounded text-sm">search</span>
+        <Search aria-hidden="true" className="size-4" />
         <span className="min-w-0 flex-1 truncate">Search library…</span>
         <kbd className="shrink-0 rounded border border-border bg-surface-muted px-1.5 py-0.5 text-3xs">{shortcut}</kbd>
       </button>
@@ -203,7 +204,7 @@ export function CommandPalette({
         className="m-auto max-h-[min(72vh,560px)] w-[min(calc(100%-2rem),38rem)] overflow-hidden rounded-xl border border-border bg-surface p-0 text-foreground shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-[2px]"
       >
         <div className="flex items-center gap-3 border-b border-border px-4">
-          <span aria-hidden="true" className="material-symbols-rounded text-lg text-foreground-tertiary">search</span>
+          <Search aria-hidden="true" className="size-5 text-foreground-tertiary" />
           <input
             ref={inputRef}
             type="search"
@@ -248,7 +249,7 @@ export function CommandPalette({
                           <span className="block truncate text-xs font-medium">{item.label}</span>
                           {item.description && <span className="mt-0.5 block truncate text-2xs text-foreground-tertiary">{item.description}</span>}
                         </span>
-                        {selectedIndex === index && <span aria-hidden="true" className="material-symbols-rounded shrink-0 text-sm">keyboard_return</span>}
+                        {selectedIndex === index && <CornerDownLeft aria-hidden="true" className="size-4 shrink-0" />}
                       </div>
                     ))}
                   </div>

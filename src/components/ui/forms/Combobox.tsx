@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent } from "react";
 import { cn } from "../../../lib/cn";
+import { Check, Search, X } from "lucide-react";
 
 export type ComboboxOption = {
   label: string;
@@ -224,10 +225,10 @@ export function Combobox({
             }}
             className="absolute inset-y-0 right-2 flex items-center text-foreground-tertiary hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"
           >
-            <span aria-hidden="true" className="material-symbols-rounded text-base">close</span>
+            <X aria-hidden="true" className="size-4" />
           </button>
         ) : (
-          <span aria-hidden="true" className="material-symbols-rounded pointer-events-none absolute inset-y-0 right-3 flex items-center text-base text-foreground-tertiary">search</span>
+          <Search aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-foreground-tertiary" />
         )}
       </div>
       {name && <input type="hidden" name={name} value={selectedValue} />}
@@ -267,7 +268,7 @@ export function Combobox({
                 )}
               >
                 {option.label}
-                {option.value === selectedValue && <span aria-hidden="true" className="material-symbols-rounded text-base text-primary">check</span>}
+                {option.value === selectedValue && <Check aria-hidden="true" className="size-4 text-primary" />}
               </div>
             ))}
           </div>

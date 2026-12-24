@@ -1,6 +1,7 @@
 import * as React from "react";
 import { useMemo, useState } from "react";
 import { LiveError, LiveEditor, LivePreview, LiveProvider } from "react-live";
+import { Check, Copy, MoreHorizontal, Pencil, Plus } from "lucide-react";
 import * as UI from "../ui";
 import { Button } from "../ui/Button";
 import { AlertDialog, Dialog, Drawer } from "../ui";
@@ -82,7 +83,7 @@ function DrawerDemo() {
   );
 }
 
-const scope = { ...UI, Button, Dialog, Drawer, React, DialogDemo, AlertDialogDemo, DrawerDemo, TabsDemo };
+const scope = { ...UI, Button, Dialog, Drawer, React, DialogDemo, AlertDialogDemo, DrawerDemo, TabsDemo, Check, Copy, MoreHorizontal, Pencil, Plus };
 
 function formatJsx(source: string) {
   const broken = source.trim()
@@ -154,7 +155,7 @@ export function LiveComponentPlayground({ code }: { code: string }) {
         <div className="flex gap-2">
           <Button size="sm" variant="outline" onClick={reset}>Reset</Button>
           <Button size="sm" onClick={copy}>
-            <span aria-hidden="true" className="material-symbols-rounded text-sm">{copied ? "check" : "content_copy"}</span>
+            {copied ? <Check aria-hidden="true" className="size-4" /> : <Copy aria-hidden="true" className="size-4" />}
             {copied ? "Copied" : "Copy example"}
           </Button>
         </div>

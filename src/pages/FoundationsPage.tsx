@@ -1,11 +1,12 @@
 import { Card } from "../components/ui";
+import { ArrowRight, Bell, Home, Search, Settings } from "lucide-react";
 
 const sections = [
   { title: "Color", description: "Use semantic roles in components. Raw palette values stay inside theme definitions.", sample: "color" },
-  { title: "Typography", description: "DM Sans with a compact, readable scale. Use weight and size to establish hierarchy—not decoration.", sample: "type" },
+  { title: "Typography", description: "Inter with a compact, readable scale. Use weight and size to establish hierarchy—not decoration.", sample: "type" },
   { title: "Spacing & sizing", description: "A 4px base unit creates predictable rhythm across controls, cards and page layouts.", sample: "space" },
   { title: "Layout & breakpoints", description: "Use mobile-first layouts and content-width constraints. Breakpoints follow Tailwind defaults.", sample: "layout" },
-  { title: "Iconography", description: "Material Symbols Rounded. Keep icons optically consistent, pair meaningful icons with labels and hide decorative icons from assistive technology.", sample: "icons" },
+  { title: "Iconography", description: "Lucide React. Keep icons optically consistent, pair meaningful icons with labels and hide decorative icons from assistive technology.", sample: "icons" },
   { title: "Shape & elevation", description: "Prefer borders and surface contrast. Reserve shadows for raised or floating layers.", sample: "shape" },
   { title: "Motion", description: "Use fast, base and slow duration tokens for purposeful feedback. Respect reduced-motion preferences globally.", sample: "motion" },
   { title: "Content & localisation", description: "Allow long and translated content to wrap. Use logical CSS properties and locale-aware date, number and currency formatting in product-owned code.", sample: "content" },
@@ -72,7 +73,7 @@ export function FoundationsPage() {
         <Card padding="md">
           <h2 className="text-sm font-semibold">Iconography & motion</h2>
           <div className="mt-4 flex items-center gap-5 text-foreground-secondary">
-            {["home","search","settings","notifications","arrow_forward"].map((name) => <span key={name} className="material-symbols-rounded text-xl" aria-hidden="true">{name}</span>)}
+            {[Home,Search,Settings,Bell,ArrowRight].map((Icon,index) => <Icon key={index} className="size-5" aria-hidden="true" />)}
           </div>
           <p className="mt-3 text-xs leading-5 text-foreground-secondary">Use 16px, 20px or 24px icons. Decorative icons are hidden from assistive technology; icon-only controls need an accessible name.</p>
           <div className="mt-4 flex items-center gap-3"><span className="size-8 rounded-md bg-primary transition-transform duration-200 hover:scale-110" /><span className="text-xs text-foreground-secondary">120ms / 200ms / 300ms motion tokens</span></div>

@@ -1,12 +1,16 @@
 import { useState } from "react";
+import { Boxes, Menu, Search } from "lucide-react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useTheme, type Appearance } from "../providers/ThemeProvider";
 import { primaryNavigation, documentationNavigation, componentGroups, patternGroups, templateGroups, marketingSectionGroups } from "../config/navigation";
 import { Select } from "../components/ui/forms/FormControls";
 import { CommandPalette } from "../components/ui/navigation/CommandPalette";
 
-function Icon({ name, className = "" }: { name: string; className?: string }) {
-  return <span aria-hidden="true" className={`material-symbols-rounded ${className}`}>{name}</span>;
+const navigationIcons = { deployed_code: Boxes, menu: Menu, search: Search };
+
+function Icon({ name, className = "" }: { name: keyof typeof navigationIcons; className?: string }) {
+  const IconComponent = navigationIcons[name];
+  return <IconComponent aria-hidden="true" className={className} />;
 }
 
 const sectionDescriptions: Record<string, string> = {
