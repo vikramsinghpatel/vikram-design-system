@@ -316,7 +316,18 @@ export function FileUpload({
   onFilesChange,
   disabled,
   className,
-}: FileUploadProps) {
+}: {
+  label: string;
+  accept?: string;
+  multiple?: boolean;
+  helperText?: string;
+  error?: string;
+  name?: string;
+  required?: boolean;
+  onFilesChange?: (files: File[]) => void;
+  disabled?: boolean;
+  className?: string;
+}) {
   const id = useId();
   const hintId = `${id}-hint`;
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);

@@ -1,16 +1,13 @@
 import { cn } from "../../../lib/cn";
 
+export type PaginationProps = { page: number; totalPages: number; onChange: (page: number) => void; className?: string };
+
 export function Pagination({
   page,
   totalPages,
   onChange,
   className,
-}: {
-  page: number;
-  totalPages: number;
-  onChange: (page: number) => void;
-  className?: string;
-}) {
+}: PaginationProps) {
   const pageCount = Math.max(1, Math.floor(totalPages) || 1);
   const currentPage = Math.min(pageCount, Math.max(1, Math.floor(page) || 1));
 

@@ -23,7 +23,8 @@ export function Skeleton({
   );
 }
 
-export function SkeletonText({ className }: { className?: string }) {
+export type SkeletonTextProps = { className?: string };
+export function SkeletonText({ className }: SkeletonTextProps) {
   return (
     <div className={cn("space-y-2", className)} aria-hidden="true">
       <Skeleton className="h-3 w-full" />
