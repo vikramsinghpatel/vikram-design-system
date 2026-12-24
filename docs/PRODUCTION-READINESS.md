@@ -17,7 +17,7 @@ This checklist is the release gate for the first public package release. It sepa
 Run once after implementation is frozen:
 
 ```bash
-npm ci
+npm install --no-audit --no-fund
 npm run build
 npm run test:consumer
 npm run test:e2e
