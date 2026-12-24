@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { NotificationInbox } from "../../../packages/react/src/patterns";
+import { NotificationInbox } from "../shared/ReusablePatterns";
 
 type DemoNotification = {
   id: string;
