@@ -223,7 +223,7 @@ export function MultiSelect({
         </ul>
       )}
 
-      {name && selected.map((item) => <input key={item} type="hidden" name={name} value={item} />)}
+      {name && selected.map((item) => <input key={item} type="hidden" name={name} value={item} disabled={disabled} />)}
       {required && (
         <input
           className="sr-only"

@@ -104,6 +104,7 @@ export function DropdownMenu({ label, items }: DropdownMenuProps) {
               key={`${item.label}-${index}`}
               type="button"
               role="menuitem"
+              tabIndex={-1}
               disabled={item.disabled}
               onClick={() => {
                 try {
