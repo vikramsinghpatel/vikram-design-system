@@ -12,6 +12,7 @@ export function DropdownMenu({ label, items }: DropdownMenuProps) {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const initialFocusRef = useRef<"first" | "last">("first");
+  const hasEnabledItems = items.some((item) => !item.disabled);
 
   useEffect(() => {
     if (!open) return;
@@ -22,8 +23,8 @@ export function DropdownMenu({ label, items }: DropdownMenuProps) {
       if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false);
     };
     const frame = requestAnimationFrame(() => {
-      const items = Array.from(menuRef.current?.querySelectorAll<HTMLButtonElement>('button[role="menuitem"]:not(:disabled)') ?? []);
-      const target = initialFocusRef.current === "last" ? items[items.length - 1] : items[0];
+      const controls = Array.from(menuRef.current?.querySelectorAll<HTMLButtonElement>('button[role="menuitem"]:not(:disabled)') ?? []);
+      const target = initialFocusRef.current === "last" ? controls[controls.length - 1] : controls[0];
       target?.focus();
       initialFocusRef.current = "first";
     });
@@ -38,7 +39,7 @@ export function DropdownMenu({ label, items }: DropdownMenuProps) {
 
   const close = (restoreFocus = true) => {
     setOpen(false);
-    if (restoreFocus) triggerRef.current?.focus();
+    if (restoreFocus && triggerRef.current?.isConnected) triggerRef.current.focus();
   };
 
   const onMenuKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -70,19 +71,20 @@ export function DropdownMenu({ label, items }: DropdownMenuProps) {
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-controls={`${id}-menu`}
+        aria-controls={open ? `${id}-menu` : undefined}
+        disabled={!hasEnabledItems}
         onClick={() => {
           initialFocusRef.current = "first";
           setOpen((value) => !value);
         }}
         onKeyDown={(event) => {
-          if ((event.key === "ArrowDown" || event.key === "ArrowUp") && !open) {
+          if ((event.key === "ArrowDown" || event.key === "ArrowUp") && !open && hasEnabledItems) {
             event.preventDefault();
             initialFocusRef.current = event.key === "ArrowUp" ? "last" : "first";
             setOpen(true);
           }
         }}
-        className="flex h-9 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-xs font-medium transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        className="flex h-9 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-xs font-medium transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50"
       >
         {label}
         <ChevronDown aria-hidden="true" size={16} className={cn("shrink-0 transition-transform", open && "rotate-180")} />
@@ -92,6 +94,7 @@ export function DropdownMenu({ label, items }: DropdownMenuProps) {
           ref={menuRef}
           id={`${id}-menu`}
           role="menu"
+          aria-orientation="vertical"
           aria-labelledby={`${id}-trigger`}
           onKeyDown={onMenuKeyDown}
           className="absolute left-0 top-full z-50 mt-2 min-w-48 rounded-lg border border-border bg-surface p-1 shadow-[var(--elevation-overlay)]"
@@ -102,7 +105,13 @@ export function DropdownMenu({ label, items }: DropdownMenuProps) {
               type="button"
               role="menuitem"
               disabled={item.disabled}
-              onClick={() => { item.onSelect?.(); close(); }}
+              onClick={() => {
+                try {
+                  item.onSelect?.();
+                } finally {
+                  close();
+                }
+              }}
               className={cn(
                 "flex min-h-9 w-full items-center rounded-md px-3 py-2 text-left text-xs transition-colors hover:bg-surface-muted focus-visible:bg-surface-muted focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40",
                 item.destructive ? "text-danger" : "text-foreground",

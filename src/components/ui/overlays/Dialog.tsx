@@ -55,12 +55,23 @@ export function Dialog({
         else node.focus();
       });
       return () => cancelAnimationFrame(frame);
-    } else if (!open && node.open) {
+    }
+
+    if (!open && node.open) {
       node.close();
       if (openerRef.current?.isConnected) openerRef.current.focus();
       openerRef.current = null;
     }
   }, [open, initialFocusRef]);
+
+  useEffect(() => {
+    return () => {
+      const node = ref.current;
+      if (node?.open) node.close();
+      if (openerRef.current?.isConnected) openerRef.current.focus();
+      openerRef.current = null;
+    };
+  }, []);
 
   const handleBackdropClick = (event: MouseEvent<HTMLDialogElement>) => {
     if (closeOnBackdrop && event.target === event.currentTarget) onClose();

@@ -12,13 +12,13 @@ export function Skeleton({
 }: SkeletonProps) {
   return (
     <div
+      {...props}
       aria-hidden="true"
       className={cn(
         "rounded-md bg-skeleton",
         animate && "animate-pulse motion-reduce:animate-none",
         className,
       )}
-      {...props}
     />
   );
 }
