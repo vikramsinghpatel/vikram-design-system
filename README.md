@@ -45,4 +45,4 @@ The portal uses React Router for dedicated documentation URLs. Component impleme
 
 ## Current status
 
-Phase 2 package extraction is in progress. The local package build and independent consumer verification are part of the repository build workflow.
+Phase 2 package extraction is implemented. Milestone A is standardising public component contracts, form integration, accessibility behaviour and consumer-facing API documentation. Package publication remains gated on the full production-readiness checklist.
