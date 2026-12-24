@@ -455,3 +455,38 @@ test("TimePicker supports controlled form values, bounds and step intervals", as
   await expect(time).toHaveValue("10:15");
   await expect(page.getByRole("region", { name: "Component preview" }).getByText("Appointments are available every 15 minutes, from 8 AM to 6 PM.")).toBeVisible();
 });
+
+
+test("Create/edit form validates fields, focuses the error summary and confirms submission", async ({ page }) => {
+  await page.goto("/patterns/form-validation");
+
+  const form = page.locator("#form-validation form");
+  const submit = form.getByRole("button", { name: "Create profile" });
+  await submit.click();
+
+  const summary = form.getByRole("alert");
+  await expect(summary).toBeVisible();
+  await expect(summary).toBeFocused();
+  await expect(summary).toContainText("Full name");
+  await expect(summary).toContainText("Work email");
+  await expect(summary).toContainText("Department");
+
+  await form.getByLabel("Full name").fill("Aditi Sharma");
+  await form.getByLabel("Work email").fill("not-an-email");
+  await form.getByLabel("Department").click();
+  await page.getByRole("option", { name: "Engineering" }).click();
+  await submit.click();
+
+  await expect(summary).toBeVisible();
+  await expect(summary).toContainText("Enter a valid email address.");
+  await expect(form.getByLabel("Work email")).toHaveAttribute("aria-invalid", "true");
+
+  await form.getByLabel("Work email").fill("aditi@example.com");
+  await expect(summary).toHaveCount(0);
+  await submit.click();
+  await expect(form.getByRole("status")).toHaveText("Profile created for Aditi Sharma.");
+
+  await form.getByRole("button", { name: "Reset" }).click();
+  await expect(form.getByLabel("Full name")).toHaveValue("");
+  await expect(form.getByRole("status")).toHaveText("Form reset. No changes were saved.");
+});
