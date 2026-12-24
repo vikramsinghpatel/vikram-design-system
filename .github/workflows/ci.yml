@@ -33,10 +33,10 @@ jobs:
       - name: Verify package in an independent consumer application
         run: npm run test:consumer
       - name: Install Playwright browser
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' || github.event.pull_request.base.ref == 'milestone-c-figma-integration'
         run: npx playwright install --with-deps chromium
       - name: Run full browser and accessibility suite
-        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.test_scope == 'full')
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.test_scope == 'full') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'milestone-c-figma-integration')
         run: npm run test:e2e
       - name: Run targeted browser tests
         if: github.event_name == 'workflow_dispatch' && inputs.test_scope == 'targeted'
