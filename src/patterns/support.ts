@@ -44,7 +44,12 @@ export function parseCsv(text: string): string[][] {
 }
 
 export function csvCell(value: string) {
-  const safeValue = /^[\u0000-\u0020]*[=+\-@]/.test(value) ? "'" + value : value;
+  let firstCharacterIndex = 0;
+  while (firstCharacterIndex < value.length && value.charCodeAt(firstCharacterIndex) <= 0x20) {
+    firstCharacterIndex += 1;
+  }
+  const firstCharacter = value[firstCharacterIndex];
+  const safeValue = firstCharacter && "=+-@".includes(firstCharacter) ? "'" + value : value;
   return '"' + safeValue.replace(/"/g, '""') + '"';
 }
 
