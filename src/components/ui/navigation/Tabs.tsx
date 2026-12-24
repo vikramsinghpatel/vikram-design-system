@@ -1,6 +1,8 @@
 import { useId, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "../../../lib/cn";
 
+type TabItem = { label: string; value: string; content: ReactNode; disabled?: boolean };
+
 export function Tabs({
   tabs,
   value,
@@ -8,7 +10,7 @@ export function Tabs({
   ariaLabel = "Content sections",
   className,
 }: {
-  tabs: Array<{ label: string; value: string; content: ReactNode }>;
+  tabs: TabItem[];
   value: string;
   onChange: (value: string) => void;
   ariaLabel?: string;
@@ -19,24 +21,38 @@ export function Tabs({
 
   if (tabs.length === 0) return null;
 
-  const activeIndex = Math.max(0, tabs.findIndex((tab) => tab.value === value));
-  const activeValue = tabs[activeIndex]?.value;
+  const enabledTabs = tabs
+    .map((tab, index) => ({ tab, index }))
+    .filter(({ tab }) => !tab.disabled);
+  const selected = enabledTabs.find(({ tab }) => tab.value === value) ?? enabledTabs[0];
+  const activeValue = selected?.tab.value;
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+    if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key) || enabledTabs.length === 0) return;
     event.preventDefault();
-    const next = event.key === "Home"
+
+    const focusedIndex = refs.current.findIndex((node) => node === document.activeElement);
+    const currentPosition = Math.max(0, enabledTabs.findIndex(({ index }) => index === focusedIndex));
+    const nextPosition = event.key === "Home"
       ? 0
       : event.key === "End"
-        ? tabs.length - 1
-        : (activeIndex + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
-    onChange(tabs[next].value);
-    refs.current[next]?.focus();
+        ? enabledTabs.length - 1
+        : (currentPosition + (event.key === "ArrowRight" ? 1 : enabledTabs.length - 1)) % enabledTabs.length;
+    const next = enabledTabs[nextPosition];
+
+    onChange(next.tab.value);
+    refs.current[next.index]?.focus();
   };
 
   return (
     <div className={className}>
-      <div role="tablist" aria-label={ariaLabel} onKeyDown={handleKeyDown} className="flex gap-1 border-b border-border">
+      <div
+        role="tablist"
+        aria-label={ariaLabel}
+        aria-orientation="horizontal"
+        onKeyDown={handleKeyDown}
+        className="flex gap-1 border-b border-border"
+      >
         {tabs.map((tab, index) => (
           <button
             ref={(node) => { refs.current[index] = node; }}
@@ -46,10 +62,11 @@ export function Tabs({
             role="tab"
             aria-selected={activeValue === tab.value}
             aria-controls={`${id}-panel-${index}`}
-            tabIndex={activeValue === tab.value ? 0 : -1}
+            tabIndex={!tab.disabled && activeValue === tab.value ? 0 : -1}
+            disabled={tab.disabled}
             onClick={() => onChange(tab.value)}
             className={cn(
-              "border-b-2 px-3 py-2.5 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus",
+              "border-b-2 px-3 py-2.5 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-40",
               activeValue === tab.value ? "border-primary text-foreground" : "border-transparent text-foreground-secondary hover:text-foreground",
             )}
           >
