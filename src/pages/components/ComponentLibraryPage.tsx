@@ -52,28 +52,104 @@ export function ComponentLibraryPage() {
   const { componentId = "button" } = useParams();
   const item = componentDocs[componentId];
   if (!item) return <Navigate to="/components/button" replace />;
+
   const group = componentGroups.find((entry) => entry.items.some((component) => component.id === componentId));
   const source = getComponentSource(componentId);
+  const componentIndex = group?.items.findIndex((component) => component.id === componentId) ?? -1;
+  const previous = componentIndex > 0 ? group?.items[componentIndex - 1] : undefined;
+  const next = group && componentIndex >= 0 ? group.items[componentIndex + 1] : undefined;
 
-  return <article className="space-y-10">
-    <header id="component-overview" className="scroll-mt-24 border-b border-border pb-7">
-      <NavLink to="/components" className="mb-5 inline-flex items-center gap-2 text-xs text-foreground-secondary transition-colors hover:text-foreground"><ArrowLeft aria-hidden="true" size={14} />All components</NavLink>
-      <div className="mb-3 flex items-center gap-2 text-xs text-foreground-tertiary"><span>Components</span><span>/</span><span>{group?.label}</span></div>
-      <div className="flex flex-wrap items-start justify-between gap-4"><div><h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{item.title}</h1><p className="mt-3 max-w-3xl text-sm leading-6 text-foreground-secondary">{item.description}</p></div><Badge tone="success">Available · {item.since}</Badge></div>
-    </header>
+  return (
+    <article className="space-y-9">
+      <header id="component-overview" className="scroll-mt-24 space-y-5">
+        <NavLink to="/components" className="inline-flex items-center gap-2 text-sm font-medium text-foreground-secondary transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus">
+          <ArrowLeft aria-hidden="true" size={16} /> Components
+        </NavLink>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0">
+            <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-foreground-tertiary">
+              <span>{group?.label ?? "Components"}</span>
+              <span aria-hidden="true">·</span>
+              <span>Added in {item.since}</span>
+            </div>
+            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{item.title}</h1>
+            <p className="mt-3 max-w-3xl text-sm leading-6 text-foreground-secondary">{item.description}</p>
+          </div>
+          <Badge tone={source ? "success" : "warning"}>{source ? "Source available" : "Preview only"}</Badge>
+        </div>
+        <nav aria-label="Component page sections" className="flex flex-wrap gap-1 border-b border-border pt-2">
+          {[
+            { label: "Preview", href: "#interactive-example" },
+            { label: "Usage", href: "#usage-guidance" },
+            ...(source ? [{ label: "Source code", href: "#implementation-notes" }] : []),
+          ].map((section) => (
+            <a key={section.href} href={section.href} className="rounded-t-lg border-b-2 border-transparent px-3 py-2.5 text-sm font-medium text-foreground-secondary transition-colors hover:border-foreground-tertiary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+              {section.label}
+            </a>
+          ))}
+        </nav>
+      </header>
 
-    <section id="interactive-example" className="scroll-mt-24 space-y-3">
-      <div><h2 className="text-lg font-semibold tracking-tight">Examples</h2><p className="mt-1 text-xs leading-5 text-foreground-secondary">Explore the component in context. The preview is rendered automatically and supports interaction.</p></div>
-      <ComponentPlayground key={componentId} code={item.code} />
-    </section>
+      <section id="interactive-example" className="scroll-mt-24 space-y-3">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 className="text-xl font-semibold tracking-tight">Try it out</h2>
+            <p className="mt-1 text-sm text-foreground-secondary">Interact with the example, then open the editor to experiment with the markup.</p>
+          </div>
+          <span className="text-xs text-foreground-tertiary">Live example</span>
+        </div>
+        <ComponentPlayground key={componentId} code={item.code} />
+      </section>
 
-    <section id="usage-guidance" className="scroll-mt-24 grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(240px,0.7fr)]">
-      <div className="rounded-xl border border-border bg-surface p-5 sm:p-6"><h2 className="text-base font-semibold">Usage guidance</h2><ul className="mt-5 space-y-4">{item.guidance.map((tip, index) => <li key={tip} className="flex gap-3 text-xs leading-5 text-foreground-secondary"><span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-surface-muted text-xs font-semibold tabular-nums text-foreground">{index + 1}</span><span>{tip}</span></li>)}</ul></div>
-      <aside className="rounded-xl border border-border bg-surface-muted/40 p-5"><div className="flex items-center gap-2"><Info aria-hidden="true" size={16} className="text-foreground-secondary" /><h2 className="text-sm font-semibold">Accessibility</h2></div><p className="mt-3 text-xs leading-5 text-foreground-secondary">Use the component with semantic HTML, an accessible name, visible keyboard focus and predictable keyboard behaviour. Verify contrast and assistive-technology output in the consuming product context.</p><p className="mt-4 text-xs leading-5 text-foreground-tertiary">Accessibility depends on both component configuration and the content supplied by the product.</p></aside>
-    </section>
+      <section id="usage-guidance" className="scroll-mt-24 space-y-4">
+        <div>
+          <h2 className="text-xl font-semibold tracking-tight">When and how to use it</h2>
+          <p className="mt-1 text-sm text-foreground-secondary">Practical guidance for consistent product experiences.</p>
+        </div>
+        <div className="divide-y divide-border rounded-xl border border-border bg-surface">
+          {item.guidance.map((tip, index) => (
+            <div key={tip} className="flex gap-4 px-4 py-4 sm:px-5">
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-surface-muted text-xs font-semibold tabular-nums text-foreground-secondary">{index + 1}</span>
+              <p className="pt-1 text-sm leading-6 text-foreground-secondary">{tip}</p>
+            </div>
+          ))}
+        </div>
+        <div className="flex gap-3 rounded-xl border border-border bg-surface-muted/50 p-4 sm:p-5">
+          <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-foreground-secondary" />
+          <div>
+            <h3 className="text-sm font-semibold">Accessibility in context</h3>
+            <p className="mt-1 text-sm leading-6 text-foreground-secondary">Use semantic HTML, an accessible name, visible keyboard focus and predictable keyboard behaviour. Verify contrast and assistive-technology output in the consuming product. Accessibility also depends on the content and configuration supplied by that product.</p>
+          </div>
+        </div>
+      </section>
 
-    {source && <section id="implementation-notes" className="scroll-mt-24 space-y-3"><div><div className="flex items-center gap-2"><Code2 aria-hidden="true" size={16} className="text-foreground-secondary" /><h2 className="text-base font-semibold">Implementation & API</h2></div><p className="mt-1 text-xs leading-5 text-foreground-secondary">Copy the component source and resolve its listed local dependencies. The exported TypeScript props define the supported API.</p></div><SourceCodePanel title="Component source" filename={source.path} source={source.content} /></section>}
+      {source && (
+        <section id="implementation-notes" className="scroll-mt-24 space-y-3">
+          <div>
+            <div className="flex items-center gap-2">
+              <Code2 aria-hidden="true" size={18} className="text-foreground-secondary" />
+              <h2 className="text-xl font-semibold tracking-tight">Use in your project</h2>
+            </div>
+            <p className="mt-1 text-sm leading-6 text-foreground-secondary">Copy the source into your codebase and resolve the local imports. The exported TypeScript props define the component API.</p>
+          </div>
+          <SourceCodePanel title={item.title + " source"} filename={source.path} source={source.content} />
+        </section>
+      )}
 
-    <footer className="border-t border-border pt-5"><NavLink to="/components" className="inline-flex items-center gap-2 text-xs font-medium text-primary hover:underline"><ArrowLeft aria-hidden="true" size={14} />Back to component catalogue</NavLink></footer>
-  </article>;
+      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
+        {previous ? (
+          <NavLink to={`/components/${previous.id}`} className="group min-w-0 rounded-lg px-2 py-2 text-sm text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+            <span className="mb-1 block text-xs text-foreground-tertiary">Previous</span>
+            <span className="flex items-center gap-2"><ArrowLeft aria-hidden="true" size={14} />{previous.label}</span>
+          </NavLink>
+        ) : <span />}
+        {next ? (
+          <NavLink to={`/components/${next.id}`} className="group min-w-0 rounded-lg px-2 py-2 text-right text-sm text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+            <span className="mb-1 block text-xs text-foreground-tertiary">Next</span>
+            <span className="flex items-center justify-end gap-2">{next.label}<span aria-hidden="true">→</span></span>
+          </NavLink>
+        ) : <NavLink to="/components" className="text-sm font-medium text-primary hover:underline">Browse all components</NavLink>}
+      </footer>
+    </article>
+  );
 }
