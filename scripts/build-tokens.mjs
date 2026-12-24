@@ -56,11 +56,18 @@ for (const [themeName, theme] of Object.entries(tokens.themes)) {
     const checks = [
       ["foreground", "background", 4.5],
       ["foreground-secondary", "background", 4.5],
+      ["foreground", "surface-hover", 4.5],
       ["on-primary", "primary", 4.5],
+      ["on-primary", "primary-hover", 4.5],
+      ["on-primary", "primary-active", 4.5],
+      ["secondary-foreground", "secondary", 4.5],
+      ["secondary-foreground", "secondary-hover", 4.5],
+      ["secondary-foreground", "secondary-active", 4.5],
       ["on-success", "success", 4.5],
       ["on-warning", "warning", 4.5],
       ["on-danger", "danger", 4.5],
       ["focus", "background", 3],
+      ["focus", "surface-hover", 3],
     ];
     for (const [foregroundRole, backgroundRole, minimum] of checks) {
       const foreground = toHex(colors[foregroundRole]);
