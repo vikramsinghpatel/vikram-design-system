@@ -1,6 +1,6 @@
-import { ArrowRight, Blocks, Layers3, PanelsTopLeft, SquareStack } from "lucide-react";
+import { ArrowRight, Blocks, Layers3, PanelsTopLeft } from "lucide-react";
 import { Link } from "react-router-dom";
-import { componentGroups, patternItems, templateGroups, marketingSectionGroups } from "../config/navigation";
+import { componentGroups, patternItems, templateGroups } from "../config/navigation";
 
 export function OverviewPage() {
   const libraries = [
@@ -14,7 +14,7 @@ export function OverviewPage() {
     },
     {
       title: "Patterns",
-      description: "Reusable product workflows with a defined purpose and responsibility.",
+      description: "Reusable product workflows and marketing sections, organised by purpose.",
       count: patternItems.length,
       unit: "patterns",
       to: "/patterns",
@@ -27,14 +27,6 @@ export function OverviewPage() {
       unit: "templates",
       to: "/templates",
       Icon: PanelsTopLeft,
-    },
-    {
-      title: "Marketing sections",
-      description: "Composable content blocks for product and marketing websites.",
-      count: marketingSectionGroups.reduce((sum, group) => sum + group.items.length, 0),
-      unit: "sections",
-      to: "/sections",
-      Icon: SquareStack,
     },
   ];
 
