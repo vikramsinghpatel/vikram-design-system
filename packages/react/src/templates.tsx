@@ -132,7 +132,7 @@ export function AuthenticationTemplate({
                     id={inputId}
                     type={inputType}
                     value={typeof value === "string" ? value : ""}
-                    onChange={(event) => updateValue(field, field.type === "otp" ? event.target.value.replace(/\\D/g, "").slice(0, 8) : event.target.value)}
+                    onChange={(event) => updateValue(field, field.type === "otp" ? event.target.value.replace(/\D/g, "").slice(0, 8) : event.target.value)}
                     placeholder={field.placeholder}
                     autoComplete={field.autoComplete}
                     required={field.required}

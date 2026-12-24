@@ -140,3 +140,30 @@ Available patterns:
 - `ApprovalWorkflowCard` — review/decision UI; the consumer owns workflow state and persistence.
 
 All five patterns require the consumer to supply stable keys and presentation callbacks. Import the package stylesheet as described above.
+
+
+## Authentication template
+
+A configurable authentication layout is available from the `/templates` entry point. It provides accessible field rendering and layout only. Your application supplies the fields, identity provider, validation, routing, persistence and submit handler.
+
+```tsx
+import {
+  AuthenticationTemplate,
+  type AuthTemplateField,
+} from "@vikram-singh-patel/design-system/templates";
+
+const fields: AuthTemplateField[] = [
+  { id: "email", label: "Work email", type: "email", required: true, autoComplete: "email" },
+  { id: "password", label: "Password", type: "password", required: true, autoComplete: "current-password" },
+];
+
+<AuthenticationTemplate
+  variant="sign-in"
+  title="Sign in"
+  fields={fields}
+  submitLabel="Continue"
+  onSubmit={(values) => authClient.signIn(values)}
+/>;
+```
+
+Supported layout variants: `sign-in`, `sign-up`, `password-recovery`, `password-reset`, `email-verification`, `otp-verification`, `mfa-challenge` and `invitation-acceptance`. Variants identify the intended flow for styling and analytics; they do not activate an authentication flow by themselves.

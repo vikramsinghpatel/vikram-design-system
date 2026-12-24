@@ -12,3 +12,4 @@ All notable changes to this package will be documented here.
 
 - Added a public `/patterns` entry point with searchable directory, bulk selection, product catalogue, data table and approval workflow patterns.
 - Extended the packed-package consumer fixture to import and compile against the pattern API.
+- Added a configurable authentication template entry point with consumer-owned fields and submit behavior.

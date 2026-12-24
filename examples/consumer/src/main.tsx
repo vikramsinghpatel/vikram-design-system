@@ -25,7 +25,14 @@ import type {
 } from "@vikram-singh-patel/design-system";
 import { SearchableDirectory, BulkSelectionList, ProductCatalogue, DataTable, ApprovalWorkflowCard } from "@vikram-singh-patel/design-system/patterns";
 import type { DataTableColumn, ApprovalDecision } from "@vikram-singh-patel/design-system/patterns";
+import { AuthenticationTemplate } from "@vikram-singh-patel/design-system/templates";
+import type { AuthTemplateField } from "@vikram-singh-patel/design-system/templates";
 import "@vikram-singh-patel/design-system/styles.css";
+
+const authFields: AuthTemplateField[] = [
+  { id: "email", label: "Email", type: "email", required: true },
+  { id: "password", label: "Password", type: "password", required: true },
+];
 
 type DemoRecord = { id: string; name: string; category: string; amount: number };
 const demoRecords: DemoRecord[] = [
@@ -100,6 +107,7 @@ function ConsumerApp() {
           <Checkbox label="Accept terms" description="Required for registration" required />
           <RadioGroup label="Account type" name="accountType" required helperText="Choose one" options={[{ label: "Business", value: "business" }, { label: "Individual", value: "individual" }]} />
           <Switch label="Notifications" description="Enable notifications" checked={enabled} onChange={setEnabled} />
+          <AuthenticationTemplate variant="sign-in" title="Sign in" fields={authFields} submitLabel="Continue" onSubmit={() => undefined} />
           <DataTable rows={demoRecords} columns={demoColumns} getRowKey={(row) => row.id} getSearchText={(row) => row.name} caption="Demo companies" pageSize={5} />
           <SearchableDirectory items={demoRecords} getKey={(row) => row.id} getSearchText={(row) => row.name} renderItem={(row) => <p className="py-2">{row.name}</p>} />
           <BulkSelectionList items={demoRecords} getKey={(row) => row.id} actions={[{ id: "archive", label: "Archive", onAction: () => undefined }]} renderItem={(row) => <p>{row.name}</p>} />
