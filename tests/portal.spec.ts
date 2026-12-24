@@ -37,6 +37,11 @@ test("component navigation opens a dedicated reference page", async ({ page }) =
 });
 
 test("layout does not overflow at mobile and desktop viewports", async ({ page }) => {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await document.fonts.load('16px "Material Symbols Rounded"');
+  });
+
   for (const width of [360, 390, 768, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     const dimensions = await page.evaluate(() => {
