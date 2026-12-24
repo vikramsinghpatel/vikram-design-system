@@ -104,6 +104,24 @@ function PaginationDemo() {
   );
 }
 
+function FileUploadDemo() {
+  const [files, setFiles] = useState<File[]>([]);
+  return (
+    <div className="max-w-sm space-y-3">
+      <UI.FileUpload
+        label="Choose files to upload"
+        accept=".pdf,.png,.jpg"
+        multiple
+        helperText="PDF or image · Up to 10 MB"
+        onFilesChange={setFiles}
+      />
+      <p className="text-xs text-foreground-secondary" aria-live="polite">
+        {files.length === 0 ? "No files selected." : `${files.length} file${files.length === 1 ? "" : "s"} selected.`}
+      </p>
+    </div>
+  );
+}
+
 function CommandPaletteDemo() {
   const [selected, setSelected] = useState("No command selected");
   return (
@@ -121,7 +139,7 @@ function CommandPaletteDemo() {
   );
 }
 
-const scope = { ...UI, Button, Dialog, Drawer, React, DialogDemo, AlertDialogDemo, DrawerDemo, TabsDemo, SwitchDemo, PaginationDemo, CommandPaletteDemo, Check, Copy, MoreHorizontal, Pencil, Plus };
+const scope = { ...UI, Button, Dialog, Drawer, React, DialogDemo, AlertDialogDemo, DrawerDemo, TabsDemo, SwitchDemo, PaginationDemo, FileUploadDemo, CommandPaletteDemo, Check, Copy, MoreHorizontal, Pencil, Plus };
 
 export function ComponentPreview({ code }: { code: string }) {
   return (
