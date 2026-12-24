@@ -205,7 +205,7 @@ test("AlertDialog requires an explicit confirmation or cancellation", async ({ p
 
   const trigger = page.getByRole("button", { name: "Delete workspace" });
   await trigger.click();
-  const dialog = page.getByRole("dialog", { name: "Delete workspace?" });
+  const dialog = page.getByRole("alertdialog", { name: "Delete workspace?" });
   await expect(dialog).toBeVisible();
   await expect(dialog).toContainText("This action cannot be undone");
 
