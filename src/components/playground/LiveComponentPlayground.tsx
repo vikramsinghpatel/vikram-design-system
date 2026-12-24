@@ -85,6 +85,17 @@ function DrawerDemo() {
 
 const scope = { ...UI, Button, Dialog, Drawer, React, DialogDemo, AlertDialogDemo, DrawerDemo, TabsDemo, Check, Copy, MoreHorizontal, Pencil, Plus };
 
+export function ComponentPreview({ code }: { code: string }) {
+  return (
+    <LiveProvider code={code} scope={scope} transformCode={(source) => `<>\\n${source}\\n</>`}>
+      <LiveError className="border-b border-danger/20 bg-danger/10 px-4 py-3 text-xs text-danger" />
+      <section aria-label="Live component preview" className="min-h-[180px] overflow-auto p-6 sm:p-8">
+        <LivePreview className="min-h-[140px]" />
+      </section>
+    </LiveProvider>
+  );
+}
+
 function formatJsx(source: string) {
   const broken = source.trim()
     .replace(/></g, ">\n<")

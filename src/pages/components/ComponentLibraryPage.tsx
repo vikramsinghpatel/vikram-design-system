@@ -1,5 +1,5 @@
-import { useParams, Navigate } from "react-router-dom";
-import { Check } from "lucide-react";
+import { useParams, Navigate, NavLink } from "react-router-dom";
+import { ArrowLeft, Code2, Info } from "lucide-react";
 import { Badge, Card } from "../../components/ui";
 import { ComponentPlayground } from "../../components/playground/ComponentPlayground";
 import { componentGroups } from "../../config/navigation";
@@ -54,16 +54,26 @@ export function ComponentLibraryPage() {
   if (!item) return <Navigate to="/components/button" replace />;
   const group = componentGroups.find((entry) => entry.items.some((component) => component.id === componentId));
   const source = getComponentSource(componentId);
-  return <article className="space-y-8">
-    <div id="component-overview" className="scroll-mt-24 border-b border-border pb-6">
+
+  return <article className="space-y-10">
+    <header id="component-overview" className="scroll-mt-24 border-b border-border pb-7">
+      <NavLink to="/components" className="mb-5 inline-flex items-center gap-2 text-xs text-foreground-secondary transition-colors hover:text-foreground"><ArrowLeft aria-hidden="true" size={14} />All components</NavLink>
       <div className="mb-3 flex items-center gap-2 text-[11px] text-foreground-tertiary"><span>Components</span><span>/</span><span>{group?.label}</span></div>
-      <div className="flex flex-wrap items-start justify-between gap-3"><div><h1 className="text-3xl font-semibold tracking-tight">{item.title}</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-foreground-secondary">{item.description}</p></div><Badge tone="success">Available · {item.since}</Badge></div>
-    </div>
-    <section id="interactive-example" className="scroll-mt-24"><div className="mb-3"><h2 className="text-sm font-semibold">Interactive example</h2><p className="mt-1 text-xs text-foreground-secondary">Experiment with the component and inspect the rendered result.</p></div><ComponentPlayground key={componentId} code={item.code} /></section>
-    {source && <SourceCodePanel title="Component source" filename={source.path} source={source.content} />}
-    <section className="space-y-4">
-      <Card id="usage-guidance" padding="md"><h2 className="text-sm font-semibold">Usage guidance</h2><ul className="mt-4 space-y-3">{item.guidance.map((tip) => <li key={tip} className="flex gap-2 text-xs leading-5 text-foreground-secondary"><Check aria-hidden="true" className="size-4 shrink-0 text-success" />{tip}</li>)}</ul></Card>
-      <Card id="implementation-notes" padding="md"><h2 className="text-sm font-semibold">Implementation notes</h2><p className="mt-3 text-xs leading-5 text-foreground-secondary">Copy this component source and its required dependencies into your product. Your product owns the copied implementation; do not import it from this repository.</p><p className="mt-4 rounded-md bg-surface-muted p-3 font-mono text-[11px] text-foreground-secondary">Source: src/components/ui/</p></Card>
+      <div className="flex flex-wrap items-start justify-between gap-4"><div><h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{item.title}</h1><p className="mt-3 max-w-3xl text-sm leading-6 text-foreground-secondary">{item.description}</p></div><Badge tone="success">Available · {item.since}</Badge></div>
+    </header>
+
+    <section id="interactive-example" className="scroll-mt-24 space-y-3">
+      <div><h2 className="text-lg font-semibold tracking-tight">Examples</h2><p className="mt-1 text-xs leading-5 text-foreground-secondary">Explore the component in context. The preview is rendered automatically and supports interaction.</p></div>
+      <ComponentPlayground key={componentId} code={item.code} />
     </section>
+
+    <section id="usage-guidance" className="scroll-mt-24 grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(240px,0.7fr)]">
+      <div className="rounded-xl border border-border bg-surface p-5 sm:p-6"><h2 className="text-base font-semibold">Usage guidance</h2><ul className="mt-5 space-y-4">{item.guidance.map((tip, index) => <li key={tip} className="flex gap-3 text-xs leading-5 text-foreground-secondary"><span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-surface-muted text-[10px] font-semibold tabular-nums text-foreground">{index + 1}</span><span>{tip}</span></li>)}</ul></div>
+      <aside className="rounded-xl border border-border bg-surface-muted/40 p-5"><div className="flex items-center gap-2"><Info aria-hidden="true" size={16} className="text-foreground-secondary" /><h2 className="text-sm font-semibold">Accessibility</h2></div><p className="mt-3 text-xs leading-5 text-foreground-secondary">Use the component with semantic HTML, an accessible name, visible keyboard focus and predictable keyboard behaviour. Verify contrast and assistive-technology output in the consuming product context.</p><p className="mt-4 text-[11px] leading-5 text-foreground-tertiary">Accessibility depends on both component configuration and the content supplied by the product.</p></aside>
+    </section>
+
+    {source && <section id="implementation-notes" className="scroll-mt-24 space-y-3"><div><div className="flex items-center gap-2"><Code2 aria-hidden="true" size={16} className="text-foreground-secondary" /><h2 className="text-base font-semibold">Implementation & API</h2></div><p className="mt-1 text-xs leading-5 text-foreground-secondary">Copy the component source and resolve its listed local dependencies. The exported TypeScript props define the supported API.</p></div><SourceCodePanel title="Component source" filename={source.path} source={source.content} /></section>}
+
+    <footer className="border-t border-border pt-5"><NavLink to="/components" className="inline-flex items-center gap-2 text-xs font-medium text-primary hover:underline"><ArrowLeft aria-hidden="true" size={14} />Back to component catalogue</NavLink></footer>
   </article>;
 }

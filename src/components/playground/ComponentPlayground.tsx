@@ -1,36 +1,21 @@
 import { lazy, Suspense, useState } from "react";
 import { Button } from "../ui/Button";
 
-const LiveComponentPlayground = lazy(() =>
-  import("./LiveComponentPlayground").then((module) => ({
-    default: module.LiveComponentPlayground,
-  })),
-);
+const ComponentPreview = lazy(() => import("./LiveComponentPlayground").then((module) => ({ default: module.ComponentPreview })));
+const LiveComponentPlayground = lazy(() => import("./LiveComponentPlayground").then((module) => ({ default: module.LiveComponentPlayground })));
 
 export function ComponentPlayground({ code }: { code: string }) {
-  const [isOpen, setIsOpen] = useState(false);
-
-  if (!isOpen) {
-    return (
-      <div className="flex min-h-40 flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border bg-surface px-6 py-8 text-center">
-        <p className="text-sm font-medium">Try the component live</p>
-        <p className="max-w-md text-xs leading-5 text-foreground-secondary">
-          Load the interactive editor when you need to experiment with the JSX.
-        </p>
-        <Button onClick={() => setIsOpen(true)}>Load interactive playground</Button>
-      </div>
-    );
-  }
-
+  const [editorOpen, setEditorOpen] = useState(false);
   return (
-    <Suspense
-      fallback={
-        <div role="status" aria-live="polite" className="flex min-h-40 items-center justify-center rounded-xl border border-border text-sm text-foreground-secondary">
-          Loading interactive playground…
-        </div>
-      }
-    >
-      <LiveComponentPlayground code={code} />
-    </Suspense>
+    <div className="overflow-hidden rounded-xl border border-border bg-surface">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
+        <div><p className="text-xs font-semibold">Live preview</p><p className="mt-0.5 text-[10px] text-foreground-tertiary">Rendered component · ready to interact</p></div>
+        <Button size="sm" variant="outline" aria-expanded={editorOpen} onClick={() => setEditorOpen((open) => !open)}>{editorOpen ? "Close editor" : "Open interactive editor"}</Button>
+      </div>
+      <Suspense fallback={<div role="status" className="flex min-h-40 items-center justify-center text-xs text-foreground-secondary">Rendering component preview…</div>}>
+        <ComponentPreview code={code} />
+      </Suspense>
+      {editorOpen && <div className="border-t border-border"><Suspense fallback={<div role="status" className="flex min-h-40 items-center justify-center text-xs text-foreground-secondary">Loading JSX editor…</div>}><LiveComponentPlayground code={code} /></Suspense></div>}
+    </div>
   );
 }
