@@ -13,7 +13,7 @@ test("portal routes between primary sections", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Button", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Patterns", exact: true }).first().click();
   await expect(page).toHaveURL(new RegExp("/patterns/searchable-directory$"));
-  await expect(page.getByRole("heading", { name: "Searchable directory", exact: true })).toBeVisible();
+  await expect(page.locator("main h1", { hasText: "Searchable directory" })).toBeVisible();
 });
 
 test("appearance controls update the active theme", async ({ page }) => {
@@ -27,7 +27,9 @@ test("appearance controls update the active theme", async ({ page }) => {
 });
 
 test("component navigation opens a dedicated reference page", async ({ page }) => {
-  await page.getByRole("link", { name: "Input", exact: true }).click();
+  await page.getByRole("link", { name: "Components", exact: true }).first().click();
+  await expect(page).toHaveURL(new RegExp("/components/button$"));
+  await page.getByRole("navigation", { name: "Component navigation" }).getByRole("link", { name: "Input", exact: true }).click();
   await expect(page).toHaveURL(new RegExp("/components/input$"));
   await expect(page.getByRole("heading", { name: "Input", exact: true })).toBeVisible();
   await expect(page.getByText("Code playground")).toBeVisible();
@@ -37,11 +39,33 @@ test("component navigation opens a dedicated reference page", async ({ page }) =
 test("layout does not overflow at mobile and desktop viewports", async ({ page }) => {
   for (const width of [360, 390, 768, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    const dimensions = await page.evaluate(() => ({
-      documentWidth: document.documentElement.scrollWidth,
-      viewportWidth: document.documentElement.clientWidth,
-    }));
-    expect(dimensions.documentWidth, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewportWidth);
+    const dimensions = await page.evaluate(() => {
+      const viewportWidth = document.documentElement.clientWidth;
+      const overflowingElements = Array.from(document.querySelectorAll<HTMLElement>("body *"))
+        .map((element) => {
+          const rect = element.getBoundingClientRect();
+          return {
+            tag: element.tagName.toLowerCase(),
+            className: typeof element.className === "string" ? element.className : "",
+            text: element.innerText?.trim().slice(0, 60) ?? "",
+            left: Math.round(rect.left),
+            right: Math.round(rect.right),
+            width: Math.round(rect.width),
+          };
+        })
+        .filter((element) => element.width > 0 && (element.left < 0 || element.right > viewportWidth + 1))
+        .sort((a, b) => b.right - a.right)
+        .slice(0, 8);
+      return {
+        documentWidth: document.documentElement.scrollWidth,
+        viewportWidth,
+        overflowingElements,
+      };
+    });
+    expect(
+      dimensions.documentWidth,
+      `horizontal overflow at ${width}px: ${JSON.stringify(dimensions.overflowingElements)}`,
+    ).toBeLessThanOrEqual(dimensions.viewportWidth);
   }
 });
 
