@@ -325,7 +325,8 @@ test("Kanban board moves tasks between workflow stages and adds tasks", async ({
 test("Product catalogue searches, filters and adds products to cart", async ({ page }) => {
   await page.goto("/patterns/product-catalogue");
   await expect(page.getByText("6 of 6 products")).toBeVisible();
-  await page.getByLabel("Category").selectOption("Bags");
+  await page.getByRole("combobox", { name: "Category" }).click();
+  await page.getByRole("option", { name: "Bags" }).click();
   await expect(page.getByText("2 of 6 products")).toBeVisible();
   await page.getByLabel("Search products").fill("backpack");
   await expect(page.getByText("1 of 6 products")).toBeVisible();
