@@ -15,6 +15,7 @@ export type CommandPaletteProps = {
   placeholder?: string;
   emptyMessage?: string;
   label?: string;
+  enableShortcut?: boolean;
 };
 
 export function CommandPalette({
@@ -23,6 +24,7 @@ export function CommandPalette({
   placeholder = "Search pages, components and patterns…",
   emptyMessage = "No matching results.",
   label = "Open command palette",
+  enableShortcut = false,
 }: CommandPaletteProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -77,9 +79,10 @@ export function CommandPalette({
       }
     };
 
+    if (!enableShortcut) return;
     window.addEventListener("keydown", handleShortcut, true);
     return () => window.removeEventListener("keydown", handleShortcut, true);
-  }, []);
+  }, [enableShortcut]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -191,7 +194,7 @@ export function CommandPalette({
       >
         <Search aria-hidden="true" className="size-4" />
         <span className="min-w-0 flex-1 truncate">Search library…</span>
-        <kbd className="shrink-0 rounded border border-border bg-surface-muted px-1.5 py-0.5 text-xs">{shortcut}</kbd>
+        {enableShortcut && <kbd className="shrink-0 rounded border border-border bg-surface-muted px-1.5 py-0.5 text-xs">{shortcut}</kbd>}
       </button>
 
       <dialog
