@@ -6,7 +6,7 @@ import { componentGroups } from "../../config/navigation";
 import { getComponentSource } from "../../lib/sourceCatalog";
 import { SourceCodePanel } from "../../components/playground/SourceCodePanel";
 
-const docs: Record<string, { title: string; description: string; since: string; code: string; guidance: string[] }> = {
+export const componentDocs: Record<string, { title: string; description: string; since: string; code: string; guidance: string[] }> = {
   button: { title: "Button", description: "Triggers an action or submits a decision. Use clear, action-oriented labels and reserve the primary style for the most important action.", since: "0.1.0", code: `<div className="flex flex-wrap items-center gap-2"><Button>Continue</Button><Button variant="secondary">Secondary</Button><Button variant="outline">Outline</Button><Button variant="ghost">Quiet action</Button><Button variant="destructive">Delete</Button><Button variant="link">Learn more</Button></div>`, guidance: ["Use one primary action per focused region. Use the six visual variants to establish action hierarchy: primary, secondary, outline, ghost, destructive and link.", "Use labels that describe the outcome, not the control.", "Disable actions only when the reason is clear to the user."] },
   "command-palette": { title: "Command palette", description: "Opens a searchable, keyboard-driven command surface for navigating pages and invoking actions.", since: "0.7.0", code: `<CommandPalette items={[{label:"Overview",group:"Pages"},{label:"Button",group:"Components"},{label:"Admin dashboard",group:"Templates"}]} onSelect={() => {}} />`, guidance: ["Use for fast navigation or a concise set of contextual commands; do not turn it into a second primary navigation.", "Support the platform shortcut (⌘K or Ctrl K), arrow-key navigation, Enter to select and Escape to close.", "Keep results searchable, grouped and labelled with clear destinations or outcomes."] },
   "icon-button": { title: "Icon button", description: "A compact action button for familiar icon-only actions, with a required accessible label and a matching tooltip by default.", since: "0.6.0", code: `<div className="flex items-center gap-2"><IconButton label="Add item" variant="primary"><Plus aria-hidden="true" /></IconButton><IconButton label="Edit item" variant="outline"><Pencil aria-hidden="true" /></IconButton><IconButton label="More actions" variant="ghost"><MoreHorizontal aria-hidden="true" /></IconButton></div>`, guidance: ["Use only for universally recognisable actions; otherwise prefer a visible text label.", "Always provide a concise accessible label that describes the action, not the icon.", "Use a tooltip to clarify an icon when its meaning may not be immediately obvious."] },
@@ -50,7 +50,7 @@ const docs: Record<string, { title: string; description: string; since: string; 
 
 export function ComponentLibraryPage() {
   const { componentId = "button" } = useParams();
-  const item = docs[componentId];
+  const item = componentDocs[componentId];
   if (!item) return <Navigate to="/components/button" replace />;
   const group = componentGroups.find((entry) => entry.items.some((component) => component.id === componentId));
   const source = getComponentSource(componentId);
