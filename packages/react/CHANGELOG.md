@@ -7,3 +7,8 @@ All notable changes to this package will be documented here.
 - Initial distributable React component and theme package.
 - Public component exports and semantic token stylesheet.
 - React 19 and React DOM 19 peer dependency contract.
+
+## Unreleased
+
+- Added a public `/patterns` entry point with searchable directory, bulk selection, product catalogue, data table and approval workflow patterns.
+- Extended the packed-package consumer fixture to import and compile against the pattern API.

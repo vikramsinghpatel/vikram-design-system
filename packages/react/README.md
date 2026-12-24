@@ -93,3 +93,50 @@ Follow the package changelog and the repository's [release policy](https://githu
 ## Support
 
 The initial package support target is React 19 and modern evergreen browsers. SSR/hydration support is not currently part of the v1 support promise.
+
+
+## Reusable patterns
+
+Data-driven patterns are available from the `/patterns` entry point. They accept consumer-owned records, render functions and callbacks; they do not make assumptions about your API, router, persistence or business rules.
+
+```tsx
+import {
+  DataTable,
+  SearchableDirectory,
+  BulkSelectionList,
+  ProductCatalogue,
+  ApprovalWorkflowCard,
+} from "@vikram-singh-patel/design-system/patterns";
+import type { DataTableColumn } from "@vikram-singh-patel/design-system/patterns";
+
+type Customer = { id: string; name: string; plan: string };
+
+const columns: DataTableColumn<Customer>[] = [
+  {
+    id: "name",
+    header: "Customer",
+    renderCell: (customer) => customer.name,
+    getSortValue: (customer) => customer.name,
+    sortable: true,
+  },
+];
+
+<DataTable
+  rows={customers}
+  columns={columns}
+  getRowKey={(customer) => customer.id}
+  getSearchText={(customer) => customer.name + " " + customer.plan}
+  caption="Customers"
+  pageSize={10}
+/>;
+```
+
+Available patterns:
+
+- `SearchableDirectory` — searchable record lists with consumer-defined rendering.
+- `BulkSelectionList` — multi-selection with consumer-owned bulk actions.
+- `ProductCatalogue` — searchable/filterable product cards with a consumer-owned add action.
+- `DataTable` — accessible tabular data with optional search, sorting and pagination.
+- `ApprovalWorkflowCard` — review/decision UI; the consumer owns workflow state and persistence.
+
+All five patterns require the consumer to supply stable keys and presentation callbacks. Import the package stylesheet as described above.

@@ -32,6 +32,14 @@ if (!packInfo?.filename || !Array.isArray(packInfo.files)) {
 }
 
 const packedPaths = packInfo.files.map((file) => file.path);
+const packageManifest = JSON.parse(
+  (await import("node:fs/promises")).readFile
+    ? (await import("node:fs/promises")).readFile(resolve(root, "packages/react/package.json"), "utf8")
+    : "{}",
+);
+if (packageManifest.exports?.["./patterns"]?.import !== "./dist/patterns.js") {
+  throw new Error("The public patterns export does not point to the built patterns entry.");
+}
 const requiredPaths = [
   "package.json",
   "README.md",
