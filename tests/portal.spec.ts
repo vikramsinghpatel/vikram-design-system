@@ -1193,6 +1193,7 @@ test("MultiSelect native form reset restores default selections", async ({ page 
   await search.fill("fashion");
   await page.getByRole("option", { name: "Fashion" }).click();
   await expect(trigger).toContainText("2 selected");
+  await page.getByRole("button", { name: "Done" }).click();
   await page.getByRole("button", { name: "Reset selection" }).click();
   await expect(trigger).toContainText("1 selected");
   await expect(page.getByRole("button", { name: "Remove Electronics" })).toBeVisible();
