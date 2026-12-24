@@ -6,7 +6,7 @@ import { getSourceBundle } from "../../lib/sourceCatalog";
 export function SourceCodePanel({ title, source, filename }: { title: string; source: string; filename: string }) {
   const [copied, setCopied] = useState(false);
   const files = getSourceBundle({ path: filename, content: source });
-  const imports = files.flatMap((file) => [...file.content.matchAll(/(?:from\\s*|import\\s*)\"([^\"]+)\"/g)].map((match) => match[1]));
+  const imports = files.flatMap((file) => [...file.content.matchAll(/(?:from\s*|import\s*)"([^"]+)"/g)].map((match) => match[1]));
   const externalImports = [...new Set(imports.filter((path) => !path.startsWith(".") && path !== "react"))];
   const copySource = async () => {
     const bundle = files.map((file) => `// ${file.path}\n${file.content.trim()}\n`).join("\n");
