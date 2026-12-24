@@ -1,0 +1,100 @@
+import { useEffect, useId, useRef, type MouseEvent, type ReactNode, type RefObject } from "react";
+
+type DrawerPlacement = "left" | "right";
+type DrawerSize = "sm" | "md" | "lg";
+
+type DrawerProps = {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  description?: string;
+  children: ReactNode;
+  placement?: DrawerPlacement;
+  size?: DrawerSize;
+  closeLabel?: string;
+  closeOnBackdrop?: boolean;
+  showCloseButton?: boolean;
+  initialFocusRef?: RefObject<HTMLElement | null>;
+};
+
+const sizes: Record<DrawerSize, string> = {
+  sm: "sm:max-w-sm",
+  md: "sm:max-w-md",
+  lg: "sm:max-w-xl",
+};
+
+export function Drawer({
+  open,
+  onClose,
+  title,
+  description,
+  children,
+  placement = "right",
+  size = "md",
+  closeLabel = "Close panel",
+  closeOnBackdrop = true,
+  showCloseButton = true,
+  initialFocusRef,
+}: DrawerProps) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const id = useId();
+  const titleId = `${id}-title`;
+  const descriptionId = `${id}-description`;
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+
+    if (open && !node.open) {
+      node.showModal();
+      if (initialFocusRef?.current) {
+        const frame = requestAnimationFrame(() => initialFocusRef.current?.focus());
+        return () => cancelAnimationFrame(frame);
+      }
+    } else if (!open && node.open) {
+      node.close();
+    }
+  }, [open, initialFocusRef]);
+
+  const handleBackdropClick = (event: MouseEvent<HTMLDialogElement>) => {
+    if (closeOnBackdrop && event.target === event.currentTarget) onClose();
+  };
+
+  const placementClasses = placement === "left"
+    ? "sm:left-0 sm:right-auto sm:rounded-r-xl"
+    : "sm:right-0 sm:left-auto sm:rounded-l-xl";
+
+  return (
+    <dialog
+      ref={ref}
+      aria-labelledby={titleId}
+      aria-describedby={description ? descriptionId : undefined}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={handleBackdropClick}
+      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden border-0 bg-black/40 p-0 text-foreground backdrop:backdrop-blur-[2px]"
+    >
+      <section className={["absolute inset-x-0 bottom-0 flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-xl border border-border bg-surface shadow-2xl sm:inset-y-0 sm:bottom-auto sm:max-h-none sm:w-full sm:rounded-none", sizes[size], placementClasses].join(" ")}>
+        <header className="flex shrink-0 items-start justify-between gap-4 border-b border-border px-5 py-4">
+          <div className="min-w-0">
+            <h2 id={titleId} className="text-base font-semibold">{title}</h2>
+            {description && <p id={descriptionId} className="mt-1 text-xs leading-5 text-foreground-secondary">{description}</p>}
+          </div>
+          {showCloseButton && (
+            <button
+              type="button"
+              aria-label={closeLabel}
+              onClick={onClose}
+              className="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-foreground-secondary transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            >
+              <span aria-hidden="true" className="text-xl leading-none">×</span>
+            </button>
+          )}
+        </header>
+        <div className="min-h-0 flex-1 overflow-y-auto p-5">{children}</div>
+      </section>
+    </dialog>
+  );
+}
