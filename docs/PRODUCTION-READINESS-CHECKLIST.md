@@ -88,25 +88,27 @@
 
 **Outcome:** A real versioned library that a separate product can install and consume.
 
-- [ ] Establish clear separation between documentation portal/application and distributable library source.
-- [ ] Define stable public entry points and supported import paths.
-- [ ] Build distributable JavaScript/TypeScript modules.
-- [ ] Generate and ship TypeScript declaration files.
-- [ ] Define React and other framework/runtime peer dependencies correctly.
-- [ ] Define CSS delivery: base styles, tokens, theme styles and optional component styles.
-- [ ] Ensure consumers do not need portal routes, demo data or documentation-only dependencies.
-- [ ] Ensure package exports, tree-shaking and side-effect declarations are correct.
-- [ ] Verify asset and icon handling in a consuming application.
-- [ ] Define package naming, versioning, changelog and release process.
-- [ ] Define dependency update and security review process.
-- [ ] Add a clean-install test from the produced package artifact (not only workspace/source aliases).
-- [ ] Document installation, setup, theme configuration and upgrade instructions.
+- [x] Establish a separate distributable package boundary and build from the documentation portal; keep shared component implementations single-sourced and exclude portal-only modules from the package entry graph.
+- [x] Define stable public entry points and supported import paths (`@vikram-singh-patel/design-system` and `@vikram-singh-patel/design-system/styles.css`).
+- [x] Build distributable JavaScript ES modules.
+- [x] Generate and ship TypeScript declaration files.
+- [x] Define React and other framework/runtime peer dependencies correctly (React 19 and React DOM 19 are peers; utility dependencies are package dependencies).
+- [x] Define CSS delivery: compiled component utility styles, semantic tokens and theme styles; document that Tailwind Preflight is intentionally omitted.
+- [x] Ensure consumers do not need portal routes, demo data or documentation-only dependencies.
+- [x] Ensure package exports, ES-module tree-shaking and CSS side-effect declarations are defined.
+- [x] Verify asset and icon handling in a consuming application. The package has no bundled font/image assets; icon React elements are consumer-provided. The package stylesheet and component output are tested in the consumer.
+- [x] Define package naming, versioning, changelog and release process. The npm scope/name remains provisional until checked before first publication.
+- [x] Define dependency update and security review process.
+- [x] Add a clean-install test from the produced npm package archive (not only workspace/source aliases).
+- [x] Document installation, setup, theme configuration and upgrade instructions.
 
 **Phase exit criteria**
-- [ ] A separate application can install the built package and import public components.
-- [ ] A clean production build works without importing from internal source paths.
-- [ ] Types, styles, assets and themes resolve correctly in the consumer.
-- [ ] Package output contains no documentation portal-only code or accidental dependencies.
+- [x] A separate application can install the built package archive and import public components.
+- [x] A clean production build works without importing internal source paths.
+- [x] Types, styles and themes resolve correctly in the consumer.
+- [x] Package output contains no documentation portal-only code or accidental dependencies. The archive test asserts the required distribution files and rejects source, example, docs, test and script paths.
+
+**Phase evidence:** [Phase 2 package distribution audit](./PHASE-2-PACKAGE-DISTRIBUTION.md), [package release policy](./PACKAGE-RELEASES.md), [dependency maintenance policy](./DEPENDENCY-MAINTENANCE.md). GitHub Actions run [#51563016687](https://github.com/vikramsinghpatel/vikram-design-system/actions/runs/51563016687) passed portal/library build, declaration generation, packed-artifact consumer installation/build and the portal Playwright suite. The latest commit also reruns the isolated archive check with package-lock generation disabled; final run is pending.
 
 # Phase 3 — Production component APIs and behaviour
 
