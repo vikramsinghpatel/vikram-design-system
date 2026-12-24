@@ -79,7 +79,7 @@ The following sRGB contrast ratios were calculated from the canonical token valu
 | Forest white action text on brand primary | 5.48:1 |
 | Default appearance-specific focus colour against light / dark base | 5.17:1 / 10.46:1 |
 
-These values exceed WCAG AA text contrast for the listed text pairs and the 3:1 non-text contrast threshold for the listed focus-colour pairs. The token generator now checks foreground/background, secondary text, primary and status on-colour pairs, and focus/background plus focus/hover-surface contrast for every built-in brand in both light and dark themes; a failed pair blocks the production build. Brand identity does not override the focus colour by default: focus remains appearance-specific to preserve contrast. Phase 3 and Phase 7 must still test actual component states, borders, disabled controls, overlays, data visualisations and every supported theme combination.
+These values exceed WCAG AA text contrast for the listed text pairs and the 3:1 non-text contrast threshold for the listed focus-colour pairs. The token generator now checks foreground/background, secondary text, primary and status on-colour pairs, and text contrast on hover/selected surfaces, primary and secondary default/hover/pressed states, status on-colours, plus focus/background and focus/hover-surface contrast for every built-in brand in both light and dark themes; a failed pair blocks the production build. Brand identity does not override the focus colour by default: focus remains appearance-specific to preserve contrast. Phase 3 and Phase 7 must still test actual component states, borders, disabled controls, overlays, data visualisations and every supported theme combination.
 
 ## Component contract
 
