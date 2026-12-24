@@ -486,7 +486,14 @@ test("Create/edit form validates fields, focuses the error summary and confirms 
   await submit.click();
   await expect(form.getByRole("status")).toHaveText("Profile created for Aditi Sharma.");
 
-  await form.getByRole("button", { name: "Reset" }).click();
+  await form.getByRole("button", { name: "Cancel" }).click();
   await expect(form.getByLabel("Full name")).toHaveValue("");
   await expect(form.getByRole("status")).toHaveText("Form reset. No changes were saved.");
+
+  await form.getByRole("button", { name: "Load existing profile" }).click();
+  await expect(form.getByLabel("Full name")).toHaveValue("Aditi Sharma");
+  await expect(form.getByRole("button", { name: "Save changes" })).toBeVisible();
+  await form.getByLabel("Full name").fill("Aditi Mehta");
+  await form.getByRole("button", { name: "Save changes" }).click();
+  await expect(form.getByRole("status")).toHaveText("Profile updated for Aditi Mehta.");
 });
