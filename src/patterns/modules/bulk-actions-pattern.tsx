@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Badge, Button, AlertDialog } from "../../components/ui";
-import { BulkSelectionList } from "../../../packages/react/src/patterns";
+import { BulkSelectionList } from "../shared/ReusablePatterns";
 import { initialBulkRecords } from "../support";
 
 type BulkRecord = (typeof initialBulkRecords)[number];
