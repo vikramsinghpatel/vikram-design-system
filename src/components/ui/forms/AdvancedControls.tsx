@@ -153,15 +153,15 @@ export function DatePicker({
   }, [open]);
 
   useEffect(() => {
-    if (!open) return;
-    const focusedDateInMonth = focusedDate.startsWith(`${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, "0")}`);
-    const target = focusedDateInMonth && !isDateDisabled(focusedDate) ? focusedDate : selectedValue && !isDateDisabled(selectedValue) ? selectedValue : !isDateDisabled(todayKey) && todayKey.startsWith(`${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, "0")}`) ? todayKey : firstEnabledDate ?? "";
+    if (!open || !focusDayRef.current) return;
+    focusDayRef.current = false;
     const frame = requestAnimationFrame(() => {
-      if (target) dayRefs.current.get(target)?.focus();
-      else popupRef.current?.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus();
+      const target = dayRefs.current.get(focusedDate);
+      if (target && !target.disabled) target.focus();
+      else popupRef.current?.querySelector<HTMLElement>("select, button:not(:disabled)")?.focus();
     });
     return () => cancelAnimationFrame(frame);
-  }, [open, month, focusedDate, selectedValue, min, max, todayKey, firstEnabledDate]);
+  }, [open, month, focusedDate]);
 
   const chooseDate = (date: Date) => {
     const next = dateKey(date);
@@ -175,6 +175,7 @@ export function DatePicker({
 
   const moveFocus = (date: Date) => {
     const nextKey = dateKey(date);
+    focusDayRef.current = true;
     setFocusedDate(nextKey);
     setMonth(new Date(date.getFullYear(), date.getMonth(), 1));
   };
@@ -213,7 +214,11 @@ export function DatePicker({
       aria-describedby={helperText || error ? hintId : undefined}
       onClick={() => {
         if (!open) {
-          const initial = selectedDate && !isDateDisabled(selectedValue) ? selectedDate : new Date();
+          const today = new Date();
+          const initialKey = selectedDate && !isDateDisabled(selectedValue) ? selectedValue : min && dateKey(today) < min ? min : max && dateKey(today) > max ? max : dateKey(today);
+          const parsed = new Date(initialKey + "T12:00:00");
+          const initial = Number.isNaN(parsed.getTime()) ? today : parsed;
+          focusDayRef.current = true;
           setMonth(new Date(initial.getFullYear(), initial.getMonth(), 1));
           setFocusedDate(dateKey(initial));
         }
