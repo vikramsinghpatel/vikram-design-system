@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { patternGroups, templateGroups } from "../src/config/navigation";
 import { patternDefinitions } from "../src/patterns/catalog";
+import { patternRegistry } from "../src/patterns/registry";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
@@ -377,6 +378,7 @@ test("pattern catalogue has unique IDs and explicit non-overlapping purposes", (
   expect(new Set(ids).size).toBe(ids.length);
   expect(new Set(purposes).size).toBe(purposes.length);
   expect(patternDefinitions).toHaveLength(33);
+  expect(Object.keys(patternRegistry).sort()).toEqual([...ids].sort());
   for (const pattern of patternDefinitions) {
     expect(pattern.purpose.length).toBeGreaterThan(20);
     expect(pattern.boundary.length).toBeGreaterThan(10);

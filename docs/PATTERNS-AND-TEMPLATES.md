@@ -81,4 +81,4 @@ Before adding or retaining a pattern, record its user problem, expected outcome,
 
 ## Current implementation note
 
-The portal still contains grouped legacy pattern showcase modules. This milestone is extracting those entries into independent modules and a typed registry. Do not treat a catalogue entry as production-ready until its implementation is isolated, documented and tested independently.
+Twenty-five workflow patterns now live in independent modules with a shared typed support layer and registry. The eight core product patterns still share a legacy stateful showcase and must be split before this milestone can be certified. Do not treat a catalogue entry as production-ready until its implementation is isolated, documented and tested independently.
