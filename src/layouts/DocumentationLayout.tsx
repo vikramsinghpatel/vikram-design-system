@@ -70,6 +70,8 @@ export function DocumentationLayout() {
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const mobileTriggerRef = useRef<HTMLButtonElement>(null);
+  const mobileDrawerRef = useRef<HTMLElement>(null);
 
   const pathname = location.pathname;
   const isComponents = pathname.startsWith("/components");
@@ -84,11 +86,44 @@ export function DocumentationLayout() {
 
   useEffect(() => {
     if (!mobileOpen) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMobileOpen(false);
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : mobileTriggerRef.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const getFocusable = () => Array.from(
+      mobileDrawerRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), select:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ) ?? [],
+    ).filter((element) => element.getClientRects().length > 0);
+    requestAnimationFrame(() => (getFocusable()[0] ?? mobileDrawerRef.current)?.focus());
+    const handleDrawerKeys = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMobileOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = getFocusable();
+      if (!focusable.length) {
+        event.preventDefault();
+        mobileDrawerRef.current?.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
+    window.addEventListener("keydown", handleDrawerKeys);
+    return () => {
+      window.removeEventListener("keydown", handleDrawerKeys);
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus?.isConnected) previousFocus.focus();
+    };
   }, [mobileOpen]);
 
   const searchItems = useMemo(() => {
@@ -312,6 +347,7 @@ export function DocumentationLayout() {
 
       <header className="sticky top-0 z-40 flex h-16 items-center gap-3 border-b border-border bg-surface px-4 sm:px-6">
         <button
+          ref={mobileTriggerRef}
           type="button"
           onClick={() => setMobileOpen((value) => !value)}
           aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
@@ -382,9 +418,11 @@ export function DocumentationLayout() {
               className="absolute inset-0 bg-black/30"
             />
             <aside
+              ref={mobileDrawerRef}
               id="mobile-navigation-drawer"
               aria-label="Mobile navigation"
-              className="absolute inset-y-0 left-0 flex w-[min(88vw,340px)] flex-col overflow-y-auto border-r border-border bg-background shadow-xl"
+              tabIndex={-1}
+              className="absolute inset-y-0 left-0 flex w-[min(88vw,340px)] flex-col overflow-y-auto border-r border-border bg-background shadow-xl focus:outline-none"
             >
               {renderSidebar(false, false)}
             </aside>
