@@ -9,6 +9,7 @@ export function DropdownMenu({ label, items }: { label: string; items: DropdownI
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const initialFocusRef = useRef<"first" | "last">("first");
 
   useEffect(() => {
     if (!open) return;
@@ -16,7 +17,10 @@ export function DropdownMenu({ label, items }: { label: string; items: DropdownI
       if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false);
     };
     const frame = requestAnimationFrame(() => {
-      menuRef.current?.querySelector<HTMLButtonElement>('button[role="menuitem"]:not(:disabled)')?.focus();
+      const items = Array.from(menuRef.current?.querySelectorAll<HTMLButtonElement>('button[role="menuitem"]:not(:disabled)') ?? []);
+      const target = initialFocusRef.current === "last" ? items[items.length - 1] : items[0];
+      target?.focus();
+      initialFocusRef.current = "first";
     });
     document.addEventListener("pointerdown", onPointerDown);
     return () => {
@@ -64,10 +68,14 @@ export function DropdownMenu({ label, items }: { label: string; items: DropdownI
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={`${id}-menu`}
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => {
+          initialFocusRef.current = "first";
+          setOpen((value) => !value);
+        }}
         onKeyDown={(event) => {
           if ((event.key === "ArrowDown" || event.key === "ArrowUp") && !open) {
             event.preventDefault();
+            initialFocusRef.current = event.key === "ArrowUp" ? "last" : "first";
             setOpen(true);
           }
         }}
