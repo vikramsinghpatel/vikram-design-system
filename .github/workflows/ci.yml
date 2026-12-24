@@ -18,8 +18,10 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Typecheck and build
+      - name: Typecheck and build portal and library
         run: npm run build
+      - name: Verify package in an independent consumer application
+        run: npm run test:consumer
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: Run browser and accessibility smoke tests
