@@ -89,5 +89,5 @@ export function getPatternSource(id: string): SourceFile | null {
 }
 
 export function getLocalSourceImports(content: string) {
-  return Array.from(content.matchAll(/from\\s+["'](\\.{1,2}\\/[^"']+)["']/g), (match) => match[1]);
+  return Array.from(content.matchAll(/from\s+["'](\.{1,2}\/[^"']+)["']/g), (match) => match[1]);
 }
