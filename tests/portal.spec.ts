@@ -312,3 +312,19 @@ test("Combobox filters options, supports keyboard selection and required validat
   await input.press("Enter");
   await expect(input).toHaveValue("United States");
 });
+
+test("IconButton exposes its accessible label and native tooltip", async ({ page }) => {
+  await page.goto("/components/icon-button");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+
+  const addButton = page.getByRole("button", { name: "Add item" });
+  await expect(addButton).toBeVisible();
+  await expect(addButton).toHaveAttribute("title", "Add item");
+  await expect(addButton).toHaveClass(/size-9/);
+
+  const editButton = page.getByRole("button", { name: "Edit item" });
+  await expect(editButton).toHaveAttribute("title", "Edit item");
+  await expect(editButton).toHaveClass(/border/);
+
+  await expect(page.getByRole("button", { name: "More actions" })).toBeVisible();
+});
