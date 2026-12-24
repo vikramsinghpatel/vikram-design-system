@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button, Card, Input, Select } from "../../components/ui";
-import { MultiStepForm } from "../../../packages/react/src/patterns";
+import { MultiStepForm } from "../shared/MultiStepForm";
 
 export function CheckoutFlow() {
   const [fullName, setFullName] = useState("");
@@ -18,7 +18,7 @@ export function CheckoutFlow() {
     const next: Record<string, string> = {};
     if (!fullName.trim()) next.fullName = "Enter the recipient name.";
     if (!email.trim()) next.email = "Enter an email address.";
-    else if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.trim())) next.email = "Enter a valid email address.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) next.email = "Enter a valid email address.";
     if (!address.trim()) next.address = "Enter a delivery address.";
     setErrors(next);
     return Object.keys(next).length === 0;

@@ -1,8 +1,8 @@
 # Component API contracts
 
-**Scope:** Public React component API for the v1 package. The package root is the supported import surface; internal source paths are implementation details.
+**Scope:** Component API contracts for source copied into product repositories. Copy the implementation and its required dependencies; do not install or import a package.
 
-## Import contract
+## Source-copy contract
 
 ```tsx
 import {
@@ -13,7 +13,7 @@ import type {
 } from "@vikram-singh-patel/design-system";
 ```
 
-Each component family re-exports its value and supported prop/data types through `src/components/ui/<family>/index.ts`. `packages/react/src/index.ts` re-exports the shared UI surface. Keep these exports in sync when a public component contract changes.
+Each component family re-exports its value and supported prop/data types through `src/components/ui/<family>/index.ts`. The canonical component source lives under `src/components/ui/`. Keep the family-level source and documentation in sync when a component contract changes.
 
 ## State ownership
 
@@ -69,11 +69,11 @@ Do not silently normalize callback signatures in a patch release. Any future cha
 For every component API change:
 
 1. Export the public type from the component module and its family barrel.
-2. Confirm the package root declaration output includes the type.
+2. Confirm the copied component source exports the required type.
 3. Add or update browser tests for changed interaction, form and accessibility behaviour.
-4. Run `npm run build`, `npm run test:consumer` and `npm run test:e2e`.
+4. Run the portal typecheck/build and relevant interaction tests; verify copied source in a clean product fixture.
 5. Record any manual keyboard/screen-reader checks separately. Automated axe results do not certify WCAG conformance.
 
 ## Known compatibility note
 
-The API has evolved while the package is still pre-1.0. Treat the current signatures as the v1 candidate contract; do not publish the package until component, consumer and accessibility exit criteria are met.
+Treat these signatures as source-copy contracts. A component is not copy-ready until its full source, internal dependencies, token requirements and usage example are documented.

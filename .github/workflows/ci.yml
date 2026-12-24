@@ -28,10 +28,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Typecheck and build portal and library
+      - name: Typecheck and build documentation portal
         run: npm run build
-      - name: Verify package in an independent consumer application
-        run: npm run test:consumer
       - name: Install Playwright browser
         if: github.event_name != 'pull_request' || github.event.pull_request.base.ref == 'milestone-c-figma-integration'
         run: npx playwright install --with-deps chromium

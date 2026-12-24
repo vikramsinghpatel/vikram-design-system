@@ -1,4 +1,72 @@
 import { Card } from "../components/ui";
+
+const steps = [
+  ["Choose", "Open a component, pattern or template and review its live behaviour."],
+  ["Copy", "Copy the implementation and every dependency listed for that asset."],
+  ["Adapt", "Place the files in your product and connect your own data, routes and business logic."],
+  ["Verify", "Run the product build, keyboard checks and accessibility review."],
+];
+
 export function DevelopersPage() {
-  return <div className="space-y-6"><header className="border-b border-border pb-6"><p className="text-[10px] font-semibold uppercase tracking-wider text-foreground-tertiary">Adoption</p><h1 className="mt-2 text-3xl font-semibold">Developer resources</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-foreground-secondary">Implementation guidance for consuming shared components and extending the system safely.</p></header><Card padding="md"><h2 className="text-sm font-semibold">Current stack</h2><div className="mt-4 grid gap-3 sm:grid-cols-2">{[["Framework","React 19 + TypeScript"],["Build","Vite"],["Styling","Tailwind CSS v4 + semantic CSS variables"],["Themes","Light, dark and system"],["Icons","Material Symbols Rounded"],["Typography","DM Sans"]].map(([label,value])=><div key={label} className="rounded-md bg-surface-muted p-3"><p className="text-[10px] text-foreground-tertiary">{label}</p><p className="mt-1 text-xs font-medium">{value}</p></div>)}</div></Card><Card padding="md"><h2 className="text-sm font-semibold">Component import direction</h2><pre className="mt-3 overflow-x-auto rounded-lg bg-surface-muted p-4 text-xs text-foreground-secondary"><code>{'import { Button, Input } from "@vikram-design-system/ui";\n\nexport function SaveAction() {\n  return <Button>Save changes</Button>;\n}'}</code></pre></Card></div>;
+  return (
+    <div className="space-y-6">
+      <header className="border-b border-border pb-6">
+        <p className="text-[10px] font-semibold uppercase tracking-wider text-foreground-tertiary">Adoption</p>
+        <h1 className="mt-2 text-3xl font-semibold">Copy into your project</h1>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-foreground-secondary">
+          Take the source code you need, add it to your own React project, and adapt it there.
+          No design-system package installation or runtime import is required.
+        </p>
+      </header>
+
+      <Card padding="md">
+        <h2 className="text-sm font-semibold">The workflow</h2>
+        <ol className="mt-4 grid gap-3 sm:grid-cols-2">
+          {steps.map(([title, description], index) => (
+            <li key={title} className="flex gap-3 rounded-md bg-surface-muted p-3">
+              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-surface text-xs font-semibold">{index + 1}</span>
+              <div>
+                <p className="text-xs font-semibold">{title}</p>
+                <p className="mt-1 text-xs leading-5 text-foreground-secondary">{description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Card>
+
+      <Card padding="md">
+        <h2 className="text-sm font-semibold">Source locations</h2>
+        <dl className="mt-3 space-y-3 text-xs">
+          {[
+            ["Components", "src/components/ui/"],
+            ["Patterns", "src/patterns/modules/"],
+            ["Shared pattern building blocks", "src/patterns/shared/"],
+            ["Authentication templates", "src/pages/AuthenticationTemplates.tsx"],
+            ["Marketing sections", "src/components/MarketingPatterns.tsx"],
+            ["Tokens", "tokens/tokens.json + src/styles/tokens.css"],
+          ].map(([label, path]) => (
+            <div key={label} className="flex flex-wrap justify-between gap-2 border-b border-border pb-2 last:border-0">
+              <dt className="text-foreground-secondary">{label}</dt>
+              <dd className="font-mono text-foreground">{path}</dd>
+            </div>
+          ))}
+        </dl>
+      </Card>
+
+      <Card padding="md">
+        <h2 className="text-sm font-semibold">Copy contract</h2>
+        <ul className="mt-3 list-disc space-y-2 pl-5 text-xs leading-5 text-foreground-secondary">
+          <li>Copy the selected source and all required internal dependencies.</li>
+          <li>Copy the semantic token CSS used by the implementation.</li>
+          <li>Keep API calls, persistence, routing and business rules inside your product.</li>
+          <li>For Next.js App Router, place interactive components below a Client Component boundary.</li>
+          <li>After copying, the destination project owns and maintains its code independently.</li>
+        </ul>
+      </Card>
+
+      <p className="text-xs leading-5 text-foreground-tertiary">
+        The current playground copies editable usage examples. Complete source-and-dependency bundle copying is being implemented separately; use the source locations above until that workflow is available.
+      </p>
+    </div>
+  );
 }
