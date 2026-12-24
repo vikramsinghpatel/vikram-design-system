@@ -16,6 +16,20 @@ test("portal routes between primary sections", async ({ page }) => {
   await expect(page.locator("main h1", { hasText: "Searchable directory" })).toBeVisible();
 });
 
+test("a product can preview a custom brand without changing the portal theme", async ({ page }) => {
+  await page.goto("/branding");
+  const outer = page.locator("#root > div[data-theme]");
+  const outerBrandBefore = await outer.getAttribute("data-brand");
+  const preview = page.getByRole("region", { name: "Independent product theme preview" });
+  await expect(preview.getByRole("heading", { name: "Independent brand surface" })).toBeVisible();
+  const button = preview.getByRole("button", { name: "Primary action" });
+  const buttonBackground = await button.evaluate((element) => getComputedStyle(element).backgroundColor);
+  const nestedTheme = preview.locator("[data-theme='light'][data-brand='acme']");
+  await expect(nestedTheme).toHaveCount(1);
+  expect(buttonBackground).toBe("rgb(29, 78, 216)");
+  await expect(outer).toHaveAttribute("data-brand", outerBrandBefore ?? "default");
+});
+
 test("appearance controls update the active theme", async ({ page }) => {
   const root = page.locator("#root > div[data-theme]");
   for (const mode of ["light", "dark", "system"]) {
