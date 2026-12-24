@@ -596,3 +596,36 @@ test("Bulk actions select records, update status, clear selection and confirm de
   await expect(page.getByText("4 users")).toHaveCount(0);
   await expect(page.getByText("3 users")).toBeVisible();
 });
+
+
+test("Import/export maps CSV columns, validates rows, imports valid records and downloads CSV", async ({ page }) => {
+  await page.goto("/patterns/import-export");
+
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download sample CSV" }).click();
+  const sampleDownload = await downloadPromise;
+  expect(sampleDownload.suggestedFilename()).toBe("records-import-template.csv");
+
+  await page.getByLabel("Choose CSV file").setInputFiles({
+    name: "team.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from("email,full_name,role\\nvalid@example.com,Neha Verma,Editor\\nnot-an-email,Rahul Das,Viewer\\nmissing@example.com,,Admin"),
+  });
+
+  await expect(page.getByText("3 rows detected")).toBeVisible();
+  await expect(page.getByLabel("Map name column")).toHaveValue("full_name");
+  await expect(page.getByLabel("Map email column")).toHaveValue("email");
+  await expect(page.getByText("1 valid", { exact: false })).toBeVisible();
+  await expect(page.getByText("Email is invalid")).toBeVisible();
+  await expect(page.getByText("Name is required")).toBeVisible();
+
+  await page.getByRole("button", { name: "Import 1 valid rows" }).click();
+  await expect(page.getByRole("status")).toContainText("1 records imported. 2 invalid rows were skipped.");
+  await expect(page.getByText("Neha Verma")).toBeVisible();
+  await expect(page.getByText("4 records available to export")).toBeVisible();
+
+  const exportPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export CSV" }).click();
+  const exportDownload = await exportPromise;
+  expect(exportDownload.suggestedFilename()).toBe("records-export.csv");
+});
