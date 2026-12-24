@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Badge, Select } from "../../components/ui";
-import { DataTable } from "../../../packages/react/src/patterns";
+import { DataTable } from "../shared/ReusablePatterns";
 
 const orders = [
   { id: "ORD-2048", customer: "Aarav Mehta", date: "18 Dec 2026", amount: 24800, status: "Paid" },
