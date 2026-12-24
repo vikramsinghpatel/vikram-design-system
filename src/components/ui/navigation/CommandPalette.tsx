@@ -30,6 +30,7 @@ export function CommandPalette({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const listId = useId();
 
@@ -52,7 +53,10 @@ export function CommandPalette({
         if (dialogRef.current?.open) {
           setOpen(false);
         } else {
-          openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+          const activeElement = document.activeElement;
+          openerRef.current = activeElement instanceof HTMLElement && activeElement !== document.body
+            ? activeElement
+            : triggerRef.current;
           setOpen(true);
         }
       }
@@ -154,6 +158,7 @@ export function CommandPalette({
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         onClick={(event) => {
           openerRef.current = event.currentTarget;
