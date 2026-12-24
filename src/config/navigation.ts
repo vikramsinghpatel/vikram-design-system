@@ -31,6 +31,7 @@ export const patternGroups: { label: string; items: { id: string; label: string 
     { id: "data-table-toolbar", label: "Data table with toolbar" },
     { id: "list-detail", label: "List–detail" },
     { id: "bulk-actions", label: "Bulk actions" },
+    { id: "import-export", label: "Import / export" },
     { id: "form-validation", label: "Create / edit form" },
     { id: "empty-state-recovery", label: "Empty state & recovery" },
   ] },
