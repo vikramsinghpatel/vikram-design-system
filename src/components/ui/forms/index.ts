@@ -5,3 +5,4 @@ export { DateRangePicker, type DateRangeValue } from "./DateRangePicker";
 
 export { MultiSelect } from "./MultiSelect";
 export { Combobox } from "./Combobox";
+export { TimePicker } from "./TimePicker";
