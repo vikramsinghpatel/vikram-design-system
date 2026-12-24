@@ -286,3 +286,28 @@ test("template navigation exposes every implemented template", async ({ page }) 
     await expect(page).toHaveURL(new RegExp(`/templates/${templateId}$`));
   }
 });
+
+
+test("Combobox filters options, supports keyboard selection and required validation", async ({ page }) => {
+  await page.goto("/components/combobox");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+
+  const input = page.getByRole("combobox", { name: "Country" });
+  const requiredField = page.locator('input[required][aria-hidden="true"]');
+  await expect(input).toBeVisible();
+  await input.fill("indi");
+  const listbox = page.getByRole("listbox", { name: "Country" });
+  await expect(listbox.getByRole("option", { name: "India" })).toBeVisible();
+  await expect(listbox.getByRole("option", { name: "Japan" })).toHaveCount(0);
+  await input.press("ArrowDown");
+  await input.press("Enter");
+  await expect(input).toHaveValue("India");
+  await expect(requiredField).toHaveValue("in");
+  await expect(listbox).toHaveCount(0);
+
+  await input.fill("United");
+  await input.press("ArrowDown");
+  await input.press("ArrowDown");
+  await input.press("Enter");
+  await expect(input).toHaveValue("United States");
+});
