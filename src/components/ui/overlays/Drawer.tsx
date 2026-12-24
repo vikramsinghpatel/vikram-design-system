@@ -1,9 +1,9 @@
 import { useEffect, useId, useRef, type MouseEvent, type ReactNode, type RefObject } from "react";
 
-type DrawerPlacement = "left" | "right";
-type DrawerSize = "sm" | "md" | "lg";
+export type DrawerPlacement = "left" | "right";
+export type DrawerSize = "sm" | "md" | "lg";
 
-type DrawerProps = {
+export type DrawerProps = {
   open: boolean;
   onClose: () => void;
   title: string;

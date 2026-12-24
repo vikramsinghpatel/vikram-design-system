@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { cn } from "../../../lib/cn";
 
-export type ProgressProps = {
+type ProgressProps = {
   value: number;
   max?: number;
   label?: string;
@@ -21,7 +21,7 @@ export function Progress({ value, max = 100, label, labelId, showValue = true, c
     <div className={cn("w-full", className)}>
       {(label || showValue) && (
         <div className="mb-2 flex items-center justify-between gap-3 text-xs">
-          {label && <span id={accessibleLabelId ?? generatedLabelId} className="font-medium text-foreground">{label}</span>}
+          {label && <span id={generatedLabelId} className="font-medium text-foreground">{label}</span>}
           {showValue && <span className="tabular-nums text-foreground-secondary">{Math.round(percent)}%</span>}
         </div>
       )}

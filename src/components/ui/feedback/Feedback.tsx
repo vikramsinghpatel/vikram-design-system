@@ -1,7 +1,12 @@
 import { cloneElement, useId, useRef, useState, type HTMLAttributes, type PointerEvent as ReactPointerEvent, type ReactElement, type ReactNode } from "react";
 import { cn } from "../../../lib/cn";
 
-type Tone = "neutral" | "success" | "warning" | "danger" | "info";
+export type FeedbackTone = "neutral" | "success" | "warning" | "danger" | "info";
+type Tone = FeedbackTone;
+export type BadgeProps = HTMLAttributes<HTMLSpanElement> & { tone?: Tone };
+export type AlertProps = HTMLAttributes<HTMLDivElement> & { tone?: Tone; title?: string; children: ReactNode };
+export type TooltipProps = { content: string; children: ReactElement<any>; className?: string };
+export type AvatarProps = { name: string; src?: string; size?: "sm" | "md" | "lg"; className?: string };
 const badgeTones: Record<Tone, string> = {
   neutral: "bg-surface-muted text-foreground-secondary",
   success: "bg-success/10 text-success",
@@ -10,7 +15,7 @@ const badgeTones: Record<Tone, string> = {
   info: "bg-focus/10 text-focus",
 };
 
-export function Badge({ tone = "neutral", className, children, ...props }: HTMLAttributes<HTMLSpanElement> & { tone?: Tone }) {
+export function Badge({ tone = "neutral", className, children, ...props }: BadgeProps) {
   return <span className={cn("inline-flex items-center rounded-full px-2.5 py-1 text-xs-compact font-medium leading-none", badgeTones[tone], className)} {...props}>{children}</span>;
 }
 
@@ -22,7 +27,7 @@ const alertTones: Record<Tone, string> = {
   info: "border-focus/25 bg-focus/5 text-focus",
 };
 
-export function Alert({ tone = "info", title, children, className, ...props }: HTMLAttributes<HTMLDivElement> & { tone?: Tone; title?: string; children: ReactNode }) {
+export function Alert({ tone = "info", title, children, className, ...props }: AlertProps) {
   const role = tone === "danger" ? "alert" : "status";
   return <div role={role} className={cn("rounded-lg border p-3 text-xs leading-5", alertTones[tone], className)} {...props}>
     {title && <p className="mb-0.5 font-semibold">{title}</p>}
@@ -30,7 +35,7 @@ export function Alert({ tone = "info", title, children, className, ...props }: H
   </div>;
 }
 
-export function Tooltip({ content, children, className }: { content: string; children: ReactElement<any>; className?: string }) {
+export function Tooltip({ content, children, className }: TooltipProps) {
   const id = useId();
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -92,7 +97,7 @@ export function Tooltip({ content, children, className }: { content: string; chi
   </span>;
 }
 
-export function Avatar({ name, src, size = "md", className }: { name: string; src?: string; size?: "sm" | "md" | "lg"; className?: string }) {
+export function Avatar({ name, src, size = "md", className }: AvatarProps) {
   const sizeClass = { sm: "size-7 text-2xs", md: "size-9 text-xs", lg: "size-12 text-sm" }[size];
   const initials = name.trim().split(/\\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
   return <span role="img" aria-label={name} className={cn("inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-subtle font-semibold text-foreground-secondary", sizeClass, className)}>

@@ -1,12 +1,14 @@
 import type { ReactNode } from "react";
 
-type AccordionItem = {
+export type AccordionItem = {
   id?: string;
   title: string;
   content: ReactNode;
 };
 
-export function Accordion({ items }: { items: AccordionItem[] }) {
+export type AccordionProps = { items: AccordionItem[] };
+
+export function Accordion({ items }: AccordionProps) {
   return (
     <div className="divide-y divide-border rounded-lg border border-border">
       {items.map((item, index) => (

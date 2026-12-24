@@ -1,7 +1,8 @@
 import { useId, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "../../../lib/cn";
 
-type TabItem = { label: string; value: string; content: ReactNode; disabled?: boolean };
+export type TabItem = { label: string; value: string; content: ReactNode; disabled?: boolean };
+export type TabsProps = { tabs: TabItem[]; value: string; onChange: (value: string) => void; ariaLabel?: string; className?: string };
 
 export function Tabs({
   tabs,
@@ -9,13 +10,7 @@ export function Tabs({
   onChange,
   ariaLabel = "Content sections",
   className,
-}: {
-  tabs: TabItem[];
-  value: string;
-  onChange: (value: string) => void;
-  ariaLabel?: string;
-  className?: string;
-}) {
+}: TabsProps) {
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
   const id = useId();
 

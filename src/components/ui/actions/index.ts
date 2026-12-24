@@ -1,5 +1,6 @@
 export { Button } from "./Button";
 export { DropdownMenu } from "./DropdownMenu";
+export type { DropdownItem, DropdownMenuProps } from "./DropdownMenu";
 export { IconButton } from "./IconButton";
 
 export type { ButtonProps, ButtonSize, ButtonVariant } from "./Button";

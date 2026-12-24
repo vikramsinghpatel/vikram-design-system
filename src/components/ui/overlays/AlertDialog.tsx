@@ -1,7 +1,7 @@
 import { Button } from "../actions/Button";
 import { Dialog } from "./Dialog";
 
-type AlertDialogProps = {
+export type AlertDialogProps = {
   open: boolean;
   onClose: () => void;
   onConfirm: () => void;
