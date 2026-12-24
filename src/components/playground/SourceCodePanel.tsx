@@ -23,7 +23,7 @@ export function SourceCodePanel({
   };
 
   const localImports = Array.from(
-  return Array.from(source.matchAll(/from\s+["'](\.{1,2}\/[^"']+)["']/g), (match) => match[1]);
+    source.matchAll(/from\s+["'](\.{1,2}\/[^"']+)["']/g),
     (match) => match[1],
   );
 
