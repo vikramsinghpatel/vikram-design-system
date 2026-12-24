@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ApprovalWorkflowCard } from "../../../packages/react/src/patterns";
+import { ApprovalWorkflowCard } from "../shared/ReusablePatterns";
 
 type Decision = "approve" | "reject";
 
