@@ -52,7 +52,7 @@ Product applications set the theme attributes at their application root to scope
 
 ## Foundation usage guidance
 
-- **Typography:** Use the DM Sans family and the defined size, weight and line-height scales. Establish hierarchy with semantic text roles; do not use typography size alone to communicate meaning.
+- **Typography:** Use the DM Sans family and the defined size, weight and line-height scales. Display and page headings use the larger 2xl–5xl roles; body copy uses base/sm; labels use xs; captions and dense metadata use xs-compact/2xs; 3xs is reserved for non-essential micro metadata such as keyboard hints. Establish hierarchy with semantic text roles; do not use typography size alone to communicate meaning.
 - **Spacing and layout:** Use the 4px-based spacing scale. Prefer content-width tokens and mobile-first layouts. The shared breakpoint reference is 640, 768, 1024, 1280 and 1536 CSS px; breakpoints are guidance, not a reason to force every component to change at every threshold.
 - **Shape and elevation:** Use the radius scale consistently. Prefer borders and surface contrast for ordinary grouping; reserve elevation tokens for raised and overlay layers.
 - **Iconography:** Use Material Symbols Rounded in the portal, at 16, 20 or 24px. The default icon style uses the outlined/zero-fill axis; reserve filled icons for meaningful selected or active states. Decorative icons must be hidden from assistive technology; icon-only controls require an accessible name. Product icon sets may be adapted by the consuming application without changing component behaviour.
