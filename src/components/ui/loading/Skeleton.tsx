@@ -1,7 +1,7 @@
 import type { HTMLAttributes } from "react";
 import { cn } from "../../../lib/cn";
 
-type SkeletonProps = HTMLAttributes<HTMLDivElement> & {
+export type SkeletonProps = HTMLAttributes<HTMLDivElement> & {
   animate?: boolean;
 };
 

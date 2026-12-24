@@ -2,7 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type ChangeEvent, 
 import { createPortal } from "react-dom";
 import { cn } from "../../../lib/cn";
 
-type Option = { label: string; value: string; disabled?: boolean };
+export type ToggleGroupOption = { label: string; value: string; disabled?: boolean };
 
 function dateKey(date: Date) {
   const year = date.getFullYear();
@@ -287,19 +287,23 @@ export function DatePicker({
   </div>;
 }
 
-export function Slider({ label, value, defaultValue = 50, min = 0, max = 100, step = 1, onChange, disabled }: { label: string; value?: number; defaultValue?: number; min?: number; max?: number; step?: number; onChange?: (value: number) => void; disabled?: boolean }) {
+export type SliderProps = { label: string; value?: number; defaultValue?: number; min?: number; max?: number; step?: number; onChange?: (value: number) => void; disabled?: boolean };
+export function Slider({ label, value, defaultValue = 50, min = 0, max = 100, step = 1, onChange, disabled }: SliderProps) {
   const id = useId();
   const [internalValue, setInternalValue] = useState(defaultValue);
   const selectedValue = value ?? internalValue;
   return <div className="space-y-2"><div className="flex items-center justify-between"><label htmlFor={id} className="text-xs font-medium text-foreground">{label}</label><output htmlFor={id} className="text-xs tabular-nums text-foreground-secondary">{selectedValue}</output></div><input id={id} type="range" min={min} max={max} step={step} value={selectedValue} disabled={disabled} onChange={(event) => { const nextValue = Number(event.currentTarget.value); if (value === undefined) setInternalValue(nextValue); onChange?.(nextValue); }} className="w-full accent-primary disabled:opacity-50" /></div>;
 }
 
-export function SearchInput({ label = "Search", value, defaultValue = "", onChange, placeholder = "Search…", className }: { label?: string; value?: string; defaultValue?: string; onChange?: (value: string) => void; placeholder?: string; className?: string }) {
+export type SearchInputProps = { label?: string; value?: string; defaultValue?: string; onChange?: (value: string) => void; placeholder?: string; className?: string };
+export function SearchInput({ label = "Search", value, defaultValue = "", onChange, placeholder = "Search…", className }: SearchInputProps) {
   const id = useId();
   const [internalValue, setInternalValue] = useState(defaultValue);
   const selectedValue = value ?? internalValue;
   return <div className={cn("relative", className)}><label htmlFor={id} className="sr-only">{label}</label><span aria-hidden="true" className="material-symbols-rounded pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-foreground-tertiary">search</span><input id={id} type="search" value={selectedValue} onChange={(event) => { if (value === undefined) setInternalValue(event.currentTarget.value); onChange?.(event.currentTarget.value); }} placeholder={placeholder} className="h-10 w-full rounded-[var(--radius-control)] border border-border bg-surface py-2 pl-9 pr-3 text-sm text-foreground outline-none placeholder:text-foreground-tertiary focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/20" /></div>;
 }
+
+export type FileUploadProps = { label: string; accept?: string; multiple?: boolean; helperText?: string; error?: string; name?: string; required?: boolean; onFilesChange?: (files: File[]) => void; disabled?: boolean; className?: string };
 
 export function FileUpload({
   label,
@@ -369,7 +373,8 @@ export function FileUpload({
   );
 }
 
-export function ToggleGroup({ label, options, value, defaultValue = "", onChange, disabled }: { label: string; options: Option[]; value?: string; defaultValue?: string; onChange?: (value: string) => void; disabled?: boolean }) {
+export type ToggleGroupProps = { label: string; options: ToggleGroupOption[]; value?: string; defaultValue?: string; onChange?: (value: string) => void; disabled?: boolean };
+export function ToggleGroup({ label, options, value, defaultValue = "", onChange, disabled }: ToggleGroupProps) {
   const id = useId();
   const [internalValue, setInternalValue] = useState(defaultValue);
   const selectedValue = value ?? internalValue;

@@ -1,5 +1,5 @@
 import { cn } from "../../../lib/cn";
-type SeparatorProps = { orientation?: "horizontal" | "vertical"; className?: string; decorative?: boolean };
+export type SeparatorProps = { orientation?: "horizontal" | "vertical"; className?: string; decorative?: boolean };
 export function Separator({ orientation = "horizontal", className, decorative = true }: SeparatorProps) {
   const classes = cn("shrink-0 border-0 bg-border", orientation === "horizontal" ? "h-px w-full" : "h-full w-px self-stretch", className);
   if (decorative) return <div aria-hidden="true" className={classes} />;
