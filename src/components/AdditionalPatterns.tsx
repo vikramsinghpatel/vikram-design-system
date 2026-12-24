@@ -587,8 +587,97 @@ function ProfileSummary() {
   return <Card padding="md"><div className="flex items-start gap-4"><div className="flex size-14 items-center justify-center rounded-full bg-primary/10 text-lg font-semibold text-primary">AM</div><div className="min-w-0 flex-1"><h3 className="text-sm font-semibold">Alex Morgan</h3><p className="mt-1 text-xs text-foreground-secondary">Product designer · Design team</p><p className="mt-2 text-[11px] text-foreground-tertiary">San Francisco, CA · Joined March 2024</p></div><Button size="sm" variant={following ? "outline" : "primary"} onClick={() => setFollowing((v) => !v)}>{following ? "Following" : "Follow"}</Button></div><div className="mt-5 grid grid-cols-3 border-t border-border pt-4 text-center"><div><p className="text-lg font-semibold">24</p><p className="text-[10px] text-foreground-secondary">Projects</p></div><div><p className="text-lg font-semibold">1.8k</p><p className="text-[10px] text-foreground-secondary">Followers</p></div><div><p className="text-lg font-semibold">12</p><p className="text-[10px] text-foreground-secondary">Teams</p></div></div></Card>;
 }
 
+
+type MemberRecord = { id: number; name: string; email: string; role: string; status: "Active" | "Invited" | "Suspended" };
+function UserManagementPattern() {
+  const [members, setMembers] = useState<MemberRecord[]>([
+    { id: 1, name: "Aarav Mehta", email: "aarav@example.com", role: "Admin", status: "Active" },
+    { id: 2, name: "Maya Sharma", email: "maya@example.com", role: "Editor", status: "Active" },
+    { id: 3, name: "Rohan Kapoor", email: "rohan@example.com", role: "Viewer", status: "Invited" },
+  ]);
+  const [query, setQuery] = useState("");
+  const [email, setEmail] = useState("");
+  const [role, setRole] = useState("Editor");
+  const [message, setMessage] = useState("");
+  const visible = members.filter((m) => `${m.name} ${m.email}`.toLowerCase().includes(query.toLowerCase()));
+  const invite = () => {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setMessage("Enter a valid email address."); return; }
+    if (members.some((m) => m.email.toLowerCase() === email.toLowerCase())) { setMessage("This member already exists."); return; }
+    setMembers((items) => [...items, { id: Date.now(), name: email.split("@")[0], email, role, status: "Invited" }]);
+    setEmail(""); setMessage("Invitation added to the demo list.");
+  };
+  return <div className="space-y-3">
+    <div className="grid gap-2 sm:grid-cols-[1fr_auto]"><input aria-label="Search members" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search members" className="h-9 rounded-md border border-border bg-surface px-3 text-xs" /><span className="self-center text-xs text-foreground-secondary">{members.length} members</span></div>
+    <div className="grid gap-2 rounded-lg border border-border p-3 sm:grid-cols-[1fr_130px_auto]"><input aria-label="Invite email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@company.com" className="h-9 min-w-0 rounded-md border border-border bg-surface px-3 text-xs" /><select aria-label="Invite role" value={role} onChange={(e) => setRole(e.target.value)} className="h-9 rounded-md border border-border bg-surface px-2 text-xs"><option>Admin</option><option>Editor</option><option>Viewer</option></select><Button size="sm" onClick={invite}>Invite member</Button></div>
+    <div className="overflow-x-auto rounded-lg border border-border"><table className="w-full min-w-[540px] text-left text-xs"><thead className="bg-surface-muted text-foreground-secondary"><tr><th className="p-3">Member</th><th className="p-3">Role</th><th className="p-3">Status</th><th className="p-3">Action</th></tr></thead><tbody>{visible.map((m) => <tr key={m.id} className="border-t border-border"><td className="p-3"><span className="block font-medium">{m.name}</span><span className="text-foreground-secondary">{m.email}</span></td><td className="p-3"><select aria-label={`${m.name} role`} value={m.role} onChange={(e) => setMembers((items) => items.map((item) => item.id === m.id ? { ...item, role: e.target.value } : item))} className="rounded border border-border bg-surface p-1"><option>Admin</option><option>Editor</option><option>Viewer</option></select></td><td className="p-3">{m.status}</td><td className="p-3"><button type="button" className="text-foreground-secondary underline" onClick={() => setMembers((items) => items.map((item) => item.id === m.id ? { ...item, status: item.status === "Suspended" ? "Active" : "Suspended" } : item))}>{m.status === "Suspended" ? "Reactivate" : "Suspend"}</button></td></tr>)}</tbody></table></div>
+    {message && <p role="status" className="text-xs text-foreground-secondary">{message}</p>}
+    <p className="text-[10px] text-foreground-tertiary">Demo only. Invitations and member access are not sent to a backend.</p>
+  </div>;
+}
+
+function AuditLogPattern() {
+  const entries = [
+    { actor: "Maya Sharma", action: "Updated workspace settings", target: "Workspace", time: "Today, 10:42", type: "Settings" },
+    { actor: "Aarav Mehta", action: "Invited a team member", target: "rohan@example.com", time: "Today, 09:18", type: "Members" },
+    { actor: "Alex Morgan", action: "Exported customer records", target: "Customers · CSV", time: "Yesterday, 16:30", type: "Data" },
+    { actor: "Maya Sharma", action: "Changed a role permission", target: "Editor", time: "Yesterday, 14:05", type: "Access" },
+  ];
+  const [filter, setFilter] = useState("All events");
+  const [query, setQuery] = useState("");
+  const filtered = entries.filter((e) => (filter === "All events" || e.type === filter) && `${e.actor} ${e.action} ${e.target}`.toLowerCase().includes(query.toLowerCase()));
+  return <div className="space-y-3">
+    <div className="flex flex-wrap gap-2"><input aria-label="Search audit events" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search activity" className="h-9 min-w-0 flex-1 rounded-md border border-border bg-surface px-3 text-xs" /><select aria-label="Audit event type" value={filter} onChange={(e) => setFilter(e.target.value)} className="h-9 rounded-md border border-border bg-surface px-2 text-xs">{["All events", "Settings", "Members", "Data", "Access"].map((v) => <option key={v}>{v}</option>)}</select></div>
+    <div className="divide-y divide-border rounded-lg border border-border">{filtered.map((e, i) => <div key={i} className="flex flex-wrap items-start justify-between gap-2 p-3 text-xs"><div><p className="font-medium">{e.action}</p><p className="mt-1 text-foreground-secondary">{e.actor} · {e.target}</p></div><div className="text-right"><span className="rounded bg-surface-muted px-2 py-1">{e.type}</span><p className="mt-2 text-foreground-tertiary">{e.time}</p></div></div>)}{filtered.length === 0 && <p className="p-5 text-center text-xs text-foreground-secondary">No matching events.</p>}</div>
+    <p className="text-[10px] text-foreground-tertiary">Sample audit data for layout demonstration; not a tamper-proof activity record.</p>
+  </div>;
+}
+
+function ApiKeyManagementPattern() {
+  const [keys, setKeys] = useState([{ id: 1, name: "Production API", value: "sk_live_demo_••••••••••••8f2a", created: "12 Dec 2026", visible: false, active: true }, { id: 2, name: "Staging integration", value: "sk_test_demo_••••••••••••3c91", created: "08 Dec 2026", visible: false, active: true }]);
+  const [name, setName] = useState("");
+  const [notice, setNotice] = useState("");
+  const create = () => { if (!name.trim()) { setNotice("Enter a key name."); return; } setKeys((items) => [...items, { id: Date.now(), name: name.trim(), value: "sk_demo_••••••••••••" + Math.random().toString(16).slice(2, 6), created: "Just now", visible: false, active: true }]); setName(""); setNotice("Demo key created. Copy it now in a real application."); };
+  return <div className="space-y-3">
+    <div className="flex flex-col gap-2 sm:flex-row"><input aria-label="API key name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Reporting integration" className="h-9 min-w-0 flex-1 rounded-md border border-border bg-surface px-3 text-xs" /><Button size="sm" onClick={create}>Create API key</Button></div>
+    <div className="divide-y divide-border rounded-lg border border-border">{keys.map((key) => <div key={key.id} className="space-y-2 p-3"><div className="flex flex-wrap items-center justify-between gap-2"><span className="text-xs font-medium">{key.name}</span><span className="text-[11px] text-foreground-secondary">{key.active ? "Active" : "Revoked"}</span></div><code className="block break-all rounded bg-surface-muted p-2 text-[11px]">{key.value}</code><div className="flex gap-3 text-[11px]"><span className="text-foreground-tertiary">Created {key.created}</span><button type="button" disabled={!key.active} className="underline disabled:opacity-40" onClick={() => setKeys((items) => items.map((item) => item.id === key.id ? { ...item, active: false } : item))}>Revoke key</button></div></div>)}</div>
+    {notice && <p role="status" className="text-xs text-foreground-secondary">{notice}</p>}
+    <p className="text-[10px] text-foreground-tertiary">Illustrative keys only. No real credentials are generated or connected.</p>
+  </div>;
+}
+
+function BillingInvoicesPattern() {
+  const invoices = [{ id: "INV-2026-014", date: "01 Dec 2026", amount: "₹2,499.00", status: "Paid" }, { id: "INV-2026-013", date: "01 Nov 2026", amount: "₹2,499.00", status: "Paid" }, { id: "INV-2026-012", date: "01 Oct 2026", amount: "₹2,499.00", status: "Paid" }];
+  const [method, setMethod] = useState("Visa ending 4242");
+  const [notice, setNotice] = useState("");
+  return <div className="space-y-4">
+    <div className="grid gap-3 sm:grid-cols-2"><div className="rounded-lg border border-border p-3"><p className="text-xs text-foreground-secondary">Current plan</p><p className="mt-1 text-lg font-semibold">Business</p><p className="text-xs text-foreground-secondary">₹2,499 / month</p></div><div className="rounded-lg border border-border p-3"><p className="text-xs text-foreground-secondary">Next billing date</p><p className="mt-1 text-lg font-semibold">01 Jan 2027</p><p className="text-xs text-foreground-secondary">Auto-renewal enabled</p></div></div>
+    <label className="block space-y-1 text-xs font-medium">Payment method<select aria-label="Payment method" value={method} onChange={(e) => setMethod(e.target.value)} className="h-9 w-full rounded-md border border-border bg-surface px-3 font-normal"><option>Visa ending 4242</option><option>UPI · alex@okaxis</option><option>Net banking</option></select></label>
+    <div className="overflow-x-auto rounded-lg border border-border"><table className="w-full min-w-[440px] text-left text-xs"><thead className="bg-surface-muted"><tr><th className="p-3">Invoice</th><th className="p-3">Date</th><th className="p-3">Amount</th><th className="p-3">Status</th></tr></thead><tbody>{invoices.map((i) => <tr key={i.id} className="border-t border-border"><td className="p-3 font-medium">{i.id}</td><td className="p-3">{i.date}</td><td className="p-3">{i.amount}</td><td className="p-3">{i.status}</td></tr>)}</tbody></table></div>
+    <Button size="sm" variant="outline" onClick={() => setNotice("Payment method preference updated in this demo.")}>Save payment preference</Button>
+    {notice && <p role="status" className="text-xs text-foreground-secondary">{notice}</p>}
+    <p className="text-[10px] text-foreground-tertiary">Sample billing records only. No payment method or subscription is changed.</p>
+  </div>;
+}
+
+function UsageLimitsPattern() {
+  const [period, setPeriod] = useState("This month");
+  const metrics = [{ label: "Team members", used: 8, limit: 10, unit: "members" }, { label: "Projects", used: 24, limit: 50, unit: "projects" }, { label: "Storage", used: 7.2, limit: 10, unit: "GB" }, { label: "API requests", used: 82000, limit: 100000, unit: "requests" }];
+  return <div className="space-y-3">
+    <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-xs font-medium">Business plan usage</p><p className="text-[11px] text-foreground-secondary">Usage resets on 01 Jan 2027</p></div><select aria-label="Usage period" value={period} onChange={(e) => setPeriod(e.target.value)} className="h-8 rounded-md border border-border bg-surface px-2 text-xs"><option>This month</option><option>Last month</option></select></div>
+    <div className="grid gap-3 sm:grid-cols-2">{metrics.map((m) => <div key={m.label} className="rounded-lg border border-border p-3"><div className="flex justify-between gap-2 text-xs"><span className="font-medium">{m.label}</span><span className="text-foreground-secondary">{m.used.toLocaleString()} / {m.limit.toLocaleString()} {m.unit}</span></div><div className="mt-3 h-2 overflow-hidden rounded-full bg-surface-muted"><div className="h-full rounded-full bg-foreground" style={{ width: `${Math.min(100, m.used / m.limit * 100)}%` }} /></div><p className="mt-2 text-[10px] text-foreground-tertiary">{Math.round(m.used / m.limit * 100)}% used</p></div>)}</div>
+    <p role="status" className="text-[11px] text-foreground-secondary">Showing sample usage for: {period.toLowerCase()}.</p>
+    <p className="text-[10px] text-foreground-tertiary">Illustrative usage data; no metering service is connected.</p>
+  </div>;
+}
+
 export function AdditionalPatterns() {
   return <div className="space-y-5">
+    <PatternFrame id="user-management" title="User management" description="Invite members, assign roles, search the team and suspend or reactivate access."><UserManagementPattern /></PatternFrame>
+    <PatternFrame id="audit-log" title="Audit log" description="Search and filter a chronological record of workspace and access events."><AuditLogPattern /></PatternFrame>
+    <PatternFrame id="api-key-management" title="API key management" description="Create named integration keys and revoke access with clear security boundaries."><ApiKeyManagementPattern /></PatternFrame>
+    <PatternFrame id="billing-invoices" title="Billing & invoices" description="Review plan billing, payment preferences and invoice history."><BillingInvoicesPattern /></PatternFrame>
+    <PatternFrame id="usage-limits" title="Usage & limits" description="Monitor resource consumption against plan limits and reset periods."><UsageLimitsPattern /></PatternFrame>
+
     <PatternFrame id="bulk-actions" title="Bulk actions" description="Select multiple records, apply safe status changes, and confirm destructive actions before removing records."><BulkActionsPattern /></PatternFrame>
     <PatternFrame id="import-export" title="Import / export" description="Upload CSV data, map columns, validate row-level errors, confirm valid imports and export the current records."><ImportExportPattern /></PatternFrame>
     <PatternFrame id="settings-layout" title="Settings layout" description="A responsive settings shell with section navigation, editable preferences, save and cancel states, and unsaved-change protection."><SettingsLayoutPattern /></PatternFrame>
