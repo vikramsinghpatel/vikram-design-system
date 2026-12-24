@@ -1,7 +1,42 @@
-export function Pagination({ page, totalPages, onChange }: { page: number; totalPages: number; onChange: (page: number) => void }) {
-  return <nav aria-label="Pagination" className="flex items-center gap-2">
-    <button type="button" onClick={() => onChange(Math.max(1, page - 1))} disabled={page <= 1} className="rounded-md border border-border px-3 py-2 text-xs disabled:opacity-40">Previous</button>
-    <span aria-live="polite" className="px-2 text-xs text-foreground-secondary">Page {page} of {totalPages}</span>
-    <button type="button" onClick={() => onChange(Math.min(totalPages, page + 1))} disabled={page >= totalPages} className="rounded-md border border-border px-3 py-2 text-xs disabled:opacity-40">Next</button>
-  </nav>;
+import { cn } from "../../../lib/cn";
+
+export function Pagination({
+  page,
+  totalPages,
+  onChange,
+  className,
+}: {
+  page: number;
+  totalPages: number;
+  onChange: (page: number) => void;
+  className?: string;
+}) {
+  const pageCount = Math.max(1, Math.floor(totalPages) || 1);
+  const currentPage = Math.min(pageCount, Math.max(1, Math.floor(page) || 1));
+
+  return (
+    <nav aria-label="Pagination" className={cn("flex items-center gap-2", className)}>
+      <button
+        type="button"
+        onClick={() => onChange(Math.max(1, currentPage - 1))}
+        disabled={currentPage <= 1}
+        aria-label="Go to previous page"
+        className="rounded-md border border-border px-3 py-2 text-xs transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        Previous
+      </button>
+      <span aria-live="polite" aria-atomic="true" className="px-2 text-xs text-foreground-secondary">
+        Page {currentPage} of {pageCount}
+      </span>
+      <button
+        type="button"
+        onClick={() => onChange(Math.min(pageCount, currentPage + 1))}
+        disabled={currentPage >= pageCount}
+        aria-label="Go to next page"
+        className="rounded-md border border-border px-3 py-2 text-xs transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        Next
+      </button>
+    </nav>
+  );
 }
