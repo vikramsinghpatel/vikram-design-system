@@ -42,8 +42,8 @@ export function VerificationCode({ value, onChange, error, mode }: {
     insert(text.replace(/\D/g, "").length >= 6 ? 0 : index, text);
   };
   return <div className="space-y-2">
-    <p id=`${id}-label` className="text-xs font-medium text-foreground">6-digit verification code</p>
-    <div role="group" aria-labelledby=`${id}-label` aria-describedby=`${id}-hint` className="grid max-w-sm grid-cols-6 gap-2">
+    <p id={`${id}-label`} className="text-xs font-medium text-foreground">6-digit verification code</p>
+    <div role="group" aria-labelledby={`${id}-label`} aria-describedby={`${id}-hint`} className="grid max-w-sm grid-cols-6 gap-2">
       {Array.from({ length: 6 }, (_, index) => <input
         key={index} ref={(element) => { refs.current[index] = element; }}
         type="text" inputMode="numeric" autoComplete={index === 0 ? "one-time-code" : "off"}
@@ -56,8 +56,8 @@ export function VerificationCode({ value, onChange, error, mode }: {
         className="h-12 min-w-0 rounded-[var(--radius-control)] border border-border-strong bg-surface text-center text-lg font-semibold text-foreground outline-none focus:border-focus focus-visible:border-focus aria-invalid:border-danger"
       />)}
     </div>
-    <p id=`${id}-hint` className="text-xs text-foreground-secondary">Type or paste the code. Demo code: 123456.</p>
-    {error && <p id=`${id}-error` role="alert" className="text-xs text-danger">Invalid code. Please try again.</p>}
+    <p id={`${id}-hint`} className="text-xs text-foreground-secondary">Type or paste the code. Demo code: 123456.</p>
+    {error && <p id={`${id}-error`} role="alert" className="text-xs text-danger">Invalid code. Please try again.</p>}
     {mode === "otp" && <div className="flex flex-wrap items-center gap-2 text-xs text-foreground-secondary">
       <span>Didn’t receive the code?</span>
       <Button type="button" size="sm" variant="link" disabled={seconds > 0} onClick={() => {
