@@ -133,7 +133,7 @@ function ProfileSummary() {
 
 export function AdditionalPatterns() {
   return <div className="space-y-5">
-    <PatternFrame id="checkout-flow" title="Multi-step checkout" description="A progressive checkout with delivery, payment and review steps."><CheckoutFlow /></PatternFrame>
+    <PatternFrame id="checkout-flow" title="Multi-step checkout" description="A validated three-step checkout with progress, preserved form data, editable review and confirmation feedback."><CheckoutFlow /></PatternFrame>
     <PatternFrame id="onboarding-checklist" title="Product onboarding checklist" description="Help new users reach their first meaningful outcome with guided setup tasks."><OnboardingFlow /></PatternFrame>
     <PatternFrame id="pricing-comparison" title="Pricing comparison" description="Compare tiers, billing periods and included capabilities."><PricingComparison /></PatternFrame>
     <PatternFrame id="support-inbox" title="Support inbox" description="A filtered ticket queue with status and requester context."><SupportInbox /></PatternFrame>
