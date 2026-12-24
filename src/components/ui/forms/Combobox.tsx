@@ -47,6 +47,7 @@ export function Combobox({
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const pendingValueRef = useRef<string | null>(null);
+  const committedValueRef = useRef(value !== undefined ? value : defaultValue);
   const [internalValue, setInternalValue] = useState(defaultValue);
   const selectedValue = value !== undefined ? value : internalValue;
   const selectedOption = options.find((option) => option.value === selectedValue);
@@ -67,9 +68,11 @@ export function Combobox({
   useEffect(() => {
     if (pendingValueRef.current !== null && selectedValue === pendingValueRef.current) {
       pendingValueRef.current = null;
+      committedValueRef.current = selectedValue;
       return;
     }
     pendingValueRef.current = null;
+    committedValueRef.current = selectedValue;
     setQuery(selectedOption?.label ?? "");
   }, [selectedValue, selectedOption?.label]);
 
@@ -79,7 +82,9 @@ export function Combobox({
       if (!rootRef.current?.contains(event.target as Node)) {
         setOpen(false);
         setActiveIndex(-1);
-        setQuery(selectedOption?.label ?? "");
+        const restoredValue = options.some((option) => option.value === committedValueRef.current) ? committedValueRef.current : "";
+        updateValue(restoredValue);
+        setQuery(options.find((option) => option.value === restoredValue)?.label ?? "");
       }
     };
     document.addEventListener("pointerdown", handlePointerDown);
@@ -93,6 +98,7 @@ export function Combobox({
       const nextValue = value !== undefined ? value : defaultValue;
       const nextOption = options.find((option) => option.value === nextValue);
       if (value === undefined) setInternalValue(defaultValue);
+      committedValueRef.current = nextValue;
       pendingValueRef.current = null;
       setQuery(nextOption?.label ?? "");
       setOpen(false);
@@ -110,6 +116,7 @@ export function Combobox({
   const chooseOption = (option: ComboboxOption) => {
     if (option.disabled) return;
     pendingValueRef.current = option.value;
+    committedValueRef.current = option.value;
     updateValue(option.value);
     setQuery(option.label);
     setOpen(false);
@@ -147,11 +154,15 @@ export function Combobox({
       event.preventDefault();
       setOpen(false);
       setActiveIndex(-1);
-      setQuery(selectedOption?.label ?? "");
+      const restoredValue = options.some((option) => option.value === committedValueRef.current) ? committedValueRef.current : "";
+      updateValue(restoredValue);
+      setQuery(options.find((option) => option.value === restoredValue)?.label ?? "");
     } else if (event.key === "Tab" && open) {
       setOpen(false);
       setActiveIndex(-1);
-      setQuery(selectedOption?.label ?? "");
+      const restoredValue = options.some((option) => option.value === committedValueRef.current) ? committedValueRef.current : "";
+      updateValue(restoredValue);
+      setQuery(options.find((option) => option.value === restoredValue)?.label ?? "");
     }
   };
 
@@ -187,6 +198,7 @@ export function Combobox({
             aria-label={"Clear " + label}
             onClick={() => {
               pendingValueRef.current = "";
+              committedValueRef.current = "";
               setQuery("");
               updateValue("");
               setOpen(true);
@@ -217,9 +229,7 @@ export function Combobox({
       {open && (
         <div className="absolute z-30 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-border bg-surface p-1 shadow-[var(--elevation-overlay)]">
           <div id={listboxId} role="listbox" aria-label={label}>
-            {filteredOptions.length === 0 ? (
-              <p role="status" className="px-2.5 py-3 text-xs text-foreground-secondary">{emptyMessage}</p>
-            ) : filteredOptions.map((option, index) => (
+            {filteredOptions.map((option, index) => (
               <div
                 key={option.value}
                 id={listboxId + "-option-" + index}
@@ -243,6 +253,7 @@ export function Combobox({
               </div>
             ))}
           </div>
+          {filteredOptions.length === 0 && <p role="status" className="px-2.5 py-3 text-xs text-foreground-secondary">{emptyMessage}</p>}
         </div>
       )}
       {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}
