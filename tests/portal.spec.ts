@@ -108,7 +108,7 @@ test("layout does not overflow at mobile and desktop viewports", async ({ page }
     await document.fonts.load('16px "Material Symbols Rounded"');
   });
 
-  for (const width of [360, 390, 768, 1280, 1440]) {
+  for (const width of [320, 360, 390, 768, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     const dimensions = await page.evaluate(() => {
       const viewportWidth = document.documentElement.clientWidth;
