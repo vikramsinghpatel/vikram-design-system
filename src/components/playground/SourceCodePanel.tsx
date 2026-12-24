@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Check, Copy } from "lucide-react";
 import { Button, Card } from "../ui";
 
 export function SourceCodePanel({
@@ -35,7 +36,7 @@ export function SourceCodePanel({
           <p className="mt-1 font-mono text-[11px] text-foreground-tertiary">{filename}</p>
         </div>
         <Button size="sm" onClick={copySource}>
-          <span aria-hidden="true" className="material-symbols-rounded text-sm">{copied ? "check" : "content_copy"}</span>
+          {copied ? <Check aria-hidden="true" size={16} /> : <Copy aria-hidden="true" size={16} />}
           {copied ? "Copied" : "Copy source"}
         </Button>
       </div>
