@@ -537,3 +537,31 @@ test("multi-step checkout validates each step, preserves data and confirms the r
   await expect(page.getByRole("status")).toContainText("Order preview confirmed");
   await expect(page.getByRole("status")).toContainText("No payment was processed.");
 });
+
+
+test("List–detail pattern filters records, updates details and exposes loading and empty states", async ({ page }) => {
+  await page.goto("/patterns/list-detail");
+
+  const list = page.getByRole("region", { name: "Customer records" });
+  const details = page.getByRole("region", { name: "Record details" });
+  await expect(list.getByRole("button", { name: /Aarav Mehta/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(details).toContainText("Northstar Studio");
+
+  await list.getByRole("button", { name: /Maya Sharma/ }).click();
+  await expect(details).toContainText("Brightside Labs");
+  await expect(list.getByRole("button", { name: /Maya Sharma/ })).toHaveAttribute("aria-pressed", "true");
+
+  await page.getByLabel("Search records").fill("Monsoon");
+  await expect(list.getByRole("button", { name: /Ishita Rao/ })).toBeVisible();
+  await expect(details).toContainText("Monsoon Retail");
+
+  await page.getByRole("button", { name: "Show loading" }).click();
+  await expect(list.getByRole("status", { name: "Loading records" })).toBeVisible();
+  await expect(page.locator('[aria-busy="true"]')).toBeVisible();
+
+  await page.getByRole("button", { name: "Hide loading" }).click();
+  await page.getByRole("button", { name: "Show empty state" }).click();
+  await expect(list).toContainText("No records found");
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await expect(list.getByRole("button", { name: /Aarav Mehta/ })).toBeVisible();
+});
