@@ -147,7 +147,7 @@ export function LiveComponentPlayground({ code, onCodeChange, resetVersion = 0, 
 
   const reset = () => {
     setValue(formattedCode);
-    onCodeChange?.(formattedCode);
+    onCodeChange?.(code);
     setPreviewVersion((version) => version + 1);
     setCopied(false);
   };
