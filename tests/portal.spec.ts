@@ -32,6 +32,9 @@ test("component navigation opens a dedicated reference page", async ({ page }) =
   await page.getByRole("navigation", { name: "Component navigation" }).getByRole("link", { name: "Input", exact: true }).click();
   await expect(page).toHaveURL(new RegExp("/components/input$"));
   await expect(page.getByRole("heading", { name: "Input", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Load interactive playground" })).toBeVisible();
+  await expect(page.getByText("Code playground")).toHaveCount(0);
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
   await expect(page.getByText("Code playground")).toBeVisible();
   await expect(page.getByText("Preview", { exact: true })).toBeVisible();
 });
