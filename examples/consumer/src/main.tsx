@@ -7,7 +7,17 @@ import {
   Input,
   ThemeProvider,
 } from "@vikram-singh-patel/design-system";
+import type { ButtonProps, ButtonVariant, IconButtonProps, SelectProps, RadioGroupProps, SwitchProps } from "@vikram-singh-patel/design-system";
 import "@vikram-singh-patel/design-system/styles.css";
+
+// Compile against the published declaration surface, not source files.
+const variant: ButtonVariant = "outline";
+const buttonProps: ButtonProps = { variant };
+const iconProps: IconButtonProps = { label: "Action", children: "..." };
+const selectProps: SelectProps = { label: "Category", options: [] };
+const radioProps: RadioGroupProps = { label: "Choice", name: "choice", options: [] };
+const switchProps: SwitchProps = { label: "Enabled", checked: false, onChange: () => undefined };
+void [iconProps, selectProps, radioProps, switchProps];
 
 function ConsumerApp() {
   return (
@@ -24,7 +34,7 @@ function ConsumerApp() {
           <Input label="Company name" placeholder="Enter a company name" />
           <div className="flex flex-wrap gap-2">
             <Button>Primary action</Button>
-            <Button variant="outline">Secondary action</Button>
+            <Button {...buttonProps}>Secondary action</Button>
           </div>
         </Card>
       </main>
