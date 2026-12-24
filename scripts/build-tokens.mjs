@@ -35,6 +35,45 @@ for (const [brandName, brand] of Object.entries(tokens.brands)) {
   }
 }
 
+const toHex = (value) => {
+  const resolved = value.startsWith("$") ? tokens.primitives.color[value.slice(1)] : value;
+  if (!/^#[0-9a-fA-F]{6}$/.test(resolved)) return null;
+  return resolved;
+};
+const luminance = (hex) => {
+  const channels = [1, 3, 5].map((offset) => parseInt(hex.slice(offset, offset + 2), 16) / 255);
+  const linear = channels.map((channel) => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+};
+const contrast = (foreground, background) => {
+  const first = luminance(foreground);
+  const second = luminance(background);
+  return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
+};
+for (const [themeName, theme] of Object.entries(tokens.themes)) {
+  for (const [brandName, brand] of Object.entries(tokens.brands)) {
+    const colors = { ...theme.color, ...(brand.color ?? {}) };
+    const checks = [
+      ["foreground", "background", 4.5],
+      ["foreground-secondary", "background", 4.5],
+      ["on-primary", "primary", 4.5],
+      ["on-success", "success", 4.5],
+      ["on-warning", "warning", 4.5],
+      ["on-danger", "danger", 4.5],
+      ["focus", "background", 3],
+    ];
+    for (const [foregroundRole, backgroundRole, minimum] of checks) {
+      const foreground = toHex(colors[foregroundRole]);
+      const background = toHex(colors[backgroundRole]);
+      if (!foreground || !background) throw new Error(`Contrast check requires direct hex or primitive values: ${themeName}/${brandName} ${foregroundRole} on ${backgroundRole}`);
+      const ratio = contrast(foreground, background);
+      if (ratio < minimum) {
+        throw new Error(`Contrast failure: ${themeName}/${brandName} ${foregroundRole} on ${backgroundRole} is ${ratio.toFixed(2)}:1; expected at least ${minimum}:1`);
+      }
+    }
+  }
+}
+
 const kebab = (value) => value.replace(/[A-Z]/g, (letter) => "-" + letter.toLowerCase());
 const variable = (group, key) => `--vds-${group}-${kebab(key)}`;
 const primitive = (value) => value.startsWith("$")
