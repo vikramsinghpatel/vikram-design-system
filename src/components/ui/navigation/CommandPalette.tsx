@@ -94,14 +94,21 @@ export function CommandPalette({
   }, [query]);
 
   const groupedResults = useMemo(() => {
-    const groups: Array<{ label: string; items: Array<{ item: CommandPaletteItem; index: number }> }> = [];
+    const groups = new Map<string, Array<{ item: CommandPaletteItem; index: number }>>();
+    const seen = new Set<string>();
+
     results.forEach((item, index) => {
-      const label = item.group ?? "Commands";
-      const currentGroup = groups[groups.length - 1];
-      if (!currentGroup || currentGroup.label !== label) groups.push({ label, items: [] });
-      groups[groups.length - 1].items.push({ item, index });
+      const groupLabel = item.group ?? "Commands";
+      const identity = item.to ?? `${groupLabel}:${item.label}`;
+      if (seen.has(identity)) return;
+      seen.add(identity);
+
+      const groupItems = groups.get(groupLabel) ?? [];
+      groupItems.push({ item, index });
+      groups.set(groupLabel, groupItems);
     });
-    return groups;
+
+    return Array.from(groups, ([label, groupItems]) => ({ label, items: groupItems }));
   }, [results]);
 
   useEffect(() => {
