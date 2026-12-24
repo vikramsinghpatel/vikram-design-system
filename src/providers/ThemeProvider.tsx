@@ -106,9 +106,15 @@ export function ThemeProvider({
     [appearance, resolvedTheme, brand],
   );
 
+  const scopedStyle: CSSProperties = {
+    ...themeTokens,
+    backgroundColor: "var(--vds-color-background)",
+    color: "var(--vds-color-foreground)",
+  };
+
   return (
     <ThemeContext.Provider value={value}>
-      <div data-theme={resolvedTheme} data-brand={brand} style={themeTokens as CSSProperties | undefined} className="min-h-screen">
+      <div data-theme={resolvedTheme} data-brand={brand} style={scopedStyle} className="min-h-screen">
         {children}
       </div>
     </ThemeContext.Provider>
