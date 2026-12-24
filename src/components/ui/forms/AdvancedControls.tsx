@@ -47,7 +47,8 @@ export function DatePicker({
   const [focusedDate, setFocusedDate] = useState("");
   const [nativeInvalid, setNativeInvalid] = useState(false);
   const [month, setMonth] = useState(() => {
-    const initial = selectedValue ? new Date(`${selectedValue}T12:00:00`) : new Date();
+    const parsed = selectedValue ? new Date(`${selectedValue}T12:00:00`) : new Date();
+    const initial = selectedValue && !Number.isNaN(parsed.getTime()) && dateKey(parsed) === selectedValue ? parsed : new Date();
     return new Date(initial.getFullYear(), initial.getMonth(), 1);
   });
   const [popupStyle, setPopupStyle] = useState<CSSProperties>({});
@@ -252,10 +253,73 @@ export function SearchInput({ label = "Search", value, defaultValue = "", onChan
   return <div className={cn("relative", className)}><label htmlFor={id} className="sr-only">{label}</label><span aria-hidden="true" className="material-symbols-rounded pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-foreground-tertiary">search</span><input id={id} type="search" value={selectedValue} onChange={(event) => { if (value === undefined) setInternalValue(event.currentTarget.value); onChange?.(event.currentTarget.value); }} placeholder={placeholder} className="h-10 w-full rounded-[var(--radius-control)] border border-border bg-surface py-2 pl-9 pr-3 text-sm text-foreground outline-none placeholder:text-foreground-tertiary focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/20" /></div>;
 }
 
-export function FileUpload({ label, accept, multiple = false, helperText, onFilesChange, disabled }: { label: string; accept?: string; multiple?: boolean; helperText?: string; onFilesChange?: (files: File[]) => void; disabled?: boolean }) {
+export function FileUpload({
+  label,
+  accept,
+  multiple = false,
+  helperText,
+  error,
+  name,
+  required,
+  onFilesChange,
+  disabled,
+  className,
+}: {
+  label: string;
+  accept?: string;
+  multiple?: boolean;
+  helperText?: string;
+  error?: string;
+  name?: string;
+  required?: boolean;
+  onFilesChange?: (files: File[]) => void;
+  disabled?: boolean;
+  className?: string;
+}) {
   const id = useId();
-  const handleChange = (event: ChangeEvent<HTMLInputElement>) => onFilesChange?.(Array.from(event.currentTarget.files ?? []));
-  return <div className="space-y-1.5"><label htmlFor={id} className={cn("flex cursor-pointer flex-col items-center rounded-lg border border-dashed border-border bg-surface px-5 py-7 text-center transition-colors hover:bg-surface-muted has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus", disabled && "cursor-not-allowed opacity-50")}><input id={id} type="file" accept={accept} multiple={multiple} disabled={disabled} onChange={handleChange} className="sr-only" /><span aria-hidden="true" className="material-symbols-rounded text-2xl text-foreground-secondary">upload_file</span><span className="mt-2 text-xs font-medium">{label}</span>{helperText && <span className="mt-1 text-[11px] text-foreground-secondary">{helperText}</span>}</label></div>;
+  const hintId = `${id}-hint`;
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(event.currentTarget.files ?? []);
+    setSelectedFiles(files);
+    onFilesChange?.(files);
+  };
+
+  return (
+    <div className={cn("space-y-2", className)}>
+      <label
+        htmlFor={id}
+        className={cn(
+          "flex cursor-pointer flex-col items-center rounded-lg border border-dashed border-border bg-surface px-5 py-7 text-center transition-colors hover:bg-surface-muted has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus",
+          disabled && "cursor-not-allowed opacity-50",
+          error && "border-danger",
+        )}
+      >
+        <input
+          id={id}
+          type="file"
+          name={name}
+          accept={accept}
+          multiple={multiple}
+          required={required}
+          disabled={disabled}
+          aria-invalid={!!error || undefined}
+          aria-describedby={helperText || error ? hintId : undefined}
+          onChange={handleChange}
+          className="sr-only"
+        />
+        <span aria-hidden="true" className="material-symbols-rounded text-2xl text-foreground-secondary">upload_file</span>
+        <span className="mt-2 text-xs font-medium">{label}</span>
+        {helperText && <span className="mt-1 text-[11px] text-foreground-secondary">{helperText}</span>}
+      </label>
+      {selectedFiles.length > 0 && (
+        <ul aria-live="polite" className="space-y-1 text-xs text-foreground-secondary">
+          {selectedFiles.map((file, index) => <li key={`${file.name}-${index}`}>{file.name}</li>)}
+        </ul>
+      )}
+      {error && <p id={hintId} className="text-xs text-danger">{error}</p>}
+    </div>
+  );
 }
 
 export function ToggleGroup({ label, options, value, defaultValue = "", onChange, disabled }: { label: string; options: Option[]; value?: string; defaultValue?: string; onChange?: (value: string) => void; disabled?: boolean }) {
