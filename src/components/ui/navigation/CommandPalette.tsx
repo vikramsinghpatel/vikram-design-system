@@ -182,6 +182,7 @@ export function CommandPalette({
                       id={`${listId}-option-${index}`}
                       type="button"
                       role="option"
+                      tabIndex={-1}
                       aria-selected={activeIndex === index}
                       onMouseMove={() => setActiveIndex(index)}
                       onClick={() => selectItem(item)}
