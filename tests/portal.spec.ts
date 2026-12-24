@@ -615,7 +615,7 @@ test("Import/export maps CSV columns, validates rows, imports valid records and 
   await expect(page.getByText("3 rows detected")).toBeVisible();
   await expect(page.getByLabel("Map name column")).toHaveValue("full_name");
   await expect(page.getByLabel("Map email column")).toHaveValue("email");
-  await expect(page.getByText("1 valid", { exact: false })).toBeVisible();
+  await expect(page.getByText("1 valid", { exact: true })).toBeVisible();
   await expect(page.getByText("Email is invalid")).toBeVisible();
   await expect(page.getByText("Name is required")).toBeVisible();
 
