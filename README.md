@@ -45,4 +45,6 @@ The portal uses React Router for dedicated documentation URLs. Component impleme
 
 ## Current status
 
-Phase 2 package extraction is implemented. Milestone A is standardising public component contracts, form integration, accessibility behaviour and consumer-facing API documentation. Package publication remains gated on the full production-readiness checklist.
+The shared React package, public component contracts, distinct workflow patterns/templates, token generation and independent packed-package consumer verification are implemented across the current milestone branches. Figma integration is intentionally deferred.
+
+The project is in production-readiness validation. Before the first public release, verify package exports and archive contents, run the complete browser/accessibility regression suite, complete manual keyboard and screen-reader checks, and validate installation from a clean external consumer. Automated axe checks and successful builds do not constitute WCAG certification. See [the production-readiness checklist](./docs/PRODUCTION-READINESS.md) and [package release policy](./docs/PACKAGE-RELEASES.md). The package remains unpublished until these gates are explicitly signed off.
