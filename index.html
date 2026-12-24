@@ -15,11 +15,9 @@
         const resolved = appearance === "system"
           ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
           : (appearance === "dark" ? "dark" : "light");
-        const root = document.getElementById("root");
-        if (root) {
-          root.dataset.theme = resolved;
-          root.dataset.brand = brand;
-        }
+        const root = document.documentElement;
+        root.dataset.theme = resolved;
+        root.dataset.brand = brand;
       } catch {
         // The application falls back to its configured default theme.
       }
