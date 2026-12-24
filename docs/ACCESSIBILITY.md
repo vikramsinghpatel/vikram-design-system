@@ -56,7 +56,7 @@ Run these checks on the portal and representative component examples before call
 
 ## Automated checks
 
-The GitHub Actions CI workflow runs TypeScript typechecking, a production build, Playwright browser tests and an axe-core accessibility smoke scan. These checks cover portal navigation, appearance controls, representative component documentation and responsive overflow. The axe scan currently runs against the initial portal view; it is not a full scan of every route or interactive state.
+The GitHub Actions workflow runs TypeScript typechecking, a production build and an independent packed-package consumer check on pull requests. The full Playwright browser suite and axe-core accessibility smoke scan run on pushes to `main` or through a manual full-suite workflow dispatch; targeted browser tests can be dispatched when needed. Browser coverage includes portal navigation, appearance controls, representative component documentation and selected component interactions. The axe scan currently runs against the initial portal view; it is not a full scan of every route or interactive state.
 
 Automated checks are regression signals, not WCAG conformance certification. They cannot validate every keyboard workflow, screen-reader announcement, focus transition, visual focus treatment, content quality or human usability. Expand route and component-state coverage as the library grows, and continue the manual checks above.
 
