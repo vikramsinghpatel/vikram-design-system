@@ -55,7 +55,7 @@ const appearanceOptions: { value: Appearance; label: string; Icon: typeof Sun }[
 
 function getActiveSection(pathname: string) {
   const librarySection = primaryNavigation.find((item) =>
-    item.key !== "get-started" && pathname.startsWith(item.to),
+    item.key !== "get-started" && pathname.startsWith(`/${item.key}`),
   );
   if (librarySection) return librarySection;
   return documentationNavigation.find((item) =>
@@ -136,7 +136,7 @@ export function DocumentationLayout() {
                 key={item.key}
                 to={item.to}
                 end={item.key === "get-started"}
-                className={({ isActive }) => `group flex min-h-11 items-center gap-3 rounded-full px-3.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${isActive ? "bg-secondary text-secondary-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}
+                className={({ isActive }) => `group flex min-h-11 items-center gap-3 rounded-full px-3.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${isActive || (item.key !== "get-started" && pathname.startsWith(`/${item.key}`)) ? "bg-secondary text-secondary-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}
               >
                 <Icon aria-hidden="true" className="size-[18px] shrink-0" strokeWidth={1.9} />
                 <span className="min-w-0 flex-1 truncate">{item.label}</span>
@@ -213,7 +213,7 @@ export function DocumentationLayout() {
 
       <div className="border-t border-border px-5 py-4">
         <div className="md:hidden">
-          <label className="mb-2 block text-xs font-medium text-foreground-secondary" htmlFor="mobile-brand-preview">Preview brand</label>
+          <p className="mb-2 text-xs font-medium text-foreground-secondary">Preview brand</p>
           <Select
             label="Preview product brand"
             hideLabel
@@ -262,7 +262,7 @@ export function DocumentationLayout() {
           onClick={() => setMobileOpen((value) => !value)}
           aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation-drawer"
+          aria-controls={mobileOpen ? "mobile-navigation-drawer" : undefined}
           className="flex size-10 shrink-0 items-center justify-center rounded-full text-foreground-secondary transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus lg:hidden"
         >
           {mobileOpen ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
