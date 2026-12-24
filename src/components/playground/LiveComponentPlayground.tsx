@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { LiveError, LiveEditor, LivePreview, LiveProvider } from "react-live";
 import * as UI from "../ui";
 import { Button } from "../ui/Button";
-import { AlertDialog, Dialog } from "../ui";
+import { AlertDialog, Dialog, Drawer } from "../ui";
 
 function DialogDemo() {
   const [open, setOpen] = useState(false);
@@ -44,7 +44,29 @@ function AlertDialogDemo() {
   );
 }
 
-const scope = { ...UI, Button, Dialog, React, DialogDemo, AlertDialogDemo };
+function DrawerDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div>
+      <Button onClick={() => setOpen(true)}>Open drawer</Button>
+      <Drawer
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Product details"
+        description="Review contextual information without leaving this page."
+        placement="right"
+      >
+        <div className="space-y-3 text-sm">
+          <p className="font-medium">Classic gold necklace</p>
+          <p className="text-foreground-secondary">A supporting panel can contain forms, filters, or record details.</p>
+          <Button onClick={() => setOpen(false)}>Done</Button>
+        </div>
+      </Drawer>
+    </div>
+  );
+}
+
+const scope = { ...UI, Button, Dialog, Drawer, React, DialogDemo, AlertDialogDemo, DrawerDemo };
 
 function formatJsx(source: string) {
   const broken = source.trim()
