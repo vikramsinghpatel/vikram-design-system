@@ -18,7 +18,12 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       external: (id) =>
-        id.startsWith("react") || id === "clsx" || id === "tailwind-merge",
+        id === "react" ||
+      id.startsWith("react/") ||
+      id === "react-dom" ||
+      id.startsWith("react-dom/") ||
+      id === "clsx" ||
+      id === "tailwind-merge",
     },
   },
 });
