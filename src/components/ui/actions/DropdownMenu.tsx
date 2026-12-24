@@ -49,6 +49,11 @@ export function DropdownMenu({ label, items }: DropdownMenuProps) {
       close();
       return;
     }
+    if (event.key === "Tab") {
+      // Return to the trigger before the browser moves to the next tab stop.
+      close();
+      return;
+    }
     if (!controls.length) return;
     const current = controls.indexOf(document.activeElement as HTMLButtonElement);
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {

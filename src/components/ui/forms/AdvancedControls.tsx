@@ -32,6 +32,7 @@ export function DatePicker({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popupRef = useRef<HTMLDivElement>(null);
   const dayRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const focusDayRef = useRef(false);
   const [internalValue, setInternalValue] = useState(defaultValue);
   const selectedValue = value ?? internalValue;
   const [open, setOpen] = useState(false);
@@ -297,7 +298,7 @@ export function DatePicker({
         <button type="button" disabled={isDateDisabled(todayKey)} onClick={() => chooseDate(new Date())} className="rounded-md px-2 py-1.5 text-xs font-medium text-primary hover:bg-primary/5 disabled:opacity-40">Today</button>
         {selectedValue && <button type="button" onClick={() => { if (value === undefined) setInternalValue(""); onChange?.(""); setNativeInvalid(false); setOpen(false); triggerRef.current?.focus(); }} className="rounded-md px-2 py-1.5 text-xs text-foreground-secondary hover:bg-surface-muted">Clear</button>}
       </div>
-    </div>, document.body)}
+    </div>, triggerRef.current?.closest("dialog") ?? document.body)}
     {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}
   </div>;
 }

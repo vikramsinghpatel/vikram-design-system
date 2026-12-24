@@ -1,6 +1,6 @@
 import type { ReactNode, Key } from "react";
 
-export type TableColumn<T> = { key: keyof T; label: string };
+export type TableColumn<T> = { key: keyof T; label: string; render?: (row: T, index: number) => ReactNode };
 export type TableProps<T extends object> = {
   columns: Array<TableColumn<T>>;
   rows: T[];
@@ -50,7 +50,7 @@ export function Table<T extends object>({
                     key={`${String(column.key)}-${columnIndex}`}
                     className="whitespace-nowrap px-4 py-3 text-foreground"
                   >
-                    {row[column.key] as ReactNode}
+                    {column.render ? column.render(row, rowIndex) : row[column.key] as ReactNode}
                   </td>
                 ))}
               </tr>

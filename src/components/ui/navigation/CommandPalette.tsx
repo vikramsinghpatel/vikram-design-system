@@ -218,7 +218,7 @@ export function CommandPalette({
             aria-label="Search commands"
             aria-autocomplete="list"
             aria-expanded={open}
-            aria-controls={listId}
+            aria-controls={results.length ? listId : undefined}
             aria-activedescendant={activeOptionId}
             aria-describedby={instructionsId}
             autoComplete="off"
