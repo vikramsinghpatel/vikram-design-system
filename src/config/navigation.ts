@@ -35,6 +35,9 @@ export const patternGroups: { label: string; items: { id: string; label: string 
     { id: "form-validation", label: "Create / edit form" },
     { id: "empty-state-recovery", label: "Empty state & recovery" },
   ] },
+  { label: "Collaboration", items: [
+    { id: "kanban-board", label: "Kanban board" },
+  ] },
   { label: "Account & team", items: [
     { id: "preference-controls", label: "Preference controls" },
     { id: "invite-team", label: "Invite team members" },
@@ -69,6 +72,12 @@ export const patternGroups: { label: string; items: { id: string; label: string 
     { id: "contact-form", label: "Contact form" },
     { id: "multi-column-footer", label: "Multi-column footer" },
   ] },
+  { label: "Commerce", items: [
+    { id: "product-catalogue", label: "Product catalogue" },
+  ] },
+  { label: "Support", items: [
+    { id: "help-center", label: "Help center discovery" },
+  ] },
   { label: "Commercial", items: [
     { id: "pricing-comparison", label: "Pricing comparison" },
     { id: "billing-invoices", label: "Billing & invoices" },
@@ -79,20 +88,7 @@ export const patternGroups: { label: string; items: { id: string; label: string 
 export const patternItems: { id: string; label: string }[] = patternGroups.flatMap((group) => group.items);
 
 export const templateGroups: { label: string; items: { id: string; label: string }[] }[] = [
-  { label: "Application", items: [
-    { id: "admin-dashboard", label: "Admin dashboard" },
-    { id: "product-management", label: "Product management" },
-    { id: "order-management", label: "Order management" },
-    { id: "crm-contacts", label: "CRM contacts" },
-    { id: "project-board", label: "Project management board" },
-  ] },
-  { label: "Website & commerce", items: [
-    { id: "marketing-landing", label: "Marketing landing page" },
-    { id: "pricing-page", label: "Pricing page" },
-    { id: "ecommerce-storefront", label: "Ecommerce storefront" },
-  ] },
-  { label: "Account", items: [
-    { id: "authentication", label: "Authentication" },
+  { label: "Authentication", items: [
     { id: "login", label: "Email sign in" },
     { id: "mobile-login", label: "Mobile number sign in" },
     { id: "register", label: "Registration" },
@@ -102,10 +98,5 @@ export const templateGroups: { label: string; items: { id: string; label: string
     { id: "email-verification", label: "Email verification" },
     { id: "mfa-challenge", label: "MFA challenge" },
     { id: "invite-acceptance", label: "Invite acceptance" },
-    { id: "account-settings", label: "Account settings" },
-    { id: "customer-profile", label: "Customer profile" },
-  ] },
-  { label: "Support", items: [
-    { id: "support-center", label: "Help center" },
   ] },
 ];
