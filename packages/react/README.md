@@ -68,7 +68,7 @@ The current public component package does not bundle icon fonts or image assets.
 
 ## Upgrading
 
-Follow the package changelog and the repository's [release policy](../../docs/PACKAGE-RELEASES.md). Pin or update the package version through the consuming application's package manager; review breaking-change notes before moving to a new major version.
+Follow the package changelog and the repository's [release policy](https://github.com/vikramsinghpatel/vikram-design-system/blob/main/docs/PACKAGE-RELEASES.md). Pin or update the package version through the consuming application's package manager; review breaking-change notes before moving to a new major version.
 
 ## Styling contract
 
