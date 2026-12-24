@@ -10,9 +10,13 @@ const patternFiles = {
 } as Record<string, string>;
 const dependencyFiles = {
   ...import.meta.glob("../components/**/*.{ts,tsx}", { query: "?raw", import: "default", eager: true }),
-  ...import.meta.glob("../patterns/**/*.tsx", { query: "?raw", import: "default", eager: true }),
+  ...import.meta.glob("../patterns/**/*.{ts,tsx}", { query: "?raw", import: "default", eager: true }),
   ...import.meta.glob("../lib/**/*.{ts,tsx}", { query: "?raw", import: "default", eager: true }),
+  ...import.meta.glob("../styles/**/*.css", { query: "?raw", import: "default", eager: true }),
 } as Record<string, string>;
+
+const templateIds = new Set(["login", "register", "otp-verification", "forgot-password", "reset-password", "email-verification", "mfa-challenge", "invite-acceptance"]);
+const templateFiles = import.meta.glob("../pages/AuthenticationTemplates.tsx", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 
 const componentNames: Record<string, string> = {
   "alert-dialog": "AlertDialog", "avatar-group": "AvatarGroup", "command-palette": "CommandPalette",
@@ -70,6 +74,12 @@ export function getPatternSource(id: string): SourceFile | null {
   return match ? { path: normalizePath(match[0]), content: match[1] } : null;
 }
 
+export function getTemplateSource(id: string): SourceFile | null {
+  if (!templateIds.has(id)) return null;
+  const match = Object.entries(templateFiles).find(([path]) => path.endsWith("/AuthenticationTemplates.tsx"));
+  return match ? { path: normalizePath(match[0]), content: match[1] } : null;
+}
+
 function resolveLocalImport(fromPath: string, request: string, available: Record<string, string>) {
   const parts = fromPath.split("/");
   parts.pop();
@@ -100,7 +110,8 @@ export function getSourceBundle(source: SourceFile): SourceBundleFile[] {
       if (resolved && !visited.has(resolved)) queue.push(resolved);
     }
   }
+  if (available["src/styles/tokens.css"]) visited.add("src/styles/tokens.css");
   return [...visited].filter((path) => available[path] !== undefined || path === source.path)
-    .map((path) => ({ path, content: path === source.path ? source.content : available[path] }))
-    .sort((a, b) => a.path.localeCompare(b.path));
+    .sort((a, b) => a === source.path ? -1 : b === source.path ? 1 : a.localeCompare(b))
+    .map((path) => ({ path, content: path === source.path ? source.content : available[path] }));
 }

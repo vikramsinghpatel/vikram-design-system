@@ -22,8 +22,8 @@ export function SourceCodePanel({ title, source, filename }: SourceCodePanelProp
   const [activePath, setActivePath] = useState(filename);
   const [copiedTarget, setCopiedTarget] = useState<"file" | "bundle" | null>(null);
   const activeFile = files.find((file) => file.path === activePath) ?? files[0];
-  const imports = files.flatMap((file) => [...file.content.matchAll(/(?:from\\s*|import\\s*)["']([^"']+)["']/g)].map((match) => match[1]));
-  const externalImports = [...new Set(imports.filter((path) => !path.startsWith(".") && path !== "react"))];
+  const imports = files.flatMap((file) => [...file.content.matchAll(/(?:from\s*|import\s*(?:\(\s*)?)["']([^"']+)["']/g)].map((match) => match[1]));
+  const externalImports = [...new Set(imports.filter((path) => !path.startsWith(".")))];
 
   const copyText = async (target: "file" | "bundle") => {
     const text = target === "file"
@@ -141,7 +141,7 @@ export function SourceCodePanel({ title, source, filename }: SourceCodePanelProp
             <p className="font-semibold">External dependencies</p>
             <p className="mt-1 leading-5 text-foreground-secondary">{externalImports.join(", ")}</p>
           </div>}
-          <p className="leading-5 text-foreground-tertiary">The bundle follows resolvable local TypeScript imports. Install the external packages above and include this design system’s theme tokens in your app.</p>
+          <p className="leading-5 text-foreground-tertiary">The bundle follows local TypeScript imports and includes the design tokens. Install the external packages above, enable Tailwind CSS v4, and import tokens.css in your global stylesheet.</p>
         </div>
       </details>
     </Card>
