@@ -298,8 +298,8 @@ export function DatePicker({
 }
 
 // Custom controls must also follow native form reset for uncontrolled values.
-function useFormReset<T>(value: T | undefined, defaultValue: T, reset: (value: T) => void) {
-  const ref = useRef<HTMLElement | null>(null);
+function useFormReset<T, E extends HTMLElement>(value: T | undefined, defaultValue: T, reset: (value: T) => void) {
+  const ref = useRef<E | null>(null);
   const initial = useRef(defaultValue);
   useEffect(() => {
     const form = ref.current?.closest("form");
@@ -320,7 +320,7 @@ export function Slider({ label, value, defaultValue = 50, min = 0, max = 100, st
   const id = useId();
   const [internalValue, setInternalValue] = useState(defaultValue);
   const selectedValue = value ?? internalValue;
-  const resetRef = useFormReset(value, defaultValue, setInternalValue);
+  const resetRef = useFormReset<number, HTMLInputElement>(value, defaultValue, setInternalValue);
   return <div className="space-y-2"><div className="flex items-center justify-between"><label htmlFor={id} className="text-xs font-medium text-foreground">{label}</label><output htmlFor={id} className="text-xs tabular-nums text-foreground-secondary">{selectedValue}</output></div><input ref={resetRef} id={id} type="range" min={min} max={max} step={step} value={selectedValue} disabled={disabled} onChange={(event) => { const nextValue = Number(event.currentTarget.value); if (value === undefined) setInternalValue(nextValue); onChange?.(nextValue); }} className="w-full accent-primary disabled:opacity-50" /></div>;
 }
 
@@ -329,7 +329,7 @@ export function SearchInput({ label = "Search", value, defaultValue = "", onChan
   const id = useId();
   const [internalValue, setInternalValue] = useState(defaultValue);
   const selectedValue = value ?? internalValue;
-  const resetRef = useFormReset(value, defaultValue, setInternalValue);
+  const resetRef = useFormReset<string, HTMLInputElement>(value, defaultValue, setInternalValue);
   return <div className={cn("relative", className)}><label htmlFor={id} className="sr-only">{label}</label><Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-foreground-tertiary" /><input ref={resetRef} id={id} type="search" value={selectedValue} onChange={(event) => { if (value === undefined) setInternalValue(event.currentTarget.value); onChange?.(event.currentTarget.value); }} placeholder={placeholder} className="h-10 w-full rounded-[var(--radius-control)] border border-border bg-surface py-2 pl-9 pr-3 text-sm text-foreground outline-none placeholder:text-foreground-tertiary focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/20" /></div>;
 }
 
@@ -427,6 +427,6 @@ export function ToggleGroup({ label, options, value, defaultValue = "", onChange
   const id = useId();
   const [internalValue, setInternalValue] = useState(defaultValue);
   const selectedValue = value ?? internalValue;
-  const resetRef = useFormReset(value, defaultValue, setInternalValue);
+  const resetRef = useFormReset<string, HTMLFieldSetElement>(value, defaultValue, setInternalValue);
   return <fieldset ref={resetRef} disabled={disabled} className="space-y-2"><legend className="text-xs font-medium text-foreground">{label}</legend><div id={id} role="group" aria-label={label} className="inline-flex flex-wrap rounded-lg border border-border bg-surface-muted p-1">{options.map((option) => <button key={option.value} type="button" disabled={option.disabled} aria-pressed={selectedValue === option.value} onClick={() => { if (value === undefined) setInternalValue(option.value); onChange?.(option.value); }} className={cn("min-h-8 rounded-md px-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-40", selectedValue === option.value ? "bg-surface text-foreground shadow-sm" : "text-foreground-secondary hover:text-foreground")}>{option.label}</button>)}</div></fieldset>;
 }
