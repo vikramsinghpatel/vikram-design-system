@@ -39,7 +39,15 @@ export function ImportExportPattern() {
     const parsed = parseCsv(await file.text());
     if (parsed.length < 2) { setMessage("The CSV needs a header row and at least one data row."); return; }
     const nextHeaders = parsed[0].map((header) => header.trim());
-    if (!nextHeaders.length || nextHeaders.every((header) => !header)) { setMessage("The CSV header row is empty."); return; }
+    if (!nextHeaders.length || nextHeaders.some((header) => !header)) {
+      setMessage("Every CSV column must have a header.");
+      return;
+    }
+    const normalizedHeaders = nextHeaders.map((header) => header.toLocaleLowerCase());
+    if (new Set(normalizedHeaders).size !== normalizedHeaders.length) {
+      setMessage("The CSV contains duplicate column headers. Rename them and try again.");
+      return;
+    }
     setHeaders(nextHeaders);
     setRows(parsed.slice(1));
     setMapping({

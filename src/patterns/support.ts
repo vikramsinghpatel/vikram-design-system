@@ -20,6 +20,7 @@ export type ImportRecord = { name: string; email: string; role: string };
 export type ImportField = "name" | "email" | "role";
 
 export function parseCsv(text: string): string[][] {
+  text = text.replace(/^\uFEFF/, "");
   const rows: string[][] = [];
   let row: string[] = [];
   let cell = "";
@@ -43,7 +44,8 @@ export function parseCsv(text: string): string[][] {
 }
 
 export function csvCell(value: string) {
-  return '"' + value.replace(/"/g, '""') + '"';
+  const safeValue = /^[\u0000-\u0020]*[=+\-@]/.test(value) ? "'" + value : value;
+  return '"' + safeValue.replace(/"/g, '""') + '"';
 }
 
 export function downloadCsv(filename: string, rows: string[][]) {
