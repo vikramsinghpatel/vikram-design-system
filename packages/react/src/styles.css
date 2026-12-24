@@ -1,0 +1,8 @@
+/* Standalone consumer stylesheet. Tailwind utilities are compiled into the package. */
+@import "tailwindcss/theme.css" theme(static);
+@import "tailwindcss/utilities.css" source(none);
+
+@source "../../../src/components/ui";
+@source "../../../src/lib";
+
+@import "../../../src/styles/tokens.css";
