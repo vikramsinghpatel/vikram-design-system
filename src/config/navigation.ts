@@ -33,7 +33,7 @@ export const patternGroups: { label: string; items: { id: string; label: string 
 export const patternItems: { id: string; label: string }[] = patternGroups.flatMap((group) => group.items);
 
 export const templateGroups: { label: string; items: { id: string; label: string }[] }[] = [
-  { label: "Application", items: [{ id: "admin-dashboard", label: "Admin dashboard" }, { id: "analytics-dashboard", label: "Analytics dashboard" }, { id: "crm-contacts", label: "CRM contacts" }] },
+  { label: "Application", items: [{ id: "admin-dashboard", label: "Admin dashboard" }, { id: "crm-contacts", label: "CRM contacts" }] },
   { label: "Website & commerce", items: [{ id: "marketing-landing", label: "Marketing landing page" }, { id: "pricing-page", label: "Pricing page" }, { id: "ecommerce-storefront", label: "Ecommerce storefront" }] },
   { label: "Account", items: [{ id: "login", label: "Email sign in" }, { id: "mobile-login", label: "Mobile number sign in" }, { id: "register", label: "Registration" }, { id: "otp-verification", label: "OTP verification" }, { id: "forgot-password", label: "Forgot password" }, { id: "reset-password", label: "Reset password" }, { id: "email-verification", label: "Email verification" }, { id: "account-settings", label: "Account settings" }, { id: "customer-profile", label: "Customer profile" }] },
   { label: "Support", items: [{ id: "support-center", label: "Help center" }] },
