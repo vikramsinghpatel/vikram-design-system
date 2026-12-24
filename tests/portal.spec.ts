@@ -659,3 +659,37 @@ test("Role and permission management creates roles and saves configurable access
   await expect(owner.getByRole("button", { name: "Save permissions" })).toBeDisabled();
   await expect(owner.getByLabel("Delete content")).toBeDisabled();
 });
+
+
+test("Settings layout edits, saves, cancels and protects unsaved changes across sections", async ({ page }) => {
+  await page.goto("/patterns/settings-layout");
+
+  await expect(page.getByRole("navigation", { name: "Settings sections" })).toBeVisible();
+  await page.getByLabel("Full name").fill("Alexandra Morgan");
+  await expect(page.getByText("You have unsaved changes.")).toBeVisible();
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await expect(page.getByLabel("Full name")).toHaveValue("Alex Morgan");
+  await expect(page.getByRole("status")).toHaveText("Unsaved changes discarded.");
+
+  await page.getByLabel("Full name").fill("Alexandra Morgan");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.getByRole("status")).toHaveText("Settings saved successfully.");
+  await expect(page.getByText("All changes saved.")).toBeVisible();
+
+  await page.getByRole("button", { name: "Workspace", exact: true }).click();
+  await page.getByLabel("Workspace name").fill("Northstar India");
+  page.once("dialog", (dialog) => dialog.dismiss());
+  await page.getByRole("button", { name: "Notifications", exact: true }).click();
+  await expect(page.getByLabel("Workspace name")).toHaveValue("Northstar India");
+
+  page.once("dialog", (dialog) => dialog.accept());
+  await page.getByRole("button", { name: "Notifications", exact: true }).click();
+  await expect(page.getByLabel("Product updates")).toBeVisible();
+  await page.getByLabel("Weekly digest").check();
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.getByRole("status")).toHaveText("Settings saved successfully.");
+
+  await page.getByRole("button", { name: "Security", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Save changes" })).toBeDisabled();
+  await expect(page.getByText("Not connected")).toBeVisible();
+});
