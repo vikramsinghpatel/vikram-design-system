@@ -11,6 +11,8 @@ import {
   Moon,
   PanelsTopLeft,
   Palette,
+  PanelLeftClose,
+  PanelLeftOpen,
   Search,
   Sun,
   X,
@@ -69,6 +71,7 @@ export function DocumentationLayout() {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   const pathname = location.pathname;
   const isComponents = pathname.startsWith("/components");
@@ -124,10 +127,22 @@ export function DocumentationLayout() {
     ...marketingSectionGroups.flatMap((group) => group.items.map((item) => ({ label: item.label, group: "Marketing · " + group.label, to: "/sections/" + item.id }))),
   ];
 
-  const renderSidebar = () => (
-    <div className="flex h-full min-h-0 flex-col">
-      <div className="px-4 pb-3 pt-5">
-        <p className="px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-foreground-tertiary">Explore</p>
+  const renderSidebar = (collapsed = false) => (
+    <div className={`flex min-h-full flex-col ${collapsed ? "items-center" : ""}`}>
+      <div className={`flex w-full items-center ${collapsed ? "justify-center px-2 py-4" : "justify-end px-4 py-3"}`}>
+        <button
+          type="button"
+          onClick={() => setSidebarCollapsed((value) => !value)}
+          aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-pressed={sidebarCollapsed}
+          title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          className="flex size-9 items-center justify-center rounded-full text-foreground-secondary transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          {collapsed ? <PanelLeftOpen aria-hidden="true" className="size-[18px]" /> : <PanelLeftClose aria-hidden="true" className="size-[18px]" />}
+        </button>
+      </div>
+      <div className={`w-full pb-3 ${collapsed ? "px-2" : "px-4"}`}>
+        {!collapsed && <p className="px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-foreground-tertiary">Explore</p>}
         <nav aria-label="Main navigation" className="mt-2 space-y-1">
           {primaryNavigation.map((item) => {
             const Icon = primaryIcons[item.key as keyof typeof primaryIcons];
@@ -136,21 +151,23 @@ export function DocumentationLayout() {
                 key={item.key}
                 to={item.to}
                 end={item.key === "get-started"}
-                className={({ isActive }) => `group flex min-h-11 items-center gap-3 rounded-full px-3.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${isActive || (item.key !== "get-started" && pathname.startsWith(`/${item.key}`)) ? "bg-secondary text-secondary-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}
+                title={collapsed ? item.label : undefined}
+                aria-label={collapsed ? item.label : undefined}
+                className={({ isActive }) => `group flex min-h-11 items-center ${collapsed ? "justify-center px-0" : "gap-3 px-3.5"} rounded-full text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${isActive || (item.key !== "get-started" && pathname.startsWith(`/${item.key}`)) ? "bg-secondary text-secondary-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}
               >
                 <Icon aria-hidden="true" className="size-[18px] shrink-0" strokeWidth={1.9} />
-                <span className="min-w-0 flex-1 truncate">{item.label}</span>
-                {(isComponents && item.key === "components") && <ChevronRight aria-hidden="true" className="size-4 opacity-60" />}
+                {!collapsed && <span className="min-w-0 flex-1 truncate">{item.label}</span>}
+                {!collapsed && (isComponents && item.key === "components") && <ChevronRight aria-hidden="true" className="size-4 opacity-60" />}
               </NavLink>
             );
           })}
         </nav>
       </div>
 
-      <div className="mx-5 border-t border-border" />
+      {!collapsed && <div className="mx-5 border-t border-border" />}
 
-      <div className="px-4 pb-3 pt-4">
-        <p className="px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-foreground-tertiary">Resources</p>
+      <div className={`w-full pb-3 pt-4 ${collapsed ? "px-2" : "px-4"}`}>
+        {!collapsed && <p className="px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-foreground-tertiary">Resources</p>}
         <nav aria-label="Documentation resources" className="mt-2 space-y-1">
           {documentationNavigation.filter((item) => item.to !== "/").map((item) => {
             const Icon = resourceIcons[item.key as keyof typeof resourceIcons];
@@ -158,17 +175,19 @@ export function DocumentationLayout() {
               <NavLink
                 key={item.key}
                 to={item.to}
-                className={({ isActive }) => `flex min-h-10 items-center gap-3 rounded-full px-3.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${isActive ? "bg-secondary text-secondary-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}
+                title={collapsed ? item.label : undefined}
+                aria-label={collapsed ? item.label : undefined}
+                className={({ isActive }) => `flex min-h-10 items-center ${collapsed ? "justify-center px-0" : "gap-3 px-3.5"} rounded-full text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${isActive ? "bg-secondary text-secondary-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}
               >
                 <Icon aria-hidden="true" className="size-[18px] shrink-0" strokeWidth={1.9} />
-                <span>{item.label}</span>
+                {!collapsed && <span>{item.label}</span>}
               </NavLink>
             );
           })}
         </nav>
       </div>
 
-      {isLibrary && (
+      {!collapsed && isLibrary && (
         <>
           <div className="mx-5 border-t border-border" />
           <div className="flex min-h-0 flex-1 flex-col px-4 pb-3 pt-4">
@@ -188,7 +207,7 @@ export function DocumentationLayout() {
                 className="h-10 w-full rounded-full border border-border bg-surface-muted pl-9 pr-3 text-sm outline-none transition-colors placeholder:text-foreground-tertiary focus-visible:border-primary focus-visible:bg-surface focus-visible:ring-2 focus-visible:ring-focus"
               />
             </label>
-            <nav aria-label={`${libraryType} navigation`} className="mt-3 min-h-0 flex-1 overflow-y-auto pb-4">
+            <nav aria-label={`${libraryType} navigation`} className="mt-3 pb-4">
               {filteredGroups.map((group) => (
                 <div key={group.label} className="mb-4">
                   <p className="px-3 pb-1.5 pt-2 text-xs font-medium text-foreground-tertiary">{group.label}</p>
@@ -211,7 +230,7 @@ export function DocumentationLayout() {
         </>
       )}
 
-      <div className="border-t border-border px-5 py-4">
+      {!collapsed && <div className="mt-auto border-t border-border px-5 py-4">
         <div className="md:hidden">
           <p className="mb-2 text-xs font-medium text-foreground-secondary">Preview brand</p>
           <Select
@@ -246,7 +265,7 @@ export function DocumentationLayout() {
         </div>
         <p className="mt-3 text-xs font-medium text-foreground-secondary">Vikram Design System</p>
         <p className="mt-0.5 text-[11px] text-foreground-tertiary">Shared foundation · v0.1.0</p>
-      </div>
+      </div>}
     </div>
   );
 
@@ -314,9 +333,9 @@ export function DocumentationLayout() {
         </div>
       </header>
 
-      <div className="mx-auto grid min-h-[calc(100vh-64px)] max-w-[1920px] grid-cols-1 lg:grid-cols-[264px_minmax(0,1fr)] 2xl:grid-cols-[264px_minmax(0,1fr)_224px]">
-        <aside className="sticky top-16 hidden h-[calc(100vh-64px)] border-r border-border bg-background lg:block">
-          {renderSidebar()}
+      <div className={`mx-auto grid min-h-[calc(100vh-64px)] max-w-[1920px] grid-cols-1 ${sidebarCollapsed ? "lg:grid-cols-[72px_minmax(0,1fr)] 2xl:grid-cols-[72px_minmax(0,1fr)_224px]" : "lg:grid-cols-[264px_minmax(0,1fr)] 2xl:grid-cols-[264px_minmax(0,1fr)_224px]"}`}>
+        <aside className={`sticky top-16 hidden h-[calc(100vh-64px)] overflow-y-auto border-r border-border bg-background lg:block ${sidebarCollapsed ? "w-[72px]" : "w-[264px]"}`}>
+          {renderSidebar(sidebarCollapsed)}
         </aside>
 
         {mobileOpen && (
@@ -330,7 +349,7 @@ export function DocumentationLayout() {
             <aside
               id="mobile-navigation-drawer"
               aria-label="Mobile navigation"
-              className="absolute inset-y-0 left-0 flex w-[min(88vw,340px)] flex-col border-r border-border bg-background shadow-xl"
+              className="absolute inset-y-0 left-0 flex w-[min(88vw,340px)] flex-col overflow-y-auto border-r border-border bg-background shadow-xl"
             >
               {renderSidebar()}
             </aside>
