@@ -7,7 +7,8 @@ const sections = [
   { title: "Layout & breakpoints", description: "Use mobile-first layouts and content-width constraints. Breakpoints follow Tailwind defaults.", sample: "layout" },
   { title: "Iconography", description: "Material Symbols Rounded. Keep icons optically consistent, pair meaningful icons with labels and hide decorative icons from assistive technology.", sample: "icons" },
   { title: "Shape & elevation", description: "Prefer borders and surface contrast. Reserve shadows for raised or floating layers.", sample: "shape" },
-  { title: "Motion", description: "Use short transitions for feedback. Respect reduced-motion preferences globally.", sample: "motion" },
+  { title: "Motion", description: "Use fast, base and slow duration tokens for purposeful feedback. Respect reduced-motion preferences globally.", sample: "motion" },
+  { title: "Content & localisation", description: "Allow long and translated content to wrap. Use logical CSS properties and locale-aware date, number and currency formatting in product-owned code.", sample: "content" },
 ];
 
 const spacing = ["1", "2", "3", "4", "5", "6", "8", "10", "12"];
