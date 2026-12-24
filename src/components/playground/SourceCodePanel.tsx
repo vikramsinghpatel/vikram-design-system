@@ -37,7 +37,7 @@ export function SourceCodePanel({
         </div>
         <Button size="sm" onClick={copySource}>
           {copied ? <Check aria-hidden="true" size={16} /> : <Copy aria-hidden="true" size={16} />}
-          {copied ? "Copied" : "Copy source"}
+          <span aria-live="polite">{copied ? "Copied" : "Copy source"}</span>
         </Button>
       </div>
       {localImports.length > 0 && (
@@ -50,7 +50,7 @@ export function SourceCodePanel({
         </div>
       )}
       <details className="mt-4">
-        <summary className="cursor-pointer text-xs font-medium text-foreground-secondary">View full source</summary>
+        <summary className="cursor-pointer rounded-sm text-xs font-medium text-foreground-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus">View full source</summary>
         <pre className="mt-3 max-h-[36rem] overflow-auto rounded-lg bg-[#15171b] p-4 text-xs leading-5 text-[#e4e4e7]"><code>{source}</code></pre>
       </details>
     </Card>

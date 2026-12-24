@@ -8,6 +8,7 @@ const LiveComponentPlayground = lazy(() => import("./LiveComponentPlayground").t
 export function ComponentPlayground({ code }: { code: string }) {
   const [editorOpen, setEditorOpen] = useState(false);
   const [editedCode, setEditedCode] = useState(code);
+  const [editorResetVersion, setEditorResetVersion] = useState(0);
 
   useEffect(() => {
     setEditedCode(code);
@@ -25,11 +26,11 @@ export function ComponentPlayground({ code }: { code: string }) {
         </div>
         <div className="flex shrink-0 items-center gap-2">
           {hasChanges && (
-            <Button size="sm" variant="ghost" onClick={() => setEditedCode(code)}>
+            <Button size="sm" variant="ghost" onClick={() => { setEditedCode(code); setEditorResetVersion((version) => version + 1); }}>
               <RotateCcw aria-hidden="true" size={14} /> Reset
             </Button>
           )}
-          <Button size="sm" variant={editorOpen ? "secondary" : "outline"} aria-expanded={editorOpen} onClick={() => setEditorOpen((open) => !open)}>
+          <Button size="sm" variant={editorOpen ? "secondary" : "outline"} aria-expanded={editorOpen} aria-controls="component-example-editor" onClick={() => setEditorOpen((open) => !open)}>
             {editorOpen ? "Close editor" : "Edit example"}
           </Button>
         </div>
@@ -38,9 +39,9 @@ export function ComponentPlayground({ code }: { code: string }) {
         <ComponentPreview code={editedCode} />
       </Suspense>
       {editorOpen && (
-        <div className="border-t border-border">
+        <div id="component-example-editor" className="border-t border-border">
           <Suspense fallback={<div role="status" className="flex min-h-40 items-center justify-center text-sm text-foreground-secondary">Loading editor…</div>}>
-            <LiveComponentPlayground code={code} onCodeChange={setEditedCode} showPreview={false} />
+            <LiveComponentPlayground code={code} onCodeChange={setEditedCode} resetVersion={editorResetVersion} showPreview={false} />
           </Suspense>
         </div>
       )}

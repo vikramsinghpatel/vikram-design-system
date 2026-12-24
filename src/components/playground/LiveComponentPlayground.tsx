@@ -1,5 +1,5 @@
 import * as React from "react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { LiveError, LiveEditor, LivePreview, LiveProvider } from "react-live";
 import { Check, Copy, MoreHorizontal, Pencil, Plus } from "lucide-react";
 import * as UI from "../ui";
@@ -134,11 +134,16 @@ function formatJsx(source: string) {
   }).join("\n");
 }
 
-export function LiveComponentPlayground({ code, onCodeChange, showPreview = true }: { code: string; onCodeChange?: (code: string) => void; showPreview?: boolean }) {
+export function LiveComponentPlayground({ code, onCodeChange, resetVersion = 0, showPreview = true }: { code: string; onCodeChange?: (code: string) => void; resetVersion?: number; showPreview?: boolean }) {
   const formattedCode = useMemo(() => formatJsx(code), [code]);
   const [value, setValue] = useState(formattedCode);
   const [resetVersion, setResetVersion] = useState(0);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    setValue(formattedCode);
+    setCopied(false);
+  }, [formattedCode, resetVersion]);
 
   const reset = () => {
     setValue(formattedCode);
@@ -168,7 +173,7 @@ export function LiveComponentPlayground({ code, onCodeChange, showPreview = true
           <Button size="sm" variant="outline" onClick={reset}>Reset</Button>
           <Button size="sm" onClick={copy}>
             {copied ? <Check aria-hidden="true" className="size-4" /> : <Copy aria-hidden="true" className="size-4" />}
-            {copied ? "Copied" : "Copy example"}
+            <span aria-live="polite">{copied ? "Copied" : "Copy example"}</span>
           </Button>
         </div>
       </div>
@@ -178,7 +183,7 @@ export function LiveComponentPlayground({ code, onCodeChange, showPreview = true
             <span className="text-xs font-semibold uppercase tracking-wider text-[#a1a1aa]">Example.jsx</span>
             <span className="text-xs text-[#71717a]">Editable usage JSX</span>
           </div>
-          <section aria-label="Editable component code" className="min-w-0 overflow-x-auto bg-[#15171b]">
+          <section aria-label="Editable component code" className="min-w-0 overflow-x-auto bg-[#15171b] focus-within:ring-2 focus-within:ring-inset focus-within:ring-focus">
             <LiveEditor
               onChange={(nextValue) => { setValue(nextValue); onCodeChange?.(nextValue); }}
               className="min-h-[240px] min-w-full whitespace-pre p-5 font-mono text-[13px] leading-6 text-[#e4e4e7] outline-none"
