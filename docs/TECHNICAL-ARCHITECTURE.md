@@ -61,6 +61,26 @@ Product applications set the theme attributes at their application root to scope
 - **Content and localisation:** Avoid fixed-height text containers. Allow long labels and translated copy to wrap. Use CSS logical properties for directional spacing and alignment in reusable library code. The consuming product owns locale selection and should format dates, times, numbers and currency with `Intl.DateTimeFormat`, `Intl.NumberFormat` or its locale-aware domain equivalent rather than hardcoding display formats in shared patterns.
 - **Responsive behaviour:** Design from 320 CSS px upward. Validate wrapping, target size, keyboard operation and content order at narrow widths and at zoom; do not rely on viewport width alone to hide essential content.
 
+## Baseline semantic contrast evidence
+
+The following sRGB contrast ratios were calculated from the canonical token values as a foundation-level check. They cover the default foreground/action/feedback roles and built-in brand action colours against their intended base surfaces; they are not a substitute for scanning every component, state, overlay or real-world content combination.
+
+| Pair | Contrast ratio |
+|---|---:|
+| Light foreground on background | 17.72:1 |
+| Light secondary foreground on background | 4.83:1 |
+| Light focus blue on background | 5.17:1 |
+| Light success / warning / danger on background | 5.02:1 / 4.92:1 / 6.47:1 |
+| Dark foreground on background | 17.16:1 |
+| Dark secondary foreground on background | 7.36:1 |
+| Dark focus blue on background | 10.46:1 |
+| Dark success / warning / danger on background | 10.82:1 / 12.32:1 / 6.82:1 |
+| Ocean white action text on brand primary | 6.70:1 |
+| Forest white action text on brand primary | 5.48:1 |
+| Forest focus colour against light / dark base | 3.77:1 / 5.01:1 |
+
+These values exceed WCAG AA text contrast for the listed text pairs and the 3:1 non-text contrast threshold for the listed focus-colour pairs. Phase 3 and Phase 7 must still test actual component states, borders, disabled controls, overlays, data visualisations and every supported theme combination.
+
 ## Component contract
 
 - React + TypeScript.
