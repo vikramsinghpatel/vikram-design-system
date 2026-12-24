@@ -84,6 +84,17 @@ export function CommandPalette({
     optionRefs.current = [];
   }, [query]);
 
+  const groupedResults = useMemo(() => {
+    const groups: Array<{ label: string; items: Array<{ item: CommandPaletteItem; index: number }> }> = [];
+    results.forEach((item, index) => {
+      const label = item.group ?? "Commands";
+      const currentGroup = groups[groups.length - 1];
+      if (!currentGroup || currentGroup.label !== label) groups.push({ label, items: [] });
+      groups[groups.length - 1].items.push({ item, index });
+    });
+    return groups;
+  }, [results]);
+
   useEffect(() => {
     if (open && results.length) optionRefs.current[activeIndex]?.scrollIntoView({ block: "nearest" });
   }, [activeIndex, open, results.length]);
@@ -168,17 +179,15 @@ export function CommandPalette({
         <div className="max-h-[min(60vh,460px)] overflow-y-auto p-2">
           {results.length ? (
             <div id={listId} role="listbox" aria-label="Command results">
-              {results.map((item, index) => {
-                const showGroup = index === 0 || item.group !== results[index - 1]?.group;
-                return (
-                  <div key={item.to ?? item.label}>
-                    {showGroup && item.group && (
-                      <p className="px-3 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-wider text-foreground-tertiary">
-                        {item.group}
-                      </p>
-                    )}
+              {groupedResults.map((group) => (
+                <div key={group.label} role="group" aria-label={group.label}>
+                  <p aria-hidden="true" className="px-3 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-wider text-foreground-tertiary">
+                    {group.label}
+                  </p>
+                  {group.items.map(({ item, index }) => (
                     <button
                       ref={(node) => { optionRefs.current[index] = node; }}
+                      key={item.to ?? item.label}
                       id={`${listId}-option-${index}`}
                       type="button"
                       role="option"
@@ -194,9 +203,9 @@ export function CommandPalette({
                       </span>
                       {activeIndex === index && <span aria-hidden="true" className="material-symbols-rounded shrink-0 text-sm">keyboard_return</span>}
                     </button>
-                  </div>
-                );
-              })}
+                  ))}
+                </div>
+              ))}
             </div>
           ) : (
             <p role="status" className="px-3 py-10 text-center text-xs text-foreground-tertiary">{emptyMessage}</p>
