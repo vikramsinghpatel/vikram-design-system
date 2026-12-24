@@ -46,6 +46,7 @@ export function Combobox({
   const hintId = `${id}-hint`;
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const isEditingRef = useRef(false);
   const [internalValue, setInternalValue] = useState(defaultValue);
   const selectedValue = value ?? internalValue;
   const selectedOption = options.find((option) => option.value === selectedValue);
@@ -60,6 +61,10 @@ export function Combobox({
   const hasError = !!error || (required && !selectedValue);
 
   useEffect(() => {
+    if (isEditingRef.current) {
+      isEditingRef.current = false;
+      return;
+    }
     setQuery(selectedOption?.label ?? "");
   }, [selectedValue, selectedOption?.label]);
 
@@ -79,6 +84,7 @@ export function Combobox({
 
   const chooseOption = (option: ComboboxOption) => {
     if (option.disabled) return;
+    isEditingRef.current = false;
     updateValue(option.value);
     setQuery(option.label);
     setOpen(false);
@@ -87,6 +93,7 @@ export function Combobox({
 
   const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
     const nextQuery = event.currentTarget.value;
+    isEditingRef.current = true;
     setQuery(nextQuery);
     setOpen(true);
     setActiveIndex(-1);
@@ -169,6 +176,7 @@ export function Combobox({
             type="button"
             aria-label={`Clear ${label}`}
             onClick={() => {
+              isEditingRef.current = true;
               setQuery("");
               updateValue("");
               setOpen(true);
