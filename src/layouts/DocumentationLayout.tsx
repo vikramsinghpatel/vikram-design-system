@@ -47,19 +47,6 @@ const resourceIcons = {
   developers: Code2,
 };
 
-const sectionDescriptions: Record<string, string> = {
-  "get-started": "Start here and explore the system",
-  branding: "Brand identity and product themes",
-  foundations: "Visual foundations and design rules",
-  tokens: "Semantic design decisions",
-  components: "Reusable interface building blocks",
-  patterns: "Composed product experiences",
-  guidelines: "Quality and accessibility standards",
-  developers: "Implementation and adoption",
-  templates: "Ready-to-use page layouts",
-  sections: "Reusable marketing content sections",
-};
-
 const appearanceOptions: { value: Appearance; label: string; Icon: typeof Sun }[] = [
   { value: "light", label: "Light theme", Icon: Sun },
   { value: "dark", label: "Dark theme", Icon: Moon },
@@ -224,8 +211,40 @@ export function DocumentationLayout() {
         </>
       )}
 
-      <div className="border-t border-border px-6 py-4">
-        <p className="text-xs font-medium text-foreground-secondary">Vikram Design System</p>
+      <div className="border-t border-border px-5 py-4">
+        <div className="md:hidden">
+          <label className="mb-2 block text-xs font-medium text-foreground-secondary" htmlFor="mobile-brand-preview">Preview brand</label>
+          <Select
+            label="Preview product brand"
+            hideLabel
+            value={brand}
+            onChange={(event) => setBrand(event.target.value)}
+            className="h-10 w-full text-sm"
+            options={[
+              { label: "Default brand", value: "default" },
+              { label: "Ocean", value: "ocean" },
+              { label: "Forest", value: "forest" },
+            ]}
+          />
+        </div>
+        <div className="mt-3 flex items-center justify-between sm:hidden">
+          <span className="text-xs font-medium text-foreground-secondary">Appearance</span>
+          <div role="group" aria-label="Appearance" className="flex items-center gap-0.5 rounded-full bg-surface-muted p-1">
+            {appearanceOptions.map(({ value, label, Icon }) => (
+              <button
+                key={value}
+                type="button"
+                aria-label={label}
+                aria-pressed={appearance === value}
+                onClick={() => setAppearance(value)}
+                className={`flex size-8 items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${appearance === value ? "bg-surface text-foreground shadow-sm" : "text-foreground-secondary hover:text-foreground"}`}
+              >
+                <Icon aria-hidden="true" className="size-4" />
+              </button>
+            ))}
+          </div>
+        </div>
+        <p className="mt-3 text-xs font-medium text-foreground-secondary">Vikram Design System</p>
         <p className="mt-0.5 text-[11px] text-foreground-tertiary">Shared foundation · v0.1.0</p>
       </div>
     </div>
