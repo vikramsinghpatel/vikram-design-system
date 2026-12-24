@@ -565,3 +565,34 @@ test("List–detail pattern filters records, updates details and exposes loading
   await page.getByRole("button", { name: "Clear filters" }).click();
   await expect(list.getByRole("button", { name: /Aarav Mehta/ })).toBeVisible();
 });
+
+
+test("Bulk actions select records, update status, clear selection and confirm deletion", async ({ page }) => {
+  await page.goto("/patterns/bulk-actions");
+  const selectAll = page.getByRole("checkbox", { name: "Select all users" });
+  await selectAll.check();
+  await expect(page.getByText("4 selected")).toBeVisible();
+
+  await page.getByRole("button", { name: "Deactivate" }).click();
+  await expect(page.getByRole("status")).toHaveText("4 users inactive.");
+  await expect(page.getByText("0 selected")).toBeVisible();
+  await expect(page.getByText("Inactive").first()).toBeVisible();
+
+  await page.getByRole("checkbox", { name: "Select Aarav Mehta" }).check();
+  await page.getByRole("checkbox", { name: "Select Maya Sharma" }).check();
+  await page.getByRole("button", { name: "Clear", exact: true }).click();
+  await expect(page.getByText("0 selected")).toBeVisible();
+
+  await page.getByRole("checkbox", { name: "Select Rohan Kapoor" }).check();
+  await page.getByRole("button", { name: "Delete", exact: true }).click();
+  const dialog = page.getByRole("alertdialog", { name: "Delete 1 user?" });
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+  await expect(page.getByRole("checkbox", { name: "Select Rohan Kapoor" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Delete", exact: true }).click();
+  await page.getByRole("alertdialog", { name: "Delete 1 user?" }).getByRole("button", { name: "Delete users" }).click();
+  await expect(page.getByRole("status")).toHaveText("1 user deleted from this demo.");
+  await expect(page.getByText("4 users")).toHaveCount(0);
+  await expect(page.getByText("3 users")).toBeVisible();
+});
