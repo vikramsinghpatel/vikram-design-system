@@ -37,7 +37,7 @@ export function CommandPalette({
     setShortcut(isMac ? "⌘ K" : "Ctrl K");
 
     const handleShortcut = (event: globalThis.KeyboardEvent) => {
-      if ((isMac ? event.metaKey : event.ctrlKey) && event.key.toLowerCase() === "k") {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         setOpen((current) => !current);
       }
