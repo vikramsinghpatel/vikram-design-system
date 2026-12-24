@@ -311,6 +311,46 @@ test("template navigation exposes every implemented template", async ({ page }) 
 });
 
 
+
+test("Kanban board moves tasks between workflow stages and adds tasks", async ({ page }) => {
+  await page.goto("/patterns/kanban-board");
+  await expect(page.getByRole("region", { name: "To do" })).toContainText("Audit current experience");
+  await page.getByLabel("Move Audit current experience").selectOption("progress");
+  await expect(page.getByRole("region", { name: "In progress" })).toContainText("Audit current experience");
+  await page.getByLabel("New task").fill("Review accessibility");
+  await page.getByRole("button", { name: "Add task" }).click();
+  await expect(page.getByRole("region", { name: "To do" })).toContainText("Review accessibility");
+});
+
+test("Product catalogue searches, filters and adds products to cart", async ({ page }) => {
+  await page.goto("/patterns/product-catalogue");
+  await expect(page.getByText("6 of 6 products")).toBeVisible();
+  await page.getByLabel("Category").selectOption("Bags");
+  await expect(page.getByText("2 of 6 products")).toBeVisible();
+  await page.getByLabel("Search products").fill("backpack");
+  await expect(page.getByText("1 of 6 products")).toBeVisible();
+  await page.getByRole("button", { name: "Add to cart" }).click();
+  await expect(page.getByText("Cart · 1")).toBeVisible();
+  await expect(page.getByRole("status")).toHaveText("Everyday backpack added to cart.");
+});
+
+test("Help center filters knowledge articles by topic and search", async ({ page }) => {
+  await page.goto("/patterns/help-center");
+  await expect(page.getByText("5 articles", { exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: /Getting started/ }).click();
+  await expect(page.getByText("How do I invite a teammate?")).toBeVisible();
+  await expect(page.getByText("How do I reset my password?")).toHaveCount(0);
+  await page.getByLabel("Search help articles").fill("first project");
+  await expect(page.getByText("How do I create my first project?")).toBeVisible();
+  await expect(page.getByText("How do I invite a teammate?")).toHaveCount(0);
+});
+
+test("removed partial-page template routes redirect to the retained full-screen template set", async ({ page }) => {
+  await page.goto("/templates/admin-dashboard");
+  await expect(page).toHaveURL(/\/templates\/login$/);
+  await expect(page.locator("main h1")).toHaveText("Email sign in");
+});
+
 test("Combobox filters options, supports keyboard selection and required validation", async ({ page }) => {
   await page.goto("/components/combobox");
   await page.getByRole("button", { name: "Load interactive playground" }).click();
