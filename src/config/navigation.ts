@@ -43,6 +43,8 @@ export const patternGroups: { label: string; items: { id: string; label: string 
     { id: "profile-summary", label: "Profile summary" },
     { id: "role-permissions", label: "Role & permission management" },
     { id: "settings-layout", label: "Settings layout" },
+    { id: "user-management", label: "User management" },
+    { id: "api-key-management", label: "API key management" },
   ] },
   { label: "Operations", items: [
     { id: "checkout-flow", label: "Multi-step checkout" },
@@ -50,6 +52,7 @@ export const patternGroups: { label: string; items: { id: string; label: string 
     { id: "approval-workflow", label: "Approval workflow" },
     { id: "file-upload", label: "File upload workflow" },
     { id: "activity-feed", label: "Activity feed" },
+    { id: "audit-log", label: "Audit log" },
   ] },
   { label: "Website", items: [
     { id: "marketing-hero", label: "Marketing hero" },
@@ -63,6 +66,8 @@ export const patternGroups: { label: string; items: { id: string; label: string 
   ] },
   { label: "Commercial", items: [
     { id: "pricing-comparison", label: "Pricing comparison" },
+    { id: "billing-invoices", label: "Billing & invoices" },
+    { id: "usage-limits", label: "Usage & limits" },
   ] },
 ];
 
