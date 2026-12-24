@@ -1,5 +1,3 @@
-import "./styles.css";
-
 export * from "../../../src/components/ui";
 export { ThemeProvider, useTheme } from "../../../src/providers/ThemeProvider";
 export type {
