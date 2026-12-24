@@ -18,6 +18,9 @@ export function DropdownMenu({ label, items }: DropdownMenuProps) {
     const onPointerDown = (event: PointerEvent) => {
       if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false);
     };
+    const onFocusIn = (event: FocusEvent) => {
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false);
+    };
     const frame = requestAnimationFrame(() => {
       const items = Array.from(menuRef.current?.querySelectorAll<HTMLButtonElement>('button[role="menuitem"]:not(:disabled)') ?? []);
       const target = initialFocusRef.current === "last" ? items[items.length - 1] : items[0];
@@ -25,9 +28,11 @@ export function DropdownMenu({ label, items }: DropdownMenuProps) {
       initialFocusRef.current = "first";
     });
     document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("focusin", onFocusIn);
     return () => {
       cancelAnimationFrame(frame);
       document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("focusin", onFocusIn);
     };
   }, [open]);
 
@@ -41,10 +46,6 @@ export function DropdownMenu({ label, items }: DropdownMenuProps) {
     if (event.key === "Escape") {
       event.preventDefault();
       close();
-      return;
-    }
-    if (event.key === "Tab") {
-      close(false);
       return;
     }
     if (!controls.length) return;
@@ -95,9 +96,9 @@ export function DropdownMenu({ label, items }: DropdownMenuProps) {
           onKeyDown={onMenuKeyDown}
           className="absolute left-0 top-full z-50 mt-2 min-w-48 rounded-lg border border-border bg-surface p-1 shadow-[var(--elevation-overlay)]"
         >
-          {items.map((item) => (
+          {items.map((item, index) => (
             <button
-              key={item.label}
+              key={`${item.label}-${index}`}
               type="button"
               role="menuitem"
               disabled={item.disabled}
