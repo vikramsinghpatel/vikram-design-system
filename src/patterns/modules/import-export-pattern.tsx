@@ -35,6 +35,11 @@ export function ImportExportPattern() {
 
   const handleFile = async (file?: File) => {
     if (!file) return;
+    setHeaders([]);
+    setRows([]);
+    setFileName("");
+    setImported(false);
+    setMessage("");
     if (!file.name.toLowerCase().endsWith(".csv")) { setMessage("Choose a .csv file to continue."); return; }
     const parsed = parseCsv(await file.text());
     if (parsed.length < 2) { setMessage("The CSV needs a header row and at least one data row."); return; }

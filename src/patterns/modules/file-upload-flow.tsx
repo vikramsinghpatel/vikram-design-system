@@ -9,9 +9,14 @@ export function FileUploadFlow() {
 
   const handleFiles = (event: ChangeEvent<HTMLInputElement>) => {
     const selected = Array.from(event.currentTarget.files ?? []);
+    const unsupported = selected.filter((file) => !/\.(pdf|png|jpe?g)$/i.test(file.name));
     const oversized = selected.filter((file) => file.size > MAX_FILE_SIZE);
-    if (oversized.length) {
-      setError(`${oversized.map((file) => file.name).join(", ")} exceed the 10 MB limit.`);
+    if (unsupported.length || oversized.length) {
+      const issues = [
+        unsupported.length ? `${unsupported.map((file) => file.name).join(", ")} have an unsupported file type` : "",
+        oversized.length ? `${oversized.map((file) => file.name).join(", ")} exceed the 10 MB limit` : "",
+      ].filter(Boolean);
+      setError(`${issues.join(". ")}.`);
     } else {
       setError("");
       setFiles((current) => [...current, ...selected]);
