@@ -1,5 +1,89 @@
 import { Card } from "../components/ui";
-const foundations = [{title:"Color",detail:"Neutral palette, semantic roles and product brand accents."},{title:"Typography",detail:"DM Sans type family, scale, weight and line-height rules."},{title:"Iconography",detail:"Material Symbols Rounded with consistent optical weight."},{title:"Spacing",detail:"A 4px base unit and a deliberate spacing scale."},{title:"Shape & elevation",detail:"Purposeful radii, borders and restrained surface depth."},{title:"Motion",detail:"Short transitions with reduced-motion support."}];
+
+const sections = [
+  { title: "Color", description: "Use semantic roles in components. Raw palette values stay inside theme definitions.", sample: "color" },
+  { title: "Typography", description: "DM Sans with a compact, readable scale. Use weight and size to establish hierarchy—not decoration.", sample: "type" },
+  { title: "Spacing & sizing", description: "A 4px base unit creates predictable rhythm across controls, cards and page layouts.", sample: "space" },
+  { title: "Layout & breakpoints", description: "Use mobile-first layouts and content-width constraints. Breakpoints follow Tailwind defaults.", sample: "layout" },
+  { title: "Iconography", description: "Material Symbols Rounded. Keep icons optically consistent, pair meaningful icons with labels and hide decorative icons from assistive technology.", sample: "icons" },
+  { title: "Shape & elevation", description: "Prefer borders and surface contrast. Reserve shadows for raised or floating layers.", sample: "shape" },
+  { title: "Motion", description: "Use short transitions for feedback. Respect reduced-motion preferences globally.", sample: "motion" },
+];
+
+const spacing = ["1", "2", "3", "4", "5", "6", "8", "10", "12"];
+
 export function FoundationsPage() {
-  return <div className="space-y-6"><header className="border-b border-border pb-6"><p className="text-[10px] font-semibold uppercase tracking-wider text-foreground-tertiary">Visual language</p><h1 className="mt-2 text-3xl font-semibold">Foundations</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-foreground-secondary">The shared rules that keep products visually consistent while allowing each product to express its own identity.</p></header><div className="space-y-3">{foundations.map((item,index)=><Card key={item.title} padding="sm"><div className="flex items-start gap-4"><span className="w-7 pt-0.5 font-mono text-xs text-foreground-tertiary">0{index+1}</span><div><h2 className="text-sm font-semibold">{item.title}</h2><p className="mt-1 text-xs leading-5 text-foreground-secondary">{item.detail}</p></div></div></Card>)}</div></div>;
+  return (
+    <div className="space-y-8">
+      <header className="border-b border-border pb-6">
+        <p className="text-[10px] font-semibold uppercase tracking-wider text-foreground-tertiary">Visual language</p>
+        <h1 className="mt-2 text-3xl font-semibold">Foundations</h1>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-foreground-secondary">The shared visual rules behind every product. These foundations are implemented as semantic CSS tokens and responsive utilities.</p>
+      </header>
+
+      <section className="grid gap-3 sm:grid-cols-2">
+        <Card padding="md">
+          <h2 className="text-sm font-semibold">Color roles</h2>
+          <div className="mt-4 grid grid-cols-4 gap-2">
+            {[["Background","bg-background border"],["Surface","bg-surface border"],["Muted","bg-surface-muted"],["Subtle","bg-surface-subtle"],["Primary","bg-primary"],["Secondary","bg-secondary"],["Success","bg-success"],["Danger","bg-danger"]].map(([label, color]) => <div key={label}><div className={`h-10 rounded-md ${color}`} /><p className="mt-1.5 text-[10px] text-foreground-secondary">{label}</p></div>)}
+          </div>
+        </Card>
+        <Card padding="md">
+          <h2 className="text-sm font-semibold">Text hierarchy</h2>
+          <div className="mt-4 space-y-2">
+            <p className="text-2xl font-semibold leading-tight">Page title</p>
+            <p className="text-lg font-semibold">Section heading</p>
+            <p className="text-sm">Body text for everyday content.</p>
+            <p className="text-xs text-foreground-secondary">Secondary and supporting information.</p>
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-foreground-tertiary">Overline label</p>
+          </div>
+        </Card>
+      </section>
+
+      <Card padding="md">
+        <h2 className="text-sm font-semibold">Spacing scale</h2>
+        <p className="mt-1 text-xs text-foreground-secondary">Each step is based on a 4px unit. Widths below are proportional to the token value.</p>
+        <div className="mt-5 space-y-3">
+          {spacing.map((step) => <div key={step} className="flex items-center gap-3"><code className="w-7 text-[11px] text-foreground-secondary">{step}</code><div className="h-3 rounded-sm bg-primary" style={{ width: `calc(${Number(step) * 4}px)` }} /><span className="text-[10px] text-foreground-tertiary">{Number(step) * 4}px</span></div>)}
+        </div>
+      </Card>
+
+      <Card padding="md">
+        <h2 className="text-sm font-semibold">Responsive breakpoints</h2>
+        <p className="mt-1 text-xs text-foreground-secondary">Mobile-first viewport thresholds used by Tailwind CSS.</p>
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {[["sm","640px"],["md","768px"],["lg","1024px"],["xl","1280px"],["2xl","1536px"]].map(([name, value]) => <div key={name} className="rounded-lg border border-border p-3"><p className="text-xs font-semibold">{name}</p><p className="mt-1 font-mono text-[11px] text-foreground-secondary">{value}</p></div>)}
+        </div>
+      </Card>
+
+      <section className="grid gap-3 sm:grid-cols-2">
+        <Card padding="md">
+          <h2 className="text-sm font-semibold">Shape & elevation</h2>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <div className="flex size-14 items-center justify-center rounded border border-border bg-surface-muted text-[10px] text-foreground-secondary">XS</div>
+            <div className="flex size-14 items-center justify-center rounded-lg border border-border bg-surface-muted text-[10px] text-foreground-secondary">LG</div>
+            <div className="flex size-14 items-center justify-center rounded-2xl border border-border bg-surface-muted text-[10px] text-foreground-secondary">2XL</div>
+            <div className="flex size-14 items-center justify-center rounded-full border border-border bg-surface-muted text-[10px] text-foreground-secondary">Full</div>
+          </div>
+          <div className="mt-5 flex gap-4"><div className="size-16 rounded-lg border border-border bg-surface" /><div className="size-16 rounded-lg bg-surface shadow-[var(--elevation-raised)]" /><div className="size-16 rounded-lg bg-surface shadow-[var(--elevation-overlay)]" /></div>
+          <p className="mt-2 text-[10px] text-foreground-tertiary">Border · raised · overlay</p>
+        </Card>
+        <Card padding="md">
+          <h2 className="text-sm font-semibold">Iconography & motion</h2>
+          <div className="mt-4 flex items-center gap-5 text-foreground-secondary">
+            {["home","search","settings","notifications","arrow_forward"].map((name) => <span key={name} className="material-symbols-rounded text-xl" aria-hidden="true">{name}</span>)}
+          </div>
+          <p className="mt-3 text-xs leading-5 text-foreground-secondary">Use 16px, 20px or 24px icons. Decorative icons are hidden from assistive technology; icon-only controls need an accessible name.</p>
+          <div className="mt-4 flex items-center gap-3"><span className="size-8 rounded-md bg-primary transition-transform duration-200 hover:scale-110" /><span className="text-xs text-foreground-secondary">120ms / 200ms / 300ms motion tokens</span></div>
+        </Card>
+      </section>
+
+      <div className="space-y-2">
+        <h2 className="text-sm font-semibold">Foundation rules</h2>
+        <div className="divide-y divide-border rounded-xl border border-border">
+          {sections.map((item, index) => <div key={item.title} className="grid gap-2 px-4 py-3 sm:grid-cols-[28px_180px_1fr]"><span className="font-mono text-[11px] text-foreground-tertiary">0{index + 1}</span><h3 className="text-xs font-semibold">{item.title}</h3><p className="text-xs leading-5 text-foreground-secondary">{item.description}</p></div>)}
+        </div>
+      </div>
+    </div>
+  );
 }
