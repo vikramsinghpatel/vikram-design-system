@@ -73,6 +73,7 @@ export function Tooltip({ content, children, className }: { content: string; chi
       if (event.key === "Escape") {
         setTouchOpen(false);
         setHovered(false);
+        setFocused(false);
       }
     },
   });
