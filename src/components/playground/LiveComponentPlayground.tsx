@@ -137,7 +137,7 @@ function formatJsx(source: string) {
 export function LiveComponentPlayground({ code, onCodeChange, resetVersion = 0, showPreview = true }: { code: string; onCodeChange?: (code: string) => void; resetVersion?: number; showPreview?: boolean }) {
   const formattedCode = useMemo(() => formatJsx(code), [code]);
   const [value, setValue] = useState(formattedCode);
-  const [resetVersion, setResetVersion] = useState(0);
+  const [previewVersion, setPreviewVersion] = useState(0);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -148,7 +148,7 @@ export function LiveComponentPlayground({ code, onCodeChange, resetVersion = 0, 
   const reset = () => {
     setValue(formattedCode);
     onCodeChange?.(formattedCode);
-    setResetVersion((version) => version + 1);
+    setPreviewVersion((version) => version + 1);
     setCopied(false);
   };
 
@@ -177,7 +177,7 @@ export function LiveComponentPlayground({ code, onCodeChange, resetVersion = 0, 
           </Button>
         </div>
       </div>
-    <LiveProvider key={resetVersion} code={value} scope={scope} transformCode={(source) => `<>\n${source}\n</>`}>
+    <LiveProvider key={previewVersion} code={value} scope={scope} transformCode={(source) => `<>\n${source}\n</>`}>
         <div className="min-w-0">
           <div className="flex items-center justify-between border-b border-border bg-[#15171b] px-4 py-2">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#a1a1aa]">Example.jsx</span>
