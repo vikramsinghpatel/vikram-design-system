@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { Button } from "./Button";
 
-type IconButtonProps = Omit<
+export type IconButtonProps = Omit<
   ComponentProps<typeof Button>,
   "children" | "iconOnly" | "aria-label"
 > & {
