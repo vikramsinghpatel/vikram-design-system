@@ -57,14 +57,17 @@ The test is designed to catch missing files, broken package exports, missing dec
 
 ## Scope and remaining release work
 
-- The package is not published; npm name availability and registry publication are intentionally deferred until a controlled release after Phase 3 and Phase 6.
-- Semver, changelog, release permissions and rollback procedures still need to be finalised before a public release.
-- Asset/icon font ownership must be documented and verified where a component actually requires an external font or asset.
+- The package is not published. npm name availability and registry publication are intentionally deferred until a controlled release after Phase 3 and Phase 6.
+- SemVer rules, changelog expectations, release gates and rollback handling are documented in [the package release policy](./PACKAGE-RELEASES.md).
+- Dependency review cadence and security handling are documented in [the dependency maintenance policy](./DEPENDENCY-MAINTENANCE.md).
+- The package currently ships no icon fonts or image assets. Icons are consumer-provided React elements; product-owned font assets remain with the consuming application.
 - Component API consistency, interaction/accessibility depth and broader consumer coverage belong to Phase 3 and later.
 - SSR/hydration is not in the initial support promise.
 
 ## Evidence
 
-Initial package CI run: [#51562593677](https://github.com/vikramsinghpatel/vikram-design-system/actions/runs/51562593677) — portal build, library build, declaration generation, isolated consumer build and portal Playwright suite passed. This run used the first local-package consumer check; the newer tarball-only check is the final Phase 2 package-artifact gate.
+GitHub Actions run [#51563016687](https://github.com/vikramsinghpatel/vikram-design-system/actions/runs/51563016687) passed the full CI workflow: token drift check, portal build, distributable library build, TypeScript declaration generation, npm archive content assertions, clean installation of the packed archive into the separate consumer, consumer TypeScript/production build, and the portal Playwright suite. The package build emitted an 82.25 kB ES module bundle (17.59 kB gzip) and a 57.81 kB stylesheet (11.35 kB gzip).
 
-Final verification run and release-readiness checklist status will be recorded after the tarball consumer CI completes.
+The archive test verifies that public JavaScript, CSS, declarations, README and package metadata are present, and rejects source, examples, docs, tests and scripts from the published file set. A follow-up run also verifies the same workflow with consumer package-lock generation disabled.
+
+The package remains unpublished until the component API and real-product integration release gates are satisfied.
