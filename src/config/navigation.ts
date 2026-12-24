@@ -42,6 +42,7 @@ export const patternGroups: { label: string; items: { id: string; label: string 
     { id: "onboarding-checklist", label: "Onboarding checklist" },
     { id: "profile-summary", label: "Profile summary" },
     { id: "role-permissions", label: "Role & permission management" },
+    { id: "settings-layout", label: "Settings layout" },
   ] },
   { label: "Operations", items: [
     { id: "checkout-flow", label: "Multi-step checkout" },
