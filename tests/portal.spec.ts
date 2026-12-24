@@ -497,3 +497,43 @@ test("Create/edit form validates fields, focuses the error summary and confirms 
   await form.getByRole("button", { name: "Save changes" }).click();
   await expect(form.getByRole("status")).toHaveText("Profile updated for Aditi Mehta.");
 });
+
+
+test("multi-step checkout validates each step, preserves data and confirms the review", async ({ page }) => {
+  await page.goto("/patterns/checkout-flow");
+
+  const deliveryStep = page.getByRole("region", { name: "Delivery details" });
+  const continueButton = deliveryStep.getByRole("button", { name: "Continue to payment" });
+  await continueButton.click();
+  await expect(deliveryStep.getByRole("alert")).toBeVisible();
+
+  await deliveryStep.getByLabel("Recipient name").fill("Aditi Sharma");
+  await deliveryStep.getByLabel("Email address").fill("aditi@example.com");
+  await deliveryStep.getByLabel("Delivery address").fill("221B Baker Street, London");
+  await deliveryStep.getByLabel("Delivery speed").click();
+  await page.getByRole("option", { name: "Express · ₹99" }).click();
+  await continueButton.click();
+
+  const paymentStep = page.getByRole("region", { name: "Payment method" });
+  await expect(paymentStep).toBeVisible();
+  await expect(page.getByRole("button", { name: "Payment" })).toHaveAttribute("aria-current", "step");
+  await paymentStep.getByLabel("Payment option").click();
+  await page.getByRole("option", { name: "UPI" }).click();
+  await paymentStep.getByRole("button", { name: "Review order" }).click();
+
+  const review = page.getByRole("region", { name: "Review your order" });
+  await expect(review).toContainText("Aditi Sharma");
+  await expect(review).toContainText("221B Baker Street, London");
+  await expect(review).toContainText("UPI");
+  await expect(review).toContainText("₹2,598");
+
+  await review.getByRole("button", { name: "Edit" }).first().click();
+  await expect(deliveryStep.getByLabel("Recipient name")).toHaveValue("Aditi Sharma");
+  await expect(deliveryStep.getByLabel("Delivery speed")).toContainText("Express · ₹99");
+  await continueButton.click();
+  await paymentStep.getByRole("button", { name: "Review order" }).click();
+  await review.getByRole("button", { name: "Confirm order preview" }).click();
+
+  await expect(page.getByRole("status")).toContainText("Order preview confirmed");
+  await expect(page.getByRole("status")).toContainText("No payment was processed.");
+});
