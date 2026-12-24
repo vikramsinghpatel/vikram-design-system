@@ -1,29 +1,37 @@
+import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { DocumentationLayout } from "../layouts/DocumentationLayout";
-import { OverviewPage } from "../pages/OverviewPage";
-import { BrandingPage } from "../pages/BrandingPage";
-import { FoundationsPage } from "../pages/FoundationsPage";
-import { TokensPage } from "../pages/TokensPage";
-import { ComponentLibraryPage } from "../pages/components/ComponentLibraryPage";
-import { PatternsPage } from "../pages/PatternsPage";
-import { GuidelinesPage } from "../pages/GuidelinesPage";
-import { DevelopersPage } from "../pages/DevelopersPage";
-import { TemplatesPage } from "../pages/TemplatesPage";
+
+const OverviewPage = lazy(() => import("../pages/OverviewPage").then((module) => ({ default: module.OverviewPage })));
+const BrandingPage = lazy(() => import("../pages/BrandingPage").then((module) => ({ default: module.BrandingPage })));
+const FoundationsPage = lazy(() => import("../pages/FoundationsPage").then((module) => ({ default: module.FoundationsPage })));
+const TokensPage = lazy(() => import("../pages/TokensPage").then((module) => ({ default: module.TokensPage })));
+const ComponentLibraryPage = lazy(() => import("../pages/components/ComponentLibraryPage").then((module) => ({ default: module.ComponentLibraryPage })));
+const PatternsPage = lazy(() => import("../pages/PatternsPage").then((module) => ({ default: module.PatternsPage })));
+const GuidelinesPage = lazy(() => import("../pages/GuidelinesPage").then((module) => ({ default: module.GuidelinesPage })));
+const DevelopersPage = lazy(() => import("../pages/DevelopersPage").then((module) => ({ default: module.DevelopersPage })));
+const TemplatesPage = lazy(() => import("../pages/TemplatesPage").then((module) => ({ default: module.TemplatesPage })));
+
+function RouteLoading() {
+  return <div role="status" aria-live="polite" className="mx-auto flex min-h-40 max-w-[1120px] items-center justify-center px-6 text-sm text-foreground-secondary">Loading page…</div>;
+}
 
 export function AppRoutes() {
-  return <Routes><Route element={<DocumentationLayout />}>
-    <Route index element={<OverviewPage />} />
-    <Route path="branding" element={<BrandingPage />} />
-    <Route path="foundations" element={<FoundationsPage />} />
-    <Route path="tokens" element={<TokensPage />} />
-    <Route path="components" element={<Navigate to="/components/button" replace />} />
-    <Route path="components/:componentId" element={<ComponentLibraryPage />} />
-    <Route path="patterns" element={<Navigate to="/patterns/searchable-directory" replace />} />
-    <Route path="patterns/:patternId" element={<PatternsPage />} />
-    <Route path="templates" element={<Navigate to="/templates/admin-dashboard" replace />} />
-    <Route path="templates/:templateId" element={<TemplatesPage />} />
-    <Route path="guidelines" element={<GuidelinesPage />} />
-    <Route path="developers" element={<DevelopersPage />} />
-    <Route path="*" element={<Navigate to="/" replace />} />
-  </Route></Routes>;
+  return <Suspense fallback={<RouteLoading />}>
+    <Routes><Route element={<DocumentationLayout />}>
+      <Route index element={<OverviewPage />} />
+      <Route path="branding" element={<BrandingPage />} />
+      <Route path="foundations" element={<FoundationsPage />} />
+      <Route path="tokens" element={<TokensPage />} />
+      <Route path="components" element={<Navigate to="/components/button" replace />} />
+      <Route path="components/:componentId" element={<ComponentLibraryPage />} />
+      <Route path="patterns" element={<Navigate to="/patterns/searchable-directory" replace />} />
+      <Route path="patterns/:patternId" element={<PatternsPage />} />
+      <Route path="templates" element={<Navigate to="/templates/admin-dashboard" replace />} />
+      <Route path="templates/:templateId" element={<TemplatesPage />} />
+      <Route path="guidelines" element={<GuidelinesPage />} />
+      <Route path="developers" element={<DevelopersPage />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Route></Routes>
+  </Suspense>;
 }
