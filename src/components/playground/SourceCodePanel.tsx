@@ -23,7 +23,7 @@ export function SourceCodePanel({
     }
   };
 
-  const imports = Array.from(source.matchAll(/import\\s+(?:type\\s+)?[\\s\\S]*?\\s+from\\s+["']([^"']+)["'];?/g), (match) => match[1]);
+  const imports = Array.from(source.matchAll(/import\s+(?:type\s+)?[\s\S]*?\s+from\s+["']([^"']+)["'];?/g), (match) => match[1]);
   const localImports = imports.filter((path) => path.startsWith("."));
   const externalImports = [...new Set(imports.filter((path) => !path.startsWith(".") && path !== "react"))];
 
