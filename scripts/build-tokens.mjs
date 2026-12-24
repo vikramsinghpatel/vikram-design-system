@@ -38,7 +38,7 @@ for (const [brandName, brand] of Object.entries(tokens.brands)) {
 const toHex = (value, colors) => {
   const resolved = value.startsWith("$") ? tokens.primitives.color[value.slice(1)] : value;
   if (/^#[0-9a-fA-F]{6}$/.test(resolved)) return resolved;
-  const mix = resolved.match(/^color-mix\\(in srgb,\\s*var\\(--vds-color-primary\\)\\s+(\\d+(?:\\.\\d+)?)%,\\s*var\\(--vds-color-surface\\)\\)$/);
+  const mix = resolved.match(/^color-mix\(\s*in srgb,\s*var\(--vds-color-primary\)\s+(\d+(?:\.\d+)?)%,\s*var\(--vds-color-surface\)\)$/);
   if (!mix) return null;
   const first = toHex(colors.primary, colors);
   const second = toHex(colors.surface, colors);
