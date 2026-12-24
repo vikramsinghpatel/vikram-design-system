@@ -43,22 +43,6 @@ export function DocumentationLayout() {
     ...patternGroups.flatMap((group) => group.items.map((item) => ({ label: item.label, group: "Patterns · " + group.label, to: "/patterns/" + item.id }))),
     ...templateGroups.flatMap((group) => group.items.map((item) => ({ label: item.label, group: "Templates · " + group.label, to: "/templates/" + item.id }))),
   ];
-  useEffect(() => {
-    const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
-    setShortcut(isMac ? "⌘ K" : "Ctrl K");
-    const onShortcut = (event: KeyboardEvent) => {
-      if ((isMac ? event.metaKey : event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        searchInputRef.current?.focus();
-      }
-    };
-    window.addEventListener("keydown", onShortcut);
-    return () => window.removeEventListener("keydown", onShortcut);
-  }, []);
-  const searchResults = globalSearch.trim()
-    ? searchItems.filter((item) => (item.label + " " + item.group).toLowerCase().includes(globalSearch.trim().toLowerCase())).slice(0, 8)
-    : [];
-
   return <div className="min-h-screen bg-background text-foreground">
     <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-xl">
       <div className="flex h-16 items-center gap-5 px-4 lg:px-6">
