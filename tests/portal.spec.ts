@@ -629,3 +629,33 @@ test("Import/export maps CSV columns, validates rows, imports valid records and 
   const exportDownload = await exportPromise;
   expect(exportDownload.suggestedFilename()).toBe("records-export.csv");
 });
+
+
+test("Role and permission management creates roles and saves configurable access", async ({ page }) => {
+  await page.goto("/patterns/role-permissions");
+
+  const editor = page.getByRole("region", { name: "Editor permissions" });
+  await expect(editor).toBeVisible();
+  await expect(editor.getByLabel("Delete content")).not.toBeChecked();
+  await editor.getByLabel("Delete content").check();
+  await editor.getByRole("button", { name: "Save permissions" }).click();
+  await expect(page.getByRole("status")).toHaveText("Permissions saved for Editor.");
+
+  await page.getByLabel("Create a role").fill("Billing manager");
+  await page.getByRole("button", { name: "Add role" }).click();
+  const customRole = page.getByRole("region", { name: "Billing manager permissions" });
+  await expect(customRole).toBeVisible();
+  await expect(customRole.getByLabel("View reports")).not.toBeChecked();
+  await customRole.getByLabel("View reports").check();
+  await customRole.getByRole("button", { name: "Save permissions" }).click();
+  await expect(page.getByRole("status")).toHaveText("Permissions saved for Billing manager.");
+
+  await customRole.getByRole("button", { name: "Delete role" }).click();
+  await expect(page.getByRole("region", { name: "Editor permissions" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Billing manager", exact: true })).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Owner", exact: true }).click();
+  const owner = page.getByRole("region", { name: "Owner permissions" });
+  await expect(owner.getByRole("button", { name: "Save permissions" })).toBeDisabled();
+  await expect(owner.getByLabel("Delete content")).toBeDisabled();
+});
