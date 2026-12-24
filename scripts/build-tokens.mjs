@@ -14,11 +14,11 @@ const primitive = (value) => value.startsWith("$")
   : value;
 
 const declarations = (group, values, transform = (value) => value) =>
-  Object.entries(values).map(([key, value]) => \`  \${variable(group, key)}: \${transform(value)};\`).join("\n");
+  Object.entries(values).map(([key, value]) => `  ${variable(group, key)}: ${transform(value)};`).join("\n");
 
 const defaultBrandDeclarations = (theme) =>
   ["primary", "primary-hover", "on-primary", "focus"]
-    .map((key) => \`  --vds-brand-default-\${key}: \${primitive(theme.color[key])};\`)
+    .map((key) => `  --vds-brand-default-${key}: ${primitive(theme.color[key])};`)
     .join("\n");
 
 const lines = [
@@ -60,7 +60,7 @@ const lines = [
   "  --vds-color-focus: var(--vds-brand-default-focus);",
   "}",
   ...Object.entries(tokens.brands).filter(([name]) => name !== "default").map(([name, brand]) =>
-    \`[data-brand="\${name}"] {\\n\${declarations("color", brand.color)}\\n}\`
+    `[data-brand="${name}"] {\n${declarations("color", brand.color)}\n}`
   ),
   ":root, [data-theme], [data-brand] {",
   "  --ds-background: var(--vds-color-background);",
