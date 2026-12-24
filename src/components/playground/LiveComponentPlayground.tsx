@@ -179,16 +179,37 @@ export function LiveComponentPlayground({ code, onCodeChange, resetVersion = 0, 
       </div>
     <LiveProvider key={previewVersion} code={value} scope={scope} transformCode={(source) => `<>\n${source}\n</>`}>
         <div className="min-w-0">
-          <div className="flex items-center justify-between border-b border-border bg-[#15171b] px-4 py-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#a1a1aa]">Example.jsx</span>
-            <span className="text-xs text-[#71717a]">Editable usage JSX</span>
+          <div className="flex items-center justify-between border-b border-[#34363b] bg-[#252526] px-3 py-2">
+            <div className="flex min-w-0 items-center gap-2">
+              <span className="size-2 rounded-full bg-[#f87171]" />
+              <span className="size-2 rounded-full bg-[#fbbf24]" />
+              <span className="size-2 rounded-full bg-[#4ade80]" />
+              <span className="ml-2 truncate text-xs text-[#a1a1aa]">component-playground</span>
+            </div>
+            <span className="shrink-0 text-[11px] text-[#858585]">VS Code style</span>
           </div>
-          <section aria-label="Editable component code" className="min-w-0 overflow-x-auto bg-[#15171b] focus-within:ring-2 focus-within:ring-inset focus-within:ring-focus">
+          <div role="tablist" aria-label="Example files" className="flex border-b border-[#34363b] bg-[#252526]">
+            <div
+              id="example-jsx-tab"
+              role="tab"
+              aria-selected="true"
+              className="flex items-center gap-2 border-r border-[#34363b] border-t-2 border-t-[#8ab4f8] bg-[#1e1e1e] px-3 py-2 text-xs text-[#e4e4e7]"
+            >
+              <span aria-hidden="true" className="font-semibold text-[#e5c07b]">JSX</span>
+              <span>Example.jsx</span>
+              {value !== formattedCode && <span aria-label="Unsaved changes" className="size-1.5 rounded-full bg-[#e5c07b]" />}
+            </div>
+          </div>
+          <section aria-label="Editable component code" aria-labelledby="example-jsx-tab" className="min-w-0 overflow-x-auto bg-[#1e1e1e] focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#8ab4f8]">
             <LiveEditor
               onChange={(nextValue) => { setValue(nextValue); onCodeChange?.(nextValue); }}
-              className="min-h-[240px] min-w-full whitespace-pre p-5 font-mono text-[13px] leading-6 text-[#e4e4e7] outline-none"
+              className="min-h-[240px] min-w-full whitespace-pre px-5 py-4 font-mono text-[13px] leading-[1.7] text-[#d4d4d4] outline-none"
             />
           </section>
+          <div className="flex items-center justify-between border-t border-[#34363b] bg-[#252526] px-3 py-1.5 text-[11px] text-[#858585]">
+            <span>Example.jsx</span>
+            <span>JSX · UTF-8 · Live preview</span>
+          </div>
           <LiveError className="whitespace-pre-wrap border-t border-danger/20 bg-danger/10 p-3 text-xs text-danger" />
           {showPreview && (
             <section aria-label="Component preview" className="border-t border-border">
