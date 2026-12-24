@@ -218,14 +218,12 @@
   --vds-color-primary: #1d4ed8;
   --vds-color-primary-hover: #1e40af;
   --vds-color-on-primary: #ffffff;
-  --vds-color-focus: #2563eb;
   --vds-color-primary-active: #1e3a8a;
 }
 [data-brand="forest"] {
   --vds-color-primary: #047857;
   --vds-color-primary-hover: #065f46;
   --vds-color-on-primary: #ffffff;
-  --vds-color-focus: #059669;
   --vds-color-primary-active: #064e3b;
 }
 :root, [data-theme], [data-brand] {
