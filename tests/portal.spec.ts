@@ -453,5 +453,5 @@ test("TimePicker supports controlled form values, bounds and step intervals", as
   await expect(time).toHaveAttribute("step", "900");
   await time.fill("10:15");
   await expect(time).toHaveValue("10:15");
-  await expect(page.getByText("Appointments are available every 15 minutes, from 8 AM to 6 PM.")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Component preview" }).getByText("Appointments are available every 15 minutes, from 8 AM to 6 PM.")).toBeVisible();
 });
