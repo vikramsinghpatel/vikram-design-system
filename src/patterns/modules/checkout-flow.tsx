@@ -1,3 +1,4 @@
+import { CheckCircle2 } from "lucide-react";
 import { useState } from "react";
 import { Button, Card, Input, Select } from "../../components/ui";
 import { MultiStepForm } from "../shared/ReusablePatterns";
@@ -27,7 +28,7 @@ export function CheckoutFlow() {
   if (confirmed) {
     return (
       <div className="rounded-lg border border-success/30 bg-surface-muted p-5 text-center" role="status">
-        <span aria-hidden="true" className="material-symbols-rounded text-3xl text-success">check_circle</span>
+        <CheckCircle2 aria-hidden="true" className="mx-auto size-8 text-success" />
         <h3 className="mt-2 text-sm font-semibold">Order preview confirmed</h3>
         <p className="mt-1 text-xs text-foreground-secondary">This demo has completed the checkout flow. No payment was processed.</p>
         <Button className="mt-4" size="sm" variant="outline" onClick={() => {

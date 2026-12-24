@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { Upload } from "lucide-react";
+import { useRef, useState } from "react";
 import { Button } from "../../components/ui";
 import { type ImportRecord, type ImportField, parseCsv, downloadCsv } from "../support";
 
@@ -14,6 +15,7 @@ export function ImportExportPattern() {
   const [fileName, setFileName] = useState("");
   const [message, setMessage] = useState("");
   const [imported, setImported] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const preview = rows.map((row, index) => {
     const getValue = (field: ImportField) => {
@@ -63,6 +65,7 @@ export function ImportExportPattern() {
     setFileName("");
     setImported(false);
     setMessage("");
+    if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
   return <div className="space-y-4">
@@ -72,10 +75,10 @@ export function ImportExportPattern() {
         <Button size="sm" variant="outline" onClick={() => downloadCsv("records-import-template.csv", [["name", "email", "role"], ["Neha Verma", "neha@example.com", "Editor"]])}>Download sample CSV</Button>
       </div>
       <label className="flex cursor-pointer flex-col items-center rounded-lg border border-dashed border-border bg-surface px-4 py-5 text-center hover:bg-surface-muted focus-within:outline-2 focus-within:outline-focus">
-        <span aria-hidden="true" className="material-symbols-rounded text-2xl text-foreground-secondary">upload_file</span>
+        <Upload aria-hidden="true" className="size-6 text-foreground-secondary" />
         <span className="mt-2 text-xs font-medium">Choose CSV file</span>
         <span className="mt-1 text-[11px] text-foreground-secondary">CSV format · headers required</span>
-        <input aria-label="Choose CSV file" type="file" accept=".csv,text/csv" className="sr-only" onChange={(event) => { void handleFile(event.currentTarget.files?.[0]); }} />
+        <input ref={fileInputRef} aria-label="Choose CSV file" type="file" accept=".csv,text/csv" className="sr-only" onChange={(event) => { const input = event.currentTarget; void handleFile(input.files?.[0]).finally(() => { input.value = ""; }); }} />
       </label>
       {fileName && <p className="text-[11px] text-foreground-secondary">Selected: <span className="font-medium text-foreground">{fileName}</span></p>}
       {rows.length > 0 && !imported && <div className="space-y-3 rounded-lg border border-border p-3">
@@ -85,7 +88,7 @@ export function ImportExportPattern() {
         </div>
         <div className="overflow-x-auto rounded-md border border-border">
           <table className="w-full min-w-[480px] text-left text-[11px]">
-            <thead className="bg-surface-muted"><tr><th className="px-2 py-2 font-medium">Row</th><th className="px-2 py-2 font-medium">Name</th><th className="px-2 py-2 font-medium">Email</th><th className="px-2 py-2 font-medium">Role</th><th className="px-2 py-2 font-medium">Validation</th></tr></thead>
+            <thead className="bg-surface-muted"><tr><th scope="col" className="px-2 py-2 font-medium">Row</th><th scope="col" className="px-2 py-2 font-medium">Name</th><th scope="col" className="px-2 py-2 font-medium">Email</th><th scope="col" className="px-2 py-2 font-medium">Role</th><th scope="col" className="px-2 py-2 font-medium">Validation</th></tr></thead>
             <tbody className="divide-y divide-border">{preview.map((row) => <tr key={row.index}><td className="px-2 py-2 tabular-nums">{row.index + 1}</td><td className="px-2 py-2">{row.name || "—"}</td><td className="px-2 py-2">{row.email || "—"}</td><td className="px-2 py-2">{row.role || "—"}</td><td className="px-2 py-2">{row.errors.length ? <span className="text-danger">{row.errors.join(", ")}</span> : <span className="text-success">Valid</span>}</td></tr>)}</tbody>
           </table>
         </div>

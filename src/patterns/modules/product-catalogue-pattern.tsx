@@ -1,15 +1,25 @@
+import { BriefcaseBusiness, Droplet, Lightbulb, Monitor, Package, Utensils } from "lucide-react";
 import { useState } from "react";
 import { Badge } from "../../components/ui";
 import { ProductCatalogue } from "../shared/ReusablePatterns";
 
 const products = [
   { id: "P-101", name: "Everyday backpack", category: "Bags", price: 2499, detail: "Durable canvas · 20L", icon: "backpack" },
-  { id: "P-102", name: "Ceramic bottle", category: "Home", price: 899, detail: "Double-wall · 500 ml", icon: "water_bottle" },
+  { id: "P-102", name: "Ceramic bottle", category: "Home", price: 899, detail: "Double-wall · 500 ml", icon: "bottle" },
   { id: "P-103", name: "Travel pouch", category: "Bags", price: 699, detail: "Water-resistant · Compact", icon: "luggage" },
   { id: "P-104", name: "Desk organiser", category: "Workspace", price: 1299, detail: "Recycled wood · Modular", icon: "desk" },
   { id: "P-105", name: "Task light", category: "Workspace", price: 1899, detail: "Adjustable · Warm LED", icon: "light" },
   { id: "P-106", name: "Serving bowl", category: "Home", price: 1199, detail: "Stoneware · Handmade", icon: "bowl" },
 ];
+
+const productIcons = {
+  backpack: Package,
+  bottle: Droplet,
+  luggage: BriefcaseBusiness,
+  desk: Monitor,
+  light: Lightbulb,
+  bowl: Utensils,
+};
 
 export function ProductCataloguePattern() {
   const [cartCount, setCartCount] = useState(0);
@@ -33,10 +43,11 @@ export function ProductCataloguePattern() {
           setCartCount((count) => count + 1);
           setNotice(`${product.name} added to cart.`);
         }}
-        renderProduct={(product) => (
-          <>
+        renderProduct={(product) => {
+          const ProductIcon = productIcons[product.icon as keyof typeof productIcons];
+          return <>
             <div className="flex aspect-[4/3] items-center justify-center rounded-md bg-surface-muted">
-              <span aria-hidden="true" className="material-symbols-rounded text-4xl text-foreground-tertiary">{product.icon}</span>
+              <ProductIcon aria-hidden="true" className="size-10 text-foreground-tertiary" />
             </div>
             <div className="mt-3 flex items-start justify-between gap-2">
               <div className="min-w-0">
@@ -46,8 +57,8 @@ export function ProductCataloguePattern() {
               <Badge>{product.category}</Badge>
             </div>
             <p className="mt-3 text-sm font-semibold tabular-nums">₹{product.price.toLocaleString("en-IN")}</p>
-          </>
-        )}
+          </>;
+        }}
       />
       {notice && <p role="status" className="text-[11px] text-foreground-secondary">{notice}</p>}
     </div>
