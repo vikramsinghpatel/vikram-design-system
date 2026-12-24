@@ -50,7 +50,7 @@ test("core portal has no critical automated accessibility violations", async ({ 
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
   const critical = results.violations.filter((violation) => violation.impact === "critical");
-  expect(critical, critical.map((item) => `${item.id}: ${item.help}`).join("\\n")).toEqual([]);
+  expect(critical, critical.map((item) => `${item.id}: ${item.help}`).join("\n")).toEqual([]);
   const serious = results.violations.filter((violation) => violation.impact === "serious");
   if (serious.length) {
     console.warn(
