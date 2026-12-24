@@ -220,7 +220,7 @@ function ImportExportPattern() {
     setHeaders(nextHeaders);
     setRows(parsed.slice(1));
     setMapping({
-      name: nextHeaders.find((header) => header.toLowerCase() === "name") ?? nextHeaders[0] ?? "",
+      name: nextHeaders.find((header) => ["name", "full_name", "fullname", "full name"].includes(header.trim().toLowerCase())) ?? nextHeaders[0] ?? "",
       email: nextHeaders.find((header) => header.toLowerCase() === "email") ?? nextHeaders[1] ?? "",
       role: nextHeaders.find((header) => header.toLowerCase() === "role") ?? nextHeaders[2] ?? "",
     });
