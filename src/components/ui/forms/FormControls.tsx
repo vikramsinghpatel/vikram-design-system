@@ -163,11 +163,11 @@ export function Select({
       <span aria-hidden="true" className={cn("material-symbols-rounded shrink-0 text-base text-foreground-tertiary transition-transform", open && "rotate-180")}>keyboard_arrow_down</span>
     </button>
     {name && <input type="hidden" name={name} value={selectedValue} />}
-    {required && <input className="sr-only" tabIndex={-1} aria-hidden="true" required value={selectedValue} onChange={() => undefined} />}
+    {required && <input type="text" className="sr-only" tabIndex={-1} aria-label={`${label} is required`} required value={selectedValue} onChange={() => undefined} onInvalid={() => triggerRef.current?.focus()} />}
     {open && createPortal(<div ref={listboxRef} id={listboxId} role="listbox" aria-label={label} style={popupStyle} className="overflow-y-auto rounded-lg border border-border bg-surface p-1 shadow-[var(--elevation-overlay)]">
-
-      {options.map((option) => {
-        const index = enabledOptions.findIndex((item) => item.value === option.value);
+      {options.length === 0 && <p className="px-2.5 py-3 text-xs text-foreground-secondary">No options available</p>}
+      {options.map((option, optionIndex) => {
+        const index = enabledOptions.findIndex((item) => item.index === optionIndex);
         const active = index === activeIndex;
         const selected = option.value === selectedValue;
         return <div
