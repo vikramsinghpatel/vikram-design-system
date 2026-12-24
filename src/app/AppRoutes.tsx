@@ -27,7 +27,7 @@ export function AppRoutes() {
       <Route path="components/:componentId" element={<ComponentLibraryPage />} />
       <Route path="patterns" element={<Navigate to="/patterns/searchable-directory" replace />} />
       <Route path="patterns/:patternId" element={<PatternsPage />} />
-      <Route path="templates" element={<Navigate to="/templates/admin-dashboard" replace />} />
+      <Route path="templates" element={<Navigate to="/templates/login" replace />} />
       <Route path="templates/:templateId" element={<TemplatesPage />} />
       <Route path="guidelines" element={<GuidelinesPage />} />
       <Route path="developers" element={<DevelopersPage />} />
