@@ -1,5 +1,5 @@
 import { useParams, Navigate } from "react-router-dom";
-import { Check, MoreHorizontal, Pencil, Plus } from "lucide-react";
+import { Check } from "lucide-react";
 import { Badge, Card } from "../../components/ui";
 import { ComponentPlayground } from "../../components/playground/ComponentPlayground";
 import { componentGroups } from "../../config/navigation";
