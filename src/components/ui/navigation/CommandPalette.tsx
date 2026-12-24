@@ -151,7 +151,7 @@ export function CommandPalette({
       >
         <span aria-hidden="true" className="material-symbols-rounded text-sm">search</span>
         <span className="min-w-0 flex-1 truncate">Search library…</span>
-        <kbd className="shrink-0 rounded border border-border bg-surface-muted px-1.5 py-0.5 text-[9px]">{shortcut}</kbd>
+        <kbd className="shrink-0 rounded border border-border bg-surface-muted px-1.5 py-0.5 text-3xs">{shortcut}</kbd>
       </button>
 
       <dialog
@@ -188,7 +188,7 @@ export function CommandPalette({
             placeholder={placeholder}
             className="h-14 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-foreground-tertiary"
           />
-          <kbd className="rounded border border-border px-1.5 py-0.5 text-[10px] text-foreground-tertiary">ESC</kbd>
+          <kbd className="rounded border border-border px-1.5 py-0.5 text-2xs text-foreground-tertiary">ESC</kbd>
         </div>
 
         <div className="max-h-[min(60vh,460px)] overflow-y-auto p-2">
@@ -196,7 +196,7 @@ export function CommandPalette({
             <div id={listId} role="listbox" aria-label="Command results">
               {groupedResults.map((group) => (
                 <div key={group.label} role="group" aria-label={group.label}>
-                  <p aria-hidden="true" className="px-3 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-wider text-foreground-tertiary">
+                  <p aria-hidden="true" className="px-3 pb-1 pt-3 text-2xs font-semibold uppercase tracking-wider text-foreground-tertiary">
                     {group.label}
                   </p>
                   <div className="space-y-0.5">
@@ -215,7 +215,7 @@ export function CommandPalette({
                       >
                         <span className="min-w-0">
                           <span className="block truncate text-xs font-medium">{item.label}</span>
-                          {item.description && <span className="mt-0.5 block truncate text-[10px] text-foreground-tertiary">{item.description}</span>}
+                          {item.description && <span className="mt-0.5 block truncate text-2xs text-foreground-tertiary">{item.description}</span>}
                         </span>
                         {activeIndex === index && <span aria-hidden="true" className="material-symbols-rounded shrink-0 text-sm">keyboard_return</span>}
                       </button>
@@ -228,7 +228,7 @@ export function CommandPalette({
             <p role="status" className="px-3 py-10 text-center text-xs text-foreground-tertiary">{emptyMessage}</p>
           )}
         </div>
-        <div className="flex items-center gap-4 border-t border-border px-4 py-2.5 text-[10px] text-foreground-tertiary">
+        <div className="flex items-center gap-4 border-t border-border px-4 py-2.5 text-2xs text-foreground-tertiary">
           <span><kbd className="rounded border border-border px-1">↑</kbd> <kbd className="rounded border border-border px-1">↓</kbd> to navigate</span>
           <span><kbd className="rounded border border-border px-1">↵</kbd> to open</span>
           <span><kbd className="rounded border border-border px-1">esc</kbd> to close</span>
