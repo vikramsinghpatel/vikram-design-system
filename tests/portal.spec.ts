@@ -297,6 +297,7 @@ test("every registered pattern has a dedicated preview route", async ({ page }) 
     await page.goto(`/patterns/${patternId}`);
     await expect(page.locator("article")).toHaveCount(1);
     await expect(page.locator("article")).toBeVisible();
+    await expect(page.locator("body")).not.toContainText("\\n");
   }
 });
 
