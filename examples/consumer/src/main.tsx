@@ -23,7 +23,23 @@ import type {
   SpinnerProps, SwitchProps, TabItem, TableColumn, TableProps, TabsProps, TextareaProps,
   TimePickerProps, ToastProps, ToggleGroupOption, ToggleGroupProps, TooltipProps,
 } from "@vikram-singh-patel/design-system";
+import { SearchableDirectory, BulkSelectionList, ProductCatalogue, DataTable, ApprovalWorkflowCard } from "@vikram-singh-patel/design-system/patterns";
+import type { DataTableColumn, ApprovalDecision } from "@vikram-singh-patel/design-system/patterns";
 import "@vikram-singh-patel/design-system/styles.css";
+
+type DemoRecord = { id: string; name: string; category: string; amount: number };
+const demoRecords: DemoRecord[] = [
+  { id: "a1", name: "Northwind Traders", category: "Retail", amount: 12500 },
+  { id: "b2", name: "Contoso Foods", category: "Wholesale", amount: 8900 },
+];
+const demoColumns: DataTableColumn<DemoRecord>[] = [
+  { id: "name", header: "Company", renderCell: (row) => row.name, getSortValue: (row) => row.name, sortable: true },
+  { id: "amount", header: "Amount", renderCell: (row) => row.amount.toLocaleString("en-IN"), getSortValue: (row) => row.amount, sortable: true, align: "right" },
+];
+const approvalDecisions: ApprovalDecision<"approve" | "reject">[] = [
+  { id: "approve", label: "Approve" },
+  { id: "reject", label: "Reject", tone: "danger" },
+];
 
 // Compile against the published declaration surface, not source files.
 const variant: ButtonVariant = "outline";
@@ -84,6 +100,11 @@ function ConsumerApp() {
           <Checkbox label="Accept terms" description="Required for registration" required />
           <RadioGroup label="Account type" name="accountType" required helperText="Choose one" options={[{ label: "Business", value: "business" }, { label: "Individual", value: "individual" }]} />
           <Switch label="Notifications" description="Enable notifications" checked={enabled} onChange={setEnabled} />
+          <DataTable rows={demoRecords} columns={demoColumns} getRowKey={(row) => row.id} getSearchText={(row) => row.name} caption="Demo companies" pageSize={5} />
+          <SearchableDirectory items={demoRecords} getKey={(row) => row.id} getSearchText={(row) => row.name} renderItem={(row) => <p className="py-2">{row.name}</p>} />
+          <BulkSelectionList items={demoRecords} getKey={(row) => row.id} actions={[{ id: "archive", label: "Archive", onAction: () => undefined }]} renderItem={(row) => <p>{row.name}</p>} />
+          <ProductCatalogue products={demoRecords} getKey={(row) => row.id} getName={(row) => row.name} getSearchText={(row) => row.name} getCategory={(row) => row.category} renderProduct={(row) => <p>{row.name}</p>} onAddToCart={() => undefined} />
+          <ApprovalWorkflowCard request={demoRecords[0]} title="Review company" status="Pending" summary="Consumer-owned approval example." decisions={approvalDecisions} onDecision={() => undefined} />
           <div className="flex flex-wrap gap-2">
             <Button>Primary action</Button>
             <Button {...buttonProps}>Secondary action</Button>

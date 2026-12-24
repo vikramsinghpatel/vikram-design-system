@@ -271,3 +271,166 @@ export function ProductCatalogue<T>({
     </section>
   );
 }
+
+
+export type DataTableColumn<T> = {
+  id: string;
+  header: ReactNode;
+  renderCell: (row: T) => ReactNode;
+  getSortValue?: (row: T) => string | number;
+  align?: "left" | "center" | "right";
+  sortable?: boolean;
+};
+
+export type DataTableProps<T> = {
+  rows: readonly T[];
+  columns: readonly DataTableColumn<T>[];
+  getRowKey: (row: T) => string;
+  getSearchText?: (row: T) => string;
+  caption: string;
+  pageSize?: number;
+  emptyState?: ReactNode;
+  className?: string;
+};
+
+/** Tabular records with optional search, sorting and pagination. */
+export function DataTable<T>({
+  rows, columns, getRowKey, getSearchText, caption, pageSize = 10,
+  emptyState = "No records found.", className = "",
+}: DataTableProps<T>) {
+  const searchId = useId();
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<{ id: string; direction: "asc" | "desc" } | null>(null);
+  const [page, setPage] = useState(1);
+  const filteredRows = useMemo(() => {
+    const normalized = query.trim().toLocaleLowerCase();
+    const filtered = normalized && getSearchText
+      ? rows.filter((row) => getSearchText(row).toLocaleLowerCase().includes(normalized))
+      : [...rows];
+    if (!sort) return filtered;
+    const column = columns.find((item) => item.id === sort.id);
+    if (!column?.getSortValue) return filtered;
+    return [...filtered].sort((a, b) => {
+      const left = column.getSortValue!(a);
+      const right = column.getSortValue!(b);
+      const comparison = typeof left === "number" && typeof right === "number"
+        ? left - right
+        : String(left).localeCompare(String(right), undefined, { numeric: true, sensitivity: "base" });
+      return sort.direction === "asc" ? comparison : -comparison;
+    });
+  }, [columns, getSearchText, query, rows, sort]);
+  const safePageSize = Math.max(1, Math.floor(pageSize));
+  const pageCount = Math.max(1, Math.ceil(filteredRows.length / safePageSize));
+  const currentPage = Math.min(page, pageCount);
+  const pageRows = filteredRows.slice((currentPage - 1) * safePageSize, currentPage * safePageSize);
+
+  return (
+    <section className={className}>
+      {getSearchText && (
+        <div className="mb-3">
+          <label htmlFor={searchId} className="mb-1 block text-sm font-medium">Search records</label>
+          <input id={searchId} type="search" value={query}
+            onChange={(event) => { setQuery(event.target.value); setPage(1); }}
+            placeholder="Search…"
+            className="w-full rounded-md border border-[var(--vds-color-border)] bg-[var(--vds-color-surface)] px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--vds-color-focus)]" />
+        </div>
+      )}
+      <div className="overflow-x-auto rounded-lg border border-[var(--vds-color-border)]">
+        <table className="w-full border-collapse text-sm">
+          <caption className="sr-only">{caption}</caption>
+          <thead className="bg-[var(--vds-color-surface-muted)]">
+            <tr>{columns.map((column) => {
+              const active = sort?.id === column.id;
+              const direction = active ? sort.direction : undefined;
+              return (
+                <th key={column.id} scope="col"
+                  aria-sort={column.sortable && active ? (direction === "asc" ? "ascending" : "descending") : column.sortable ? "none" : undefined}
+                  className={"px-3 py-2.5 text-xs font-semibold text-[var(--vds-color-foreground-secondary)] " + (column.align === "right" ? "text-right" : column.align === "center" ? "text-center" : "text-left")}>
+                  {column.sortable && column.getSortValue ? (
+                    <button type="button" onClick={() => {
+                      setSort((value) => value?.id === column.id
+                        ? { id: column.id, direction: value.direction === "asc" ? "desc" : "asc" }
+                        : { id: column.id, direction: "asc" });
+                      setPage(1);
+                    }} className="inline-flex items-center gap-1 rounded-sm hover:text-[var(--vds-color-foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-color-focus)]">
+                      {column.header}<span aria-hidden="true">{active ? (direction === "asc" ? "↑" : "↓") : "↕"}</span>
+                    </button>
+                  ) : column.header}
+                </th>
+              );
+            })}</tr>
+          </thead>
+          <tbody className="divide-y divide-[var(--vds-color-border)]">
+            {pageRows.map((row) => <tr key={getRowKey(row)} className="hover:bg-[var(--vds-color-surface-hover)]">
+              {columns.map((column) => <td key={column.id}
+                className={"px-3 py-3 " + (column.align === "right" ? "text-right" : column.align === "center" ? "text-center" : "text-left")}>
+                {column.renderCell(row)}
+              </td>)}
+            </tr>)}
+            {pageRows.length === 0 && <tr><td colSpan={Math.max(1, columns.length)} className="p-5 text-center text-sm text-[var(--vds-color-foreground-secondary)]">{emptyState}</td></tr>}
+          </tbody>
+        </table>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs text-[var(--vds-color-foreground-secondary)]" aria-live="polite">
+          {filteredRows.length === 0 ? "No records" : "Showing " + ((currentPage - 1) * safePageSize + 1) + "–" + Math.min(currentPage * safePageSize, filteredRows.length) + " of " + filteredRows.length}
+        </p>
+        <div className="flex items-center gap-2">
+          <button type="button" disabled={currentPage <= 1} onClick={() => setPage((value) => Math.max(1, value - 1))} className="rounded-md border border-[var(--vds-color-border)] px-3 py-1.5 text-xs disabled:opacity-50">Previous</button>
+          <span className="text-xs tabular-nums" aria-label={"Page " + currentPage + " of " + pageCount}>{currentPage} / {pageCount}</span>
+          <button type="button" disabled={currentPage >= pageCount} onClick={() => setPage((value) => Math.min(pageCount, value + 1))} className="rounded-md border border-[var(--vds-color-border)] px-3 py-1.5 text-xs disabled:opacity-50">Next</button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export type ApprovalStatusTone = "neutral" | "success" | "warning" | "danger";
+export type ApprovalDecision<D extends string> = {
+  id: D;
+  label: string;
+  tone?: "default" | "danger" | "quiet";
+  disabled?: boolean;
+};
+export type ApprovalWorkflowCardProps<T, D extends string> = {
+  request: T;
+  title: string;
+  status: string;
+  statusTone?: ApprovalStatusTone;
+  summary?: ReactNode;
+  details?: ReactNode;
+  decisions: readonly ApprovalDecision<D>[];
+  onDecision: (request: T, decision: D) => void;
+  className?: string;
+};
+
+/** Review card for explicit approval decisions; persistence remains consumer-owned. */
+export function ApprovalWorkflowCard<T, D extends string>({
+  request, title, status, statusTone = "warning", summary, details,
+  decisions, onDecision, className = "",
+}: ApprovalWorkflowCardProps<T, D>) {
+  const toneClass: Record<ApprovalStatusTone, string> = {
+    neutral: "bg-[var(--vds-color-surface-muted)] text-[var(--vds-color-foreground-secondary)]",
+    success: "bg-[var(--vds-color-success)] text-[var(--vds-color-on-success)]",
+    warning: "bg-[var(--vds-color-warning)] text-[var(--vds-color-on-warning)]",
+    danger: "bg-[var(--vds-color-danger)] text-[var(--vds-color-on-danger)]",
+  };
+  return (
+    <article className={"rounded-lg border border-[var(--vds-color-border)] bg-[var(--vds-color-surface)] p-4 " + className}>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <h3 className="text-sm font-semibold text-[var(--vds-color-foreground)]">{title}</h3>
+        <span className={"inline-flex rounded-full px-2.5 py-1 text-xs font-medium " + toneClass[statusTone]} role="status">{status}</span>
+      </div>
+      {summary && <div className="mt-3 text-sm text-[var(--vds-color-foreground-secondary)]">{summary}</div>}
+      {details && <div className="mt-4 border-t border-[var(--vds-color-border)] pt-3">{details}</div>}
+      {decisions.length > 0 && <div className="mt-4 flex flex-wrap gap-2" aria-label="Approval decisions">
+        {decisions.map((decision) => <button key={decision.id} type="button" disabled={decision.disabled}
+          onClick={() => onDecision(request, decision.id)}
+          className={"rounded-md border px-3 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-color-focus)] " +
+            (decision.tone === "danger" ? "border-[var(--vds-color-danger)] text-[var(--vds-color-danger)]" : decision.tone === "quiet" ? "border-transparent text-[var(--vds-color-foreground-secondary)]" : "border-[var(--vds-color-border)] text-[var(--vds-color-foreground)]")}>
+          {decision.label}
+        </button>)}
+      </div>}
+    </article>
+  );
+}

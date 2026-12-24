@@ -36,8 +36,10 @@ const requiredPaths = [
   "package.json",
   "README.md",
   "dist/index.js",
+  "dist/patterns.js",
   "dist/style.css",
   "dist/types/packages/react/src/index.d.ts",
+  "dist/types/packages/react/src/patterns.d.ts",
 ];
 const missingPaths = requiredPaths.filter((path) => !packedPaths.includes(path));
 if (missingPaths.length) {
