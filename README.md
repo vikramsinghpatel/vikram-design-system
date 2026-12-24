@@ -11,7 +11,7 @@ A private, copy-paste-first React UI foundation for our current and future produ
 - `src/components/MarketingPatterns.tsx` — marketing page sections.
 - `tokens/tokens.json` — source design tokens.
 - `src/styles/tokens.css` — generated theme CSS.
-- `src/` portal — live previews and source-copy interface.
+- `src/` — portal application with live previews and source-copy interface.
 
 ## Use in a project
 

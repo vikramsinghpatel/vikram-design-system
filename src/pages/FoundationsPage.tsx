@@ -3,8 +3,8 @@ import { ArrowRight, Bell, Home, Search, Settings } from "lucide-react";
 
 const sections = [
   { title: "Color", description: "Use semantic roles in components. Raw palette values stay inside theme definitions.", sample: "color" },
-  { title: "Typography", description: "Roboto provides a familiar, highly legible interface voice. Use type roles and weight to establish hierarchy.", sample: "type" },
-  { title: "Spacing & sizing", description: "A 4dp base unit creates a consistent rhythm across controls, surfaces and responsive layouts.", sample: "space" },
+  { title: "Typography", description: "Inter provides a clear, highly legible interface voice. Use type roles and weight to establish hierarchy.", sample: "type" },
+  { title: "Spacing & sizing", description: "A 4px base unit creates a consistent rhythm across controls, surfaces and responsive layouts.", sample: "space" },
   { title: "Layout & breakpoints", description: "Use mobile-first layouts and content-width constraints. Breakpoints follow Tailwind defaults.", sample: "layout" },
   { title: "Iconography", description: "Lucide React. Keep icons optically consistent, pair meaningful icons with labels and hide decorative icons from assistive technology.", sample: "icons" },
   { title: "Shape & elevation", description: "Use tonal surfaces and shape to group related content. Reserve elevation for menus, dialogs and floating surfaces.", sample: "shape" },

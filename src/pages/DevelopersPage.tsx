@@ -65,7 +65,7 @@ export function DevelopersPage() {
       </Card>
 
       <p className="text-xs leading-5 text-foreground-tertiary">
-        The current playground copies editable usage examples. Complete source-and-dependency bundle copying is being implemented separately; use the source locations above until that workflow is available.
+        Each source panel resolves local TypeScript imports, lists external package dependencies and includes the generated token CSS. Review the included-file list before copying; the destination project owns the copied code.
       </p>
     </div>
   );

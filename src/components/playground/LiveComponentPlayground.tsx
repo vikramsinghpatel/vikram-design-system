@@ -1,5 +1,5 @@
 import * as React from "react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { LiveError, LiveEditor, LivePreview, LiveProvider } from "react-live";
 import { Check, Copy, MoreHorizontal, Pencil, Plus } from "lucide-react";
 import * as UI from "../ui";
@@ -152,54 +152,50 @@ export function ComponentPreview({ code }: { code: string }) {
   );
 }
 
-function formatJsx(source: string) {
-  const broken = source.trim()
-    .replace(/></g, ">\n<")
-    .replace(/\s+([A-Za-z_:][\w:.-]*=)/g, "\n$1");
-  const lines = broken.split("\n");
-  let depth = 0;
-  let openingTagDepth = 0;
-  let insideTag = false;
+async function formatJsx(source: string) {
+  const [prettier, babel, estree] = await Promise.all([
+    import("prettier/standalone"),
+    import("prettier/plugins/babel"),
+    import("prettier/plugins/estree"),
+  ]);
 
-  return lines.map((line) => {
-    const trimmed = line.trim();
-    if (!trimmed) return "";
-    if (insideTag) {
-      const output = "  ".repeat(openingTagDepth + 1) + trimmed;
-      if (trimmed.includes(">")) {
-        insideTag = false;
-        if (!trimmed.endsWith("/>")) depth = openingTagDepth + 1;
-      }
-      return output;
-    }
-    if (trimmed.startsWith("</")) {
-      depth = Math.max(0, depth - 1);
-      return "  ".repeat(depth) + trimmed;
-    }
-    if (trimmed.startsWith("<")) {
-      const output = "  ".repeat(depth) + trimmed;
-      if (!trimmed.includes(">")) {
-        insideTag = true;
-        openingTagDepth = depth;
-      } else if (!trimmed.endsWith("/>") && !trimmed.startsWith("<>")) {
-        depth += 1;
-      }
-      return output;
-    }
-    return "  ".repeat(depth) + trimmed;
-  }).join("\n");
+  return prettier.format(source, {
+    parser: "babel",
+    plugins: [babel, estree],
+    filepath: "Example.jsx",
+    semi: true,
+    singleQuote: false,
+    trailingComma: "all",
+  });
 }
 
 export function LiveComponentPlayground({ code, onCodeChange, resetVersion = 0, showPreview = true }: { code: string; onCodeChange?: (code: string) => void; resetVersion?: number; showPreview?: boolean }) {
-  const formattedCode = useMemo(() => formatJsx(code), [code]);
-  const [value, setValue] = useState(formattedCode);
+  const [formattedCode, setFormattedCode] = useState(code);
+  const [value, setValue] = useState(code);
+  const [formatting, setFormatting] = useState(true);
   const [previewVersion, setPreviewVersion] = useState(0);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    setValue(formattedCode);
+    let active = true;
+    setFormatting(true);
+    formatJsx(code)
+      .then((formatted) => {
+        if (!active) return;
+        setFormattedCode(formatted);
+        setValue(formatted);
+      })
+      .catch(() => {
+        if (!active) return;
+        setFormattedCode(code);
+        setValue(code);
+      })
+      .finally(() => {
+        if (active) setFormatting(false);
+      });
     setCopied(false);
-  }, [formattedCode, resetVersion]);
+    return () => { active = false; };
+  }, [code, resetVersion]);
 
   const reset = () => {
     setValue(formattedCode);
@@ -226,8 +222,8 @@ export function LiveComponentPlayground({ code, onCodeChange, resetVersion = 0, 
           <p className="mt-0.5 text-xs text-foreground-tertiary">Edit the JSX to update the component preview.</p>
         </div>
         <div className="flex gap-2">
-          <Button size="sm" variant="outline" onClick={reset}>Reset</Button>
-          <Button size="sm" onClick={copy}>
+          <Button size="sm" variant="outline" disabled={formatting} onClick={reset}>Reset</Button>
+          <Button size="sm" disabled={formatting} onClick={copy}>
             {copied ? <Check aria-hidden="true" className="size-4" /> : <Copy aria-hidden="true" className="size-4" />}
             <span aria-live="polite">{copied ? "Copied" : "Copy example"}</span>
           </Button>
@@ -250,10 +246,10 @@ export function LiveComponentPlayground({ code, onCodeChange, resetVersion = 0, 
             {value !== formattedCode && <span aria-label="Unsaved changes" className="size-1.5 rounded-full bg-[#e5c07b]" />}
           </div>
           <section aria-label="Editable component code" className="min-w-0 overflow-x-auto bg-[#1e1e1e] focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#8ab4f8]">
-            <LiveEditor
+            {formatting ? <p role="status" className="px-5 py-4 text-xs text-[#a1a1aa]">Formatting example with Prettier…</p> : <LiveEditor
               onChange={(nextValue) => { setValue(nextValue); onCodeChange?.(nextValue); }}
               className="min-h-[240px] min-w-full whitespace-pre px-5 py-4 font-mono text-[13px] leading-[1.7] text-[#d4d4d4] outline-none"
-            />
+            />}
           </section>
           <div className="flex items-center justify-between border-t border-[#34363b] bg-[#252526] px-3 py-1.5 text-[11px] text-[#858585]">
             <span>Example.jsx</span>

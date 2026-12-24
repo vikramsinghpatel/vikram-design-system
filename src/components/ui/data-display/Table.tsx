@@ -21,7 +21,7 @@ export function Table<T extends object>({
   return (
     <div className="overflow-x-auto rounded-lg border border-border">
       <table
-        aria-label={caption ? undefined : ariaLabel}
+        aria-label={caption ? undefined : ariaLabel ?? "Data table"}
         className="w-full border-collapse text-left text-sm"
       >
         {caption && <caption className="sr-only">{caption}</caption>}

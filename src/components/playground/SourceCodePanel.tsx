@@ -20,6 +20,8 @@ function getLanguage(path: string): Language {
 export function SourceCodePanel({ title, source, filename }: SourceCodePanelProps) {
   const [files, setFiles] = useState<SourceBundleFile[]>([{ path: filename, content: source }]);
   const [loading, setLoading] = useState(true);
+  const [bundleError, setBundleError] = useState(false);
+  const [copyError, setCopyError] = useState("");
   const [activePath, setActivePath] = useState(filename);
   const [copiedTarget, setCopiedTarget] = useState<"file" | "bundle" | null>(null);
   useEffect(() => {
@@ -27,9 +29,11 @@ export function SourceCodePanel({ title, source, filename }: SourceCodePanelProp
     setFiles([{ path: filename, content: source }]);
     setActivePath(filename);
     setLoading(true);
+    setBundleError(false);
+    setCopyError("");
     getSourceBundle({ path: filename, content: source })
       .then((bundle) => { if (active) setFiles(bundle); })
-      .catch(() => undefined)
+      .catch(() => { if (active) setBundleError(true); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [filename, source]);
@@ -38,6 +42,8 @@ export function SourceCodePanel({ title, source, filename }: SourceCodePanelProp
   const externalImports = [...new Set(imports.filter((path) => !path.startsWith(".")))];
 
   const copyText = async (target: "file" | "bundle") => {
+    if (target === "bundle" && (loading || bundleError)) return;
+    setCopyError("");
     const text = target === "file"
       ? activeFile.content
       : files.map((file) => `// ${file.path}\n${file.content.trim()}\n`).join("\n");
@@ -47,6 +53,7 @@ export function SourceCodePanel({ title, source, filename }: SourceCodePanelProp
       window.setTimeout(() => setCopiedTarget(null), 1600);
     } catch {
       setCopiedTarget(null);
+      setCopyError("Clipboard access is unavailable. Select the code and copy it manually.");
     }
   };
 
@@ -68,19 +75,21 @@ export function SourceCodePanel({ title, source, filename }: SourceCodePanelProp
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <h3 className="text-sm font-semibold">{title}</h3>
-          <p className="mt-1 text-xs text-foreground-tertiary">{loading ? "Loading source files…" : `${files.length} source ${files.length === 1 ? "file" : "files"} · TypeScript / React`}</p>
+          <p className="mt-1 text-xs text-foreground-tertiary">{loading ? "Loading source files…" : `${files.length} included ${files.length === 1 ? "file" : "files"} · Source bundle`}</p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <Button size="sm" variant="outline" onClick={() => copyText("file")}>
             {copiedTarget === "file" ? <Check aria-hidden="true" size={15} /> : <Copy aria-hidden="true" size={15} />}
             <span>{copiedTarget === "file" ? "Copied file" : "Copy file"}</span>
           </Button>
-          <Button size="sm" onClick={() => copyText("bundle")}>
+          <Button size="sm" disabled={loading || bundleError} onClick={() => copyText("bundle")}>
             {copiedTarget === "bundle" ? <Check aria-hidden="true" size={15} /> : <Copy aria-hidden="true" size={15} />}
             <span>{copiedTarget === "bundle" ? "Copied bundle" : "Copy all"}</span>
           </Button>
         </div>
       </div>
+
+      {(bundleError || copyError) && <p role="status" className="mt-3 text-xs text-danger">{bundleError ? "The dependency bundle could not be prepared. Only the main source file is available; reload this page to retry." : copyError}</p>}
 
       <div className="mt-4 overflow-hidden rounded-xl border border-[#34363b] bg-[#1e1e1e]">
         <div className="flex items-center justify-between border-b border-[#34363b] bg-[#252526] px-3 py-2">
