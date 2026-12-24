@@ -188,6 +188,7 @@ export function MultiSelect({
                   key={option.value}
                   type="button"
                   role="option"
+                  tabIndex={-1}
                   aria-selected={isSelected}
                   aria-disabled={optionDisabled || undefined}
                   disabled={optionDisabled}
