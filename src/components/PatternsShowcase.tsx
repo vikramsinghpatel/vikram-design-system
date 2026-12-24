@@ -42,6 +42,7 @@ function CreateEditFormPattern() {
   const [updates, setUpdates] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState("");
+  const [isEditing, setIsEditing] = useState(false);
 
   const validate = () => {
     const next: Record<string, string> = {};
@@ -61,7 +62,7 @@ function CreateEditFormPattern() {
       requestAnimationFrame(() => summaryRef.current?.focus());
       return;
     }
-    setStatus(`Profile created for ${fullName.trim()}.`);
+    setStatus(`Profile ${isEditing ? "updated" : "created"} for ${fullName.trim()}.`);
   };
 
   const resetForm = () => {
@@ -70,6 +71,7 @@ function CreateEditFormPattern() {
     setRole("designer");
     setDepartment("");
     setUpdates(false);
+    setIsEditing(false);
     setErrors({});
     setStatus("Form reset. No changes were saved.");
   };
@@ -89,6 +91,22 @@ function CreateEditFormPattern() {
           {errors.department && <li><a className="underline underline-offset-2" href="#profile-department">Department: {errors.department}</a></li>}
         </ul>
       </div>}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-[11px] text-foreground-secondary">{isEditing ? "Editing an existing team member." : "Create a new team member profile."}</p>
+        <Button type="button" size="sm" variant="outline" onClick={() => {
+          if (isEditing) resetForm();
+          else {
+            setFullName("Aditi Sharma");
+            setEmail("aditi@example.com");
+            setRole("engineer");
+            setDepartment("engineering");
+            setUpdates(true);
+            setErrors({});
+            setStatus("");
+            setIsEditing(true);
+          }
+        }}>{isEditing ? "Switch to create mode" : "Load existing profile"}</Button>
+      </div>
       <section aria-labelledby="profile-details-heading" className="space-y-3">
         <div><h4 id="profile-details-heading" className="text-xs font-semibold">Personal details</h4><p className="mt-1 text-[11px] text-foreground-secondary">Basic information used in the team directory.</p></div>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -108,7 +126,7 @@ function CreateEditFormPattern() {
       </section>
       <div className="flex flex-col-reverse gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[11px] text-foreground-secondary">Fields without an optional label are required.</p>
-        <div className="flex justify-end gap-2"><Button type="button" size="sm" variant="outline" onClick={resetForm}>Reset</Button><Button type="submit" size="sm">Create profile</Button></div>
+        <div className="flex justify-end gap-2"><Button type="button" size="sm" variant="outline" onClick={resetForm}>Cancel</Button><Button type="submit" size="sm">{isEditing ? "Save changes" : "Create profile"}</Button></div>
       </div>
       {status && <p role="status" className="rounded-lg border border-success/30 bg-surface-muted p-3 text-xs text-foreground">{status}</p>}
     </form>
