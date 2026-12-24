@@ -963,7 +963,11 @@ test("Integration connections filters and toggles service connection states", as
   await expect(page.getByText("GitHub")).toBeVisible();
   await expect(page.getByText("Slack")).toHaveCount(0);
   await page.getByRole("button", { name: "Connect" }).first().click();
-  await expect(page.locator("div.rounded-lg.border.p-3").filter({ hasText: "GitHub" }).getByText("Connected", { exact: true })).toBeVisible();
+  await expect(page.getByText("GitHub", { exact: true })).toHaveCount(0);
+  await page.getByLabel("Integration filter").selectOption("Connected");
+  const github = page.locator("div.rounded-lg.border.p-3").filter({ hasText: "GitHub" });
+  await expect(github.getByText("Connected", { exact: true })).toBeVisible();
+  await expect(github.getByRole("button", { name: "Disconnect" })).toBeVisible();
 });
 
 test("Webhook delivery log filters failures and queues a retry", async ({ page }) => {
