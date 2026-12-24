@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button, Card, Input, Select } from "../../components/ui";
-import { MultiStepForm } from "../shared/MultiStepForm";
+import { MultiStepForm } from "../shared/ReusablePatterns";
 
 export function CheckoutFlow() {
   const [fullName, setFullName] = useState("");
