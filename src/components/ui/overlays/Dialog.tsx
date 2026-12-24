@@ -68,8 +68,8 @@ export function Dialog({
   }, [open, initialFocusRef]);
 
   useEffect(() => {
+    const node = ref.current;
     return () => {
-      const node = ref.current;
       if (node?.open) node.close();
       if (openerRef.current?.isConnected) openerRef.current.focus();
       openerRef.current = null;

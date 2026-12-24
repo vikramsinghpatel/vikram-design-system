@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent } from "react";
 import { cn } from "../../../lib/cn";
 import { Check, Search, X } from "lucide-react";
 
@@ -65,6 +65,10 @@ export function Combobox({
     ? listboxId + "-option-" + filteredOptions.findIndex((option) => option.value === activeOption.value)
     : undefined;
   const hasError = !!error;
+  const updateValue = useCallback((nextValue: string) => {
+    if (value === undefined) setInternalValue(nextValue);
+    onChange?.(nextValue);
+  }, [onChange, value]);
 
   useEffect(() => {
     if (open && activeOptionId) document.getElementById(activeOptionId)?.scrollIntoView({ block: "nearest" });
@@ -108,7 +112,7 @@ export function Combobox({
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("focusin", handleFocusIn);
     };
-  }, [open, selectedOption?.label]);
+  }, [open, options, updateValue]);
 
   useEffect(() => {
     const form = rootRef.current?.closest("form");
@@ -130,10 +134,6 @@ export function Combobox({
     return () => form.removeEventListener("reset", handleReset);
   }, [defaultValue, options, value]);
 
-  const updateValue = (nextValue: string) => {
-    if (value === undefined) setInternalValue(nextValue);
-    onChange?.(nextValue);
-  };
 
   const chooseOption = (option: ComboboxOption) => {
     if (option.disabled) return;
