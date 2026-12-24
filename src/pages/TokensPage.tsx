@@ -1,11 +1,37 @@
+import tokens from "../../tokens/tokens.json";
+
+const formatValue = (value: string) => value.startsWith("$") ? `primitive ${value.slice(1)}` : value;
+const entries = (group: Record<string, string>, prefix: string) =>
+  Object.entries(group).map(([name, value]) => [`${prefix}${name}`, formatValue(value)] as const);
+
 const groups = [
-  { title: "Semantic color", tokens: ["--ds-background", "--ds-surface", "--ds-surface-muted", "--ds-surface-subtle", "--ds-foreground", "--ds-foreground-secondary", "--ds-foreground-tertiary", "--ds-border", "--ds-border-strong", "--ds-primary", "--ds-primary-hover", "--ds-on-primary", "--ds-secondary", "--ds-secondary-hover", "--ds-secondary-foreground", "--ds-focus", "--ds-success", "--ds-warning", "--ds-danger"] },
-  { title: "Typography", tokens: ["--font-size-xs → 12px", "--font-size-sm → 14px", "--font-size-base → 16px", "--font-size-lg → 18px", "--font-size-xl → 20px", "--font-size-2xl → 24px", "--font-size-3xl → 30px", "--font-size-4xl → 36px", "--font-size-5xl → 48px", "--line-height-tight / snug / normal / relaxed", "--font-weight-regular / medium / semibold / bold"] },
-  { title: "Spacing", tokens: ["--space-unit → 4px", "--space-1 → 4px", "--space-2 → 8px", "--space-3 → 12px", "--space-4 → 16px", "--space-5 → 20px", "--space-6 → 24px", "--space-8 → 32px", "--space-10 → 40px", "--space-12 → 48px", "--space-16 → 64px", "--space-20 → 80px", "--space-24 → 96px"] },
-  { title: "Sizing & layout", tokens: ["--size-control-sm / md / lg → 32 / 40 / 48px", "--size-icon-sm / md / lg → 16 / 20 / 24px", "--size-content-sm → 640px", "--size-content-md → 768px", "--size-content-lg → 1024px", "--size-content-xl → 1280px", "--size-sidebar → 256px", "Tailwind breakpoints: sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536px"] },
-  { title: "Shape", tokens: ["--ds-radius-xs → 2px", "--ds-radius-sm → 4px", "--ds-radius-md → 6px", "--ds-radius-lg → 8px", "--ds-radius-xl → 12px", "--ds-radius-2xl → 16px", "--ds-radius-full → 9999px", "--radius-control / card / pill"] },
-  { title: "Motion & elevation", tokens: ["--duration-fast → 120ms", "--duration-base → 200ms", "--duration-slow → 300ms", "--elevation-raised", "--elevation-overlay", "Reduced motion is handled by the global prefers-reduced-motion rule."] },
-  { title: "Layering", tokens: ["--z-base → 0", "--z-dropdown → 100", "--z-sticky → 200", "--z-overlay → 300", "--z-modal → 400", "--z-toast → 500"] },
+  { title: "Primitive colour palette", tokens: entries(tokens.primitives.color, "--vds-primitive-color-") },
+  {
+    title: "Semantic colour roles",
+    tokens: Object.entries(tokens.themes.light.color).map(([name, light]) => [
+      `--vds-color-${name}`,
+      `Light: ${formatValue(light)} · Dark: ${formatValue(tokens.themes.dark.color[name as keyof typeof tokens.themes.dark.color])}`,
+    ] as const),
+  },
+  ...Object.entries(tokens.typography).map(([group, values]) => ({
+    title: `Typography · ${group.replaceAll("-", " ")}`,
+    tokens: entries(values, `--vds-typography-${group}-`),
+  })),
+  { title: "Spacing", tokens: entries(tokens.spacing, "--vds-spacing-") },
+  { title: "Sizing", tokens: entries(tokens.sizing, "--vds-sizing-") },
+  { title: "Radius", tokens: entries(tokens.radius, "--vds-radius-") },
+  { title: "Border width", tokens: entries(tokens["border-width"], "--vds-border-width-") },
+  { title: "Opacity", tokens: entries(tokens.opacity, "--vds-opacity-") },
+  { title: "Motion", tokens: entries(tokens.motion, "--vds-motion-") },
+  { title: "Elevation", tokens: entries(tokens.elevation, "--vds-elevation-") },
+  { title: "Layering", tokens: entries(tokens["z-index"], "--vds-z-index-") },
+  { title: "Responsive breakpoints", tokens: entries(tokens.breakpoints, "--vds-breakpoint-") },
+  {
+    title: "Product brand overrides",
+    tokens: Object.entries(tokens.brands).flatMap(([brand, config]) =>
+      Object.entries(config.color).map(([name, value]) => [`${brand} · --vds-color-${name}`, value] as const),
+    ),
+  },
 ];
 
 export function TokensPage() {
@@ -14,19 +40,33 @@ export function TokensPage() {
       <header className="border-b border-border pb-6">
         <p className="text-[10px] font-semibold uppercase tracking-wider text-foreground-tertiary">System foundations</p>
         <h1 className="mt-2 text-3xl font-semibold">Design tokens</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-foreground-secondary">Semantic CSS custom properties are the source of truth for shared visual decisions. Components should consume token roles instead of introducing one-off values.</p>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-foreground-secondary">
+          The canonical source is tokens/tokens.json. Generated CSS is consumed by the portal and checked during every production build.
+          Components should use semantic roles; primitives are reserved for theme definitions.
+        </p>
       </header>
       <div className="space-y-3">
         {groups.map((group) => (
           <section key={group.title} className="overflow-hidden rounded-xl border border-border bg-surface">
             <h2 className="border-b border-border bg-surface-muted px-4 py-3 text-xs font-semibold">{group.title}</h2>
             <div className="grid gap-x-6 gap-y-2 px-4 py-4 sm:grid-cols-2">
-              {group.tokens.map((token) => <code key={token} className="break-words text-[11px] leading-5 text-foreground-secondary">{token}</code>)}
+              {group.tokens.map(([name, value]) => (
+                <div key={name} className="min-w-0">
+                  <code className="block break-words text-[11px] font-medium text-foreground">{name}</code>
+                  <span className="mt-0.5 block break-words text-[10px] leading-4 text-foreground-tertiary">{value}</span>
+                </div>
+              ))}
             </div>
           </section>
         ))}
       </div>
-      <p className="text-xs leading-5 text-foreground-tertiary">Theme-specific semantic values are defined in src/index.css. Product brand overrides belong in [data-brand] scopes; appearance overrides belong in [data-theme] scopes. Keep focus visibility and reduced-motion behaviour independent of brand customisation.</p>
+      <div className="rounded-lg border border-border bg-surface-muted p-4">
+        <h2 className="text-xs font-semibold">Token workflow</h2>
+        <p className="mt-1 text-xs leading-5 text-foreground-secondary">
+          Edit the JSON source, run <code>npm run tokens:build</code>, then run <code>npm run tokens:check</code>.
+          The production build fails when generated CSS is out of sync. Legacy --ds-*, --space-*, --radius-* and typography aliases remain mapped for a controlled migration.
+        </p>
+      </div>
     </div>
   );
 }
