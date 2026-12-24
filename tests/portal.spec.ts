@@ -104,6 +104,45 @@ test("core portal has no critical automated accessibility violations", async ({ 
   }
 });
 
+
+test("Select supports keyboard choice and native required validation", async ({ page }) => {
+  await page.goto("/components/select");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+  const select = page.getByRole("combobox", { name: "Account status" });
+  const requiredField = page.locator('input[aria-label="Account status is required"]');
+  await expect(select).toBeVisible();
+  await expect(requiredField).toHaveCount(1);
+  expect(await requiredField.evaluate((element) => (element as HTMLInputElement).validity.valid)).toBe(false);
+
+  await select.press("ArrowDown");
+  await expect(page.getByRole("listbox", { name: "Account status" })).toBeVisible();
+  await select.press("ArrowDown");
+  await select.press("Enter");
+  await expect(select).toContainText("Pending");
+  expect(await requiredField.evaluate((element) => (element as HTMLInputElement).validity.valid)).toBe(true);
+});
+
+test("DatePicker opens with focus and supports arrow-key date selection", async ({ page }) => {
+  await page.goto("/components/date-picker");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+  const trigger = page.locator('button[aria-haspopup="dialog"]');
+  await trigger.click();
+  const calendar = page.getByRole("dialog", { name: "Start date" });
+  await expect(calendar).toBeVisible();
+  const selectedDay = page.getByRole("button", { name: "Wednesday, December 23, 2026" });
+  await expect(selectedDay).toBeFocused();
+  await selectedDay.press("ArrowRight");
+  const nextDay = page.getByRole("button", { name: "Thursday, December 24, 2026" });
+  await expect(nextDay).toBeFocused();
+  await nextDay.press("Enter");
+  await expect(calendar).toHaveCount(0);
+  await expect(trigger).toContainText("24 Dec 2026");
+  await trigger.click();
+  await page.keyboard.press("Escape");
+  await expect(calendar).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
 test("every registered pattern has a dedicated preview route", async ({ page }) => {
   const patternIds = patternGroups.flatMap((group) => group.items.map((item) => item.id));
 
