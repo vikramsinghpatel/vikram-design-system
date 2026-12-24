@@ -56,7 +56,7 @@ Native input, textarea, checkbox and button contracts accept their corresponding
 
 `Select.onChange` currently uses an event-shaped callback with `target.value` and `currentTarget.value`. Other custom selection controls generally report the selected value directly. Preserve this distinction when wrapping controls.
 
-See [Component API contracts](../../docs/COMPONENT-API-CONTRACTS.md) for state ownership, callbacks, refs and accessibility responsibilities.
+See [Component API contracts](https://github.com/vikramsinghpatel/vikram-design-system/blob/main/docs/COMPONENT-API-CONTRACTS.md) for state ownership, callbacks, refs and accessibility responsibilities.
 
 ## Theming
 
