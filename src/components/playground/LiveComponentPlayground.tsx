@@ -25,7 +25,26 @@ function DialogDemo() {
   );
 }
 
-const scope = { ...UI, Button, Dialog, React, DialogDemo };
+
+function AlertDialogDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div>
+      <Button variant="destructive" onClick={() => setOpen(true)}>Delete workspace</Button>
+      <AlertDialog
+        open={open}
+        onClose={() => setOpen(false)}
+        onConfirm={() => setOpen(false)}
+        title="Delete workspace?"
+        description="This action cannot be undone. All workspace data will be permanently deleted."
+        confirmLabel="Delete workspace"
+        tone="destructive"
+      />
+    </div>
+  );
+}
+
+const scope = { ...UI, Button, Dialog, React, DialogDemo, AlertDialogDemo };
 
 function formatJsx(source: string) {
   const broken = source.trim()
