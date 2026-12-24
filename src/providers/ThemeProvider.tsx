@@ -1,7 +1,29 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 
 export type Appearance = "light" | "dark" | "system";
 export type ResolvedTheme = "light" | "dark";
+export type ThemeColorToken =
+  | "--vds-color-background"
+  | "--vds-color-surface"
+  | "--vds-color-surface-muted"
+  | "--vds-color-surface-subtle"
+  | "--vds-color-foreground"
+  | "--vds-color-foreground-secondary"
+  | "--vds-color-foreground-tertiary"
+  | "--vds-color-border"
+  | "--vds-color-border-strong"
+  | "--vds-color-primary"
+  | "--vds-color-primary-hover"
+  | "--vds-color-on-primary"
+  | "--vds-color-secondary"
+  | "--vds-color-secondary-hover"
+  | "--vds-color-secondary-foreground"
+  | "--vds-color-focus"
+  | "--vds-color-skeleton"
+  | "--vds-color-success"
+  | "--vds-color-warning"
+  | "--vds-color-danger";
+export type ThemeTokenOverrides = Partial<Record<ThemeColorToken, string>>;
 
 type ThemeContextValue = {
   appearance: Appearance;
@@ -16,22 +38,26 @@ type ThemeProviderProps = {
   defaultAppearance?: Appearance;
   defaultBrand?: string;
   storageKey?: string;
+  persist?: boolean;
+  themeTokens?: ThemeTokenOverrides;
 };
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-function getStoredString(key: string, fallback: string): string {
+function getStoredValue<T extends string>(key: string, fallback: T, allowed: readonly T[]): T {
+  if (typeof window === "undefined") return fallback;
   try {
-    return localStorage.getItem(key) || fallback;
+    const stored = window.localStorage.getItem(key);
+    return allowed.includes(stored as T) ? (stored as T) : fallback;
   } catch {
     return fallback;
   }
 }
 
-function getStoredValue<T extends string>(key: string, fallback: T, allowed: readonly T[]): T {
+function getStoredBrand(key: string, fallback: string): string {
+  if (typeof window === "undefined") return fallback;
   try {
-    const stored = localStorage.getItem(key);
-    return allowed.includes(stored as T) ? (stored as T) : fallback;
+    return window.localStorage.getItem(key) || fallback;
   } catch {
     return fallback;
   }
@@ -42,16 +68,21 @@ export function ThemeProvider({
   defaultAppearance = "system",
   defaultBrand = "default",
   storageKey = "vds-theme",
+  persist = true,
+  themeTokens,
 }: ThemeProviderProps) {
   const [appearance, setAppearance] = useState<Appearance>(() =>
-    getStoredValue(`${storageKey}:appearance`, defaultAppearance, ["light", "dark", "system"] as const),
+    persist ? getStoredValue(`${storageKey}:appearance`, defaultAppearance, ["light", "dark", "system"] as const) : defaultAppearance,
   );
-  const [brand, setBrand] = useState(() => getStoredString(`${storageKey}:brand`, defaultBrand));
+  const [brand, setBrand] = useState(() =>
+    persist ? getStoredBrand(`${storageKey}:brand`, defaultBrand) : defaultBrand,
+  );
   const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(() =>
     typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
   );
 
   useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const update = () => setSystemTheme(media.matches ? "dark" : "light");
     update();
@@ -60,13 +91,14 @@ export function ThemeProvider({
   }, []);
 
   useEffect(() => {
+    if (!persist || typeof window === "undefined") return;
     try {
-      localStorage.setItem(`${storageKey}:appearance`, appearance);
-      localStorage.setItem(`${storageKey}:brand`, brand);
+      window.localStorage.setItem(`${storageKey}:appearance`, appearance);
+      window.localStorage.setItem(`${storageKey}:brand`, brand);
     } catch {
-      // Theme selection remains functional when storage is unavailable.
+      // Persistence is optional; the active theme remains functional.
     }
-  }, [appearance, brand, storageKey]);
+  }, [appearance, brand, persist, storageKey]);
 
   const resolvedTheme = appearance === "system" ? systemTheme : appearance;
   const value = useMemo(
@@ -76,7 +108,7 @@ export function ThemeProvider({
 
   return (
     <ThemeContext.Provider value={value}>
-      <div data-theme={resolvedTheme} data-brand={brand} className="min-h-screen">
+      <div data-theme={resolvedTheme} data-brand={brand} style={themeTokens as CSSProperties | undefined} className="min-h-screen">
         {children}
       </div>
     </ThemeContext.Provider>
