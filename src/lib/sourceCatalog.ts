@@ -63,10 +63,10 @@ function normalizePath(path: string) {
 export async function getComponentSource(id: string): Promise<SourceFile | null> {
   const name = componentNames[id] ?? toPascalCase(id);
   const declaration = new RegExp(`export\\s+(?:function|const|class)\\s+${name}\\b`);
-  const candidates = Object.entries(componentFiles)
-    .filter(([path]) => path.endsWith(`/${name}.tsx`) && !path.endsWith("/index.tsx"))
-    .sort(([a], [b]) => a.length - b.length);
-  for (const [path, load] of candidates) {
+  const entries = Object.entries(componentFiles).filter(([path]) => !path.endsWith("/index.tsx"));
+  const preferred = entries.filter(([path]) => path.endsWith(`/${name}.tsx`));
+  const remaining = entries.filter(([path]) => !path.endsWith(`/${name}.tsx`));
+  for (const [path, load] of [...preferred, ...remaining]) {
     const content = await load();
     if (declaration.test(content)) return { path: normalizePath(path), content };
   }
@@ -107,7 +107,7 @@ export async function getSourceBundle(source: SourceFile): Promise<SourceBundleF
     const current = queue.shift()!;
     const content = files.get(current);
     if (!content) continue;
-    const requests = [...content.matchAll(/(?:from\\s*|import\\s*(?:\\(\\s*)?)["']([^"']+)["']/g)].map((match) => match[1]);
+    const requests = [...content.matchAll(/(?:from\s*|import\s*(?:\(\s*)?)["']([^"']+)["']/g)].map((match) => match[1]);
     for (const request of requests) {
       if (!request.startsWith(".")) continue;
       const resolved = resolveLocalImport(current, request, available);
