@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Badge, Select } from "../../components/ui";
-import { SearchableDirectory } from "../../../packages/react/src/patterns";
+import { SearchableDirectory } from "../shared/ReusablePatterns";
 
 const people = [
   { id: "U-104", name: "Aarav Mehta", role: "Product designer", team: "Design", status: "Active" },
