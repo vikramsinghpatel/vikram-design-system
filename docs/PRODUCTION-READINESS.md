@@ -32,20 +32,22 @@ npm run test:e2e
 
 ## 3. Manual accessibility verification
 
-Record browser, operating system, assistive technology, tested component/state and outcome. Do not mark this section complete based only on automated checks.
+**Status for Milestone D: OWNER-APPROVED WAIVER (2026-12-24).** The product owner has explicitly accepted deferring hands-on keyboard, screen-reader, visual contrast/focus, reduced-motion and zoom/reflow verification for this milestone. These checks were not performed and must not be represented as verified. This waiver permits the milestone to proceed; it is not evidence of accessibility conformance or WCAG 2.2 AA certification. Reopen these checks before making an accessibility-conformance claim or when a release specifically requires verified assistive-technology support.
 
-- [ ] Keyboard-only navigation: logical tab order, visible focus, no keyboard traps, operable controls and expected Escape behaviour.
-- [ ] Screen-reader review of representative form fields, validation, status messages, menus, tabs and overlays.
-- [ ] Dialog/drawer focus entry, containment, close behaviour and focus restoration.
-- [ ] Labels, descriptions, required/invalid state and error association on form controls.
-- [ ] Component states: default, hover, focus, active, disabled, loading, empty, error and selected, where applicable.
-- [ ] Light/dark themes and each supported brand checked for text and non-text contrast.
-- [ ] Reduced-motion preference checked for animated components.
-- [ ] Zoom/reflow and narrow viewport behaviour checked for representative components and patterns.
+The following checks are waived for this milestone, not marked as passed:
+
+- [ ] WAIVED — Keyboard-only navigation: logical tab order, visible focus, no keyboard traps, operable controls and expected Escape behaviour.
+- [ ] WAIVED — Screen-reader review of representative form fields, validation, status messages, menus, tabs and overlays.
+- [ ] WAIVED — Dialog/drawer focus entry, containment, close behaviour and focus restoration.
+- [ ] WAIVED — Labels, descriptions, required/invalid state and error association on form controls.
+- [ ] WAIVED — Component states: default, hover, focus, active, disabled, loading, empty, error and selected, where applicable.
+- [ ] WAIVED — Light/dark themes and each supported brand checked for text and non-text contrast.
+- [ ] WAIVED — Reduced-motion preference checked for animated components.
+- [ ] WAIVED — Zoom/reflow and narrow viewport behaviour checked for representative components and patterns.
 
 ## 4. Consumer and release verification
 
-- [ ] A clean application outside this repository installs the package archive and follows the documented setup without relying on workspace aliases.
+- [ ] WAIVED — A separate clean application outside this repository was not manually created/verified for Milestone D. The in-repository packed-package consumer fixture remains the available automated integration evidence; do not describe it as an independent external application.
 - [ ] Confirm supported React/React DOM peer dependency behaviour and stylesheet loading.
 - [ ] Confirm package name availability and npm scope/account permissions immediately before publishing.
 - [ ] Update package version and `packages/react/CHANGELOG.md` for the approved release.
@@ -55,10 +57,12 @@ Record browser, operating system, assistive technology, tested component/state a
 
 ## 5. Explicitly deferred
 
+- Milestone D owner-approved exception (2026-12-24): manual accessibility verification and the separate clean external-consumer exercise are waived as milestone blockers. This is an accepted verification gap, not a pass. Automated checks remain required, and no WCAG conformance claim is authorized by this waiver.
+
 - Figma variables, component library publication and Code Connect mappings are deferred by decision and are not a gate for this code-package release.
 - SSR/hydration is not included in the initial support promise.
 - Manual accessibility sign-off must be recorded separately; this checklist does not itself certify WCAG 2.2 AA conformance.
 
 ## Sign-off
 
-Record the release commit, package version, CI run URL, manual test environment/results, reviewer and date before changing the package status from unreleased.
+Record the release commit, package version, CI run URL, reviewer and date before changing the package status from unreleased. Carry forward the Milestone D owner-approved manual-verification waiver as an explicit known limitation; do not enter fabricated manual test results.
