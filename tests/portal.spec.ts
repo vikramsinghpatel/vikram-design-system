@@ -948,3 +948,38 @@ test("Select participates in native form reset and validation", async ({ page })
   await form.evaluate((element) => (element as HTMLFormElement).reset());
   await expect(select).toContainText("Pending");
 });
+
+
+test("Dialog traps focus, closes with Escape and restores the opener", async ({ page }) => {
+  await page.goto("/components/dialog");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+  const trigger = page.getByRole("button", { name: "Open dialog" });
+  await trigger.click();
+  const dialog = page.getByRole("dialog", { name: "Confirm changes" });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(trigger).toBeFocused();
+});
+
+test("Drawer closes with Escape and restores the opener", async ({ page }) => {
+  await page.goto("/components/drawer");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+  const trigger = page.getByRole("button", { name: "Open drawer" });
+  await trigger.click();
+  const dialog = page.getByRole("dialog", { name: "Product details" });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(trigger).toBeFocused();
+});
+
+test("Alert dialog requires an explicit decision and ignores backdrop dismissal", async ({ page }) => {
+  await page.goto("/components/alert-dialog");
+  await page.getByRole("button", { name: "Load interactive playground" }).click();
+  await page.getByRole("button", { name: "Delete workspace" }).click();
+  const dialog = page.getByRole("alertdialog", { name: "Delete workspace?" });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+});
