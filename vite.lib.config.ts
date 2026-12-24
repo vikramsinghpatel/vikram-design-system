@@ -7,9 +7,12 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
     lib: {
-      entry: resolve(process.cwd(), "packages/react/src/index.ts"),
+      entry: {
+        index: resolve(process.cwd(), "packages/react/src/index.ts"),
+        styles: resolve(process.cwd(), "packages/react/src/styles-entry.ts"),
+      },
       formats: ["es"],
-      fileName: "index",
+      fileName: "[name]",
       cssFileName: "style",
     },
     outDir: resolve(process.cwd(), "packages/react/dist"),
