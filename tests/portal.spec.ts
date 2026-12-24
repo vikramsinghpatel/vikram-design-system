@@ -328,3 +328,53 @@ test("IconButton exposes its accessible label and native tooltip", async ({ page
 
   await expect(page.getByRole("button", { name: "More actions" })).toBeVisible();
 });
+
+test("CommandPalette opens with the platform shortcut and navigates with keyboard", async ({ page }) => {
+  await page.goto("/");
+  const trigger = page.getByRole("button", { name: "Open command palette" });
+  const shortcut = await page.evaluate(() =>
+    /Mac|iPhone|iPad/.test(navigator.platform) ? "Meta+k" : "Control+k",
+  );
+
+  await page.keyboard.press(shortcut);
+  const dialog = page.getByRole("dialog", { name: "Command palette" });
+  await expect(dialog).toBeVisible();
+
+  const input = dialog.getByRole("combobox", { name: "Search commands" });
+  await expect(input).toBeFocused();
+  await input.fill("combobox");
+  const result = dialog.getByRole("option", { name: "Combobox" });
+  await expect(result).toBeVisible();
+  await input.press("Enter");
+
+  await expect(page).toHaveURL(/\/components\/combobox$/);
+  await expect(dialog).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
+test("CommandPalette supports arrow selection, empty results and Escape", async ({ page }) => {
+  await page.goto("/");
+  const trigger = page.getByRole("button", { name: "Open command palette" });
+  await trigger.click();
+
+  const dialog = page.getByRole("dialog", { name: "Command palette" });
+  const input = dialog.getByRole("combobox", { name: "Search commands" });
+  await input.fill("button");
+  const first = dialog.getByRole("option", { name: "Button" });
+  const second = dialog.getByRole("option", { name: "Icon button" });
+  await expect(first).toHaveAttribute("aria-selected", "true");
+  await input.press("ArrowDown");
+  await expect(second).toHaveAttribute("aria-selected", "true");
+  await input.press("Enter");
+
+  await expect(page).toHaveURL(/\/components\/icon-button$/);
+
+  await page.goto("/");
+  await trigger.click();
+  const reopenedInput = page.getByRole("dialog", { name: "Command palette" }).getByRole("combobox", { name: "Search commands" });
+  await reopenedInput.fill("nothing matches this");
+  await expect(page.getByRole("status")).toContainText("No matching results.");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog", { name: "Command palette" })).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
