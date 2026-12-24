@@ -193,7 +193,7 @@
   --vds-color-surface-hover: #2a2a30;
   --vds-color-surface-selected: color-mix(in srgb, var(--vds-color-primary) 12%, var(--vds-color-surface));
   --vds-color-primary-active: #d3e3fd;
-  --vds-color-secondary-active: #5f6368;
+  --vds-color-secondary-active: #52525b;
   --vds-color-on-success: var(--vds-primitive-color-neutral-900);
   --vds-color-on-warning: var(--vds-primitive-color-neutral-900);
   --vds-color-on-danger: var(--vds-primitive-color-neutral-900);
