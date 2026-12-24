@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 
 /** A searchable, data-driven directory. Supply the record shape and its presentation. */
 export type SearchableDirectoryProps<T> = {
@@ -643,10 +643,19 @@ export function MultiStepForm({
   className = "",
 }: MultiStepFormProps) {
   const [stepIndex, setStepIndex] = useState(0);
+  const stepHeadingRef = useRef<HTMLHeadingElement>(null);
+  const previousStepIndex = useRef(stepIndex);
   const [busy, setBusy] = useState(false);
   const [localError, setLocalError] = useState("");
   const step = steps[stepIndex];
   const isLastStep = stepIndex === steps.length - 1;
+
+  useEffect(() => {
+    if (previousStepIndex.current !== stepIndex) {
+      previousStepIndex.current = stepIndex;
+      stepHeadingRef.current?.focus();
+    }
+  }, [stepIndex]);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -702,7 +711,7 @@ export function MultiStepForm({
       <form onSubmit={submit}>
         <header className="mb-5">
           <p className="text-xs text-[var(--vds-color-foreground-secondary)]">Step {stepIndex + 1} of {steps.length}</p>
-          <h2 className="mt-1 text-lg font-semibold text-[var(--vds-color-foreground)]">{step.title}</h2>
+          <h2 ref={stepHeadingRef} tabIndex={-1} className="mt-1 text-lg font-semibold text-[var(--vds-color-foreground)] focus:outline-none">{step.title}</h2>
           {step.description && <div className="mt-1 text-sm text-[var(--vds-color-foreground-secondary)]">{step.description}</div>}
         </header>
         <div>{step.content}</div>
