@@ -1,5 +1,12 @@
 import type { ComponentType } from "react";
-import { PatternsShowcase } from "../components/PatternsShowcase";
+import { SearchableDirectoryPattern } from "./modules/searchable-directory-pattern";
+import { DataTableToolbarPattern } from "./modules/data-table-toolbar-pattern";
+import { CreateEditFormPattern } from "./modules/create-edit-form-pattern";
+import { PreferenceControlsPattern } from "./modules/preference-controls-pattern";
+import { DashboardOverviewPattern } from "./modules/dashboard-overview-pattern";
+import { InviteTeamPattern } from "./modules/invite-team-pattern";
+import { NotificationCenterPattern } from "./modules/notification-center-pattern";
+import { EmptyStateRecoveryPattern } from "./modules/empty-state-recovery-pattern";
 import { ListDetailPattern } from "./modules/list-detail-pattern";
 import { BulkActionsPattern } from "./modules/bulk-actions-pattern";
 import { ImportExportPattern } from "./modules/import-export-pattern";
@@ -29,14 +36,14 @@ import { HelpCenterPattern } from "./modules/help-center-pattern";
 export type PatternModule = { component: ComponentType; framed: boolean };
 
 export const patternRegistry = {
-  "dashboard-overview": { component: PatternsShowcase, framed: false },
-  "searchable-directory": { component: PatternsShowcase, framed: false },
-  "data-table-toolbar": { component: PatternsShowcase, framed: false },
-  "form-validation": { component: PatternsShowcase, framed: false },
-  "preference-controls": { component: PatternsShowcase, framed: false },
-  "invite-team": { component: PatternsShowcase, framed: false },
-  "notification-center": { component: PatternsShowcase, framed: false },
-  "empty-state-recovery": { component: PatternsShowcase, framed: false },
+  "dashboard-overview": { component: DashboardOverviewPattern, framed: true },
+  "searchable-directory": { component: SearchableDirectoryPattern, framed: true },
+  "data-table-toolbar": { component: DataTableToolbarPattern, framed: true },
+  "form-validation": { component: CreateEditFormPattern, framed: true },
+  "preference-controls": { component: PreferenceControlsPattern, framed: true },
+  "invite-team": { component: InviteTeamPattern, framed: true },
+  "notification-center": { component: NotificationCenterPattern, framed: true },
+  "empty-state-recovery": { component: EmptyStateRecoveryPattern, framed: true },
   "list-detail": { component: ListDetailPattern, framed: true },
   "bulk-actions": { component: BulkActionsPattern, framed: true },
   "import-export": { component: ImportExportPattern, framed: true },

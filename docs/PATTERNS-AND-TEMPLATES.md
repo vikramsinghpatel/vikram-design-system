@@ -81,4 +81,4 @@ Before adding or retaining a pattern, record its user problem, expected outcome,
 
 ## Current implementation note
 
-Twenty-five workflow patterns now live in independent modules with a shared typed support layer and registry. The eight core product patterns still share a legacy stateful showcase and must be split before this milestone can be certified. Do not treat a catalogue entry as production-ready until its implementation is isolated, documented and tested independently.
+All 33 workflow patterns now live in independent modules with local interaction state, a shared typed support layer where appropriate, and a typed registry. Each pattern has a distinct purpose and explicit non-overlap boundary. Do not treat a catalogue entry as production-ready until its implementation is independently documented and tested.

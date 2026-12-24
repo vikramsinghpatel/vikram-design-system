@@ -17,6 +17,6 @@ export function PatternsPage() {
       <h1 className="mt-2 text-3xl font-semibold">{pattern.label}</h1>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-foreground-secondary">{pattern.purpose} {pattern.boundary}</p>
     </header>
-    {module.framed ? <PatternFrame title={pattern.label} description={pattern.purpose}><Preview /></PatternFrame> : <Preview />}
+    {module.framed ? <PatternFrame id={pattern.id} title={pattern.label} description={pattern.purpose}><Preview /></PatternFrame> : <Preview />}
   </div>;
 }

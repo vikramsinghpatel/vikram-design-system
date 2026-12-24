@@ -385,6 +385,33 @@ test("pattern catalogue has unique IDs and explicit non-overlapping purposes", (
   }
 });
 
+test("core workflow patterns keep their state and interactions inside their own modules", async ({ page }) => {
+  await page.goto("/patterns/searchable-directory");
+  await page.getByLabel("Search people").fill("Maya");
+  await expect(page.getByText("1 of 6 people")).toBeVisible();
+
+  await page.goto("/patterns/data-table-toolbar");
+  await page.getByLabel("Search orders").fill("ORD-2048");
+  await expect(page.getByText("Showing 1–1 of 1")).toBeVisible();
+  await expect(page.getByText("Aarav Mehta")).toBeVisible();
+
+  await page.goto("/patterns/preference-controls");
+  await page.getByRole("switch", { name: "Weekly digest" }).check();
+  await expect(page.getByRole("status")).toContainText("Weekly digest: On");
+
+  await page.goto("/patterns/dashboard-overview");
+  await expect(page.getByText("Total revenue")).toBeVisible();
+  await expect(page.getByText("₹8,42,500")).toBeVisible();
+
+  await page.goto("/patterns/notification-center");
+  await page.getByRole("button", { name: "Mark all as read" }).click();
+  await expect(page.getByText("0 unread")).toBeVisible();
+
+  await page.goto("/patterns/empty-state-recovery");
+  await page.getByRole("button", { name: "Create your first project" }).click();
+  await expect(page.getByText("Your first project is ready")).toBeVisible();
+});
+
 test("every registered pattern has a dedicated preview route", async ({ page }) => {
   const patternIds = patternGroups.flatMap((group) => group.items.map((item) => item.id));
 
