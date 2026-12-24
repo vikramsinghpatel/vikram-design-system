@@ -48,15 +48,17 @@ export function DatePicker({
   useEffect(() => {
     const form = rootRef.current?.closest("form");
     if (!form) return;
-    const onReset = () => {
-      if (value !== undefined) return;
-      setInternalValue(defaultValue);
-      const parsed = defaultValue ? new Date(`${defaultValue}T12:00:00`) : new Date();
-      const initial = defaultValue && !Number.isNaN(parsed.getTime()) && dateKey(parsed) === defaultValue ? parsed : new Date();
-      setMonth(new Date(initial.getFullYear(), initial.getMonth(), 1));
-      setFocusedDate(defaultValue || dateKey(new Date()));
-      setNativeInvalid(false);
-      setOpen(false);
+    const onReset = (event: Event) => {
+      queueMicrotask(() => {
+        if (event.defaultPrevented || value !== undefined) return;
+        setInternalValue(defaultValue);
+        const parsed = defaultValue ? new Date(`${defaultValue}T12:00:00`) : new Date();
+        const initial = defaultValue && !Number.isNaN(parsed.getTime()) && dateKey(parsed) === defaultValue ? parsed : new Date();
+        setMonth(new Date(initial.getFullYear(), initial.getMonth(), 1));
+        setFocusedDate(defaultValue || dateKey(new Date()));
+        setNativeInvalid(false);
+        setOpen(false);
+      });
     };
     form.addEventListener("reset", onReset);
     return () => form.removeEventListener("reset", onReset);
@@ -222,8 +224,8 @@ export function DatePicker({
       <span className={selectedDate ? "min-w-0 truncate" : "min-w-0 truncate text-foreground-tertiary"}>{displayValue}</span>
       <CalendarDays aria-hidden="true" className="size-4 shrink-0 text-foreground-tertiary" />
     </button>
-    {name && <input type="hidden" name={name} value={selectedValue} />}
-    {required && <input type="text" tabIndex={-1} aria-label={`${label} is required`} required value={selectedValue} onChange={() => undefined} onInvalid={() => { setNativeInvalid(true); triggerRef.current?.focus(); }} className="sr-only" />}
+    {name && <input type="hidden" name={name} value={selectedValue} disabled={disabled} />}
+    {required && <input type="text" tabIndex={-1} aria-label={`${label} is required`} required disabled={disabled} value={selectedValue} onChange={() => undefined} onInvalid={() => { setNativeInvalid(true); triggerRef.current?.focus(); }} className="sr-only" />}
     {open && createPortal(<div ref={popupRef} id={`${id}-calendar`} role="dialog" aria-label={label} style={popupStyle} className="overflow-y-auto rounded-lg border border-border bg-surface p-3 shadow-[var(--elevation-overlay)]">
       <div className="mb-3 flex items-center justify-between gap-2">
         <button type="button" aria-label="Previous month" onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() - 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"><ChevronLeft aria-hidden="true" className="size-4" /></button>
