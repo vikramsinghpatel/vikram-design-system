@@ -84,7 +84,15 @@ test("core portal has no critical automated accessibility violations", async ({ 
   if (serious.length) {
     console.warn(
       "Serious accessibility findings to review:",
-      serious.map((item) => ({ id: item.id, help: item.help, nodes: item.nodes.length })),
+      serious.map((item) => ({
+        id: item.id,
+        help: item.help,
+        nodes: item.nodes.map((node) => ({
+          target: node.target,
+          html: node.html,
+          failureSummary: node.failureSummary,
+        })),
+      })),
     );
   }
 });
