@@ -26,21 +26,40 @@ test("appearance controls update the active theme", async ({ page }) => {
   }
 });
 
-test("brand token overrides stay scoped to their nearest theme boundary", async ({ page }) => {
+test("brand and appearance tokens stay scoped to nested theme boundaries", async ({ page }) => {
   const values = await page.evaluate(() => {
     const outer = document.querySelector<HTMLElement>("#root > div[data-theme]");
     if (!outer) throw new Error("ThemeProvider boundary was not rendered");
     outer.dataset.brand = "ocean";
-    const nested = document.createElement("div");
-    nested.dataset.brand = "forest";
-    outer.appendChild(nested);
+
+    const nestedBrand = document.createElement("div");
+    nestedBrand.dataset.theme = "light";
+    nestedBrand.dataset.brand = "forest";
+    outer.appendChild(nestedBrand);
+
+    const nestedDefault = document.createElement("div");
+    nestedDefault.dataset.theme = "light";
+    nestedDefault.dataset.brand = "default";
+    outer.appendChild(nestedDefault);
+
+    const nestedDark = document.createElement("div");
+    nestedDark.dataset.theme = "dark";
+    nestedDark.dataset.brand = "default";
+    outer.appendChild(nestedDark);
+
     return {
       outer: getComputedStyle(outer).getPropertyValue("--vds-color-primary").trim(),
-      nested: getComputedStyle(nested).getPropertyValue("--vds-color-primary").trim(),
+      nestedBrand: getComputedStyle(nestedBrand).getPropertyValue("--vds-color-primary").trim(),
+      nestedDefault: getComputedStyle(nestedDefault).getPropertyValue("--vds-color-primary").trim(),
+      nestedDarkBackground: getComputedStyle(nestedDark).getPropertyValue("--vds-color-background").trim(),
+      nestedDarkPrimary: getComputedStyle(nestedDark).getPropertyValue("--vds-color-primary").trim(),
     };
   });
   expect(values.outer).toBe("#1d4ed8");
-  expect(values.nested).toBe("#047857");
+  expect(values.nestedBrand).toBe("#047857");
+  expect(values.nestedDefault).toBe("#18181b");
+  expect(values.nestedDarkBackground).toBe("#111113");
+  expect(values.nestedDarkPrimary).toBe("#f4f4f5");
 });
 
 test("dark appearance maps semantic surface and text tokens", async ({ page }) => {
