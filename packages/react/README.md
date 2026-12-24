@@ -29,7 +29,9 @@ createRoot(document.getElementById("root")!).render(
 );
 ```
 
-## Components
+## Components and public types
+
+Components and their supported public TypeScript types are exported from the package root. Internal source paths are not public API.
 
 ```tsx
 import {
@@ -39,11 +41,22 @@ import {
   Card,
   Dialog,
   Input,
+  Select,
   Table,
+} from "@vikram-singh-patel/design-system";
+import type {
+  DialogProps,
+  InputProps,
+  SelectProps,
+  TableProps,
 } from "@vikram-singh-patel/design-system";
 ```
 
-All supported components and their public types are exported from the package root. Internal source paths are not public API.
+Native input, textarea, checkbox and button contracts accept their corresponding React attributes and refs. Composite controls expose purpose-specific props; do not assume that every component forwards a DOM ref.
+
+`Select.onChange` currently uses an event-shaped callback with `target.value` and `currentTarget.value`. Other custom selection controls generally report the selected value directly. Preserve this distinction when wrapping controls.
+
+See [Component API contracts](../../docs/COMPONENT-API-CONTRACTS.md) for state ownership, callbacks, refs and accessibility responsibilities.
 
 ## Theming
 
