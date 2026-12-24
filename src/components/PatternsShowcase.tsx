@@ -74,7 +74,7 @@ function CreateEditFormPattern() {
     setStatus("Form reset. No changes were saved.");
   };
 
-  const updateField = (field: string, value: string) => {
+  const updateField = (field: string) => {
     if (errors[field]) setErrors((current) => ({ ...current, [field]: "" }));
     setStatus("");
   };
@@ -92,15 +92,15 @@ function CreateEditFormPattern() {
       <section aria-labelledby="profile-details-heading" className="space-y-3">
         <div><h4 id="profile-details-heading" className="text-xs font-semibold">Personal details</h4><p className="mt-1 text-[11px] text-foreground-secondary">Basic information used in the team directory.</p></div>
         <div className="grid gap-3 sm:grid-cols-2">
-          <Input id="profile-full-name" label="Full name" placeholder="e.g. Aditi Sharma" value={fullName} error={errors.fullName} autoComplete="name" onChange={(event) => { setFullName(event.target.value); updateField("fullName", event.target.value); }} />
-          <Input id="profile-email" label="Work email" type="email" placeholder="name@company.com" value={email} error={errors.email} autoComplete="email" onChange={(event) => { setEmail(event.target.value); updateField("email", event.target.value); }} />
+          <Input id="profile-full-name" label="Full name" placeholder="e.g. Aditi Sharma" value={fullName} error={errors.fullName} autoComplete="name" onChange={(event) => { setFullName(event.target.value); updateField("fullName"); }} />
+          <Input id="profile-email" label="Work email" type="email" placeholder="name@company.com" value={email} error={errors.email} autoComplete="email" onChange={(event) => { setEmail(event.target.value); updateField("email"); }} />
         </div>
       </section>
       <section aria-labelledby="profile-work-heading" className="space-y-3 border-t border-border pt-4">
         <div><h4 id="profile-work-heading" className="text-xs font-semibold">Work details</h4><p className="mt-1 text-[11px] text-foreground-secondary">Set the team member’s role and department.</p></div>
         <div className="grid gap-3 sm:grid-cols-2">
           <Select label="Primary role" value={role} onChange={(event) => setRole(event.target.value)} options={[{label:"Product designer",value:"designer"},{label:"Frontend engineer",value:"engineer"},{label:"Product manager",value:"manager"}]} />
-          <Select id="profile-department" label="Department" value={department} error={errors.department} onChange={(event) => { setDepartment(event.target.value); updateField("department", event.target.value); }} options={[{label:"Choose department",value:""},{label:"Design",value:"design"},{label:"Engineering",value:"engineering"},{label:"Product",value:"product"},{label:"Operations",value:"operations"}]} />
+          <Select id="profile-department" label="Department" value={department} error={errors.department} onChange={(event) => { setDepartment(event.target.value); updateField("department"); }} options={[{label:"Choose department",value:""},{label:"Design",value:"design"},{label:"Engineering",value:"engineering"},{label:"Product",value:"product"},{label:"Operations",value:"operations"}]} />
         </div>
       </section>
       <section className="border-t border-border pt-4">
