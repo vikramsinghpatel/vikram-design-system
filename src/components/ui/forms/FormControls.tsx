@@ -15,8 +15,8 @@ export function Textarea({ label, helperText, error, id, className, rows = 3, ..
   return <div className="space-y-1.5"><label htmlFor={fieldId} className="block text-xs font-medium text-foreground">{label}</label><textarea id={fieldId} rows={rows} aria-invalid={!!error || undefined} aria-describedby={helperText || error ? hintId : undefined} className={cn(controlClass, "min-h-24 py-2.5 leading-5", className)} {...props} />{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}</div>;
 }
 
-type SelectOption = { label: string; value: string; disabled?: boolean };
-type SelectProps = {
+export type SelectOption = { label: string; value: string; disabled?: boolean };
+export type SelectProps = {
   label: string;
   options: SelectOption[];
   value?: string;
@@ -192,19 +192,19 @@ export function Select({
   </div>;
 }
 
-type CheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & { label: string; description?: string };
+export type CheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & { label: string; description?: string };
 export function Checkbox({ label, description, className, id, ...props }: CheckboxProps) {
   const generatedId = useId(); const fieldId = id ?? generatedId;
   return <label htmlFor={fieldId} className={cn("flex cursor-pointer items-start gap-2.5", props.disabled && "cursor-not-allowed opacity-60", className)}><input id={fieldId} type="checkbox" className="mt-0.5 size-4 shrink-0 rounded border-border accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" {...props} /><span className="space-y-0.5"><span className="block text-xs font-medium text-foreground">{label}</span>{description && <span className="block text-xs leading-5 text-foreground-secondary">{description}</span>}</span></label>;
 }
 
-type RadioOption = { label: string; value: string; description?: string; disabled?: boolean };
-type RadioGroupProps = { label: string; name: string; options: RadioOption[]; value?: string; defaultValue?: string; onChange?: (value: string) => void; disabled?: boolean; orientation?: "vertical" | "horizontal"; className?: string };
+export type RadioOption = { label: string; value: string; description?: string; disabled?: boolean };
+export type RadioGroupProps = { label: string; name: string; options: RadioOption[]; value?: string; defaultValue?: string; onChange?: (value: string) => void; disabled?: boolean; orientation?: "vertical" | "horizontal"; className?: string };
 export function RadioGroup({ label, name, options, value, defaultValue, onChange, disabled, orientation = "vertical", className }: RadioGroupProps) {
   return <fieldset disabled={disabled} className={cn("space-y-2", className)}><legend className="mb-2 text-xs font-medium text-foreground">{label}</legend><div className={cn("flex gap-3", orientation === "vertical" ? "flex-col" : "flex-row flex-wrap")}>{options.map((option)=><label key={option.value} className={cn("flex cursor-pointer items-start gap-2.5", (disabled || option.disabled) && "cursor-not-allowed opacity-60")}><input type="radio" name={name} value={option.value} checked={value === undefined ? undefined : value === option.value} defaultChecked={value === undefined && defaultValue === option.value} onChange={(event)=>onChange?.(event.currentTarget.value)} disabled={option.disabled} className="mt-0.5 size-4 accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" /><span><span className="block text-xs font-medium text-foreground">{option.label}</span>{option.description && <span className="mt-0.5 block text-xs text-foreground-secondary">{option.description}</span>}</span></label>)}</div></fieldset>;
 }
 
-type SwitchProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "type" | "children" | "onClick" | "role" | "disabled" | "className" | "id" | "aria-checked" | "aria-labelledby" | "aria-describedby"> & { checked: boolean; onChange: (checked: boolean) => void; label: string; description?: string; className?: string; disabled?: boolean; id?: string };
+export type SwitchProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "type" | "children" | "onClick" | "role" | "disabled" | "className" | "id" | "aria-checked" | "aria-labelledby" | "aria-describedby"> & { checked: boolean; onChange: (checked: boolean) => void; label: string; description?: string; className?: string; disabled?: boolean; id?: string };
 export function Switch({ checked, onChange, label, description, className, disabled, id, ...props }: SwitchProps) {
   const generatedId = useId();
   const controlId = id ?? `${generatedId}-switch`;
