@@ -1,6 +1,6 @@
 # Phase 2 — Shared library and package distribution audit
 
-**Status:** Implementation in progress; final package-archive verification is running in CI. The package is not published to npm.
+**Status:** Phase 2 implementation and automated acceptance checks complete. The package is not published to npm.
 
 ## Architecture
 
@@ -57,7 +57,7 @@ The test is designed to catch missing files, broken package exports, missing dec
 
 ## Scope and remaining release work
 
-- The package is not published; npm name availability and registry publication are intentionally deferred.
+- The package is not published; npm name availability and registry publication are intentionally deferred until a controlled release after Phase 3 and Phase 6.
 - Semver, changelog, release permissions and rollback procedures still need to be finalised before a public release.
 - Asset/icon font ownership must be documented and verified where a component actually requires an external font or asset.
 - Component API consistency, interaction/accessibility depth and broader consumer coverage belong to Phase 3 and later.
