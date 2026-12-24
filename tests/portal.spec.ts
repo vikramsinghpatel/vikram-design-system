@@ -9,10 +9,10 @@ test.beforeEach(async ({ page }) => {
 test("portal routes between primary sections", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "One system. Every product." })).toBeVisible();
   await page.getByRole("link", { name: "Components", exact: true }).first().click();
-  await expect(page).toHaveURL(/\\/components\\/button$/);
+  await expect(page).toHaveURL(new RegExp("/components/button$"));
   await expect(page.getByRole("heading", { name: "Button", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Patterns", exact: true }).first().click();
-  await expect(page).toHaveURL(/\\/patterns\\/searchable-directory$/);
+  await expect(page).toHaveURL(new RegExp("/patterns/searchable-directory$"));
   await expect(page.getByRole("heading", { name: "Searchable directory", exact: true })).toBeVisible();
 });
 
@@ -28,7 +28,7 @@ test("appearance controls update the active theme", async ({ page }) => {
 
 test("component navigation opens a dedicated reference page", async ({ page }) => {
   await page.getByRole("link", { name: "Input", exact: true }).click();
-  await expect(page).toHaveURL(/\\/components\\/input$/);
+  await expect(page).toHaveURL(new RegExp("/components/input$"));
   await expect(page.getByRole("heading", { name: "Input", exact: true })).toBeVisible();
   await expect(page.getByText("Code playground")).toBeVisible();
   await expect(page.getByText("Live output")).toBeVisible();
