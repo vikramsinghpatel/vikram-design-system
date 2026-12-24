@@ -193,26 +193,28 @@ export function CommandPalette({
                   <p aria-hidden="true" className="px-3 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-wider text-foreground-tertiary">
                     {group.label}
                   </p>
-                  {group.items.map(({ item, index }) => (
-                    <button
-                      ref={(node) => { optionRefs.current[index] = node; }}
-                      key={item.to ?? item.label}
-                      id={`${listId}-option-${index}`}
-                      type="button"
-                      role="option"
-                      tabIndex={-1}
-                      aria-selected={activeIndex === index}
-                      onMouseMove={() => setActiveIndex(index)}
-                      onClick={() => selectItem(item)}
-                      className={`flex w-full items-center justify-between gap-3 rounded-md px-3 py-2.5 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-focus ${activeIndex === index ? "bg-surface-muted text-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}
-                    >
-                      <span className="min-w-0">
-                        <span className="block truncate text-xs font-medium">{item.label}</span>
-                        {item.description && <span className="mt-0.5 block truncate text-[10px] text-foreground-tertiary">{item.description}</span>}
-                      </span>
-                      {activeIndex === index && <span aria-hidden="true" className="material-symbols-rounded shrink-0 text-sm">keyboard_return</span>}
-                    </button>
-                  ))}
+                  <div className="space-y-0.5">
+                    {group.items.map(({ item, index }) => (
+                      <button
+                        ref={(node) => { optionRefs.current[index] = node; }}
+                        key={item.to ?? item.label}
+                        id={`${listId}-option-${index}`}
+                        type="button"
+                        role="option"
+                        tabIndex={-1}
+                        aria-selected={activeIndex === index}
+                        onMouseMove={() => setActiveIndex(index)}
+                        onClick={() => selectItem(item)}
+                        className={`flex w-full items-center justify-between gap-3 rounded-md px-3 py-2.5 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-focus ${activeIndex === index ? "bg-surface-muted text-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}
+                      >
+                        <span className="min-w-0">
+                          <span className="block truncate text-xs font-medium">{item.label}</span>
+                          {item.description && <span className="mt-0.5 block truncate text-[10px] text-foreground-tertiary">{item.description}</span>}
+                        </span>
+                        {activeIndex === index && <span aria-hidden="true" className="material-symbols-rounded shrink-0 text-sm">keyboard_return</span>}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>
