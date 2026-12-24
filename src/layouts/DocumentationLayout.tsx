@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useTheme, type Appearance } from "../providers/ThemeProvider";
 import { primaryNavigation, documentationNavigation, componentGroups, patternGroups, templateGroups } from "../config/navigation";
 import { Select } from "../components/ui/forms/FormControls";
+import { CommandPalette } from "../components/ui/navigation/CommandPalette";
 
 function Icon({ name, className = "" }: { name: string; className?: string }) {
   return <span aria-hidden="true" className={`material-symbols-rounded ${className}`}>{name}</span>;
@@ -25,9 +26,6 @@ export function DocumentationLayout() {
   const location = useLocation();
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
-  const [globalSearch, setGlobalSearch] = useState("");
-  const [shortcut, setShortcut] = useState("⌘ K");
-  const searchInputRef = useRef<HTMLInputElement>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const activeMain = [...primaryNavigation, ...documentationNavigation].find((item) => item.key === (location.pathname.split("/")[1] || "get-started")) ?? primaryNavigation[0];
   const headerNavigation = primaryNavigation;
@@ -69,30 +67,7 @@ export function DocumentationLayout() {
           {headerNavigation.map((item) => <NavLink key={item.key} to={item.to} end={item.to === "/"} className={({ isActive }) => `whitespace-nowrap rounded-md px-3 py-2 text-xs font-medium transition-colors ${isActive || (item.key === "components" && isComponents) || (item.key === "patterns" && isPatterns) || (item.key === "templates" && isTemplates) || (item.key === "get-started" && !isComponents && !isPatterns && !isTemplates) ? "bg-surface-muted text-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}>{item.label}</NavLink>)}
         </nav>
         <div className="relative ml-auto min-w-0 flex-1 sm:flex-none">
-          <Icon name="search" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-foreground-tertiary" />
-          <input
-            ref={searchInputRef}
-            value={globalSearch}
-            onChange={(event) => setGlobalSearch(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Escape") setGlobalSearch("");
-              if (event.key === "Enter" && searchResults[0]) {
-                navigate(searchResults[0].to);
-                setGlobalSearch("");
-              }
-            }}
-            type="search"
-            aria-label="Search the design system"
-            placeholder="Search library…"
-            className="h-9 w-full rounded-md border border-border bg-background pl-9 pr-14 text-xs outline-none transition-colors placeholder:text-foreground-tertiary focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/15 sm:w-52 lg:w-60"
-          />
-          {!globalSearch && <kbd className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded border border-border bg-surface-muted px-1.5 py-0.5 text-[9px] text-foreground-tertiary">{shortcut}</kbd>}
-          {globalSearch.trim().length > 0 && <div id="global-search-results" role="region" aria-label="Search suggestions" className="absolute right-0 top-11 z-50 max-h-[min(70vh,420px)] w-[min(340px,calc(100vw-32px))] overflow-y-auto rounded-lg border border-border bg-surface p-1.5 shadow-xl">
-            {searchResults.length > 0 ? searchResults.map((item) => <NavLink key={item.to} to={item.to} onClick={() => setGlobalSearch("")} className="flex flex-col rounded-md px-3 py-2 text-left hover:bg-surface-muted focus-visible:bg-surface-muted focus-visible:outline-none">
-              <span className="text-xs font-medium text-foreground">{item.label}</span>
-              <span className="mt-0.5 text-[10px] text-foreground-tertiary">{item.group}</span>
-            </NavLink>) : <p role="status" className="px-3 py-4 text-xs text-foreground-tertiary">No matching components, patterns or templates.</p>}
-          </div>}
+          <CommandPalette items={searchItems} onSelect={(item) => { if (item.to) navigate(item.to); }} />
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <Select label="Preview product brand" hideLabel value={brand} onChange={(event) => setBrand(event.target.value)} className="h-8 w-[112px] !py-0 text-[11px]" options={[{ label: "Default brand", value: "default" }, { label: "Ocean", value: "ocean" }, { label: "Forest", value: "forest" }]} />
