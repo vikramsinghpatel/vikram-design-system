@@ -3,11 +3,11 @@ import { ArrowRight, Bell, Home, Search, Settings } from "lucide-react";
 
 const sections = [
   { title: "Color", description: "Use semantic roles in components. Raw palette values stay inside theme definitions.", sample: "color" },
-  { title: "Typography", description: "Inter with a compact, readable scale. Use weight and size to establish hierarchy—not decoration.", sample: "type" },
-  { title: "Spacing & sizing", description: "A 4px base unit creates predictable rhythm across controls, cards and page layouts.", sample: "space" },
+  { title: "Typography", description: "Roboto provides a familiar, highly legible interface voice. Use type roles and weight to establish hierarchy.", sample: "type" },
+  { title: "Spacing & sizing", description: "A 4dp base unit creates a consistent rhythm across controls, surfaces and responsive layouts.", sample: "space" },
   { title: "Layout & breakpoints", description: "Use mobile-first layouts and content-width constraints. Breakpoints follow Tailwind defaults.", sample: "layout" },
   { title: "Iconography", description: "Lucide React. Keep icons optically consistent, pair meaningful icons with labels and hide decorative icons from assistive technology.", sample: "icons" },
-  { title: "Shape & elevation", description: "Prefer borders and surface contrast. Reserve shadows for raised or floating layers.", sample: "shape" },
+  { title: "Shape & elevation", description: "Use tonal surfaces and shape to group related content. Reserve elevation for menus, dialogs and floating surfaces.", sample: "shape" },
   { title: "Motion", description: "Use fast, base and slow duration tokens for purposeful feedback. Respect reduced-motion preferences globally.", sample: "motion" },
   { title: "Content & localisation", description: "Allow long and translated content to wrap. Use logical CSS properties and locale-aware date, number and currency formatting in product-owned code.", sample: "content" },
 ];
@@ -29,20 +29,20 @@ export function FoundationsPage() {
   return (
     <div className="space-y-8">
       <header className="border-b border-border pb-6">
-        <p className="text-xs font-semibold uppercase tracking-wider text-foreground-tertiary">Visual language</p>
-        <h1 className="mt-2 text-3xl font-semibold">Foundations</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-foreground-secondary">The shared visual rules behind every product. These foundations are implemented as semantic CSS tokens and responsive utilities.</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">Material-inspired foundations</p>
+        <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">Foundations</h1>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-foreground-secondary">A Google-inspired foundation for clear, expressive and accessible product experiences. These shared roles are implemented as semantic tokens and responsive utilities.</p>
       </header>
 
       <section className="grid gap-3 sm:grid-cols-2">
         <Card padding="md">
-          <h2 className="text-sm font-semibold">Color roles</h2>
+          <h2 className="text-base font-semibold">Color roles</h2>
           <div className="mt-4 grid grid-cols-4 gap-2">
             {[["Background","bg-background border"],["Surface","bg-surface border"],["Muted","bg-surface-muted"],["Subtle","bg-surface-subtle"],["Primary","bg-primary"],["Secondary","bg-secondary"],["Success","bg-success"],["Danger","bg-danger"]].map(([label, color]) => <div key={label}><div className={`h-10 rounded-md ${color}`} /><p className="mt-1.5 text-xs text-foreground-secondary">{label}</p></div>)}
           </div>
         </Card>
         <Card padding="md">
-          <h2 className="text-sm font-semibold">Text hierarchy</h2>
+          <h2 className="text-base font-semibold">Text hierarchy</h2>
           <div className="mt-4 space-y-2">
             <p className="text-2xl font-semibold leading-tight">Page title</p>
             <p className="text-lg font-semibold">Section heading</p>
@@ -54,7 +54,7 @@ export function FoundationsPage() {
       </section>
 
       <Card padding="md">
-        <h2 className="text-sm font-semibold">Typography scale</h2>
+        <h2 className="text-base font-semibold">Typography scale</h2>
         <p className="mt-1 text-sm text-foreground-secondary">16px (1rem) is the default body size. Choose smaller or larger steps only when the content hierarchy and reading context call for them. 12px is the minimum.</p>
         <div className="mt-3 divide-y divide-border">
           {typography.map((item) => <div key={item.size} className="grid grid-cols-[88px_minmax(0,1fr)] items-center gap-3 py-3"><span className="text-xs font-medium tabular-nums text-foreground-secondary">{item.size}</span><p className={`${item.className} font-medium leading-snug`}>{item.sample}</p></div>)}
@@ -63,7 +63,7 @@ export function FoundationsPage() {
 
       <Card padding="md">
         <h2 className="text-sm font-semibold">Spacing scale</h2>
-        <p className="mt-1 text-xs text-foreground-secondary">Each step is based on a 4px unit. Widths below are proportional to the token value.</p>
+        <p className="mt-1 text-sm text-foreground-secondary">A 4dp base unit keeps spacing predictable. Widths below are proportional to the token value.</p>
         <div className="mt-5 space-y-3">
           {spacing.map((step) => <div key={step} className="flex items-center gap-3"><code className="w-7 text-xs text-foreground-secondary">{step}</code><div className="h-3 rounded-sm bg-primary" style={{ width: `calc(${Number(step) * 4}px)` }} /><span className="text-xs text-foreground-tertiary">{Number(step) * 4}px</span></div>)}
         </div>
