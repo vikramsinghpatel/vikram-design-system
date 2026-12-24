@@ -37,7 +37,7 @@ export function ListDetailPattern() {
         searchPlaceholder="Name, company or ID…"
         emptyList="No customers match this status."
         emptyDetail="Choose a customer to inspect their record."
-        renderListItem={(record, selected) => (
+        renderListItem={(record) => (
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
               <p className="truncate text-xs font-medium">{record.name}</p>
