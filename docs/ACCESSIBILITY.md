@@ -38,7 +38,7 @@ Accessibility is a component-level requirement, not a final visual polish task. 
 
 ## Manual validation matrix
 
-Run these checks on the portal and representative component examples before calling a release accessible.
+**Milestone D status: OWNER-APPROVED WAIVER (2026-12-24).** Hands-on checks below are deferred by explicit product-owner approval for this milestone. They have not been performed and are not marked as passed. Automated coverage is not a substitute, and this waiver does not authorize a WCAG conformance claim. Revisit these checks before claiming accessibility conformance or promising verified assistive-technology support.
 
 | Area | Validation |
 | --- | --- |
@@ -70,4 +70,4 @@ npm run test:e2e
 
 ## Release rule
 
-A component is not marked accessibility-validated solely because it uses semantic tags or ARIA attributes. Record manual validation separately from implementation status, and document known limitations honestly.
+A component is not marked accessibility-validated solely because it uses semantic tags or ARIA attributes. For Milestone D, manual validation is explicitly waived by the product owner (2026-12-24), not passed. Keep this limitation visible; do not claim WCAG conformance or completed screen-reader/visual verification until those checks are actually performed.
