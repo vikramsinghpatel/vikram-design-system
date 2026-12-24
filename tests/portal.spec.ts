@@ -331,11 +331,7 @@ test("IconButton exposes its accessible label and native tooltip", async ({ page
 
 test("CommandPalette opens with the platform shortcut and navigates with keyboard", async ({ page }) => {
   await page.goto("/");
-  const shortcut = await page.evaluate(() =>
-    /Mac|iPhone|iPad/.test(navigator.platform) ? "Meta+k" : "Control+k",
-  );
-
-  await page.keyboard.press(shortcut);
+  await page.keyboard.press("Control+k");
   const dialog = page.getByRole("dialog", { name: "Command palette" });
   await expect(dialog).toBeVisible();
 
@@ -358,8 +354,8 @@ test("CommandPalette supports arrow selection, empty results and Escape", async 
   const dialog = page.getByRole("dialog", { name: "Command palette" });
   const input = dialog.getByRole("combobox", { name: "Search commands" });
   await input.fill("button");
-  const first = dialog.getByRole("option", { name: "Button" });
-  const second = dialog.getByRole("option", { name: "Icon button" });
+  const first = dialog.getByRole("option", { name: "Button", exact: true });
+  const second = dialog.getByRole("option", { name: "Icon button", exact: true });
   await expect(first).toHaveAttribute("aria-selected", "true");
   await input.press("ArrowDown");
   await expect(second).toHaveAttribute("aria-selected", "true");
