@@ -87,7 +87,7 @@ const scope = { ...UI, Button, Dialog, Drawer, React, DialogDemo, AlertDialogDem
 
 export function ComponentPreview({ code }: { code: string }) {
   return (
-    <LiveProvider code={code} scope={scope} transformCode={(source) => `<>\\n${source}\\n</>`}>
+    <LiveProvider code={code} scope={scope} transformCode={(source) => `<>\n${source}\n</>`}>
       <LiveError className="border-b border-danger/20 bg-danger/10 px-4 py-3 text-xs text-danger" />
       <section aria-label="Live component preview" className="min-h-[180px] overflow-auto p-6 sm:p-8">
         <LivePreview className="min-h-[140px]" />
@@ -184,15 +184,15 @@ export function LiveComponentPlayground({ code, showPreview = true }: { code: st
             />
           </section>
           <LiveError className="whitespace-pre-wrap border-t border-danger/20 bg-danger/10 p-3 text-xs text-danger" />
-          <section aria-label="Component preview" className="border-t border-border">
-            <div className="flex items-center justify-between border-b border-border bg-surface-muted px-4 py-2">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-foreground-secondary">Preview</span>
-              <span className="text-[10px] text-foreground-tertiary">Live component</span>
-            </div>
-            <div className="min-h-[180px] overflow-auto p-6">
-              <LivePreview className="min-h-[140px]" />
-            </div>
-          </section>
+          {showPreview && (            <section aria-label="Component preview" className="border-t border-border">
+                        <div className="flex items-center justify-between border-b border-border bg-surface-muted px-4 py-2">
+                          <span className="text-[10px] font-semibold uppercase tracking-wider text-foreground-secondary">Preview</span>
+                          <span className="text-[10px] text-foreground-tertiary">Live component</span>
+                        </div>
+                        <div className="min-h-[180px] overflow-auto p-6">
+                          <LivePreview className="min-h-[140px]" />
+                        </div>
+                      </section>\n          )}
         </div>
       </LiveProvider>
     </div>
