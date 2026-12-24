@@ -29,8 +29,8 @@
   --vds-color-surface-muted: var(--vds-primitive-color-neutral-50);
   --vds-color-surface-subtle: var(--vds-primitive-color-neutral-100);
   --vds-color-foreground: var(--vds-primitive-color-neutral-900);
-  --vds-color-foreground-secondary: var(--vds-primitive-color-neutral-500);
-  --vds-color-foreground-tertiary: var(--vds-primitive-color-neutral-500);
+  --vds-color-foreground-secondary: var(--vds-primitive-color-neutral-600);
+  --vds-color-foreground-tertiary: var(--vds-primitive-color-neutral-600);
   --vds-color-border: var(--vds-primitive-color-neutral-200);
   --vds-color-border-strong: var(--vds-primitive-color-neutral-300);
   --vds-color-primary: var(--vds-primitive-color-neutral-900);
@@ -139,8 +139,8 @@
   --vds-color-surface-muted: var(--vds-primitive-color-neutral-50);
   --vds-color-surface-subtle: var(--vds-primitive-color-neutral-100);
   --vds-color-foreground: var(--vds-primitive-color-neutral-900);
-  --vds-color-foreground-secondary: var(--vds-primitive-color-neutral-500);
-  --vds-color-foreground-tertiary: var(--vds-primitive-color-neutral-500);
+  --vds-color-foreground-secondary: var(--vds-primitive-color-neutral-600);
+  --vds-color-foreground-tertiary: var(--vds-primitive-color-neutral-600);
   --vds-color-border: var(--vds-primitive-color-neutral-200);
   --vds-color-border-strong: var(--vds-primitive-color-neutral-300);
   --vds-color-primary: var(--vds-primitive-color-neutral-900);
