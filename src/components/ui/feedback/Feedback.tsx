@@ -1,4 +1,4 @@
-import { cloneElement, useId, type HTMLAttributes, type ReactElement, type ReactNode } from "react";
+import { cloneElement, useId, useState, type HTMLAttributes, type PointerEvent as ReactPointerEvent, type ReactElement, type ReactNode } from "react";
 import { cn } from "../../../lib/cn";
 
 type Tone = "neutral" | "success" | "warning" | "danger" | "info";
@@ -30,14 +30,57 @@ export function Alert({ tone = "info", title, children, className, ...props }: H
   </div>;
 }
 
-export function Tooltip({ content, children, className }: { content: string; children: ReactElement<{ "aria-describedby"?: string }>; className?: string }) {
+export function Tooltip({ content, children, className }: { content: string; children: ReactElement<any>; className?: string }) {
   const id = useId();
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [touchOpen, setTouchOpen] = useState(false);
+  const isOpen = hovered || focused || touchOpen;
+
   const trigger = cloneElement(children, {
     "aria-describedby": [children.props["aria-describedby"], id].filter(Boolean).join(" "),
+    onPointerEnter: (event: ReactPointerEvent) => {
+      children.props.onPointerEnter?.(event);
+      if (event.pointerType !== "touch") setHovered(true);
+    },
+    onPointerLeave: (event: ReactPointerEvent) => {
+      children.props.onPointerLeave?.(event);
+      if (event.pointerType !== "touch") setHovered(false);
+    },
+    onFocus: (event: React.FocusEvent) => {
+      children.props.onFocus?.(event);
+      setFocused(true);
+    },
+    onBlur: (event: React.FocusEvent) => {
+      children.props.onBlur?.(event);
+      setFocused(false);
+    },
+    onClick: (event: React.MouseEvent) => {
+      children.props.onClick?.(event);
+      if (event.nativeEvent instanceof PointerEvent && event.nativeEvent.pointerType === "touch") {
+        setTouchOpen((open) => !open);
+      }
+    },
+    onKeyDown: (event: React.KeyboardEvent) => {
+      children.props.onKeyDown?.(event);
+      if (event.key === "Escape") {
+        setTouchOpen(false);
+        setHovered(false);
+      }
+    },
   });
-  return <span className={cn("group relative inline-flex", className)}>
+
+  return <span className={cn("relative inline-flex", className)}>
     {trigger}
-    <span id={id} role="tooltip" className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-max max-w-52 -translate-x-1/2 rounded-md bg-foreground px-2.5 py-1.5 text-[11px] text-background opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">{content}</span>
+    <span
+      id={id}
+      role="tooltip"
+      data-state={isOpen ? "open" : "closed"}
+      className={cn(
+        "pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-max max-w-52 -translate-x-1/2 rounded-md bg-foreground px-2.5 py-1.5 text-[11px] leading-4 text-background shadow-lg transition-opacity",
+        isOpen ? "visible opacity-100" : "invisible opacity-0",
+      )}
+    >{content}</span>
   </span>;
 }
 
