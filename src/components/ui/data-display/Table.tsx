@@ -22,7 +22,7 @@ export function Table<T extends object>({
     <div className="overflow-x-auto rounded-lg border border-border">
       <table
         aria-label={caption ? undefined : ariaLabel}
-        className="w-full border-collapse text-left text-xs"
+        className="w-full border-collapse text-left text-sm"
       >
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead className="bg-surface-muted">

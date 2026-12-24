@@ -11,13 +11,13 @@ const controlClass = "w-full rounded-[var(--radius-control)] border border-borde
 export type InputProps = ComponentPropsWithRef<"input"> & FieldBase;
 export function Input({ label, helperText, error, id, className, "aria-describedby": describedBy, "aria-invalid": invalid, ...props }: InputProps) {
   const generatedId = useId(); const fieldId = id ?? generatedId; const hintId = `${fieldId}-hint`;
-  return <div className="space-y-1.5"><label htmlFor={fieldId} className="block text-xs font-medium text-foreground">{label}</label><input id={fieldId} aria-invalid={error ? true : invalid} aria-describedby={joinIds(describedBy, helperText || error ? hintId : undefined)} className={cn(controlClass, "h-10", className)} {...props} />{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}</div>;
+  return <div className="space-y-1.5"><label htmlFor={fieldId} className="block text-sm font-medium text-foreground">{label}</label><input id={fieldId} aria-invalid={error ? true : invalid} aria-describedby={joinIds(describedBy, helperText || error ? hintId : undefined)} className={cn(controlClass, "h-10", className)} {...props} />{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}</div>;
 }
 
 export type TextareaProps = ComponentPropsWithRef<"textarea"> & FieldBase;
 export function Textarea({ label, helperText, error, id, className, rows = 3, "aria-describedby": describedBy, "aria-invalid": invalid, ...props }: TextareaProps) {
   const generatedId = useId(); const fieldId = id ?? generatedId; const hintId = `${fieldId}-hint`;
-  return <div className="space-y-1.5"><label htmlFor={fieldId} className="block text-xs font-medium text-foreground">{label}</label><textarea id={fieldId} rows={rows} aria-invalid={error ? true : invalid} aria-describedby={joinIds(describedBy, helperText || error ? hintId : undefined)} className={cn(controlClass, "min-h-24 py-2.5 leading-5", className)} {...props} />{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}</div>;
+  return <div className="space-y-1.5"><label htmlFor={fieldId} className="block text-sm font-medium text-foreground">{label}</label><textarea id={fieldId} rows={rows} aria-invalid={error ? true : invalid} aria-describedby={joinIds(describedBy, helperText || error ? hintId : undefined)} className={cn(controlClass, "min-h-24 py-2.5 leading-5", className)} {...props} />{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}</div>;
 }
 
 export type SelectOption = { label: string; value: string; disabled?: boolean };
@@ -173,7 +173,7 @@ export function Select({
   };
 
   return <div ref={rootRef} className="relative min-w-0 space-y-1.5">
-    <label htmlFor={fieldId} className={hideLabel ? "sr-only" : "block text-xs font-medium text-foreground"}>{label}</label>
+    <label htmlFor={fieldId} className={hideLabel ? "sr-only" : "block text-sm font-medium text-foreground"}>{label}</label>
     <button
       ref={triggerRef}
       id={fieldId}
@@ -212,7 +212,7 @@ export function Select({
           onMouseEnter={() => !option.disabled && setActiveIndex(index)}
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => choose(option)}
-          className={cn("flex min-h-9 cursor-pointer items-center justify-between gap-3 rounded-md px-2.5 py-2 text-xs transition-colors", active && "bg-surface-muted", selected ? "font-semibold text-foreground" : "text-foreground-secondary", option.disabled && "pointer-events-none opacity-40")}
+          className={cn("flex min-h-9 cursor-pointer items-center justify-between gap-3 rounded-md px-2.5 py-2 text-sm transition-colors", active && "bg-surface-muted", selected ? "font-semibold text-foreground" : "text-foreground-secondary", option.disabled && "pointer-events-none opacity-40")}
         >
           <span>{option.label}</span>
           {selected && <Check aria-hidden="true" size={16} className="text-primary" />}
@@ -226,7 +226,7 @@ export function Select({
 export type CheckboxProps = Omit<ComponentPropsWithRef<"input">, "type"> & { label: string; description?: string };
 export function Checkbox({ label, description, className, id, "aria-describedby": describedBy, ...props }: CheckboxProps) {
   const generatedId = useId(); const fieldId = id ?? generatedId; const descriptionId = `${fieldId}-description`;
-  return <label htmlFor={fieldId} className={cn("flex cursor-pointer items-start gap-2.5", props.disabled && "cursor-not-allowed opacity-60", className)}><input id={fieldId} type="checkbox" aria-describedby={joinIds(describedBy, description ? descriptionId : undefined)} className="mt-0.5 size-4 shrink-0 rounded border-border accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" {...props} /><span className="space-y-0.5"><span className="block text-xs font-medium text-foreground">{label}</span>{description && <span id={descriptionId} className="block text-xs leading-5 text-foreground-secondary">{description}</span>}</span></label>;
+  return <label htmlFor={fieldId} className={cn("flex cursor-pointer items-start gap-2.5", props.disabled && "cursor-not-allowed opacity-60", className)}><input id={fieldId} type="checkbox" aria-describedby={joinIds(describedBy, description ? descriptionId : undefined)} className="mt-0.5 size-4 shrink-0 rounded border-border accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" {...props} /><span className="space-y-0.5"><span className="block text-sm font-medium text-foreground">{label}</span>{description && <span id={descriptionId} className="block text-xs leading-5 text-foreground-secondary">{description}</span>}</span></label>;
 }
 
 export type RadioOption = { label: string; value: string; description?: string; disabled?: boolean };
@@ -234,7 +234,7 @@ export type RadioGroupProps = { label: string; name: string; options: RadioOptio
 export function RadioGroup({ label, name, options, value, defaultValue, onChange, disabled, orientation = "vertical", className, required, helperText, error }: RadioGroupProps) {
   const id = useId();
   const hintId = `${id}-hint`;
-  return <fieldset aria-describedby={helperText || error ? hintId : undefined} aria-invalid={error ? true : undefined} disabled={disabled} className={cn("space-y-2", className)}><legend className="mb-2 text-xs font-medium text-foreground">{label}</legend><div className={cn("flex gap-3", orientation === "vertical" ? "flex-col" : "flex-row flex-wrap")}>{options.map((option)=><label key={option.value} className={cn("flex cursor-pointer items-start gap-2.5", (disabled || option.disabled) && "cursor-not-allowed opacity-60")}><input type="radio" name={name} required={required} value={option.value} checked={value === undefined ? undefined : value === option.value} defaultChecked={value === undefined && defaultValue === option.value} onChange={(event)=>onChange?.(event.currentTarget.value)} disabled={option.disabled} className="mt-0.5 size-4 accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" /><span><span className="block text-xs font-medium text-foreground">{option.label}</span>{option.description && <span className="mt-0.5 block text-xs text-foreground-secondary">{option.description}</span>}</span></label>)}</div>{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}</fieldset>;
+  return <fieldset aria-describedby={helperText || error ? hintId : undefined} aria-invalid={error ? true : undefined} disabled={disabled} className={cn("space-y-2", className)}><legend className="mb-2 text-sm font-medium text-foreground">{label}</legend><div className={cn("flex gap-3", orientation === "vertical" ? "flex-col" : "flex-row flex-wrap")}>{options.map((option)=><label key={option.value} className={cn("flex cursor-pointer items-start gap-2.5", (disabled || option.disabled) && "cursor-not-allowed opacity-60")}><input type="radio" name={name} required={required} value={option.value} checked={value === undefined ? undefined : value === option.value} defaultChecked={value === undefined && defaultValue === option.value} onChange={(event)=>onChange?.(event.currentTarget.value)} disabled={option.disabled} className="mt-0.5 size-4 accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" /><span><span className="block text-sm font-medium text-foreground">{option.label}</span>{option.description && <span className="mt-0.5 block text-xs text-foreground-secondary">{option.description}</span>}</span></label>)}</div>{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}</fieldset>;
 }
 
 export type SwitchProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "type" | "children" | "onClick" | "role" | "disabled" | "className" | "id" | "aria-checked" | "aria-labelledby" | "aria-describedby"> & { checked: boolean; onChange: (checked: boolean) => void; label: string; description?: string; className?: string; disabled?: boolean; id?: string };
@@ -243,5 +243,5 @@ export function Switch({ checked, onChange, label, description, className, disab
   const controlId = id ?? `${generatedId}-switch`;
   const labelId = `${controlId}-label`;
   const descriptionId = `${controlId}-description`;
-  return <div className={cn("flex items-center justify-between gap-4", className)}><div><label htmlFor={controlId} id={labelId} className="block text-xs font-medium text-foreground">{label}</label>{description && <span id={descriptionId} className="mt-0.5 block text-xs text-foreground-secondary">{description}</span>}</div><button id={controlId} type="button" role="switch" aria-labelledby={labelId} aria-describedby={description ? descriptionId : undefined} aria-checked={checked} onClick={() => onChange(!checked)} disabled={disabled} className={cn("relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50", checked ? "bg-primary" : "bg-border-strong")} {...props}><span aria-hidden="true" className={cn("size-4 rounded-full bg-white shadow-sm transition-transform", checked ? "translate-x-6" : "translate-x-1")} /></button></div>;
+  return <div className={cn("flex items-center justify-between gap-4", className)}><div><label htmlFor={controlId} id={labelId} className="block text-sm font-medium text-foreground">{label}</label>{description && <span id={descriptionId} className="mt-0.5 block text-xs text-foreground-secondary">{description}</span>}</div><button id={controlId} type="button" role="switch" aria-labelledby={labelId} aria-describedby={description ? descriptionId : undefined} aria-checked={checked} onClick={() => onChange(!checked)} disabled={disabled} className={cn("relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50", checked ? "bg-primary" : "bg-border-strong")} {...props}><span aria-hidden="true" className={cn("size-4 rounded-full bg-white shadow-sm transition-transform", checked ? "translate-x-6" : "translate-x-1")} /></button></div>;
 }

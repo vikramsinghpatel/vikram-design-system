@@ -68,7 +68,7 @@ export function DateRangePicker({
       aria-invalid={!!error || undefined}
       className="min-w-0 space-y-3"
     >
-      <legend className="mb-2 text-xs font-medium text-foreground">{label}</legend>
+      <legend className="mb-2 text-sm font-medium text-foreground">{label}</legend>
       <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
         <DatePicker
           label="Start date"

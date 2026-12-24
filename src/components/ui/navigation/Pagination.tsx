@@ -28,7 +28,7 @@ export function Pagination({
         onClick={() => goToPage(currentPage - 1)}
         disabled={currentPage <= 1}
         aria-label="Go to previous page"
-        className="rounded-md border border-border px-3 py-2 text-xs transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-40"
+        className="rounded-md border border-border px-3 py-2 text-sm transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-40"
       >
         Previous
       </button>
@@ -40,7 +40,7 @@ export function Pagination({
         onClick={() => goToPage(currentPage + 1)}
         disabled={currentPage >= pageCount}
         aria-label="Go to next page"
-        className="rounded-md border border-border px-3 py-2 text-xs transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-40"
+        className="rounded-md border border-border px-3 py-2 text-sm transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-40"
       >
         Next
       </button>

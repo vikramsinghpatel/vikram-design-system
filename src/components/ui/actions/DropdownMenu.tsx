@@ -84,7 +84,7 @@ export function DropdownMenu({ label, items }: DropdownMenuProps) {
             setOpen(true);
           }
         }}
-        className="flex h-9 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-xs font-medium transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50"
+        className="flex h-9 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-sm font-medium transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50"
       >
         {label}
         <ChevronDown aria-hidden="true" size={16} className={cn("shrink-0 transition-transform", open && "rotate-180")} />
@@ -114,7 +114,7 @@ export function DropdownMenu({ label, items }: DropdownMenuProps) {
                 }
               }}
               className={cn(
-                "flex min-h-9 w-full items-center rounded-md px-3 py-2 text-left text-xs transition-colors hover:bg-surface-muted focus-visible:bg-surface-muted focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40",
+                "flex min-h-9 w-full items-center rounded-md px-3 py-2 text-left text-sm transition-colors hover:bg-surface-muted focus-visible:bg-surface-muted focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40",
                 item.destructive ? "text-danger" : "text-foreground",
               )}
             >

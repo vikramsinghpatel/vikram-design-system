@@ -8,7 +8,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
 
   return (
     <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-2 text-xs">
+      <ol className="flex flex-wrap items-center gap-2 text-sm">
         {items.map((item, index) => {
           const isCurrent = index === currentIndex;
 

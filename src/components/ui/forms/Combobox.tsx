@@ -186,7 +186,7 @@ export function Combobox({
 
   return (
     <div ref={rootRef} className={cn("relative min-w-0 space-y-1.5", className)}>
-      <label htmlFor={inputId} className="block text-xs font-medium text-foreground">{label}</label>
+      <label htmlFor={inputId} className="block text-sm font-medium text-foreground">{label}</label>
       <div className="relative">
         <input
           ref={inputRef}
@@ -261,7 +261,7 @@ export function Combobox({
                 }}
                 onClick={() => chooseOption(option)}
                 className={cn(
-                  "flex min-h-9 w-full items-center justify-between gap-3 rounded-md px-2.5 py-2 text-left text-xs transition-colors hover:bg-surface-muted",
+                  "flex min-h-9 w-full items-center justify-between gap-3 rounded-md px-2.5 py-2 text-left text-sm transition-colors hover:bg-surface-muted",
                   activeOption?.value === option.value && "bg-surface-muted",
                   option.disabled && "cursor-not-allowed opacity-40",
                   option.value === selectedValue ? "font-semibold text-foreground" : "text-foreground-secondary",
@@ -272,7 +272,7 @@ export function Combobox({
               </div>
             ))}
           </div>
-          {filteredOptions.length === 0 && <p role="status" className="px-2.5 py-3 text-xs text-foreground-secondary">{emptyMessage}</p>}
+          {filteredOptions.length === 0 && <p role="status" className="px-2.5 py-3 text-sm text-foreground-secondary">{emptyMessage}</p>}
         </div>
       )}
       {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}

@@ -31,8 +31,8 @@ export function Toast({ title, message, tone = "success" }: ToastProps) {
     >
       <Icon aria-hidden="true" className={cn("mt-0.5 size-4 shrink-0", iconClass)} />
       <div>
-        <p className="text-xs font-semibold text-foreground">{title}</p>
-        <p className="mt-1 text-xs leading-5 text-foreground-secondary">{message}</p>
+        <p className="text-sm font-semibold text-foreground">{title}</p>
+        <p className="mt-1 text-sm leading-6 text-foreground-secondary">{message}</p>
       </div>
     </div>
   );

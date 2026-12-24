@@ -246,7 +246,7 @@ export function CommandPalette({
                         className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2.5 text-left text-sm transition-colors ${selectedIndex === index ? "bg-surface-muted text-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}
                       >
                         <span className="min-w-0">
-                          <span className="block truncate text-xs font-medium">{item.label}</span>
+                          <span className="block truncate text-sm font-medium">{item.label}</span>
                           {item.description && <span className="mt-0.5 block truncate text-xs text-foreground-tertiary">{item.description}</span>}
                         </span>
                         {selectedIndex === index && <CornerDownLeft aria-hidden="true" className="size-4 shrink-0" />}
@@ -257,7 +257,7 @@ export function CommandPalette({
               ))}
             </div>
           ) : (
-            <p role="status" className="px-3 py-10 text-center text-xs text-foreground-tertiary">{emptyMessage}</p>
+            <p role="status" className="px-3 py-10 text-center text-sm text-foreground-tertiary">{emptyMessage}</p>
           )}
         </div>
         <div id={instructionsId} className="flex items-center gap-4 border-t border-border px-4 py-2.5 text-xs text-foreground-tertiary">

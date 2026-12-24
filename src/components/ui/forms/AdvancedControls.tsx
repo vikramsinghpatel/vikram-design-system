@@ -199,7 +199,7 @@ export function DatePicker({
   };
 
   return <div ref={rootRef} className="min-w-0 space-y-1.5">
-    <label htmlFor={id} className="block text-xs font-medium text-foreground">{label}</label>
+    <label htmlFor={id} className="block text-sm font-medium text-foreground">{label}</label>
     <button
       ref={triggerRef}
       id={id}
@@ -390,7 +390,7 @@ export function FileUpload({
           className="sr-only"
         />
         <Upload aria-hidden="true" className="size-6 text-foreground-secondary" />
-        <span className="mt-2 text-xs font-medium">{label}</span>
+        <span className="mt-2 text-sm font-medium">{label}</span>
       </label>
       {selectedFiles.length > 0 && (
         <ul aria-live="polite" className="space-y-1 text-xs text-foreground-secondary">

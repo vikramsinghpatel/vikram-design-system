@@ -29,7 +29,7 @@ const alertTones: Record<Tone, string> = {
 
 export function Alert({ tone = "info", title, children, className, ...props }: AlertProps) {
   const role = tone === "danger" ? "alert" : "status";
-  return <div role={role} className={cn("rounded-lg border p-3 text-xs leading-5", alertTones[tone], className)} {...props}>
+  return <div role={role} className={cn("rounded-lg border p-3 text-sm leading-6", alertTones[tone], className)} {...props}>
     {title && <p className="mb-0.5 font-semibold">{title}</p>}
     <div>{children}</div>
   </div>;

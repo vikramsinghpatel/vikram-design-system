@@ -67,7 +67,7 @@ export function Tabs({
             disabled={tab.disabled}
             onClick={() => onChange(tab.value)}
             className={cn(
-              "border-b-2 px-3 py-2.5 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-40",
+              "border-b-2 px-3 py-2.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-40",
               activeValue === tab.value ? "border-primary text-foreground" : "border-transparent text-foreground-secondary hover:text-foreground",
             )}
           >
@@ -83,7 +83,7 @@ export function Tabs({
           aria-labelledby={`${id}-tab-${index}`}
           hidden={activeValue !== tab.value}
           tabIndex={0}
-          className="py-4 text-xs text-foreground-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          className="py-4 text-sm text-foreground-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
           {tab.content}
         </div>
