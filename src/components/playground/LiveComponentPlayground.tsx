@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { LiveError, LiveEditor, LivePreview, LiveProvider } from "react-live";
 import * as UI from "../ui";
 import { Button } from "../ui/Button";
-import { Dialog } from "../ui";
+import { AlertDialog, Dialog } from "../ui";
 
 function DialogDemo() {
   const [open, setOpen] = useState(false);
