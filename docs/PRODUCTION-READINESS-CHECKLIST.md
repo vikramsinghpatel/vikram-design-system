@@ -108,7 +108,7 @@
 - [x] Types, styles and themes resolve correctly in the consumer.
 - [x] Package output contains no documentation portal-only code or accidental dependencies. The archive test asserts the required distribution files and rejects source, example, docs, test and script paths.
 
-**Phase evidence:** [Phase 2 package distribution audit](./PHASE-2-PACKAGE-DISTRIBUTION.md), [package release policy](./PACKAGE-RELEASES.md), [dependency maintenance policy](./DEPENDENCY-MAINTENANCE.md). GitHub Actions run [#51563016687](https://github.com/vikramsinghpatel/vikram-design-system/actions/runs/51563016687) passed portal/library build, declaration generation, packed-artifact consumer installation/build and the portal Playwright suite. The latest commit also reruns the isolated archive check with package-lock generation disabled; final run is pending.
+**Phase evidence:** [Phase 2 package distribution audit](./PHASE-2-PACKAGE-DISTRIBUTION.md), [package release policy](./PACKAGE-RELEASES.md), [dependency maintenance policy](./DEPENDENCY-MAINTENANCE.md). GitHub Actions run [#51563194637](https://github.com/vikramsinghpatel/vikram-design-system/actions/runs/51563194637) passed the complete workflow, including portal/library build, declaration generation, packed-artifact content checks, isolated consumer installation/build and the portal Playwright suite.
 
 # Phase 3 — Production component APIs and behaviour
 
