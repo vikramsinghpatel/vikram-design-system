@@ -356,7 +356,7 @@ function RolePermissionsPattern() {
         </ul>
         <div className="space-y-2 border-t border-border pt-3">
           <label className="block text-[11px] font-medium" htmlFor="new-role-name">Create a role</label>
-          <Input id="new-role-name" hideLabel value={newRoleName} onChange={(event) => setNewRoleName(event.target.value)} placeholder="e.g. Billing manager" />
+          <input id="new-role-name" value={newRoleName} onChange={(event) => setNewRoleName(event.target.value)} placeholder="e.g. Billing manager" className="h-9 w-full rounded-md border border-border bg-surface px-3 text-xs focus-visible:outline-2 focus-visible:outline-focus" />
           <Button size="sm" variant="outline" className="w-full" onClick={createRole}>Add role</Button>
         </div>
       </section>
@@ -509,7 +509,8 @@ export function AdditionalPatterns() {
   return <div className="space-y-5">
     <PatternFrame id="bulk-actions" title="Bulk actions" description="Select multiple records, apply safe status changes, and confirm destructive actions before removing records."><BulkActionsPattern /></PatternFrame>
     <PatternFrame id="import-export" title="Import / export" description="Upload CSV data, map columns, validate row-level errors, confirm valid imports and export the current records."><ImportExportPattern /></PatternFrame>
-    <PatternFrame id="list-detail" title="List–detail" description="A responsive master–detail workspace with searchable records, filters, keyboard-accessible selection, detail context and loading or empty states."><ListDetailPattern /></PatternFrame>
+    <PatternFrame id="role-permissions" title="Role & permission management" description="Create roles, configure granular workspace access, protect default roles and review permission changes."><RolePermissionsPattern /></PatternFrame>
+     <PatternFrame id="list-detail" title="List–detail" description="A responsive master–detail workspace with searchable records, filters, keyboard-accessible selection, detail context and loading or empty states."><ListDetailPattern /></PatternFrame>
     <PatternFrame id="checkout-flow" title="Multi-step checkout" description="A validated three-step checkout with progress, preserved form data, editable review and confirmation feedback."><CheckoutFlow /></PatternFrame>
     <PatternFrame id="onboarding-checklist" title="Product onboarding checklist" description="Help new users reach their first meaningful outcome with guided setup tasks."><OnboardingFlow /></PatternFrame>
     <PatternFrame id="pricing-comparison" title="Pricing comparison" description="Compare tiers, billing periods and included capabilities."><PricingComparison /></PatternFrame>
