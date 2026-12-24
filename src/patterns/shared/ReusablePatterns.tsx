@@ -383,9 +383,9 @@ export function DataTable<T>({
           {filteredRows.length === 0 ? "No records" : "Showing " + ((currentPage - 1) * safePageSize + 1) + "–" + Math.min(currentPage * safePageSize, filteredRows.length) + " of " + filteredRows.length}
         </p>
         <div className="flex items-center gap-2">
-          <button type="button" disabled={currentPage <= 1} onClick={() => setPage((value) => Math.max(1, value - 1))} className="rounded-md border border-[var(--vds-color-border)] px-3 py-1.5 text-xs disabled:opacity-50">Previous</button>
+          <button type="button" disabled={currentPage <= 1} onClick={() => setPage(Math.max(1, currentPage - 1))} className="rounded-md border border-[var(--vds-color-border)] px-3 py-1.5 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-color-focus)] disabled:opacity-50">Previous</button>
           <span className="text-xs tabular-nums" aria-label={"Page " + currentPage + " of " + pageCount}>{currentPage} / {pageCount}</span>
-          <button type="button" disabled={currentPage >= pageCount} onClick={() => setPage((value) => Math.min(pageCount, value + 1))} className="rounded-md border border-[var(--vds-color-border)] px-3 py-1.5 text-xs disabled:opacity-50">Next</button>
+          <button type="button" disabled={currentPage >= pageCount} onClick={() => setPage(Math.min(pageCount, currentPage + 1))} className="rounded-md border border-[var(--vds-color-border)] px-3 py-1.5 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-color-focus)] disabled:opacity-50">Next</button>
         </div>
       </div>
     </section>
