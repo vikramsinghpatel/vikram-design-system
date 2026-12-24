@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useId, useMemo, useState, type ReactNode } from "react";
 
 /** A searchable, data-driven directory. Supply the record shape and its presentation. */
 export type SearchableDirectoryProps<T> = {
@@ -24,6 +24,7 @@ export function SearchableDirectory<T>({
   emptyState = "No matching results.",
   className = "",
 }: SearchableDirectoryProps<T>) {
+  const searchId = useId();
   const [query, setQuery] = useState("");
   const filtered = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase();
@@ -35,11 +36,11 @@ export function SearchableDirectory<T>({
 
   return (
     <section className={className} aria-label={label}>
-      <label className="mb-2 block text-sm font-medium" htmlFor="vds-directory-search">
+      <label className="mb-2 block text-sm font-medium" htmlFor={searchId}>
         {searchLabel}
       </label>
       <input
-        id="vds-directory-search"
+        id={searchId}
         type="search"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
