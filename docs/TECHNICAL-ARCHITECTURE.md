@@ -50,6 +50,17 @@ Product applications set the theme attributes at their application root to scope
 - No SCSS.
 - Avoid arbitrary values when a semantic token exists.
 
+## Foundation usage guidance
+
+- **Typography:** Use the DM Sans family and the defined size, weight and line-height scales. Establish hierarchy with semantic text roles; do not use typography size alone to communicate meaning.
+- **Spacing and layout:** Use the 4px-based spacing scale. Prefer content-width tokens and mobile-first layouts. The shared breakpoint reference is 640, 768, 1024, 1280 and 1536 CSS px; breakpoints are guidance, not a reason to force every component to change at every threshold.
+- **Shape and elevation:** Use the radius scale consistently. Prefer borders and surface contrast for ordinary grouping; reserve elevation tokens for raised and overlay layers.
+- **Iconography:** Use Material Symbols Rounded in the portal, at 16, 20 or 24px. Decorative icons must be hidden from assistive technology; icon-only controls require an accessible name. Product icon sets may be adapted by the consuming application without changing component behaviour.
+- **Motion:** Use the fast/base/slow duration and standard easing tokens for purposeful feedback. Respect `prefers-reduced-motion`; the reduced-motion stylesheet removes non-essential transition and animation duration.
+- **Focus and interaction:** Keep focus visibility independent of brand customisation. Use the semantic focus token and a clearly visible focus indicator; do not remove the browser outline without an equivalent replacement.
+- **Content and localisation:** Avoid fixed-height text containers. Allow long labels and translated copy to wrap. Use CSS logical properties for directional spacing and alignment in reusable library code. The consuming product owns locale selection and should format dates, times, numbers and currency with `Intl.DateTimeFormat`, `Intl.NumberFormat` or its locale-aware domain equivalent rather than hardcoding display formats in shared patterns.
+- **Responsive behaviour:** Design from 320 CSS px upward. Validate wrapping, target size, keyboard operation and content order at narrow widths and at zoom; do not rely on viewport width alone to hide essential content.
+
 ## Component contract
 
 - React + TypeScript.
