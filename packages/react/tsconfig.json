@@ -1,19 +1,19 @@
 {
-  "extends": "../../../tsconfig.app.json",
+  "extends": "../../tsconfig.app.json",
   "compilerOptions": {
     "composite": false,
     "declaration": true,
     "emitDeclarationOnly": true,
-    "declarationDir": "../../../dist/types",
-    "rootDir": "../../../",
+    "declarationDir": "./dist/types",
+    "rootDir": "../..",
     "noEmit": false,
-    "tsBuildInfoFile": "../../../node_modules/.tmp/tsconfig.react-library.tsbuildinfo"
+    "tsBuildInfoFile": "../../node_modules/.tmp/tsconfig.react-library.tsbuildinfo"
   },
   "include": [
-    "../../../packages/react/src/index.ts",
-    "../../../src/components/ui/**/*.ts",
-    "../../../src/components/ui/**/*.tsx",
-    "../../../src/providers/ThemeProvider.tsx",
-    "../../../src/lib/cn.ts"
+    "src/index.ts",
+    "../../src/components/ui/**/*.ts",
+    "../../src/components/ui/**/*.tsx",
+    "../../src/providers/ThemeProvider.tsx",
+    "../../src/lib/cn.ts"
   ]
 }
