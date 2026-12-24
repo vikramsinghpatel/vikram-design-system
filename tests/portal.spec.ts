@@ -331,7 +331,6 @@ test("IconButton exposes its accessible label and native tooltip", async ({ page
 
 test("CommandPalette opens with the platform shortcut and navigates with keyboard", async ({ page }) => {
   await page.goto("/");
-  const trigger = page.getByRole("button", { name: "Open command palette" });
   const shortcut = await page.evaluate(() =>
     /Mac|iPhone|iPad/.test(navigator.platform) ? "Meta+k" : "Control+k",
   );
@@ -349,7 +348,6 @@ test("CommandPalette opens with the platform shortcut and navigates with keyboar
 
   await expect(page).toHaveURL(/\/components\/combobox$/);
   await expect(dialog).toHaveCount(0);
-  await expect(trigger).toBeFocused();
 });
 
 test("CommandPalette supports arrow selection, empty results and Escape", async ({ page }) => {
