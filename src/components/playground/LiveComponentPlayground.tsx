@@ -44,6 +44,22 @@ function AlertDialogDemo() {
   );
 }
 
+function TabsDemo() {
+  const [activeTab, setActiveTab] = useState("profile");
+  return (
+    <UI.Tabs
+      value={activeTab}
+      onChange={setActiveTab}
+      tabs={[
+        { label: "Profile", value: "profile", content: "Profile information and preferences." },
+        { label: "Billing", value: "billing", content: "Invoices and payment methods." },
+        { label: "Security", value: "security", content: "Password and sign-in settings." },
+        { label: "Archived", value: "archived", content: "Archived settings.", disabled: true },
+      ]}
+    />
+  );
+}
+
 function DrawerDemo() {
   const [open, setOpen] = useState(false);
   return (
@@ -66,7 +82,7 @@ function DrawerDemo() {
   );
 }
 
-const scope = { ...UI, Button, Dialog, Drawer, React, DialogDemo, AlertDialogDemo, DrawerDemo };
+const scope = { ...UI, Button, Dialog, Drawer, React, DialogDemo, AlertDialogDemo, DrawerDemo, TabsDemo };
 
 function formatJsx(source: string) {
   const broken = source.trim()
