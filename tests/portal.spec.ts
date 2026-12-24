@@ -136,7 +136,7 @@ test("DatePicker opens with focus and supports arrow-key date selection", async 
   await expect(nextDay).toBeFocused();
   await nextDay.press("Enter");
   await expect(calendar).toHaveCount(0);
-  await expect(trigger).toContainText("24 Dec 2026");
+  await expect(trigger).toContainText("Dec 24, 2026");
   await trigger.click();
   await page.keyboard.press("Escape");
   await expect(calendar).toHaveCount(0);
