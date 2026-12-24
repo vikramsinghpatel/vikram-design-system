@@ -212,9 +212,9 @@ export function Select({
 }
 
 export type CheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & { label: string; description?: string };
-export function Checkbox({ label, description, className, id, ...props }: CheckboxProps) {
+export function Checkbox({ label, description, className, id, "aria-describedby": describedBy, ...props }: CheckboxProps) {
   const generatedId = useId(); const fieldId = id ?? generatedId; const descriptionId = `${fieldId}-description`;
-  return <label htmlFor={fieldId} className={cn("flex cursor-pointer items-start gap-2.5", props.disabled && "cursor-not-allowed opacity-60", className)}><input id={fieldId} type="checkbox" aria-describedby={joinIds(props["aria-describedby"], description ? descriptionId : undefined)} className="mt-0.5 size-4 shrink-0 rounded border-border accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" {...props} /><span className="space-y-0.5"><span className="block text-xs font-medium text-foreground">{label}</span>{description && <span id={descriptionId} className="block text-xs leading-5 text-foreground-secondary">{description}</span>}</span></label>;
+  return <label htmlFor={fieldId} className={cn("flex cursor-pointer items-start gap-2.5", props.disabled && "cursor-not-allowed opacity-60", className)}><input id={fieldId} type="checkbox" aria-describedby={joinIds(describedBy, description ? descriptionId : undefined)} className="mt-0.5 size-4 shrink-0 rounded border-border accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" {...props} /><span className="space-y-0.5"><span className="block text-xs font-medium text-foreground">{label}</span>{description && <span id={descriptionId} className="block text-xs leading-5 text-foreground-secondary">{description}</span>}</span></label>;
 }
 
 export type RadioOption = { label: string; value: string; description?: string; disabled?: boolean };
