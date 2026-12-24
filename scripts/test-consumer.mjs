@@ -12,7 +12,6 @@ function run(args, cwd, label) {
   if (result.status !== 0) {
     throw new Error(`${label} failed with exit code ${result.status ?? "unknown"}`);
   }
-  return result;
 }
 
 mkdirSync(artifacts, { recursive: true });
@@ -28,12 +27,34 @@ if (packed.status !== 0) {
 }
 
 const [packInfo] = JSON.parse(packed.stdout);
-if (!packInfo?.filename) {
-  throw new Error("npm pack did not return an archive filename.");
+if (!packInfo?.filename || !Array.isArray(packInfo.files)) {
+  throw new Error("npm pack did not return the expected archive manifest.");
+}
+
+const packedPaths = packInfo.files.map((file) => file.path);
+const requiredPaths = [
+  "package.json",
+  "README.md",
+  "dist/index.js",
+  "dist/style.css",
+  "dist/types/packages/react/src/index.d.ts",
+];
+const missingPaths = requiredPaths.filter((path) => !packedPaths.includes(path));
+if (missingPaths.length) {
+  throw new Error(`Package archive is missing required files: ${missingPaths.join(", ")}`);
+}
+
+const forbiddenPrefixes = ["src/", "examples/", "docs/", "tests/", "scripts/"];
+const leakedPaths = packedPaths.filter((path) =>
+  forbiddenPrefixes.some((prefix) => path.startsWith(prefix)),
+);
+if (leakedPaths.length) {
+  throw new Error(`Portal or source-only files leaked into the package: ${leakedPaths.join(", ")}`);
 }
 
 const archive = resolve(artifacts, packInfo.filename);
 console.log(`Installing package archive: ${packInfo.filename}`);
+console.log(`Verified archive contents (${packedPaths.length} files): ${requiredPaths.join(", ")}`);
 
 run(["install", "--workspaces=false", "--no-audit", "--no-fund"], consumer, "Consumer dependency install");
 run(["install", "--workspaces=false", "--no-save", "--no-audit", "--no-fund", archive], consumer, "Package archive install");
