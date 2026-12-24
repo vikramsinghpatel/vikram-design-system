@@ -31,34 +31,44 @@ export function CommandPalette({
   const inputRef = useRef<HTMLInputElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const optionRefs = useRef<Array<HTMLDivElement | null>>([]);
   const listId = useId();
+  const instructionsId = useId();
+
+  const closePalette = () => {
+    setOpen(false);
+    setQuery("");
+    setActiveIndex(0);
+  };
 
   useLayoutEffect(() => {
     const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
     setShortcut(isMac ? "⌘ K" : "Ctrl K");
 
     const handleShortcut = (event: globalThis.KeyboardEvent) => {
+      if (event.isComposing || event.repeat) return;
+
       if (event.key === "Escape" && dialogRef.current?.open) {
         event.preventDefault();
         event.stopPropagation();
-        setOpen(false);
-        setQuery("");
+        closePalette();
         return;
       }
 
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         event.stopPropagation();
+
         if (dialogRef.current?.open) {
-          setOpen(false);
-        } else {
-          const activeElement = document.activeElement;
-          openerRef.current = activeElement instanceof HTMLElement && activeElement !== document.body
-            ? activeElement
-            : triggerRef.current;
-          setOpen(true);
+          closePalette();
+          return;
         }
+
+        const activeElement = document.activeElement;
+        openerRef.current = activeElement instanceof HTMLElement && activeElement !== document.body
+          ? activeElement
+          : triggerRef.current;
+        setOpen(true);
       }
     };
 
@@ -75,9 +85,14 @@ export function CommandPalette({
       const frame = requestAnimationFrame(() => inputRef.current?.focus());
       return () => cancelAnimationFrame(frame);
     }
+
     if (!open && dialog.open) {
       dialog.close();
-      openerRef.current?.focus();
+      const opener = openerRef.current;
+      const fallback = triggerRef.current;
+      requestAnimationFrame(() => {
+        (opener?.isConnected ? opener : fallback)?.focus();
+      });
       openerRef.current = null;
     }
   }, [open]);
@@ -92,8 +107,8 @@ export function CommandPalette({
           .filter(Boolean)
           .join(" ")
           .toLowerCase();
-        const label = item.label.toLowerCase();
-        const score = label === normalizedQuery ? 0 : label.startsWith(normalizedQuery) ? 1 : label.includes(normalizedQuery) ? 2 : searchable.includes(normalizedQuery) ? 3 : 99;
+        const itemLabel = item.label.toLowerCase();
+        const score = itemLabel === normalizedQuery ? 0 : itemLabel.startsWith(normalizedQuery) ? 1 : itemLabel.includes(normalizedQuery) ? 2 : searchable.includes(normalizedQuery) ? 3 : 99;
         return { item, score };
       })
       .filter((entry) => entry.score < 99)
@@ -109,7 +124,9 @@ export function CommandPalette({
   useEffect(() => {
     setActiveIndex(0);
     optionRefs.current = [];
-  }, [query]);
+  }, [items, query]);
+
+  const selectedIndex = Math.min(activeIndex, Math.max(0, results.length - 1));
 
   const groupedResults = useMemo(() => {
     const groups = new Map<string, Array<{ item: CommandPaletteItem; index: number }>>();
@@ -121,39 +138,40 @@ export function CommandPalette({
       groups.set(groupLabel, groupItems);
     });
 
-    return Array.from(groups, ([label, groupItems]) => ({ label, items: groupItems }));
+    return Array.from(groups, ([groupLabel, groupItems]) => ({ label: groupLabel, items: groupItems }));
   }, [results]);
 
   useEffect(() => {
-    if (open && results.length) optionRefs.current[activeIndex]?.scrollIntoView({ block: "nearest" });
-  }, [activeIndex, open, results.length]);
+    if (open && results.length) optionRefs.current[selectedIndex]?.scrollIntoView({ block: "nearest" });
+  }, [selectedIndex, open, results.length]);
 
   const selectItem = (item: CommandPaletteItem) => {
-    setOpen(false);
-    setQuery("");
+    closePalette();
     onSelect(item);
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "ArrowDown" && results.length) {
+    if (!results.length) return;
+
+    if (event.key === "ArrowDown") {
       event.preventDefault();
       setActiveIndex((index) => (index + 1) % results.length);
-    } else if (event.key === "ArrowUp" && results.length) {
+    } else if (event.key === "ArrowUp") {
       event.preventDefault();
       setActiveIndex((index) => (index - 1 + results.length) % results.length);
-    } else if (event.key === "Home" && results.length) {
+    } else if (event.key === "Home") {
       event.preventDefault();
       setActiveIndex(0);
-    } else if (event.key === "End" && results.length) {
+    } else if (event.key === "End") {
       event.preventDefault();
       setActiveIndex(results.length - 1);
-    } else if (event.key === "Enter" && results[activeIndex]) {
+    } else if (event.key === "Enter" && results[selectedIndex]) {
       event.preventDefault();
-      selectItem(results[activeIndex]);
+      selectItem(results[selectedIndex]);
     }
   };
 
-  const activeOptionId = results[activeIndex] ? `${listId}-option-${activeIndex}` : undefined;
+  const activeOptionId = results[selectedIndex] ? `${listId}-option-${selectedIndex}` : undefined;
 
   return (
     <>
@@ -177,14 +195,10 @@ export function CommandPalette({
         aria-label="Command palette"
         onCancel={(event) => {
           event.preventDefault();
-          setOpen(false);
-          setQuery("");
+          closePalette();
         }}
         onClick={(event) => {
-          if (event.target === event.currentTarget) {
-            setOpen(false);
-            setQuery("");
-          }
+          if (event.target === event.currentTarget) closePalette();
         }}
         className="m-auto max-h-[min(72vh,560px)] w-[min(calc(100%-2rem),38rem)] overflow-hidden rounded-xl border border-border bg-surface p-0 text-foreground shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-[2px]"
       >
@@ -199,6 +213,7 @@ export function CommandPalette({
             aria-expanded={results.length > 0}
             aria-controls={results.length ? listId : undefined}
             aria-activedescendant={activeOptionId}
+            aria-describedby={instructionsId}
             autoComplete="off"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
@@ -219,24 +234,22 @@ export function CommandPalette({
                   </p>
                   <div className="space-y-0.5">
                     {group.items.map(({ item, index }) => (
-                      <button
+                      <div
                         ref={(node) => { optionRefs.current[index] = node; }}
-                        key={item.to ?? item.label}
+                        key={item.to ?? `${item.group ?? "Commands"}:${item.label}`}
                         id={`${listId}-option-${index}`}
-                        type="button"
                         role="option"
-                        tabIndex={-1}
-                        aria-selected={activeIndex === index}
+                        aria-selected={selectedIndex === index}
                         onMouseMove={() => setActiveIndex(index)}
                         onClick={() => selectItem(item)}
-                        className={`flex w-full items-center justify-between gap-3 rounded-md px-3 py-2.5 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-focus ${activeIndex === index ? "bg-surface-muted text-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}
+                        className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2.5 text-left text-sm transition-colors ${selectedIndex === index ? "bg-surface-muted text-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}
                       >
                         <span className="min-w-0">
                           <span className="block truncate text-xs font-medium">{item.label}</span>
                           {item.description && <span className="mt-0.5 block truncate text-2xs text-foreground-tertiary">{item.description}</span>}
                         </span>
-                        {activeIndex === index && <span aria-hidden="true" className="material-symbols-rounded shrink-0 text-sm">keyboard_return</span>}
-                      </button>
+                        {selectedIndex === index && <span aria-hidden="true" className="material-symbols-rounded shrink-0 text-sm">keyboard_return</span>}
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -246,7 +259,7 @@ export function CommandPalette({
             <p role="status" className="px-3 py-10 text-center text-xs text-foreground-tertiary">{emptyMessage}</p>
           )}
         </div>
-        <div className="flex items-center gap-4 border-t border-border px-4 py-2.5 text-2xs text-foreground-tertiary">
+        <div id={instructionsId} className="flex items-center gap-4 border-t border-border px-4 py-2.5 text-2xs text-foreground-tertiary">
           <span><kbd className="rounded border border-border px-1">↑</kbd> <kbd className="rounded border border-border px-1">↓</kbd> to navigate</span>
           <span><kbd className="rounded border border-border px-1">↵</kbd> to open</span>
           <span><kbd className="rounded border border-border px-1">esc</kbd> to close</span>
