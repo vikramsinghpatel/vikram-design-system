@@ -17,7 +17,7 @@ export function ComponentLibraryPage() {
     setSource(null);
     if (item) getComponentSource(componentId).then((value) => { if (active) setSource(value); });
     return () => { active = false; };
-  }, [componentId]);
+  }, [componentId, item]);
   if (!item) return <Navigate to="/components/button" replace />;
 
   const group = componentGroups.find((entry) => entry.items.some((component) => component.id === componentId));
