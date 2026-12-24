@@ -52,8 +52,8 @@ export function CommandPalette({
       }
     };
 
-    document.addEventListener("keydown", handleShortcut, true);
-    return () => document.removeEventListener("keydown", handleShortcut, true);
+    window.addEventListener("keydown", handleShortcut, true);
+    return () => window.removeEventListener("keydown", handleShortcut, true);
   }, []);
 
   useEffect(() => {
