@@ -153,7 +153,7 @@ export function CommandPalette({
             aria-label="Search commands"
             aria-autocomplete="list"
             aria-expanded={results.length > 0}
-            aria-controls={listId}
+            aria-controls={results.length ? listId : undefined}
             aria-activedescendant={activeOptionId}
             autoComplete="off"
             value={query}
