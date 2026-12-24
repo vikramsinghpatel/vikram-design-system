@@ -194,7 +194,12 @@ if (process.argv.includes("--check")) {
   let current = "";
   try { current = await readFile(outputPath, "utf8"); } catch {}
   if (current !== output) {
-    console.error("Design token CSS is out of date. Run npm run tokens:build.");
+    let firstDifference = 0;
+    while (firstDifference < Math.min(current.length, output.length) && current[firstDifference] === output[firstDifference]) firstDifference += 1;
+    console.error(`Design token CSS is out of date (expected ${output.length} chars, found ${current.length}; first difference at ${firstDifference}).`);
+    console.error("Expected: " + JSON.stringify(output.slice(firstDifference, firstDifference + 160)));
+    console.error("Found:    " + JSON.stringify(current.slice(firstDifference, firstDifference + 160)));
+    console.error("Run npm run tokens:build.");
     process.exitCode = 1;
   } else {
     console.log("Design token CSS is up to date.");
