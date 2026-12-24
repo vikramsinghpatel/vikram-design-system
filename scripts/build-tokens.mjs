@@ -207,7 +207,7 @@ const lines = [
   "  --vds-color-focus: var(--vds-brand-default-focus);",
   "}",
   ...Object.entries(tokens.brands).filter(([name]) => name !== "default").map(([name, brand]) =>
-    `[data-brand="${name}"] {\n${declarations("color", brand.color)}\n}`
+    `[data-brand="${name}"] {\n${declarations("color", brand.color, primitive)}\n}`
   ),
   ":root, [data-theme], [data-brand] {",
   "  --ds-background: var(--vds-color-background);",
