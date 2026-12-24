@@ -58,7 +58,7 @@ export function Select({
   const [activeIndex, setActiveIndex] = useState(0);
   const [typeahead, setTypeahead] = useState("");
   const [nativeInvalid, setNativeInvalid] = useState(false);
-  const selectedValue = value ?? uncontrolledValue;
+  const selectedValue = value !== undefined ? value : uncontrolledValue;
   const selectedOption = options.find((option) => option.value === selectedValue);
   const enabledOptions = useMemo(() => options.map((option, index) => ({ option, index })).filter(({ option }) => !option.disabled), [options]);
 

@@ -59,96 +59,68 @@ export function ComponentLibraryPage() {
   const next = group && componentIndex >= 0 ? group.items[componentIndex + 1] : undefined;
 
   return (
-    <article className="space-y-9">
-      <header id="component-overview" className="scroll-mt-24 space-y-5">
-        <NavLink to="/components" className="inline-flex items-center gap-2 text-sm font-medium text-foreground-secondary transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus">
-          <ArrowLeft aria-hidden="true" size={16} /> Components
+    <article className="mx-auto max-w-5xl space-y-10">
+      <header className="space-y-4">
+        <NavLink to="/components" className="inline-flex items-center gap-2 text-sm font-medium text-foreground-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus">
+          <ArrowLeft aria-hidden="true" size={16} /> All components
         </NavLink>
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="min-w-0">
-            <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-foreground-tertiary">
-              <span>{group?.label ?? "Components"}</span>
-              <span aria-hidden="true">·</span>
-              <span>Added in {item.since}</span>
-            </div>
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{item.title}</h1>
-            <p className="mt-3 max-w-3xl text-sm leading-6 text-foreground-secondary">{item.description}</p>
-          </div>
-          <Badge tone={source ? "success" : "warning"}>{source ? "Source available" : "Preview only"}</Badge>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-foreground-tertiary">{group?.label ?? "Components"}</p>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{item.title}</h1>
+          <p className="max-w-2xl text-base leading-7 text-foreground-secondary">{item.description}</p>
         </div>
-        <nav aria-label="Component page sections" className="flex flex-wrap gap-1 border-b border-border pt-2">
-          {[
-            { label: "Preview", href: "#interactive-example" },
-            { label: "Usage", href: "#usage-guidance" },
-            ...(source ? [{ label: "Source code", href: "#implementation-notes" }] : []),
-          ].map((section) => (
-            <a key={section.href} href={section.href} className="rounded-t-lg border-b-2 border-transparent px-3 py-2.5 text-sm font-medium text-foreground-secondary transition-colors hover:border-foreground-tertiary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
-              {section.label}
-            </a>
-          ))}
-        </nav>
       </header>
 
-      <section id="interactive-example" className="scroll-mt-24 space-y-3">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight">Try it out</h2>
-            <p className="mt-1 text-sm text-foreground-secondary">Interact with the example, then open the editor to experiment with the markup.</p>
-          </div>
-          <span className="text-xs text-foreground-tertiary">Live example</span>
+      <section aria-labelledby="preview-heading" className="space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <h2 id="preview-heading" className="text-lg font-semibold tracking-tight">Preview</h2>
+          <span className="text-xs text-foreground-tertiary">Interactive example</span>
         </div>
         <ComponentPlayground key={componentId} code={item.code} />
       </section>
 
-      <section id="usage-guidance" className="scroll-mt-24 space-y-4">
-        <div>
-          <h2 className="text-xl font-semibold tracking-tight">When and how to use it</h2>
-          <p className="mt-1 text-sm text-foreground-secondary">Practical guidance for consistent product experiences.</p>
+      <section aria-labelledby="guidance-heading" className="space-y-4">
+        <div className="space-y-1">
+          <h2 id="guidance-heading" className="text-lg font-semibold tracking-tight">Usage guidance</h2>
+          <p className="text-sm text-foreground-secondary">Decisions that help this component work well in a product interface.</p>
         </div>
-        <div className="divide-y divide-border rounded-xl border border-border bg-surface">
-          {item.guidance.map((tip, index) => (
-            <div key={tip} className="flex gap-4 px-4 py-4 sm:px-5">
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-surface-muted text-xs font-semibold tabular-nums text-foreground-secondary">{index + 1}</span>
-              <p className="pt-1 text-sm leading-6 text-foreground-secondary">{tip}</p>
-            </div>
+        <ul className="divide-y divide-border border-y border-border">
+          {item.guidance.map((tip) => (
+            <li key={tip} className="flex gap-3 py-3.5 text-sm leading-6 text-foreground-secondary">
+              <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-foreground-tertiary" />
+              <span>{tip}</span>
+            </li>
           ))}
-        </div>
-        <div className="flex gap-3 rounded-xl border border-border bg-surface-muted/50 p-4 sm:p-5">
-          <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-foreground-secondary" />
-          <div>
-            <h3 className="text-sm font-semibold">Accessibility in context</h3>
-            <p className="mt-1 text-sm leading-6 text-foreground-secondary">Use semantic HTML, an accessible name, visible keyboard focus and predictable keyboard behaviour. Verify contrast and assistive-technology output in the consuming product. Accessibility also depends on the content and configuration supplied by that product.</p>
-          </div>
-        </div>
+        </ul>
       </section>
 
       {source && (
-        <section id="implementation-notes" className="scroll-mt-24 space-y-3">
-          <div>
+        <section aria-labelledby="source-heading" className="space-y-3">
+          <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <Code2 aria-hidden="true" size={18} className="text-foreground-secondary" />
-              <h2 className="text-xl font-semibold tracking-tight">Use in your project</h2>
+              <Code2 aria-hidden="true" size={17} className="text-foreground-secondary" />
+              <h2 id="source-heading" className="text-lg font-semibold tracking-tight">Source</h2>
             </div>
-            <p className="mt-1 text-sm leading-6 text-foreground-secondary">Copy the source into your codebase and resolve the local imports. The exported TypeScript props define the component API.</p>
+            <p className="text-sm text-foreground-secondary">Copy the implementation into your project. Resolve the listed dependencies or replace them with your own utilities.</p>
           </div>
-          <SourceCodePanel title={item.title + " source"} filename={source.path} source={source.content} />
+          <SourceCodePanel title={item.title} filename={source.path} source={source.content} />
         </section>
       )}
 
-      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
+      <nav aria-label="Browse components" className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
         {previous ? (
-          <NavLink to={`/components/${previous.id}`} className="group min-w-0 rounded-lg px-2 py-2 text-sm text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+          <NavLink to={`/components/${previous.id}`} className="group rounded-lg py-2 pr-4 text-sm text-foreground-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
             <span className="mb-1 block text-xs text-foreground-tertiary">Previous</span>
-            <span className="flex items-center gap-2"><ArrowLeft aria-hidden="true" size={14} />{previous.label}</span>
+            <span className="inline-flex items-center gap-2"><ArrowLeft aria-hidden="true" size={14} />{previous.label}</span>
           </NavLink>
         ) : <span />}
         {next ? (
-          <NavLink to={`/components/${next.id}`} className="group min-w-0 rounded-lg px-2 py-2 text-right text-sm text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+          <NavLink to={`/components/${next.id}`} className="group rounded-lg py-2 pl-4 text-right text-sm text-foreground-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
             <span className="mb-1 block text-xs text-foreground-tertiary">Next</span>
-            <span className="flex items-center justify-end gap-2">{next.label}<span aria-hidden="true">→</span></span>
+            <span className="inline-flex items-center gap-2">{next.label}<span aria-hidden="true">→</span></span>
           </NavLink>
         ) : <NavLink to="/components" className="text-sm font-medium text-primary hover:underline">Browse all components</NavLink>}
-      </footer>
+      </nav>
     </article>
   );
 }
