@@ -42,9 +42,10 @@ npm run dev
 ```bash
 npm run tokens:check
 npm run test:foundation
+npm run test:browser
 npm run lint
 npm run typecheck
 npm run build
 ```
 
-The production build runs token validation, foundation source-contract tests, lint, typecheck and the Vite build. Source-contract tests do not replace browser, assistive-technology or visual verification. See docs/testing/foundation-interaction-test-plan.md.
+The production build runs token validation, foundation source-contract tests, lint, typecheck and the Vite build. CI additionally runs Chromium browser interactions and axe-core checks. For local browser tests, install the pinned test tooling using the instructions in docs/testing/foundation-interaction-test-plan.md. Automated checks do not replace manual assistive-technology, zoom/reflow or cross-browser verification.
