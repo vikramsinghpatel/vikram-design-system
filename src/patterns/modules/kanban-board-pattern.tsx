@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Badge, Button, Input } from "../../components/ui";
+import { Badge, Button, Input, Select } from "../../components/ui";
 
 export function KanbanBoardPattern() {
   const [tasks, setTasks] = useState([
@@ -32,10 +32,14 @@ export function KanbanBoardPattern() {
             {columnTasks.map((task) => <li key={task.id} className="rounded-md border border-border bg-surface p-3">
               <p className="text-sm font-medium">{task.title}</p>
               <div className="mt-2 flex items-center justify-between gap-2"><span className="text-sm text-foreground-secondary">{task.owner}</span>
-                <label className="sr-only" htmlFor={`kanban-status-${task.id}`}>Move {task.title}</label>
-                <select id={`kanban-status-${task.id}`} aria-label={`Move ${task.title}`} value={task.status} onChange={(event) => setTasks((items) => items.map((item) => item.id === task.id ? { ...item, status: event.target.value } : item))} className="max-w-[125px] rounded-md border border-border bg-surface px-2 py-1 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
-                  {columns.map((option) => <option key={option.id} value={option.id}>{option.title}</option>)}
-                </select>
+                <Select
+                  label={`Move ${task.title}`}
+                  hideLabel
+                  className="max-w-[125px]"
+                  value={task.status}
+                  options={columns.map((option) => ({ label: option.title, value: option.id }))}
+                  onChange={(event) => setTasks((items) => items.map((item) => item.id === task.id ? { ...item, status: event.target.value } : item))}
+                />
               </div>
             </li>)}
             {!columnTasks.length && <li className="rounded-md border border-dashed border-border px-3 py-5 text-center text-sm text-foreground-tertiary">No tasks in this stage.</li>}
