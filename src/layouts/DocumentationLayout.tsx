@@ -372,7 +372,7 @@ export function DocumentationLayout() {
           </div>
         )}
 
-        <main id="main-content" className="min-w-0 px-5 py-7 sm:px-7 sm:py-8 lg:px-9 xl:px-10">
+        <main id="main-content" tabIndex={-1} className="min-w-0 px-5 py-7 sm:px-7 sm:py-8 lg:px-9 xl:px-10">
           <div className="mx-auto w-full max-w-[1280px]">
             <div className="mb-6 flex items-center gap-2 text-xs text-foreground-tertiary">
               <span>Vikram Design System</span>
