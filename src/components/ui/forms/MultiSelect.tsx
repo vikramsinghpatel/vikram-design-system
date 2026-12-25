@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { cn } from "../../../lib/cn";
+import { scrollWithinContainer } from "../../../lib/scrollWithinContainer";
 import { Check, ChevronDown, Square, X } from "lucide-react";
 
 export type MultiSelectOption = {
@@ -48,6 +49,7 @@ export function MultiSelect({
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
+  const listboxRef = useRef<HTMLDivElement>(null);
   const [internalValue, setInternalValue] = useState(defaultValue);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -67,7 +69,7 @@ export function MultiSelect({
   const hasError = !!error;
 
   useEffect(() => {
-    if (open && activeOptionId) document.getElementById(activeOptionId)?.scrollIntoView({ block: "nearest" });
+    if (open && activeOptionId) scrollWithinContainer(listboxRef.current, document.getElementById(activeOptionId));
   }, [open, activeOptionId]);
 
   useEffect(() => {
@@ -133,13 +135,13 @@ export function MultiSelect({
     setOpen(false);
     setQuery("");
     setActiveIndex(0);
-    if (restoreFocus) requestAnimationFrame(() => triggerRef.current?.focus());
+    if (restoreFocus) requestAnimationFrame(() => triggerRef.current?.focus({ preventScroll: true }));
   };
 
   const openMenu = () => {
     setOpen(true);
     setActiveIndex(0);
-    requestAnimationFrame(() => searchRef.current?.focus());
+    requestAnimationFrame(() => searchRef.current?.focus({ preventScroll: true }));
   };
 
   const onTriggerKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
@@ -242,7 +244,7 @@ export function MultiSelect({
       )}
 
       {open && (
-        <div className="absolute z-30 mt-1 w-full rounded-lg border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] p-2 shadow-[var(--vds-m3-elevation-shadow-level2)]">
+        <div ref={listboxRef} className="absolute z-30 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] p-2 shadow-[var(--vds-m3-elevation-shadow-level2)]">
           <input
             ref={searchRef}
             type="search"
