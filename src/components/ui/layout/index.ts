@@ -4,3 +4,6 @@ export { Card } from "./Card";
 export type { CardProps } from "./Card";
 export { Separator } from "./Separator";
 export type { SeparatorProps } from "./Separator";
+
+export { AppearanceSwitcher } from "./AppearanceSwitcher";
+export type { AppearanceSwitcherProps } from "./AppearanceSwitcher";
