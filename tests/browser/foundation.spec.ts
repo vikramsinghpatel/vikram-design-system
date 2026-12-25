@@ -66,6 +66,25 @@ test("dashboard and service portal templates render without horizontal overflow"
 });
 
 
+test("records template supports local create and edit interactions", async ({ page }) => {
+  await page.goto("/templates/records");
+  await page.getByRole("button", { name: "Create record" }).first().click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Record name").fill("Sample Record 2026");
+  await dialog.getByLabel("Owner").fill("Ava Patel");
+  await dialog.getByRole("button", { name: "Create record" }).click();
+  await expect(page.getByRole("status")).toContainText("Record created in this preview.");
+  await expect(page.getByRole("heading", { name: "Sample Record 2026" })).toBeVisible();
+});
+
+test("settings template switches sections and saves preview preferences", async ({ page }) => {
+  await page.goto("/templates/settings");
+  await page.getByRole("button", { name: "Notifications" }).click();
+  await page.getByRole("checkbox").first().uncheck();
+  await page.getByRole("button", { name: "Save preferences" }).click();
+  await expect(page.getByRole("status")).toHaveText("Settings saved in this preview.");
+});
+
 test("unknown routes render a useful 404 page instead of redirecting home", async ({ page }) => {
   await page.goto("/unknown-route");
   await expect(page).toHaveURL(/\\/unknown-route$/);
