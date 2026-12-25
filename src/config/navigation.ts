@@ -27,6 +27,7 @@ export const componentGroups = [
 export { patternGroups, patternItems } from "../patterns/catalog";
 
 export const templateGroups: { label: string; items: { id: string; label: string }[] }[] = [
+  { label: "Application", items: [{ id: "dashboard", label: "Dashboard" }] },
   { label: "Authentication", items: [
     { id: "login", label: "Email sign in" },
     { id: "register", label: "Registration" },

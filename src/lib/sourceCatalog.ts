@@ -11,8 +11,8 @@ const patternFiles = {
   ...import.meta.glob<string>("../patterns/modules/*.tsx", { query: "?raw", import: "default" }),
   ...import.meta.glob<string>("../components/MarketingPatterns.tsx", { query: "?raw", import: "default" }),
 } as Record<string, SourceLoader>;
-const templateIds = new Set(["login", "register", "otp-verification", "forgot-password", "reset-password", "email-verification", "mfa-challenge", "invite-acceptance"]);
-const templateFiles = import.meta.glob<string>("../pages/AuthenticationTemplates.tsx", { query: "?raw", import: "default" }) as Record<string, SourceLoader>;
+const templateIds = new Set(["dashboard", "login", "register", "otp-verification", "forgot-password", "reset-password", "email-verification", "mfa-challenge", "invite-acceptance"]);
+const templateFiles = import.meta.glob<string>("../pages/{AuthenticationTemplates,DashboardTemplate}.tsx", { query: "?raw", import: "default" }) as Record<string, SourceLoader>;
 
 const componentNames: Record<string, string> = {
   "alert-dialog": "AlertDialog", "avatar-group": "AvatarGroup", "command-palette": "CommandPalette",
@@ -133,6 +133,10 @@ function extractFunction(source: string, start: number) {
 
 export async function getTemplateSource(id: string): Promise<SourceFile | null> {
   if (!templateIds.has(id)) return null;
+  if (id === "dashboard") {
+    const entry = Object.entries(templateFiles).find(([path]) => path.endsWith("/DashboardTemplate.tsx"));
+    return entry ? { path: normalizePath(entry[0]), content: await entry[1]() } : null;
+  }
   const match = Object.entries(templateFiles).find(([path]) => path.endsWith("/AuthenticationTemplates.tsx"));
   if (!match) return null;
   const source = await match[1]();
