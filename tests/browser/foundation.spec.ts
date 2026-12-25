@@ -94,8 +94,9 @@ test("unknown routes render a useful 404 page instead of redirecting home", asyn
 
 test("dropdown menu keyboard navigation keeps focus and document scroll stable", async ({ page }) => {
   await page.goto("/components/dropdown-menu");
-  const trigger = page.getByRole("button", { name: "Actions" });
-  await trigger.scrollIntoViewIfNeeded();
+  await expect(page.getByRole("heading", { name: "Menu" })).toBeVisible();
+  const trigger = page.getByRole("button", { name: "Actions", exact: true });
+  await expect(trigger).toBeVisible();
   const before = await page.evaluate(() => window.scrollY);
   await trigger.click();
   const menu = page.getByRole("menu");
