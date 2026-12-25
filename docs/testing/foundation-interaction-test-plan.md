@@ -30,3 +30,26 @@ These checks protect key implementation contracts; they do not replace browser-b
 - Wide desktop: 1920 px
 
 Record browser, viewport, input method and outcome when reporting a failure. Verify the actual rendered experience in supported browsers; source-contract tests cannot establish visual correctness, screen-reader announcements or focus behavior.
+
+## Automated browser and accessibility coverage
+
+The CI workflow runs Chromium-based Playwright checks before the production build. It installs pinned browser-test tooling in the runner without adding it to the consuming application's runtime dependency graph.
+
+Coverage includes:
+- Skip-link visibility and main-content focus.
+- Command-palette initial focus and focus restoration after Escape.
+- Light/dark appearance and product-brand switching.
+- Mobile navigation dismissal and trigger focus restoration.
+- Select popup visibility without document scroll movement.
+- Dashboard and service-portal rendering at a narrow mobile viewport.
+- axe-core WCAG 2.1 A/AA scans on the overview, branding and dashboard template routes. CI blocks serious and critical findings.
+
+To run locally after `npm ci`:
+
+```bash
+npm install --no-save --package-lock=false @playwright/test@1.57.0 @axe-core/playwright@4.10.2
+npx playwright install chromium
+npm run test:browser
+```
+
+Browser automation is a repeatable regression layer, not proof of complete WCAG conformance. Manual keyboard, screen-reader, zoom/reflow, touch and cross-browser verification remains required and must be recorded separately.
