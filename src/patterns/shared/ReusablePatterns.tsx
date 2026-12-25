@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { Select } from "../../components/ui";
 
 /** A searchable, data-driven directory. Supply the record shape and its presentation. */
 export type SearchableDirectoryProps<T> = {
@@ -240,14 +241,13 @@ export function ProductCatalogue<T>({
         {categories.length > 0 && (
           <label className="block text-sm font-medium">
             Category
-            <select
+            <Select
+              label="Category"
+              hideLabel
               value={category}
+              options={[{ label: "All categories", value: "all" }, ...categories.map((item) => ({ label: item, value: item }))]}
               onChange={(event) => setCategory(event.target.value)}
-              className="mt-1 block w-full rounded-md border border-[var(--vds-color-border)] bg-[var(--vds-color-surface)] px-3 py-2 text-sm"
-            >
-              <option value="all">All categories</option>
-              {categories.map((item) => <option key={item} value={item}>{item}</option>)}
-            </select>
+            />
           </label>
         )}
       </div>
