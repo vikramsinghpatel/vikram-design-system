@@ -10,10 +10,10 @@ export const projectProfiles = [
     startTemplate: "dashboard",
     routes: [
       { path: "/", label: "Overview", purpose: "Workspace health and key metrics", patterns: ["dashboard-overview", "activity-feed"] },
-      { path: "/records", label: "Records", purpose: "Search, filter and inspect records", patterns: ["data-table-toolbar", "list-detail", "bulk-actions"] },
+      { path: "/records", label: "Records", purpose: "Search, filter and inspect records", template: "records", patterns: ["data-table-toolbar", "list-detail", "bulk-actions"] },
       { path: "/records/new", label: "Create record", purpose: "Validate and create a record", patterns: ["form-validation", "file-upload"] },
       { path: "/team", label: "Team", purpose: "Manage members and access", patterns: ["user-management", "invite-team", "role-permissions"] },
-      { path: "/settings", label: "Settings", purpose: "Manage workspace preferences", patterns: ["settings-layout", "preference-controls"] },
+      { path: "/settings", label: "Settings", purpose: "Manage workspace preferences", template: "settings", patterns: ["settings-layout", "preference-controls"] },
     ],
     requiredStates: ["loading", "empty", "error", "forbidden", "not-found"],
     integrationsOwnedByConsumer: ["routing", "authentication", "authorization", "API", "persistence"],
