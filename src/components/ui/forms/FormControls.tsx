@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type Comp
 import { createPortal } from "react-dom";
 import { Check, ChevronDown } from "lucide-react";
 import { cn } from "../../../lib/cn";
+import { scrollWithinContainer } from "../../../lib/scrollWithinContainer";
 
 const joinIds = (...ids: (string | undefined)[]) => ids.filter(Boolean).join(" ") || undefined;
 
@@ -127,7 +128,7 @@ export function Select({
 
   useEffect(() => {
     const active = enabledOptions[activeIndex];
-    if (open && active) document.getElementById(`${listboxId}-option-${active.index}`)?.scrollIntoView({ block: "nearest" });
+    if (open && active) scrollWithinContainer(listboxRef.current, document.getElementById(`${listboxId}-option-${active.index}`));
   }, [open, activeIndex, enabledOptions, listboxId]);
 
   const choose = (option: SelectOption) => {
@@ -136,7 +137,7 @@ export function Select({
     onChange?.({ target: { value: option.value }, currentTarget: { value: option.value } });
     setNativeInvalid(false);
     setOpen(false);
-    triggerRef.current?.focus();
+    triggerRef.current?.focus({ preventScroll: true });
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
