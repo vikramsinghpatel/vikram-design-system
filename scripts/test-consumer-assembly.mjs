@@ -60,8 +60,8 @@ test("copied foundation assembles and builds as an independent multi-page consum
       ["tokens/tokens.json", "tokens/tokens.json"],
     ]) await copy(source, destination);
 
-    // Copy the complete relative dependency closure for one canonical workflow
-    // pattern and one authentication template, including the shared UI library.
+    // Copy complete dependency closures for the canonical workflow pattern,
+    // authentication template and the records/settings page templates.
     await copyDependencyGraph([
       "src/patterns/modules/list-detail-pattern.tsx",
       "src/pages/AuthenticationTemplates.tsx",
@@ -87,6 +87,8 @@ test("copied foundation assembles and builds as an independent multi-page consum
         "@tailwindcss/vite": "^4.1.0",
         tailwindcss: "^4.1.0",
         typescript: "~5.8.3",
+        "@types/react": "^19.1.0",
+        "@types/react-dom": "^19.1.0",
         vite: "^7.0.0",
       },
       scripts: {
