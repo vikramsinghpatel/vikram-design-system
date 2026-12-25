@@ -1,7 +1,9 @@
 import { createContext, useContext, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import tokens from "../../tokens/tokens.json";
 
 export type Appearance = "light" | "dark" | "system";
 export type ResolvedTheme = "light" | "dark";
+export type Brand = keyof typeof tokens.brands;
 export type ThemeColorToken =
   | "--vds-color-background"
   | "--vds-color-surface"
@@ -37,20 +39,21 @@ type ThemeContextValue = {
   appearance: Appearance;
   resolvedTheme: ResolvedTheme;
   setAppearance: (appearance: Appearance) => void;
-  brand: string;
-  setBrand: (brand: string) => void;
+  brand: Brand;
+  setBrand: (brand: Brand) => void;
 };
 
 type ThemeProviderProps = {
   children: ReactNode;
   defaultAppearance?: Appearance;
-  defaultBrand?: string;
+  defaultBrand?: Brand;
   storageKey?: string;
   persist?: boolean;
   themeTokens?: ThemeTokenOverrides;
 };
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
+const isBrand = (value: string): value is Brand => Object.hasOwn(tokens.brands, value);
 
 function getStoredValue<T extends string>(key: string, fallback: T, allowed: readonly T[]): T {
   if (typeof window === "undefined") return fallback;
@@ -62,10 +65,11 @@ function getStoredValue<T extends string>(key: string, fallback: T, allowed: rea
   }
 }
 
-function getStoredBrand(key: string, fallback: string): string {
+function getStoredBrand(key: string, fallback: Brand): Brand {
   if (typeof window === "undefined") return fallback;
   try {
-    return window.localStorage.getItem(key) || fallback;
+    const stored = window.localStorage.getItem(key);
+    return stored && isBrand(stored) ? stored : fallback;
   } catch {
     return fallback;
   }
@@ -79,11 +83,12 @@ export function ThemeProvider({
   persist = true,
   themeTokens,
 }: ThemeProviderProps) {
+  const safeDefaultBrand = isBrand(defaultBrand) ? defaultBrand : "default";
   const [appearance, setAppearance] = useState<Appearance>(() =>
     persist ? getStoredValue(`${storageKey}:appearance`, defaultAppearance, ["light", "dark", "system"] as const) : defaultAppearance,
   );
-  const [brand, setBrand] = useState(() =>
-    persist ? getStoredBrand(`${storageKey}:brand`, defaultBrand) : defaultBrand,
+  const [brand, setBrand] = useState<Brand>(() =>
+    persist ? getStoredBrand(`${storageKey}:brand`, safeDefaultBrand) : safeDefaultBrand,
   );
   const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(() =>
     typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
