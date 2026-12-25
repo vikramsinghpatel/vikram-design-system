@@ -55,7 +55,7 @@ jobs:
       - name: Install browser test tooling
         run: npm install --no-save --package-lock=false @playwright/test@1.57.0 @axe-core/playwright@4.10.2
 
-      - name: Install Chromium
+      - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium firefox webkit
 
       - name: Run browser and accessibility tests
