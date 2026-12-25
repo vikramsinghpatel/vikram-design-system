@@ -171,3 +171,37 @@ This section is the current status correction for the older baseline and addendu
 
 ### Release status
 The repository has a reusable foundation, broad workflow catalogue, AI assembly map and clean-consumer compilation gate. It is **not yet a fully verified production-ready starter engine** until the remaining page-template, browser, accessibility and visual validation work above is completed.
+
+## Production-readiness implementation update — 25 December 2026
+
+This section supersedes the earlier release-gap status where the items below are now implemented and CI-verified.
+
+### Page and route coverage added
+- Added a Records workspace template with searchable/filterable sample data, record selection, details, and local create/edit dialog flows.
+- Added a Settings workspace template with Profile, Notifications, Security and Workspace sections, including local preference state.
+- Registered both templates in the navigation catalogue, template previews, source lookup, component search and the SaaS admin project profile. The profile now maps its Records and Settings routes to these page templates.
+- Added a real not-found page for unknown documentation routes instead of silently redirecting to the overview.
+- The new templates remain frontend-only previews: sample data and local state do not imply API persistence, real authentication, session revocation or server-side settings.
+
+### Theme and accessibility corrections
+- Secondary-container foregrounds now use the semantic foreground token, avoiding low-contrast brand-primary text on tinted surfaces.
+- Ocean and Forest brands now use their theme-specific Material color values for primary, hover, active, on-primary and focus tokens in dark mode.
+- Source editor metadata and line-number text now meet the contrast threshold against the dark editor surfaces.
+- The skip-link destination is programmatically focusable.
+- These changes are generated through scripts/build-tokens.mjs and checked against generated src/styles/tokens.css.
+
+### Automated quality gates
+CI is split into independent locked-build and browser jobs:
+- **Build job:** clean `npm ci`, `npm audit --audit-level=high`, then `npm run build`. The build includes generated-token validation, 21 foundation/catalogue/source/consumer tests, ESLint, TypeScript and the Vite production build.
+- **Browser job:** separate clean `npm ci`, pinned Playwright/axe tooling, and interaction tests in Chromium, Firefox and WebKit. It uploads HTML reports, failure screenshots, videos and traces as a seven-day artifact.
+- **Latest verified run:** 31 browser tests passed across the three engines; two axe tests are intentionally skipped outside Chromium. The Chromium axe scan covers six combinations (Light/Dark × Default/Ocean/Forest) and nine routes (overview, branding, component index, pattern index, template index, Dashboard, Service Portal, Records, Settings and not-found). No serious or critical axe violations remained in those scans.
+- The clean consumer fixture now copies the Records and Settings templates and their full relative dependency closure in addition to the canonical workflow pattern and authentication template. It installs from its own generated lockfile and runs its own strict TypeScript and Vite production build.
+
+### Remaining release limitations
+- Manual screen-reader verification (VoiceOver/NVDA), touch-target review, 200%/400% zoom and reflow checks, OS reduced-motion checks and broader manual visual review are not replaced by the automated suite and still need a recorded human QA pass.
+- Automated axe coverage is route-level and Chromium-only; it is not a component-by-component audit of every state, form error, overlay or data density combination.
+- Visual regression baselines are not configured. Playwright captures screenshots/traces on failure but does not compare pixel snapshots.
+- The full commerce/marketplace page family (product detail, cart, checkout, order history and customer account) and deeper SaaS team, billing and integration pages remain pattern/profile assembly work rather than dedicated complete page templates. The public service tracking/review route family likewise still needs dedicated page compositions.
+- Preview interactions in Records and Settings are local demonstrations. Production consumers must supply API contracts, authorization, validation, persistence, audit logging and identity/security integrations.
+
+The repository now has repeatable cross-browser interaction coverage, route-level automated accessibility gates, a clean locked production build and clean-consumer compilation for the new page templates. It should not be described as fully WCAG-certified or as a complete commerce/marketplace starter until the manual checks and remaining page-family compositions are completed.
