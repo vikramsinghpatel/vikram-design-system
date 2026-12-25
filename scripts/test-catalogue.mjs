@@ -45,7 +45,7 @@ test("every pattern catalogue item has exactly one preview and source mapping", 
 test("every component navigation item has docs and an exported implementation", async () => {
   const componentBlock = objectBlock(navigation, "export const componentGroups", "export { patternGroups");
   const ids = matches(componentBlock, /\bid:\s*"([^"]+)"/g);
-  const docsIds = [...componentDocs.matchAll(/^\\s*(?:"([^"]+)"|([a-zA-Z0-9_-]+)):\\s*\\{/gm)].map((match) => match[1] ?? match[2]);
+  const docsIds = [...componentDocs.matchAll(/^\s*(?:"([^"]+)"|([a-zA-Z0-9_-]+)):\s*\{/gm)].map((match) => match[1] ?? match[2]);
   const documented = new Set(docsIds);
   for (const id of ids) assert.ok(documented.has(id), "Missing component usage docs: " + id);
 
