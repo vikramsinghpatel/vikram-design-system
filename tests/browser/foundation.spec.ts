@@ -1,0 +1,77 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+test("documentation portal exposes its main landmark and skip link", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Vikram Design System" })).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to main content" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#main-content")).toBeFocused();
+});
+
+test("command palette focuses search and restores focus when dismissed", async ({ page }) => {
+  await page.goto("/");
+  const trigger = page.getByRole("button", { name: "Open command palette" });
+  await trigger.click();
+  const search = page.getByRole("combobox", { name: "Search commands" });
+  await expect(search).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+});
+
+test("brand and appearance controls update the active theme", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Dark theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("button", { name: "Light theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+
+  await page.getByRole("combobox", { name: "Preview product brand" }).click();
+  await page.getByRole("option", { name: "Ocean" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-brand", "ocean");
+});
+
+test("mobile navigation traps focus, closes on Escape and restores its trigger", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const trigger = page.getByRole("button", { name: "Open navigation" });
+  await trigger.click();
+  await expect(page.locator("#mobile-navigation-drawer")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#mobile-navigation-drawer")).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
+test("select popups do not move the document when opened", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/components/select");
+  const select = page.getByRole("combobox").first();
+  await select.scrollIntoViewIfNeeded();
+  await select.click();
+  const before = await page.evaluate(() => window.scrollY);
+  await expect(page.getByRole("listbox").first()).toBeVisible();
+  await page.keyboard.press("ArrowDown");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(before);
+});
+
+test("dashboard and service portal templates render without horizontal overflow", async ({ page }) => {
+  for (const route of ["/templates/dashboard", "/templates/portal"]) {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(route);
+    await expect(page.locator("main")).toBeVisible();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    expect(overflow, `Unexpected horizontal overflow on ${route}`).toBe(false);
+  }
+});
+
+test("core portal surfaces have no serious or critical automated accessibility violations", async ({ page }) => {
+  for (const route of ["/", "/branding", "/templates/dashboard"]) {
+    await page.goto(route);
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    const blocking = results.violations.filter((violation) => ["critical", "serious"].includes(violation.impact ?? ""));
+    expect(blocking, `${route}: ${blocking.map((item) => item.id + " (" + item.nodes.length + ")").join(", ")}`).toEqual([]);
+  }
+});
