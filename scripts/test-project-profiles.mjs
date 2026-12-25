@@ -17,6 +17,7 @@ test("project profiles use only canonical template and pattern IDs", () => {
   const knownPatterns = new Set(ids(patternCatalog, /\bid:\s*"([^"]+)"/g));
   const starts = ids(profilesSource, /startTemplate: "([^"]+)"/g);
   const patterns = [...profilesSource.matchAll(/patterns: \[([^\]]+)\]/g)].flatMap((match) => ids(match[1], /"([^"]+)"/g));
+  const routeTemplates = ids(profilesSource, /template: "([^"]+)"/g);
   assert.equal(new Set(profileIds).size, profileIds.length, "Project profile IDs must be unique");
   for (const template of [...starts, ...routeTemplates]) assert.ok(knownTemplates.has(template), "Unknown template: " + template);
   for (const pattern of patterns) assert.ok(knownPatterns.has(pattern), "Unknown pattern: " + pattern);
