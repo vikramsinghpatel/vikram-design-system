@@ -79,3 +79,16 @@ The source lookup registry is a routing layer; it is not the implementation sour
 Run npm run build in this repository after foundation changes. It includes token validation, source-contract tests, lint, TypeScript and Vite build.
 
 The current foundation tests are source-contract checks. They do not prove browser interaction, screen-reader output, contrast, responsive visual quality or full WCAG conformance. Use docs/testing/foundation-interaction-test-plan.md for the manual verification matrix and record actual outcomes.
+
+## 9. Validate a clean consumer assembly
+
+Run `npm run test:foundation` (also included in `npm run build`). The consumer assembly test creates a temporary application outside the portal source tree and copies only the selected foundation files:
+
+- ApplicationShell and PageLayout
+- ThemeProvider and the canonical token JSON / generated token CSS
+- Tailwind global styles
+- A consumer-owned three-route workspace
+
+The fixture declares its own runtime and development dependencies, runs a strict TypeScript check, and performs a Vite production build. Its source imports must resolve within the fixture or from declared packages; it must not import the design-system repository at runtime. The temporary fixture and build output are removed after the test.
+
+This verifies a representative copied-source assembly and build boundary. It does not replace testing a real consumer repository, installing its dependencies from a clean lockfile, browser interaction checks, responsive visual review, or assistive-technology testing.
