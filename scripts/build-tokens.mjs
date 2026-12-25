@@ -252,7 +252,7 @@ const lines = [
   ),
   ...Object.entries(tokens.brands).flatMap(([name, brand]) =>
     brand.m3 ? ["light", "dark"].map((themeName) =>
-      `[data-brand="${name}"][data-theme="${themeName}"] {\\n${declarations("m3-color", brand.m3[themeName])}\\n}`
+      `[data-brand="${name}"][data-theme="${themeName}"] {\n${declarations("m3-color", brand.m3[themeName])}\n}`
     ) : []
   ),
   ":root, [data-theme], [data-brand] {",
