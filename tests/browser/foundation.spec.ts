@@ -66,6 +66,7 @@ test("dashboard and service portal templates render without horizontal overflow"
 });
 
 test("core portal surfaces pass serious and critical axe checks across supported themes", async ({ page }) => {
+  test.skip(test.info().project.name !== "chromium", "Axe scans run in Chromium; interaction smoke tests run in all engines.");
   await page.goto("/");
   const appearances = [
     { label: "Light theme", value: "light" },
