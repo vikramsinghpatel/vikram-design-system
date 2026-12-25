@@ -52,10 +52,10 @@ export function BrandingPage() {
           <div className="rounded-xl border border-border bg-background p-5 text-foreground">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-foreground-tertiary">Acme product</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-foreground-tertiary">Your product</p>
                 <h3 className="mt-1 text-base font-semibold">Independent brand surface</h3>
               </div>
-              <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">Acme blue</span>
+              <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">Brand primary</span>
             </div>
             <p className="mt-2 max-w-xl text-xs leading-5 text-foreground-secondary">The nested theme uses the same shared semantic component styles while supplying its own brand colour values.</p>
             <button type="button" className="mt-4 rounded-md bg-primary px-3 py-2 text-xs font-semibold text-on-primary transition-colors hover:bg-primary-hover active:bg-primary-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
