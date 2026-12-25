@@ -87,7 +87,7 @@ test("settings template switches sections and saves preview preferences", async 
 
 test("unknown routes render a useful 404 page instead of redirecting home", async ({ page }) => {
   await page.goto("/unknown-route");
-  await expect(page).toHaveURL(/\\/unknown-route$/);
+  await expect(page).toHaveURL(/\/unknown-route$/);
   await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Back to overview" })).toHaveAttribute("href", "/");
 });
