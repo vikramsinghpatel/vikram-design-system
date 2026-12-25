@@ -65,6 +65,8 @@ test("copied foundation assembles and builds as an independent multi-page consum
     await copyDependencyGraph([
       "src/patterns/modules/list-detail-pattern.tsx",
       "src/pages/AuthenticationTemplates.tsx",
+      "src/pages/RecordsTemplate.tsx",
+      "src/pages/SettingsTemplate.tsx",
       "src/components/VerificationCode.tsx",
     ]);
 
@@ -142,6 +144,8 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-route
 import { LayoutDashboard, ListFilter, Settings, Users } from "lucide-react";
 import { ListDetailPattern } from "./patterns/modules/list-detail-pattern";
 import { LoginTemplate } from "./pages/AuthenticationTemplates";
+import { RecordsTemplate } from "./pages/RecordsTemplate";
+import { SettingsTemplate } from "./pages/SettingsTemplate";
 import { ApplicationShell } from "./components/ui/layout/ApplicationShell";
 import { PageLayout, ResponsiveGrid } from "./components/ui/layout/PageLayout";
 import { ThemeProvider } from "./providers/ThemeProvider";
@@ -150,6 +154,8 @@ const navigation = [
   { id: "dashboard", label: "Dashboard", href: "/dashboard", icon: <LayoutDashboard size={18} /> },
   { id: "customers", label: "Customers", href: "/customers", icon: <Users size={18} /> },
   { id: "settings", label: "Settings", href: "/settings", icon: <Settings size={18} /> },
+  { id: "records-template", label: "Records template", href: "/records-template", icon: <ListFilter size={18} /> },
+  { id: "settings-template", label: "Settings template", href: "/settings-template", icon: <Settings size={18} /> },
   { id: "list-detail", label: "List detail", href: "/patterns/list-detail", icon: <ListFilter size={18} /> },
   { id: "sign-in", label: "Sign in", href: "/sign-in", icon: <Users size={18} /> },
 ];
@@ -210,6 +216,8 @@ function Workspace() {
       <Route path="/customers" element={<CustomersPage />} />
       <Route path="/customers/new" element={<CustomerCreatePage />} />
       <Route path="/settings" element={<SettingsPage />} />
+      <Route path="/records-template" element={<RecordsTemplate />} />
+      <Route path="/settings-template" element={<SettingsTemplate />} />
       <Route path="/patterns/list-detail" element={<ListDetailPage />} />
       <Route path="/sign-in" element={<SignInPage />} />
     </Routes>
@@ -229,6 +237,8 @@ export default function App() {
       "src/providers/ThemeProvider.tsx",
       "src/patterns/modules/list-detail-pattern.tsx",
       "src/pages/AuthenticationTemplates.tsx",
+      "src/pages/RecordsTemplate.tsx",
+      "src/pages/SettingsTemplate.tsx",
       "src/components/VerificationCode.tsx",
     ];
     const copiedSource = await Promise.all(copiedFiles.map((file) => readFile(path.join(fixture, file), "utf8")));
