@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Badge, Button } from "../../components/ui";
+import { Badge, Button, Select } from "../../components/ui";
 import { type SettingsSection, type SettingsValues, initialSettings } from "../support";
 
 export function SettingsLayoutPattern() {
@@ -50,7 +50,7 @@ export function SettingsLayoutPattern() {
         </div>}
         {section === "workspace" && <div className="max-w-lg space-y-3 py-4">
           <label className="block space-y-1 text-sm font-medium">Workspace name<input value={draft.workspace} onChange={(event) => update("workspace", event.target.value)} className="h-9 w-full rounded-md border border-border bg-surface px-3 font-normal focus-visible:outline-2 focus-visible:outline-focus" /></label>
-          <label className="block space-y-1 text-sm font-medium">Timezone<select value={draft.timezone} onChange={(event) => update("timezone", event.target.value)} className="h-9 w-full rounded-md border border-border bg-surface px-3 font-normal focus-visible:outline-2 focus-visible:outline-focus"><option value="Asia/Kolkata">India Standard Time (UTC+05:30)</option><option value="Europe/London">London (UTC+00:00)</option><option value="America/New_York">Eastern Time</option></select></label>
+          <Select label="Timezone" value={draft.timezone} options={[{ label: "India Standard Time (UTC+05:30)", value: "Asia/Kolkata" }, { label: "London (UTC+00:00)", value: "Europe/London" }, { label: "Eastern Time", value: "America/New_York" }]} onChange={(event) => update("timezone", event.target.value)} />
         </div>}
         {section === "notifications" && <div className="divide-y divide-border py-2">
           <label className="flex items-center justify-between gap-3 py-3 text-sm"><span><span className="block font-medium">Product updates</span><span className="mt-1 block text-foreground-secondary">Feature announcements and product news.</span></span><input type="checkbox" checked={draft.productUpdates} onChange={(event) => update("productUpdates", event.currentTarget.checked)} className="size-4 accent-primary" /></label>
