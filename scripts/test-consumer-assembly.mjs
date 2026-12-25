@@ -35,12 +35,14 @@ test("copied foundation assembles and builds as an independent multi-page consum
       private: true,
       type: "module",
       dependencies: {
-        "@vitejs/plugin-react": "^5.0.0",
-        "@tailwindcss/vite": "^4.1.0",
         "lucide-react": "^1.96.0",
         react: "^19.1.0",
         "react-dom": "^19.1.0",
         "react-router-dom": "^7.6.2",
+      },
+      devDependencies: {
+        "@vitejs/plugin-react": "^5.0.0",
+        "@tailwindcss/vite": "^4.1.0",
         tailwindcss: "^4.1.0",
         typescript: "~5.8.3",
         vite: "^7.0.0",
@@ -108,11 +110,11 @@ function DashboardPage() {
 }
 
 function CustomersPage() {
-  return <PageLayout title="Customers" description="A separate route assembled from the copied page layout." />;
+  return <PageLayout title="Customers" description="A separate route assembled from the copied page layout."><p className="text-sm text-foreground-secondary">Customer records will be connected by the consuming app.</p></PageLayout>;
 }
 
 function SettingsPage() {
-  return <PageLayout title="Settings" description="Application settings belong to the consuming product." />;
+  return <PageLayout title="Settings" description="Application settings belong to the consuming product."><p className="text-sm text-foreground-secondary">Settings state remains consumer-owned.</p></PageLayout>;
 }
 
 function Workspace() {
@@ -140,11 +142,17 @@ export default function App() {
       "src/components/ui/layout/PageLayout.tsx",
       "src/providers/ThemeProvider.tsx",
     ].map((file) => readFile(path.join(fixture, file), "utf8")));
-    assert.doesNotMatch(copiedSource.join("\n"), /vikram-design-system|from\s+["'][^"']*\/\.\.\/\.\.\/\.\.\//, "consumer source must not import from the source repository");
+    assert.doesNotMatch(copiedSource.join("\n"), /vikram-design-system/, "consumer source must not reference the source repository");
+    for (const [index, file] of ["src/App.tsx", "src/main.tsx", "src/components/ui/layout/ApplicationShell.tsx", "src/components/ui/layout/PageLayout.tsx", "src/providers/ThemeProvider.tsx"].entries()) {
+      for (const match of copiedSource[index].matchAll(/from\s+["'](\.[^"']+)["']/g)) {
+        const resolved = path.resolve(fixture, path.dirname(file), match[1]);
+        assert.ok(resolved.startsWith(fixture + path.sep), "relative import must stay inside consumer fixture: " + match[1]);
+      }
+    }
 
     const packageManifest = JSON.parse(await readFile(path.join(fixture, "package.json"), "utf8"));
     for (const dependency of ["react", "react-dom", "react-router-dom", "lucide-react", "vite", "@vitejs/plugin-react", "@tailwindcss/vite", "tailwindcss", "typescript"]) {
-      assert.ok(packageManifest.dependencies[dependency], "consumer dependency must be declared: " + dependency);
+      assert.ok(packageManifest.dependencies[dependency] ?? packageManifest.devDependencies?.[dependency], "consumer dependency must be declared: " + dependency);
     }
 
     await execFileAsync(process.execPath, [
