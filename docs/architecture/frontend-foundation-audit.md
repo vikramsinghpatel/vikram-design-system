@@ -88,3 +88,33 @@ A project-family foundation is complete only after a representative multi-page f
 - Do not duplicate a workflow pattern as a page layout without a clear architectural boundary.
 - Do not add a runtime dependency on this repository to consuming projects; the system remains copy-paste-first.
 - Do not claim zero defects or full WCAG conformance without evidence from repeatable tests.
+
+
+## Status update — AI readiness and validation (December 2026)
+
+The repository has progressed beyond the original baseline described above. This addendum supersedes the earlier status rows where noted.
+
+### Implemented since the baseline
+- A reusable application shell and page layout are present at src/components/ui/layout/ApplicationShell.tsx and PageLayout.tsx.
+- Dashboard and Service Portal page templates are registered alongside the authentication templates.
+- Theme appearance controls support Light, Dark and System; the provider tracks system preference changes and safely persists preferences.
+- scripts/test-foundation.mjs adds Node source-contract checks for theme behavior, appearance control semantics, application navigation and responsive page-layout contracts. npm run build executes these checks.
+- docs/testing/foundation-interaction-test-plan.md records the manual browser verification matrix.
+- AGENTS.md now defines the repository-wide AI assistant contract and canonical source map.
+- docs/ai/assembly-guide.md documents consumer-project assembly, reuse boundaries and registry maintenance.
+- README.md links to the AI instructions, assembly guide and architecture audit.
+
+### Current architecture observations
+- Pattern metadata is centralized in src/patterns/catalog.ts; preview implementations are mapped in src/patterns/registry.tsx; source retrieval is routed through src/lib/sourceCatalog.ts.
+- Component and template discovery are represented in src/config/navigation.ts; component guidance is maintained in src/pages/components/componentDocs.ts; source retrieval is handled by src/lib/sourceCatalog.ts.
+- Source extraction currently returns one selected source file plus a separate usage tab. It removes matching local design-system UI imports before display. The extraction logic still needs dedicated tests for multiline imports, helper/type boundaries and every catalogue ID.
+- The current automated tests are source-contract checks, not rendered component tests or end-to-end browser tests.
+
+### Remaining release-level gaps
+1. Add automated registry consistency tests so every discoverable component, pattern and template resolves to exactly one canonical implementation and source entry.
+2. Add extraction tests covering multiline imports, external imports, local non-UI dependencies, helper declarations, and the no-other-design-system-UI-import rule.
+3. Validate a representative multi-page consuming app in a clean project directory using only copied source and token/theme assets.
+4. Add browser-level interaction and accessibility checks, including keyboard/focus, dialog/drawer behavior, responsive layouts, reduced motion and theme/brand contrast.
+5. Review component APIs and accessibility behavior systematically; a successful portal build is not evidence of WCAG conformance.
+
+The foundation and AI instruction layer are now established, but the project is not yet a fully verified production starter. Completion still requires the clean-consumer assembly proof and repeatable runtime verification described above.
