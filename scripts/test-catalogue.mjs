@@ -70,9 +70,11 @@ test("template navigation IDs match source lookup and template files", async () 
   const templates = await Promise.all([
     read("../src/pages/PortalTemplate.tsx"),
     read("../src/pages/DashboardTemplate.tsx"),
+    read("../src/pages/RecordsTemplate.tsx"),
+    read("../src/pages/SettingsTemplate.tsx"),
     read("../src/pages/AuthenticationTemplates.tsx"),
   ]);
-  for (const name of ["PortalTemplate", "DashboardTemplate", "LoginTemplate", "RegisterTemplate", "OtpVerificationTemplate", "ForgotPasswordTemplate", "ResetPasswordTemplate", "EmailVerificationTemplate", "MfaChallengeTemplate", "InviteAcceptanceTemplate"]) {
+  for (const name of ["PortalTemplate", "DashboardTemplate", "RecordsTemplate", "SettingsTemplate", "LoginTemplate", "RegisterTemplate", "OtpVerificationTemplate", "ForgotPasswordTemplate", "ResetPasswordTemplate", "EmailVerificationTemplate", "MfaChallengeTemplate", "InviteAcceptanceTemplate"]) {
     assert.ok(templates.some((source) => source.includes(name)), "Missing template implementation: " + name);
   }
 });
