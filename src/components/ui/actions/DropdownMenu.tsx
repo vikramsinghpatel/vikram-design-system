@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "../../../lib/cn";
+import { scrollWithinContainer } from "../../../lib/scrollWithinContainer";
 
 export type DropdownItem = { label: string; onSelect?: () => void; disabled?: boolean; destructive?: boolean; selected?: boolean; leadingIcon?: ReactNode; supportingText?: string; trailingText?: string; shortcut?: string; dividerBefore?: boolean };
 export type DropdownMenuProps = { label: string; items: DropdownItem[]; align?: "start" | "end"; variant?: "standard" | "vibrant" };
@@ -13,13 +14,18 @@ export function DropdownMenu({ label, items, align = "start", variant = "standar
   const menuRef = useRef<HTMLDivElement>(null);
   const initialFocusRef = useRef<"first" | "last">("first");
   const hasEnabledItems = items.some((item) => !item.disabled);
+  const focusMenuItem = (item: HTMLButtonElement | undefined) => {
+    if (!item) return;
+    item.focus({ preventScroll: true });
+    scrollWithinContainer(menuRef.current, item);
+  };
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => { if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false); };
     const onFocusIn = (event: FocusEvent) => { if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false); };
     const frame = requestAnimationFrame(() => {
       const controls = Array.from(menuRef.current?.querySelectorAll<HTMLButtonElement>('button[role^="menuitem"]:not(:disabled)') ?? []);
-      (initialFocusRef.current === "last" ? controls[controls.length - 1] : controls[0])?.focus({ preventScroll: true });
+      focusMenuItem(initialFocusRef.current === "last" ? controls[controls.length - 1] : controls[0]);
       initialFocusRef.current = "first";
     });
     document.addEventListener("pointerdown", onPointerDown); document.addEventListener("focusin", onFocusIn);
@@ -32,9 +38,9 @@ export function DropdownMenu({ label, items, align = "start", variant = "standar
     if (event.key === "Tab") { close(false); return; }
     if (!controls.length) return;
     const current = controls.indexOf(document.activeElement as HTMLButtonElement);
-    if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); const direction = event.key === "ArrowDown" ? 1 : -1; const next = current < 0 ? (direction === 1 ? 0 : controls.length - 1) : (current + direction + controls.length) % controls.length; controls[next]?.focus({ preventScroll: true }); }
-    if (event.key === "Home") { event.preventDefault(); controls[0]?.focus({ preventScroll: true }); }
-    if (event.key === "End") { event.preventDefault(); controls[controls.length - 1]?.focus({ preventScroll: true }); }
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); const direction = event.key === "ArrowDown" ? 1 : -1; const next = current < 0 ? (direction === 1 ? 0 : controls.length - 1) : (current + direction + controls.length) % controls.length; focusMenuItem(controls[next]); }
+    if (event.key === "Home") { event.preventDefault(); focusMenuItem(controls[0]); }
+    if (event.key === "End") { event.preventDefault(); focusMenuItem(controls[controls.length - 1]); }
   };
   return <div ref={rootRef} className="relative inline-block text-sm">
     <button ref={triggerRef} id={`${id}-trigger`} type="button" aria-haspopup="menu" aria-expanded={open} aria-controls={open ? `${id}-menu` : undefined} disabled={!hasEnabledItems}
