@@ -34,7 +34,7 @@ function ThemeControls() {
 </ThemeProvider>
 ```
 
-Appearance supports `light`, `dark`, and `system`. Brand values map to generated `data-brand` selectors. Built-in brands are `default`, `ocean`, and `forest`; add new brand overrides in the token source. Keep overrides semantic and avoid hard-coded brand colors in components.
+Appearance supports `light`, `dark`, and `system`. Brand values map to generated `data-brand` selectors. Built-in brands are `default`, `ocean`, and `forest`; add new brand overrides in the token source. Keep overrides semantic and avoid hard-coded brand colors in components. Each built-in brand also supplies paired light/dark Material 3 role overrides under `brands.<name>.m3`. The generator emits scoped M3 role overrides for the selected brand and appearance; unspecified roles retain the base M3 scheme. Define both appearances and keep primary/on-primary and container pairs contrast-safe.
 
 Place the provider above every surface that should respond to theme changes. The document root remains transparent so the provider's themed surface paints the full application, including dark mode.
 

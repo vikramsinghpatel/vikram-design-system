@@ -82,6 +82,27 @@ for (const [brandName, brand] of Object.entries(tokens.brands)) {
   }
 }
 
+const m3ColorRoles = new Set(Object.keys(tokens.m3.color.light));
+for (const [brandName, brand] of Object.entries(tokens.brands)) {
+  if (brand.m3 !== undefined) {
+    for (const themeName of ["light", "dark"]) {
+      const overrides = brand.m3[themeName];
+      if (!overrides || typeof overrides !== "object" || Array.isArray(overrides)) {
+        throw new Error(`Brand ${brandName} must define M3 light and dark role overrides.`);
+      }
+      for (const [role, value] of Object.entries(overrides)) {
+        if (!m3ColorRoles.has(role)) throw new Error(`Unknown M3 color role in brand ${brandName}: ${role}`);
+        if (typeof value !== "string" || !/^#[0-9a-fA-F]{6}$/.test(value)) {
+          throw new Error(`M3 brand color ${brandName}/${themeName}/${role} must be a six-digit hex value.`);
+        }
+      }
+      for (const role of ["primary", "on-primary", "primary-container", "on-primary-container", "surface-tint", "inverse-primary"]) {
+        if (!Object.hasOwn(overrides, role)) throw new Error(`Brand ${brandName} is missing M3 ${themeName} role: ${role}`);
+      }
+    }
+  }
+}
+
 const toHex = (value, colors) => {
   const resolved = value.startsWith("$") ? tokens.primitives.color[value.slice(1)] : value;
   if (/^#[0-9a-fA-F]{6}$/.test(resolved)) return resolved;
@@ -228,6 +249,11 @@ const lines = [
   "}",
   ...Object.entries(tokens.brands).filter(([name]) => name !== "default").map(([name, brand]) =>
     `[data-brand="${name}"] {\n${declarations("color", brand.color, primitive)}\n}`
+  ),
+  ...Object.entries(tokens.brands).flatMap(([name, brand]) =>
+    brand.m3 ? ["light", "dark"].map((themeName) =>
+      `[data-brand="${name}"][data-theme="${themeName}"] {\\n${declarations("m3-color", brand.m3[themeName])}\\n}`
+    ) : []
   ),
   ":root, [data-theme], [data-brand] {",
   "  --ds-background: var(--vds-color-background);",
