@@ -41,7 +41,6 @@ export function BrandingPage() {
         </div>
         <ThemeProvider
           defaultAppearance="light"
-          defaultBrand="acme"
           persist={false}
           themeTokens={{
             "--vds-color-primary": "#1d4ed8",
@@ -71,7 +70,6 @@ export function BrandingPage() {
           Pass a stable brand key and semantic overrides to ThemeProvider. Supply primary, hover, active and on-primary roles. Keep the appearance-specific focus role from the system unless you provide and validate separate accessible values for each appearance.
         </p>
         <pre className="mt-4 overflow-x-auto rounded-lg bg-surface-muted p-4 text-xs leading-5 text-foreground-secondary"><code>{`<ThemeProvider
-  defaultBrand="acme"
   persist={false}
   themeTokens={{
     "--vds-color-primary": "#1d4ed8",
