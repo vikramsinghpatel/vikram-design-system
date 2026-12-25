@@ -8,18 +8,16 @@ import {
   Layers3,
   LayoutDashboard,
   Menu,
-  Moon,
   PanelsTopLeft,
   Palette,
   PanelLeftClose,
   PanelLeftOpen,
-  Sun,
   X,
-  Monitor,
   Workflow,
 } from "lucide-react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { useTheme, type Appearance } from "../providers/ThemeProvider";
+import { useTheme } from "../providers/ThemeProvider";
+import { AppearanceSwitcher } from "../components/ui/layout/AppearanceSwitcher";
 import {
   primaryNavigation,
   documentationNavigation,
@@ -45,12 +43,6 @@ const resourceIcons = {
   developers: Code2,
 };
 
-const appearanceOptions: { value: Appearance; label: string; Icon: typeof Sun }[] = [
-  { value: "light", label: "Light theme", Icon: Sun },
-  { value: "dark", label: "Dark theme", Icon: Moon },
-  { value: "system", label: "Use device theme", Icon: Monitor },
-];
-
 function getActiveSection(pathname: string) {
   const librarySection = primaryNavigation.find((item) =>
     item.key !== "get-started" && pathname.startsWith(`/${item.key}`),
@@ -62,7 +54,7 @@ function getActiveSection(pathname: string) {
 }
 
 export function DocumentationLayout() {
-  const { appearance, setAppearance, brand, setBrand } = useTheme();
+  const { brand, setBrand } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
