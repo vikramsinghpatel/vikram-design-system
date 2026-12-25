@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { CornerDownLeft, Search } from "lucide-react";
+import { scrollWithinContainer } from "../../../lib/scrollWithinContainer";
 
 export type CommandPaletteItem = {
   label: string;
@@ -35,6 +36,7 @@ export function CommandPalette({
   const openerRef = useRef<HTMLElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const resultsContainerRef = useRef<HTMLDivElement>(null);
   const listId = useId();
   const instructionsId = useId();
 
@@ -90,7 +92,7 @@ export function CommandPalette({
 
     if (open && !dialog.open) {
       dialog.showModal();
-      const frame = requestAnimationFrame(() => inputRef.current?.focus());
+      const frame = requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
       return () => cancelAnimationFrame(frame);
     }
 
@@ -99,7 +101,7 @@ export function CommandPalette({
       const opener = openerRef.current;
       const fallback = triggerRef.current;
       requestAnimationFrame(() => {
-        (opener?.isConnected ? opener : fallback)?.focus();
+        (opener?.isConnected ? opener : fallback)?.focus({ preventScroll: true });
       });
       openerRef.current = null;
     }
@@ -149,7 +151,7 @@ export function CommandPalette({
   }, [results]);
 
   useEffect(() => {
-    if (open && results.length) optionRefs.current[selectedIndex]?.scrollIntoView({ block: "nearest" });
+    if (open && results.length) scrollWithinContainer(resultsContainerRef.current, optionRefs.current[selectedIndex]);
   }, [selectedIndex, open, results.length]);
 
   const selectItem = (item: CommandPaletteItem) => {
@@ -213,6 +215,7 @@ export function CommandPalette({
           <Search aria-hidden="true" className="size-5 text-[var(--vds-m3-color-on-surface-variant)]" />
           <input
             ref={inputRef}
+            autoFocus
             type="search"
             role="combobox"
             aria-label="Search commands"
@@ -231,7 +234,7 @@ export function CommandPalette({
           <kbd className="rounded border border-[var(--vds-m3-color-outline-variant)] px-1.5 py-0.5 text-xs text-[var(--vds-m3-color-on-surface-variant)]">ESC</kbd>
         </div>
 
-        <div className="max-h-[min(60vh,460px)] overflow-y-auto p-2">
+        <div ref={resultsContainerRef} className="max-h-[min(60vh,460px)] overflow-y-auto p-2">
           {results.length ? (
             <div id={listId} role="listbox" aria-label="Command results">
               {groupedResults.map((group) => (
