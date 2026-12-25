@@ -86,7 +86,7 @@ export function CommandPalette({
     return () => window.removeEventListener("keydown", handleShortcut, true);
   }, [enableShortcut]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
@@ -215,7 +215,6 @@ export function CommandPalette({
           <Search aria-hidden="true" className="size-5 text-[var(--vds-m3-color-on-surface-variant)]" />
           <input
             ref={inputRef}
-            autoFocus
             type="search"
             role="combobox"
             aria-label="Search commands"
