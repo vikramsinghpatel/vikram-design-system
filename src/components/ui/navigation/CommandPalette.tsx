@@ -90,13 +90,13 @@ export function CommandPalette({
     const dialog = dialogRef.current;
     if (!dialog) return;
 
-    if (open && !dialog.open) {
-      dialog.showModal();
+    if (open) {
+      if (!dialog.open) dialog.showModal();
       const frame = requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
       return () => cancelAnimationFrame(frame);
     }
 
-    if (!open && dialog.open) {
+    if (dialog.open) {
       dialog.close();
       const opener = openerRef.current;
       const fallback = triggerRef.current;
