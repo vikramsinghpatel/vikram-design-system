@@ -227,7 +227,7 @@ export function Combobox({
               updateValue("");
               setOpen(true);
               setActiveIndex(-1);
-              inputRef.current?.focus();
+              inputRef.current?.focus({ preventScroll: true });
             }}
             className="absolute inset-y-0 right-2 flex items-center text-[var(--vds-m3-color-on-surface-variant)] hover:text-[var(--vds-m3-color-on-surface)] focus-visible:outline-2 focus-visible:outline-[var(--vds-m3-color-primary)]"
           >
@@ -247,7 +247,7 @@ export function Combobox({
           disabled={disabled}
           value={selectedValue}
           onChange={() => undefined}
-          onInvalid={() => inputRef.current?.focus()}
+          onInvalid={() => inputRef.current?.focus({ preventScroll: true })}
           className="sr-only"
         />
       )}
