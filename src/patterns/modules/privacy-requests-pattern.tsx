@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Badge, Button } from "../../components/ui";
+import { Badge, Button, Select } from "../../components/ui";
 
 export function PrivacyRequestsPattern() {
   const [kind, setKind] = useState("Access my data");
