@@ -144,7 +144,7 @@ function CustomerCreatePage() {
 
 function SignInPage() {
   const [submitted, setSubmitted] = useState(false);
-  return <PageLayout title="Sign in" description="A consumer-owned authentication entry point." width="narrow">
+  return <PageLayout title="Sign in" description="A consumer-owned authentication entry point." width="reading">
     <form className="space-y-4 rounded-xl border border-border bg-surface p-5" onSubmit={(event) => { event.preventDefault(); setSubmitted(true); }}>
       <label className="block text-sm font-medium">Work email<input required type="email" autoComplete="username" className="mt-1 block w-full rounded-lg border border-border bg-background px-3 py-2" /></label>
       <label className="block text-sm font-medium">Password<input required type="password" autoComplete="current-password" className="mt-1 block w-full rounded-lg border border-border bg-background px-3 py-2" /></label>
