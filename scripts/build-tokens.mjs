@@ -302,6 +302,7 @@ const lines = [
   "  --vds-color-secondary-hover: color-mix(in srgb, var(--vds-color-primary) 18%, var(--vds-color-surface));",
   "  --vds-color-secondary-active: color-mix(in srgb, var(--vds-color-primary) 24%, var(--vds-color-surface));",
   "  --vds-color-secondary-foreground: var(--vds-color-primary);",
+  "  --vds-color-focus: var(--vds-color-primary);",
   "  --vds-m3-color-primary: var(--vds-color-primary);",
   "  --vds-m3-color-on-primary: var(--vds-color-on-primary);",
   "  --vds-m3-color-primary-container: color-mix(in srgb, var(--vds-color-primary) 12%, var(--vds-color-surface));",
