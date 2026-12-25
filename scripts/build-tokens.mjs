@@ -258,8 +258,8 @@ const lines = [
         `  --vds-color-primary-active: color-mix(in srgb, ${brand.m3.dark.primary} 76%, white);`,
         `  --vds-color-on-primary: ${brand.m3.dark["on-primary"]};`,
         `  --vds-color-focus: ${brand.m3.dark.primary};`,
-      ].join("\\n") : "";
-      return `[data-brand="${name}"][data-theme="${themeName}"] {\\n${declarations("m3-color", brand.m3[themeName])}${darkSemantic ? "\\n" + darkSemantic : ""}\\n}`;
+      ].join("\n") : "";
+      return `[data-brand="${name}"][data-theme="${themeName}"] {\n${declarations("m3-color", brand.m3[themeName])}${darkSemantic ? "\n" + darkSemantic : ""}\n}`;
     }) : []
   ),
   ":root, [data-theme], [data-brand] {",
