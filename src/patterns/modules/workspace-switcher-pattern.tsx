@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button } from "../../components/ui";
+import { Button, Select } from "../../components/ui";
 
 export function WorkspaceSwitcherPattern() {
   const [active, setActive] = useState("Northstar Studio");
