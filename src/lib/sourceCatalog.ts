@@ -154,7 +154,7 @@ export async function getTemplateSource(id: string): Promise<SourceFile | null> 
 export async function getSourceBundle(source: SourceFile): Promise<SourceBundle> {
   const content = source.content
     .split("\n")
-    .filter((line) => !/^import .*from ["'](?:\.\.?\/)+(?:components\/[^"']+|ui)["'];?$/.test(line))
+    .filter((line) => !/^import .*from ["\'](?:\\.\\.?\\/)+(?:components\\/[^"\']+|(?:actions|data-display|feedback|forms|layout|loading|navigation|overlays)\\/[^"\']+)["\'];?$/.test(line))
     .join("\n");
   return { files: [{ ...source, content }] };
 }
