@@ -28,7 +28,7 @@ const objectBlock = (source, name, nextMarker) => {
   return source.slice(start, end < 0 ? undefined : end);
 };
 
-test("every pattern catalogue item has exactly one preview and source mapping", () => {
+test("every pattern catalogue item has exactly one preview and source mapping", async () => {
   const ids = matches(patterns, /\bid:\s*"([^"]+)"/g);
   const registryIds = matches(registry, /^\s*"([^"]+)":\s*\{/gm);
   const sourceMap = objectBlock(sourceCatalog, "const patternFilesById", "function toPascalCase");
