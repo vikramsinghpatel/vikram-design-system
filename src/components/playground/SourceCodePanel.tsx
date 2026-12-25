@@ -6,11 +6,6 @@ import { Highlight, themes, type Language } from "prism-react-renderer";
 
 type SourceCodePanelProps = { title: string; source: string; filename: string; usage?: string; usageFilename?: string };
 
-function getPackageName(request: string) {
-  if (request.startsWith("@")) return request.split("/").slice(0, 2).join("/");
-  return request.split("/")[0];
-}
-
 function getLanguage(path: string): Language {
   const extension = path.split(".").pop()?.toLowerCase();
   if (extension === "css") return "css";
