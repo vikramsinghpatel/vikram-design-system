@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 test("documentation portal exposes its main landmark and skip link", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Vikram Design System" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Build clear, consistent product experiences." })).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to main content" })).toBeFocused();
   await page.keyboard.press("Enter");
