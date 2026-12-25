@@ -32,7 +32,7 @@ test("every pattern catalogue item has exactly one preview and source mapping", 
   const ids = matches(patterns, /\bid:\s*"([^"]+)"/g);
   const registryIds = matches(registry, /^\s*"([^"]+)":\s*\{/gm);
   const sourceMap = objectBlock(sourceCatalog, "const patternFilesById", "function toPascalCase");
-  const sourceIds = matches(sourceMap, /^\s*"([^"]+)":/gm);
+  const sourceIds = matches(sourceMap, /"([^"]+)":\s*"[^"]+\.tsx"/g);
   assert.equal(new Set(ids).size, ids.length, "pattern IDs must be unique");
   assert.deepEqual([...registryIds].sort(), [...ids].sort(), "preview registry must match catalogue");
   assert.deepEqual([...sourceIds].sort(), [...ids].sort(), "source map must match catalogue");
