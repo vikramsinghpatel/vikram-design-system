@@ -123,7 +123,7 @@ export function SourceCodePanel({ title, source, filename }: SourceCodePanelProp
                 className={`flex max-w-64 shrink-0 items-center gap-2 border-r border-[#34363b] px-3 py-2 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#8ab4f8] ${selected ? "border-t-2 border-t-[#8ab4f8] bg-[#1e1e1e] text-[#e4e4e7]" : "border-t-2 border-t-transparent text-[#a1a1aa] hover:bg-[#2d2d30] hover:text-[#e4e4e7]"}`}
               >
                 <FileCode2 aria-hidden="true" size={14} className="shrink-0 text-[#75beff]" />
-                <span className="truncate">{file.path.replace(/^src\\//, "")}</span>
+                <span className="truncate">{file.path.replace(/^src\//, "")}</span>
               </button>
             );
           })}
