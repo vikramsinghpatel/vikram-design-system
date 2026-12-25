@@ -44,6 +44,7 @@ test("dropdown option navigation never scrolls the document", async () => {
   const combobox = await read("../src/components/ui/forms/Combobox.tsx");
   assert.match(menu, /focus\(\{ preventScroll: true \}\)/);
   assert.match(palette, /focus\(\{ preventScroll: true \}\)/);
+  assert.match(palette, /if \(open\) \{\s*if \(!dialog\.open\) dialog\.showModal\(\);/);
   assert.match(multiSelect, /focus\(\{ preventScroll: true \}\)/);
   assert.match(datePicker, /target\.focus\(\{ preventScroll: true \}\)/);
   assert.match(timePicker, /focus\(\{ preventScroll: true \}\)/);
