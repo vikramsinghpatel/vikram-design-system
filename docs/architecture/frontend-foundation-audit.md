@@ -146,3 +146,28 @@ The consumer fixture now creates its own package manifest, Vite configuration an
 The fixture now compiles five consumer-owned routes: dashboard, customer list, customer creation form, settings and sign-in. The CRUD form and sign-in flow are demonstration-only and explicitly do not claim backend persistence or a connected authentication provider. The fixture also verifies that relative source imports remain inside the copied consumer tree and that built JS/CSS assets are emitted.
 
 This closes the clean dependency-install and representative consumer compilation gap at the foundation level. It does not yet validate copied canonical workflow-pattern or authentication-template implementations in a clean consumer, nor browser interactions, real authentication, persistence, accessibility or visual behavior. Those remain release-level gaps.
+
+
+## Consolidated status — December 25, 2026
+
+This section is the current status correction for the older baseline and addendum above. Historical baseline observations are retained for context; use this section for the current state.
+
+### Implemented and automated
+- React 19, TypeScript, Tailwind CSS v4, generated token CSS and light/dark/system theme foundation.
+- Reusable `ApplicationShell` and `PageLayout`, plus Dashboard and Service Portal page templates and eight authentication journeys.
+- Canonical pattern catalogue, preview registry and source lookup for the current component, pattern and template inventories.
+- Source extraction checks for every catalogue entry, including selected-source boundaries, package imports, required non-UI local imports and marketing pattern isolation.
+- Independent consumer assembly test: clean fixture-owned `npm ci`, strict TypeScript check and Vite production build for copied foundation, canonical list-detail workflow, authentication template and consumer-owned routes. This is a compile/portability test, not a browser interaction test.
+- Root `AGENTS.md`, AI assembly guide and source-of-truth contract.
+- Machine-readable project-family recipes in `src/config/projectProfiles.ts` for SaaS admin, e-commerce/marketplace, public service portal, marketing site and internal operations. Every referenced template and pattern ID is checked by `scripts/test-project-profiles.mjs` during the production build.
+
+### Still required before calling the whole starter engine release-ready
+1. **Full page-template coverage:** dedicated complete page templates for CRUD list/detail/create/edit, commerce catalogue/product/cart/checkout/orders, SaaS team/billing/integrations/settings and public service tracking. Current project profiles map existing patterns to these route families; they do not mean all those full page templates already exist.
+2. **Browser interaction verification:** run the documented viewport and keyboard matrix against the rendered portal and representative consumer pages. The current CI does not run a browser.
+3. **Accessibility verification:** add and run browser-based axe checks, then manually verify keyboard flows, focus restoration, screen-reader output, contrast across theme/brand combinations, reduced motion, zoom/reflow and touch targets. No full WCAG conformance claim is made.
+4. **Visual regression:** establish representative page baselines and review responsive changes.
+5. **Component quality review:** complete API, semantic, state, keyboard and responsive review across the full component catalogue.
+6. **Release evidence:** record actual browser and assistive-technology outcomes; keep these separate from static source-contract tests.
+
+### Release status
+The repository has a reusable foundation, broad workflow catalogue, AI assembly map and clean-consumer compilation gate. It is **not yet a fully verified production-ready starter engine** until the remaining page-template, browser, accessibility and visual validation work above is completed.
