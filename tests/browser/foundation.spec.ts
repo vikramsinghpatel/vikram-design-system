@@ -56,13 +56,37 @@ test("select popups do not move the document when opened", async ({ page }) => {
 });
 
 test("dashboard and service portal templates render without horizontal overflow", async ({ page }) => {
-  for (const route of ["/templates/dashboard", "/templates/portal"]) {
+  for (const route of ["/templates/dashboard", "/templates/portal", "/templates/records", "/templates/settings"]) {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(route);
     await expect(page.locator("#main-content")).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     expect(overflow, `Unexpected horizontal overflow on ${route}`).toBe(false);
   }
+});
+
+
+test("unknown routes render a useful 404 page instead of redirecting home", async ({ page }) => {
+  await page.goto("/unknown-route");
+  await expect(page).toHaveURL(/\\/unknown-route$/);
+  await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Back to overview" })).toHaveAttribute("href", "/");
+});
+
+test("dropdown menu keyboard navigation keeps focus and document scroll stable", async ({ page }) => {
+  await page.goto("/components/dropdown-menu");
+  const trigger = page.getByRole("button", { name: "Actions" });
+  await trigger.scrollIntoViewIfNeeded();
+  const before = await page.evaluate(() => window.scrollY);
+  await trigger.click();
+  const menu = page.getByRole("menu");
+  await expect(menu).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: /Edit details/ })).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("menuitem", { name: /Duplicate/ })).toBeFocused();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(before);
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
 });
 
 test("core portal surfaces pass serious and critical axe checks across supported themes", async ({ page }) => {
@@ -93,7 +117,7 @@ test("core portal surfaces pass serious and critical axe checks across supported
     }
   }
 
-  for (const route of ["/branding", "/components", "/patterns", "/templates", "/templates/dashboard", "/templates/portal"]) {
+  for (const route of ["/branding", "/components", "/patterns", "/templates", "/templates/dashboard", "/templates/portal", "/templates/records", "/templates/settings", "/unknown-route"]) {
     await page.goto(route);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
