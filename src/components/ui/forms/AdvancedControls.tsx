@@ -110,7 +110,7 @@ export function DatePicker({
       if (event.key === "Escape") {
         event.preventDefault();
         setOpen(false);
-        triggerRef.current?.focus();
+        triggerRef.current?.focus({ preventScroll: true });
       }
     };
     const onFocusIn = (event: FocusEvent) => {
@@ -165,8 +165,8 @@ export function DatePicker({
     focusDayRef.current = false;
     const frame = requestAnimationFrame(() => {
       const target = dayRefs.current.get(focusedDate);
-      if (target && !target.disabled) target.focus();
-      else popupRef.current?.querySelector<HTMLElement>("select, button:not(:disabled)")?.focus();
+      if (target && !target.disabled) target.focus({ preventScroll: true });
+      else popupRef.current?.querySelector<HTMLElement>("select, button:not(:disabled)")?.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
   }, [open, month, focusedDate]);
