@@ -137,3 +137,12 @@ The extraction path has been tightened in three areas:
 The new audit also checks that each catalogue lookup returns a non-empty selected implementation, component usage examples exist, local relative imports resolve to repository files, and source bundles do not retain imports from the copied UI library.
 
 This is source-level extraction verification. It does not claim that every copied example has been independently installed and browser-executed in a clean consumer application; that remains a separate validation phase.
+
+
+## Clean consumer validation update — 25 December 2026
+
+The consumer fixture now creates its own package manifest, Vite configuration and lockfile, then performs a real `npm ci` in the temporary consumer directory. TypeScript and Vite run from that consumer's own installed dependencies; the fixture no longer borrows the source repository's TypeScript or Vite runtime.
+
+The fixture now compiles five consumer-owned routes: dashboard, customer list, customer creation form, settings and sign-in. The CRUD form and sign-in flow are demonstration-only and explicitly do not claim backend persistence or a connected authentication provider. The fixture also verifies that relative source imports remain inside the copied consumer tree and that built JS/CSS assets are emitted.
+
+This closes the clean dependency-install and representative consumer compilation gap at the foundation level. It does not yet validate copied canonical workflow-pattern or authentication-template implementations in a clean consumer, nor browser interactions, real authentication, persistence, accessibility or visual behavior. Those remain release-level gaps.
