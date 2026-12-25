@@ -21,8 +21,8 @@ export function Progress({ value, max = 100, label, labelId, showValue = true, c
     <div className={cn("w-full", className)}>
       {(label || showValue) && (
         <div className="mb-2 flex items-center justify-between gap-3 text-xs">
-          {label && <span id={accessibleLabelId ?? generatedLabelId} className="font-medium text-foreground">{label}</span>}
-          {showValue && <span aria-hidden="true" className="tabular-nums text-foreground-secondary">{Math.round(percent)}%</span>}
+          {label && <span id={accessibleLabelId ?? generatedLabelId} className="font-medium text-[var(--vds-m3-color-on-surface)]">{label}</span>}
+          {showValue && <span aria-hidden="true" className="tabular-nums text-[var(--vds-m3-color-on-surface-variant)]">{Math.round(percent)}%</span>}
         </div>
       )}
       <div
@@ -33,9 +33,9 @@ export function Progress({ value, max = 100, label, labelId, showValue = true, c
         aria-valuemax={safeMax}
         aria-valuenow={safeValue}
         aria-valuetext={`${Math.round(percent)}%`}
-        className="h-2 overflow-hidden rounded-full bg-surface-subtle"
+        className="h-2 overflow-hidden rounded-full bg-[var(--vds-m3-color-surface-container-high)]"
       >
-        <div className="h-full rounded-full bg-primary transition-[width] duration-200 motion-reduce:transition-none" style={{ width: percent + "%" }} />
+        <div className="h-full rounded-full bg-[var(--vds-m3-color-primary)] transition-[width] duration-200 motion-reduce:transition-none" style={{ width: percent + "%" }} />
       </div>
     </div>
   );

@@ -50,7 +50,6 @@ export function DropdownMenu({ label, items }: DropdownMenuProps) {
       return;
     }
     if (event.key === "Tab") {
-      // Return to the trigger before the browser moves to the next tab stop.
       close();
       return;
     }
@@ -59,9 +58,7 @@ export function DropdownMenu({ label, items }: DropdownMenuProps) {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       const direction = event.key === "ArrowDown" ? 1 : -1;
-      const next = current < 0
-        ? (direction === 1 ? 0 : controls.length - 1)
-        : (current + direction + controls.length) % controls.length;
+      const next = current < 0 ? (direction === 1 ? 0 : controls.length - 1) : (current + direction + controls.length) % controls.length;
       controls[next]?.focus();
     }
     if (event.key === "Home") { event.preventDefault(); controls[0]?.focus(); }
@@ -89,7 +86,7 @@ export function DropdownMenu({ label, items }: DropdownMenuProps) {
             setOpen(true);
           }
         }}
-        className="flex h-9 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-sm font-medium transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50"
+        className="relative isolate flex h-9 items-center gap-2 overflow-hidden rounded-[var(--vds-m3-shape-full)] border border-[var(--vds-m3-color-outline)] bg-[var(--vds-m3-color-surface-container-low)] px-3 text-sm font-medium text-[var(--vds-m3-color-on-surface)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-m3-color-primary)] before:content-[''] before:pointer-events-none before:absolute before:inset-0 before:bg-current before:opacity-0 hover:before:opacity-[var(--vds-m3-state-layer-hover)] focus-visible:before:opacity-[var(--vds-m3-state-layer-focus)] active:before:opacity-[var(--vds-m3-state-layer-pressed)] disabled:pointer-events-none disabled:opacity-50"
       >
         {label}
         <ChevronDown aria-hidden="true" size={16} className={cn("shrink-0 transition-transform", open && "rotate-180")} />
@@ -102,7 +99,7 @@ export function DropdownMenu({ label, items }: DropdownMenuProps) {
           aria-orientation="vertical"
           aria-labelledby={`${id}-trigger`}
           onKeyDown={onMenuKeyDown}
-          className="absolute left-0 top-full z-50 mt-2 min-w-48 rounded-lg border border-border bg-surface p-1 shadow-[var(--elevation-overlay)]"
+          className="absolute left-0 top-full z-50 mt-2 min-w-48 rounded-[var(--vds-m3-shape-medium)] border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface-container)] p-1 shadow-[var(--vds-m3-elevation-shadow-level2)]"
         >
           {items.map((item, index) => (
             <button
@@ -112,15 +109,11 @@ export function DropdownMenu({ label, items }: DropdownMenuProps) {
               tabIndex={-1}
               disabled={item.disabled}
               onClick={() => {
-                try {
-                  item.onSelect?.();
-                } finally {
-                  close();
-                }
+                try { item.onSelect?.(); } finally { close(); }
               }}
               className={cn(
-                "flex min-h-9 w-full items-center rounded-md px-3 py-2 text-left text-sm transition-colors hover:bg-surface-muted focus-visible:bg-surface-muted focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40",
-                item.destructive ? "text-danger" : "text-foreground",
+                "relative isolate flex min-h-10 w-full items-center overflow-hidden rounded-[var(--vds-m3-shape-extra-small)] px-3 py-2 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[var(--vds-m3-color-primary)] before:content-[''] before:pointer-events-none before:absolute before:inset-0 before:bg-current before:opacity-0 hover:before:opacity-[var(--vds-m3-state-layer-hover)] focus-visible:before:opacity-[var(--vds-m3-state-layer-focus)] active:before:opacity-[var(--vds-m3-state-layer-pressed)] disabled:cursor-not-allowed disabled:opacity-40",
+                item.destructive ? "text-[var(--vds-m3-color-error)]" : "text-[var(--vds-m3-color-on-surface)]",
               )}
             >
               {item.label}

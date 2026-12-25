@@ -49,12 +49,12 @@ export function EmptyState({ icon = "inbox", title, description, action, classNa
   const Icon = typeof icon === "string" ? icons[icon] ?? Inbox : null;
 
   return (
-    <div className={cn("flex min-h-48 flex-col items-center justify-center rounded-xl border border-dashed border-border bg-surface px-6 py-8 text-center", className)}>
-      <span aria-hidden="true" className="mb-3 inline-flex text-3xl text-foreground-tertiary">
+    <div className={cn("flex min-h-48 flex-col items-center justify-center rounded-[var(--vds-m3-shape-large)] border border-dashed border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface-container-low)] px-6 py-8 text-center", className)}>
+      <span aria-hidden="true" className="mb-3 inline-flex text-[var(--vds-m3-color-on-surface-variant)]">
         {Icon ? <Icon className="size-8" strokeWidth={1.6} /> : icon}
       </span>
-      <h3 className="text-sm font-semibold text-foreground">{title}</h3>
-      {description && <p className="mt-1.5 max-w-sm text-sm leading-6 text-foreground-secondary">{description}</p>}
+      <h3 className="text-sm font-semibold text-[var(--vds-m3-color-on-surface)]">{title}</h3>
+      {description && <p className="mt-1.5 max-w-sm text-sm leading-6 text-[var(--vds-m3-color-on-surface-variant)]">{description}</p>}
       {action && <div className="mt-4">{action}</div>}
     </div>
   );

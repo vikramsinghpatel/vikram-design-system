@@ -5,17 +5,13 @@ export type SkeletonProps = HTMLAttributes<HTMLDivElement> & {
   animate?: boolean;
 };
 
-export function Skeleton({
-  className,
-  animate = true,
-  ...props
-}: SkeletonProps) {
+export function Skeleton({ className, animate = true, ...props }: SkeletonProps) {
   return (
     <div
       {...props}
       aria-hidden="true"
       className={cn(
-        "rounded-md bg-skeleton",
+        "rounded-[var(--vds-m3-shape-extra-small)] bg-[var(--vds-m3-color-surface-container-high)]",
         animate && "animate-pulse motion-reduce:animate-none",
         className,
       )}
@@ -36,7 +32,7 @@ export function SkeletonText({ className }: SkeletonTextProps) {
 
 export function SkeletonCard() {
   return (
-    <div className="rounded-xl border border-border bg-surface p-4" aria-hidden="true">
+    <div className="rounded-[var(--vds-m3-shape-large)] border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface-container-low)] p-4" aria-hidden="true">
       <div className="flex items-center gap-3">
         <Skeleton className="size-10 rounded-full" />
         <div className="flex-1 space-y-2">
@@ -45,7 +41,7 @@ export function SkeletonCard() {
         </div>
       </div>
       <SkeletonText className="mt-5" />
-      <Skeleton className="mt-5 h-28 w-full rounded-lg" />
+      <Skeleton className="mt-5 h-28 w-full rounded-[var(--vds-m3-shape-medium)]" />
     </div>
   );
 }
