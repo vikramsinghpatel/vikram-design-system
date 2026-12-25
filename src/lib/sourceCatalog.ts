@@ -55,7 +55,7 @@ function normalizePath(path: string) {
 }
 
 function extractComponentSource(source: string, name: string) {
-  const declarations = [...source.matchAll(/^(?:export\\s+)?(?:type|interface|const|let|var|function|class)\\s+(\\w+)/gm)]
+  const declarations = [...source.matchAll(/^(?:export\s+)?(?:type|interface|const|let|var|function|class)\s+(\w+)/gm)]
     .map((match, index, all) => ({
       name: match[1],
       start: match.index ?? 0,
@@ -71,20 +71,20 @@ function extractComponentSource(source: string, name: string) {
     changed = false;
     for (const declaration of declarations) {
       if (included.has(declaration.name)) continue;
-      const reference = new RegExp('\\\\b' + declaration.name + '\\\\b');
+      const reference = new RegExp("\\b" + declaration.name + "\\b");
       if (reference.test(combined)) {
         included.add(declaration.name);
-        combined += '\\n' + source.slice(declaration.start, declaration.end);
+        combined += "\n" + source.slice(declaration.start, declaration.end);
         changed = true;
       }
     }
   }
 
-  const imports = source.split('\\n').filter((line) => line.startsWith('import '));
+  const imports = source.split("\n").filter((line) => line.startsWith("import "));
   const selected = declarations
     .filter((declaration) => included.has(declaration.name))
     .map((declaration) => source.slice(declaration.start, declaration.end).trim());
-  return [...imports, '', ...selected].join('\\n\\n');
+  return [...imports, "", ...selected].join("\n\n");
 }
 
 export async function getComponentSource(id: string): Promise<SourceFile | null> {
