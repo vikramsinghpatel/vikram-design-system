@@ -142,8 +142,6 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-route
 import { LayoutDashboard, ListFilter, Settings, Users } from "lucide-react";
 import { ListDetailPattern } from "./patterns/modules/list-detail-pattern";
 import { LoginTemplate } from "./pages/AuthenticationTemplates";
-import { ListDetailPattern } from "./patterns/modules/list-detail-pattern";
-import { LoginTemplate } from "./pages/AuthenticationTemplates";
 import { ApplicationShell } from "./components/ui/layout/ApplicationShell";
 import { PageLayout, ResponsiveGrid } from "./components/ui/layout/PageLayout";
 import { ThemeProvider } from "./providers/ThemeProvider";
