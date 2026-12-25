@@ -5,6 +5,8 @@ import { templateGroups } from "../config/navigation";
 
 const descriptions: Record<string, string> = {
   dashboard: "Application shell with metrics, navigation and activity.",
+  records: "A searchable records workspace with list, detail and create/edit flows.",
+  settings: "A complete account and workspace settings experience with focused sections.",
   login: "Sign in to an existing account with a clear recovery path.",
   register: "Create an account and capture the details needed to get started.",
   "otp-verification": "Verify identity with a one-time code sent to a trusted channel.",
