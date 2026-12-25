@@ -15,12 +15,12 @@ export type ButtonProps = ButtonBaseProps & (
 );
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-primary text-on-primary hover:bg-primary-hover shadow-xs",
-  secondary: "bg-secondary text-secondary-foreground hover:bg-secondary-hover",
-  outline: "border border-border bg-surface text-foreground hover:bg-surface-muted",
-  ghost: "text-foreground hover:bg-surface-muted",
-  destructive: "border border-danger/25 bg-danger/10 text-danger hover:bg-danger/15",
-  link: "px-0 text-primary underline-offset-4 hover:underline",
+  primary: "bg-[var(--vds-m3-color-primary)] text-[var(--vds-m3-color-on-primary)]",
+  secondary: "bg-[var(--vds-m3-color-secondary-container)] text-[var(--vds-m3-color-on-secondary-container)]",
+  outline: "border border-[var(--vds-m3-color-outline)] bg-[var(--vds-m3-color-surface)] text-[var(--vds-m3-color-on-surface)]",
+  ghost: "text-[var(--vds-m3-color-on-surface)]",
+  destructive: "bg-[var(--vds-m3-color-error)] text-[var(--vds-m3-color-on-error)]",
+  link: "px-0 text-[var(--vds-m3-color-primary)] underline-offset-4 hover:underline",
 };
 
 const sizes: Record<ButtonSize, string> = {
@@ -40,7 +40,7 @@ export function Button({
   return (
     <button
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50",
+        "relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-[var(--vds-m3-shape-full)] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-m3-color-primary)] disabled:pointer-events-none disabled:opacity-50 before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 before:transition-opacity hover:before:opacity-[var(--vds-m3-state-layer-hover)] focus-visible:before:opacity-[var(--vds-m3-state-layer-focus)] active:before:opacity-[var(--vds-m3-state-layer-pressed)]",
         variants[variant],
         iconOnly ? { sm: "size-8 p-0", md: "size-9 p-0", lg: "size-11 p-0" }[size] : sizes[size],
         className,
