@@ -65,8 +65,34 @@ test("dashboard and service portal templates render without horizontal overflow"
   }
 });
 
-test("core portal surfaces have no serious or critical automated accessibility violations", async ({ page }) => {
-  for (const route of ["/", "/branding", "/templates/dashboard"]) {
+test("core portal surfaces pass serious and critical axe checks across supported themes", async ({ page }) => {
+  await page.goto("/");
+  const appearances = [
+    { label: "Light theme", value: "light" },
+    { label: "Dark theme", value: "dark" },
+  ];
+  const brands = [
+    { label: "Default brand", value: "default" },
+    { label: "Ocean", value: "ocean" },
+    { label: "Forest", value: "forest" },
+  ];
+
+  for (const appearance of appearances) {
+    await page.getByRole("button", { name: appearance.label }).click();
+    for (const brand of brands) {
+      await page.getByRole("combobox", { name: "Preview product brand" }).click();
+      await page.getByRole("option", { name: brand.label }).click();
+      await expect(page.locator("#root > div[data-theme]")).toHaveAttribute("data-theme", appearance.value);
+      await expect(page.locator("#root > div[data-brand]")).toHaveAttribute("data-brand", brand.value);
+      const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .analyze();
+      const blocking = results.violations.filter((violation) => ["critical", "serious"].includes(violation.impact ?? ""));
+      expect(blocking, `overview ${appearance.value}/${brand.value}: ${blocking.map((item) => item.id + " (" + item.nodes.length + ")").join(", ")}`).toEqual([]);
+    }
+  }
+
+  for (const route of ["/branding", "/components", "/patterns", "/templates", "/templates/dashboard", "/templates/portal"]) {
     await page.goto(route);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
