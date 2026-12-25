@@ -404,7 +404,7 @@ export function FileUpload({
         className={cn(
           "flex cursor-pointer flex-col items-center rounded-lg border border-dashed border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-5 py-7 text-center transition-colors hover:bg-[var(--vds-m3-color-surface-container)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--vds-m3-color-primary)]",
           disabled && "cursor-not-allowed opacity-50",
-          error && "border-danger",
+          error && "border-[var(--vds-m3-color-error)]",
         )}
       >
         <input
@@ -429,7 +429,7 @@ export function FileUpload({
           {selectedFiles.map((file, index) => <li key={`${file.name}-${index}`}>{file.name}</li>)}
         </ul>
       )}
-      {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-[var(--vds-m3-color-on-surface-variant)]")}>{error ?? helperText}</p>}
+      {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-[var(--vds-m3-color-error)]" : "text-[var(--vds-m3-color-on-surface-variant)]")}>{error ?? helperText}</p>}
     </div>
   );
 }
