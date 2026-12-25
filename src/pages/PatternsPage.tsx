@@ -32,7 +32,7 @@ export function PatternsPage() {
   }
 
   const Preview = module.component;
-  const exportedPatternName = source?.content.match(/export\\s+(?:function|const|class)\\s+(\\w+)/)?.[1] ?? "PatternComponent";
+  const exportedPatternName = source?.content.match(/export\s+(?:function|const|class)\s+(\w+)/)?.[1] ?? "PatternComponent";
   const group = patternGroups.find((entry) => entry.items.some((item) => item.id === pattern.id));
   const index = group?.items.findIndex((item) => item.id === pattern.id) ?? -1;
   const previous = index > 0 ? group?.items[index - 1] : undefined;

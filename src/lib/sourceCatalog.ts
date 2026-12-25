@@ -54,6 +54,39 @@ function normalizePath(path: string) {
   return path.replace(/^\.\.\//, "src/");
 }
 
+function extractComponentSource(source: string, name: string) {
+  const declarations = [...source.matchAll(/^(?:export\\s+)?(?:type|interface|const|let|var|function|class)\\s+(\\w+)/gm)]
+    .map((match, index, all) => ({
+      name: match[1],
+      start: match.index ?? 0,
+      end: all[index + 1]?.index ?? source.length,
+    }));
+  const target = declarations.find((declaration) => declaration.name === name);
+  if (!target) return source;
+
+  const included = new Set([target.name]);
+  let combined = source.slice(target.start, target.end);
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const declaration of declarations) {
+      if (included.has(declaration.name)) continue;
+      const reference = new RegExp('\\\\b' + declaration.name + '\\\\b');
+      if (reference.test(combined)) {
+        included.add(declaration.name);
+        combined += '\\n' + source.slice(declaration.start, declaration.end);
+        changed = true;
+      }
+    }
+  }
+
+  const imports = source.split('\\n').filter((line) => line.startsWith('import '));
+  const selected = declarations
+    .filter((declaration) => included.has(declaration.name))
+    .map((declaration) => source.slice(declaration.start, declaration.end).trim());
+  return [...imports, '', ...selected].join('\\n\\n');
+}
+
 export async function getComponentSource(id: string): Promise<SourceFile | null> {
   const name = componentNames[id] ?? toPascalCase(id);
   const declaration = new RegExp(`export\\s+(?:function|const|class)\\s+${name}\\b`);
@@ -62,7 +95,7 @@ export async function getComponentSource(id: string): Promise<SourceFile | null>
   const remaining = entries.filter(([path]) => !path.endsWith(`/${name}.tsx`));
   for (const [path, load] of [...preferred, ...remaining]) {
     const content = await load();
-    if (declaration.test(content)) return { path: normalizePath(path), content };
+    if (declaration.test(content)) return { path: normalizePath(path), content: extractComponentSource(content, name) };
   }
   return null;
 }
