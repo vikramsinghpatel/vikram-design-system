@@ -53,7 +53,13 @@ type ThemeProviderProps = {
 };
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
+const isAppearance = (value: string): value is Appearance => value === "light" || value === "dark" || value === "system";
 const isBrand = (value: string): value is Brand => Object.hasOwn(tokens.brands, value);
+
+function getSystemTheme(): ResolvedTheme {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
 
 function getStoredValue<T extends string>(key: string, fallback: T, allowed: readonly T[]): T {
   if (typeof window === "undefined") return fallback;
@@ -84,26 +90,32 @@ export function ThemeProvider({
   themeTokens,
 }: ThemeProviderProps) {
   const safeDefaultBrand = isBrand(defaultBrand) ? defaultBrand : "default";
-  const [appearance, setAppearance] = useState<Appearance>(() =>
-    persist ? getStoredValue(`${storageKey}:appearance`, defaultAppearance, ["light", "dark", "system"] as const) : defaultAppearance,
+  const safeDefaultAppearance = isAppearance(defaultAppearance) ? defaultAppearance : "system";
+  const [appearance, setAppearanceState] = useState<Appearance>(() =>
+    persist ? getStoredValue(`${storageKey}:appearance`, safeDefaultAppearance, ["light", "dark", "system"] as const) : safeDefaultAppearance,
   );
+  const setAppearance = useCallback((nextAppearance: Appearance) => {
+    setAppearanceState(isAppearance(nextAppearance) ? nextAppearance : "system");
+  }, []);
   const [brand, setBrandState] = useState<Brand>(() =>
     persist ? getStoredBrand(`${storageKey}:brand`, safeDefaultBrand) : safeDefaultBrand,
   );
   const setBrand = useCallback((nextBrand: string) => {
     setBrandState(isBrand(nextBrand) ? nextBrand : "default");
   }, []);
-  const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(() =>
-    typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
-  );
+  const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(getSystemTheme);
 
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const update = () => setSystemTheme(media.matches ? "dark" : "light");
     update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
+    if (typeof media.addEventListener === "function") {
+      media.addEventListener("change", update);
+      return () => media.removeEventListener("change", update);
+    }
+    media.addListener(update);
+    return () => media.removeListener(update);
   }, []);
 
   useEffect(() => {
