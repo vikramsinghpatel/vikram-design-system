@@ -239,7 +239,7 @@ export function MultiSelect({
           disabled={disabled}
           value={selected.length ? "selected" : ""}
           onChange={() => undefined}
-          onInvalid={() => triggerRef.current?.focus()}
+          onInvalid={() => triggerRef.current?.focus({ preventScroll: true })}
         />
       )}
 
