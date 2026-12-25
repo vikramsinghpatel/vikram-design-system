@@ -73,7 +73,7 @@ export function RecordsTemplate() {
       setSelectedId(editingId);
       setNotice("Record updated in this preview.");
     } else {
-      const id = `REC-${1048 + records.length + 1}`;
+      const id = `REC-${1044 + records.length + 1}`;
       setRecords((current) => [{ id, name, owner, status: draftStatus as RecordItem["status"], updated: "Just now" }, ...current]);
       setSelectedId(id);
       setNotice("Record created in this preview.");
@@ -142,8 +142,8 @@ export function RecordsTemplate() {
                   <tr><th scope="col" className="px-4 py-3 font-medium">Name</th><th scope="col" className="px-4 py-3 font-medium">Owner</th><th scope="col" className="px-4 py-3 font-medium">Status</th><th scope="col" className="px-4 py-3 font-medium">Updated</th></tr>
                 </thead>
                 <tbody className="divide-y divide-border">
-                  {visibleRecords.map((record) => <tr key={record.id} aria-selected={selectedId === record.id} className={selectedId === record.id ? "bg-surface-muted/70" : ""}>
-                    <td className="px-4 py-3"><button type="button" onClick={() => setSelectedId(record.id)} className="text-left font-medium text-foreground hover:text-primary focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">{record.name}<span className="mt-1 block text-xs font-normal text-foreground-tertiary">{record.id}</span></button></td>
+                  {visibleRecords.map((record) => <tr key={record.id} className={selectedId === record.id ? "bg-surface-muted/70" : ""}>
+                    <td className="px-4 py-3"><button type="button" aria-pressed={selectedId === record.id} onClick={() => setSelectedId(record.id)} className="text-left font-medium text-foreground hover:text-primary focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">{record.name}<span className="mt-1 block text-xs font-normal text-foreground-tertiary">{record.id}</span></button></td>
                     <td className="px-4 py-3 text-foreground-secondary">{record.owner}</td>
                     <td className="px-4 py-3"><span className="inline-flex rounded-full bg-surface-muted px-2.5 py-1 text-xs">{record.status}</span></td>
                     <td className="px-4 py-3 text-foreground-secondary">{record.updated}</td>
