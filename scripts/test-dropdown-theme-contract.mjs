@@ -39,9 +39,12 @@ test("dropdown option navigation never scrolls the document", async () => {
   const menu = await read("../src/components/ui/actions/DropdownMenu.tsx");
   const palette = await read("../src/components/ui/navigation/CommandPalette.tsx");
   const multiSelect = await read("../src/components/ui/forms/MultiSelect.tsx");
+  const datePicker = await read("../src/components/ui/forms/AdvancedControls.tsx");
   assert.match(menu, /focus\(\{ preventScroll: true \}\)/);
   assert.match(palette, /focus\(\{ preventScroll: true \}\)/);
   assert.match(multiSelect, /focus\(\{ preventScroll: true \}\)/);
+  assert.match(datePicker, /target\.focus\(\{ preventScroll: true \}\)/);
+  assert.doesNotMatch(datePicker, /triggerRef\.current\?\.focus\(\)/);
 });
 
 test("branding examples and theme surfaces use semantic brand tokens", async () => {
