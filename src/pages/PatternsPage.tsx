@@ -32,6 +32,7 @@ export function PatternsPage() {
   }
 
   const Preview = module.component;
+  const exportedPatternName = source?.content.match(/export\\s+(?:function|const|class)\\s+(\\w+)/)?.[1] ?? "PatternComponent";
   const group = patternGroups.find((entry) => entry.items.some((item) => item.id === pattern.id));
   const index = group?.items.findIndex((item) => item.id === pattern.id) ?? -1;
   const previous = index > 0 ? group?.items[index - 1] : undefined;
@@ -115,9 +116,9 @@ export function PatternsPage() {
               <Code2 aria-hidden="true" size={18} className="text-foreground-secondary" />
               <h2 className="text-xl font-semibold tracking-tight">Build from the example</h2>
             </div>
-            <p className="mt-1 text-sm leading-6 text-foreground-secondary">Copy the source files and included local dependencies into your project. Install the listed packages and import tokens.css; connect business rules and data access in your application layer.</p>
+            <p className="mt-1 text-sm leading-6 text-foreground-secondary">The selected pattern implementation and usage are shown below. UI components from this library are assumed to be available in your project; connect business rules and data access in your application layer.</p>
           </div>
-          <SourceCodePanel title={pattern.label + " source"} filename={source.path} source={source.content} />
+          <SourceCodePanel title={pattern.label + " implementation"} filename={source.path} source={source.content} usage={`<${exportedPatternName} />`} usageFilename="Usage.tsx" />
         </section>
       )}
 

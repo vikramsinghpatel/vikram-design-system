@@ -3,8 +3,7 @@ import type { PatternId } from "../patterns/catalog";
 
 export type SourceFile = { path: string; content: string };
 export type SourceBundleFile = SourceFile;
-export type SourceImportIssue = { from: string; request: string };
-export type SourceBundle = { files: SourceBundleFile[]; unresolvedImports: SourceImportIssue[] };
+export type SourceBundle = { files: SourceBundleFile[] };
 type SourceLoader = () => Promise<string>;
 
 const componentFiles = import.meta.glob<string>("../components/ui/**/*.tsx", { query: "?raw", import: "default" }) as Record<string, SourceLoader>;
@@ -12,11 +11,6 @@ const patternFiles = {
   ...import.meta.glob<string>("../patterns/modules/*.tsx", { query: "?raw", import: "default" }),
   ...import.meta.glob<string>("../components/MarketingPatterns.tsx", { query: "?raw", import: "default" }),
 } as Record<string, SourceLoader>;
-const dependencyFiles = import.meta.glob<string>("../**/*.{ts,tsx,js,jsx,css,json,svg}", {
-  query: "?raw",
-  import: "default",
-}) as Record<string, SourceLoader>;
-
 const templateIds = new Set(["login", "register", "otp-verification", "forgot-password", "reset-password", "email-verification", "mfa-challenge", "invite-acceptance"]);
 const templateFiles = import.meta.glob<string>("../pages/AuthenticationTemplates.tsx", { query: "?raw", import: "default" }) as Record<string, SourceLoader>;
 
@@ -79,56 +73,55 @@ export async function getPatternSource(id: string): Promise<SourceFile | null> {
   return match ? { path: normalizePath(match[0]), content: await match[1]() } : null;
 }
 
+function extractFunction(source: string, start: number) {
+  const signatureEnd = source.indexOf(") {", start);
+  if (signatureEnd < 0) return "";
+  const opening = signatureEnd + 2;
+  let depth = 0;
+  let quote = "";
+  let escaped = false;
+  for (let index = opening; index < source.length; index += 1) {
+    const char = source[index];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (char === "\\") escaped = true;
+      else if (char === quote) quote = "";
+      continue;
+    }
+    if (char === "\"" || char === "'" || char === "`") { quote = char; continue; }
+    if (char === "{") depth += 1;
+    if (char === "}") {
+      depth -= 1;
+      if (depth === 0) return source.slice(start, index + 1);
+    }
+  }
+  return "";
+}
+
 export async function getTemplateSource(id: string): Promise<SourceFile | null> {
   if (!templateIds.has(id)) return null;
   const match = Object.entries(templateFiles).find(([path]) => path.endsWith("/AuthenticationTemplates.tsx"));
-  return match ? { path: normalizePath(match[0]), content: await match[1]() } : null;
-}
-
-function resolveLocalImport(fromPath: string, request: string, available: Record<string, SourceLoader>) {
-  const parts = fromPath.split("/");
-  parts.pop();
-  for (const segment of request.split("/")) {
-    if (segment === "." || !segment) continue;
-    if (segment === "..") parts.pop();
-    else parts.push(segment);
-  }
-  const base = parts.join("/");
-  const candidates = [base, `${base}.ts`, `${base}.tsx`, `${base}.js`, `${base}.jsx`, `${base}.css`, `${base}.json`, `${base}.svg`, `${base}/index.ts`, `${base}/index.tsx`, `${base}/index.js`, `${base}/index.jsx`, `${base}/index.css`, `${base}/index.json`];
-  return candidates.find((candidate) => available[candidate] !== undefined);
+  if (!match) return null;
+  const source = await match[1]();
+  const names: Record<string, string> = {
+    login: "LoginTemplate", register: "RegisterTemplate", "otp-verification": "OtpVerificationTemplate",
+    "forgot-password": "ForgotPasswordTemplate", "reset-password": "ResetPasswordTemplate",
+    "email-verification": "EmailVerificationTemplate", "mfa-challenge": "MfaChallengeTemplate",
+    "invite-acceptance": "InviteAcceptanceTemplate",
+  };
+  const name = names[id];
+  const helper = extractFunction(source, source.indexOf("function AuthScreen("));
+  const template = extractFunction(source, source.indexOf(`export function ${name}(`));
+  if (!helper || !template) return { path: normalizePath(match[0]), content: source };
+  const imports = source.split("\n").filter((line) => line.startsWith("import ") && !line.includes("../components/"));
+  const types = source.split("\n").filter((line) => line.startsWith("export type AuthLoginMethod") || line.startsWith("type AuthMode"));
+  return { path: normalizePath(match[0]), content: [...imports, "", ...types, "", helper, "", template].join("\n") };
 }
 
 export async function getSourceBundle(source: SourceFile): Promise<SourceBundle> {
-  const available = Object.fromEntries(Object.entries(dependencyFiles).map(([path, load]) => [normalizePath(path), load])) as Record<string, SourceLoader>;
-  const files = new Map<string, string>([[source.path, source.content]]);
-  const queue = [source.path];
-  const unresolvedImports: SourceImportIssue[] = [];
-
-  while (queue.length) {
-    const current = queue.shift()!;
-    const content = files.get(current);
-    if (!content) continue;
-    const requests = [...content.matchAll(/(?:from\s*|import\s*(?:\(\s*)?)["']([^"']+)["']/g)].map((match) => match[1]);
-    for (const request of requests) {
-      if (!request.startsWith(".")) continue;
-      const resolved = resolveLocalImport(current, request, available);
-      if (!resolved) {
-        unresolvedImports.push({ from: current, request });
-        continue;
-      }
-      if (files.has(resolved)) continue;
-      const dependency = await available[resolved]();
-      files.set(resolved, dependency);
-      queue.push(resolved);
-    }
-  }
-
-  const tokenPath = "src/styles/tokens.css";
-  if (available[tokenPath] && !files.has(tokenPath)) files.set(tokenPath, await available[tokenPath]());
-  return {
-    files: [...files.entries()]
-      .sort(([a], [b]) => a === source.path ? -1 : b === source.path ? 1 : a.localeCompare(b))
-      .map(([path, content]) => ({ path, content })),
-    unresolvedImports: [...new Map(unresolvedImports.map((issue) => [`${issue.from}:${issue.request}`, issue])).values()],
-  };
+  const content = source.content
+    .split("\n")
+    .filter((line) => !/^import .*from ["'](?:\.\.?\/)+(?:components\/[^"']+|ui)["'];?$/.test(line))
+    .join("\n");
+  return { files: [{ ...source, content }] };
 }

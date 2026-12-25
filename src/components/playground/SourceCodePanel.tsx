@@ -1,10 +1,10 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Check, Copy, FileCode2 } from "lucide-react";
 import { Button, Card } from "../ui";
-import { getSourceBundle, type SourceBundleFile, type SourceImportIssue } from "../../lib/sourceCatalog";
+import { getSourceBundle, type SourceBundleFile } from "../../lib/sourceCatalog";
 import { Highlight, themes, type Language } from "prism-react-renderer";
 
-type SourceCodePanelProps = { title: string; source: string; filename: string };
+type SourceCodePanelProps = { title: string; source: string; filename: string; usage?: string; usageFilename?: string };
 
 function getPackageName(request: string) {
   if (request.startsWith("@")) return request.split("/").slice(0, 2).join("/");
@@ -22,37 +22,32 @@ function getLanguage(path: string): Language {
   return "jsx";
 }
 
-export function SourceCodePanel({ title, source, filename }: SourceCodePanelProps) {
+export function SourceCodePanel({ title, source, filename, usage, usageFilename = "Usage.tsx" }: SourceCodePanelProps) {
   const id = useId();
   const copyTimeout = useRef<number | undefined>(undefined);
   const panelId = `${id}-source-panel`;
-  const [files, setFiles] = useState<SourceBundleFile[]>([{ path: filename, content: source }]);
+  const [files, setFiles] = useState<SourceBundleFile[]>([{ path: filename, content: source }, ...(usage ? [{ path: usageFilename, content: usage }] : [])]);
   const [loading, setLoading] = useState(true);
-  const [bundleError, setBundleError] = useState(false);
-  const [unresolvedImports, setUnresolvedImports] = useState<SourceImportIssue[]>([]);
   const [copyError, setCopyError] = useState("");
   const [activePath, setActivePath] = useState(filename);
   const [copiedFile, setCopiedFile] = useState(false);
   useEffect(() => {
     let active = true;
-    setFiles([{ path: filename, content: source }]);
+    setFiles([{ path: filename, content: source }, ...(usage ? [{ path: usageFilename, content: usage }] : [])]);
     setActivePath(filename);
     setLoading(true);
-    setBundleError(false);
-    setUnresolvedImports([]);
     setCopyError("");
     getSourceBundle({ path: filename, content: source })
-      .then((bundle) => { if (active) { setFiles(bundle.files); setUnresolvedImports(bundle.unresolvedImports); } })
-      .catch(() => { if (active) setBundleError(true); })
+      .then((bundle) => { if (active) setFiles([...bundle.files, ...(usage ? [{ path: usageFilename, content: usage }] : [])]); })
+      .catch(() => { if (active) setFiles([{ path: filename, content: source }, ...(usage ? [{ path: usageFilename, content: usage }] : [])]); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [filename, source]);
+  }, [filename, source, usage, usageFilename]);
   useEffect(() => () => {
     if (copyTimeout.current !== undefined) window.clearTimeout(copyTimeout.current);
   }, []);
   const activeFile = files.find((file) => file.path === activePath) ?? files[0];
-  const imports = files.flatMap((file) => [...file.content.matchAll(/(?:from\s*|import\s*(?:\(\s*)?)["']([^"']+)["']/g)].map((match) => match[1]));
-  const externalImports = [...new Set(imports.filter((path) => !path.startsWith(".")).map(getPackageName))].sort();
+
 
   const copyText = async () => {
     setCopyError("");
@@ -85,7 +80,7 @@ export function SourceCodePanel({ title, source, filename }: SourceCodePanelProp
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <h3 className="text-sm font-semibold">{title}</h3>
-          <p className="mt-1 text-xs text-foreground-tertiary">{loading ? "Loading source files…" : `${files.length} included ${files.length === 1 ? "file" : "files"} · Source bundle`}</p>
+          <p className="mt-1 text-xs text-foreground-tertiary">{loading ? "Loading source…" : usage ? "Implementation and usage" : "Component implementation"}</p>
         </div>
         <Button size="sm" variant="outline" onClick={copyText}>
           {copiedFile ? <Check aria-hidden="true" size={15} /> : <Copy aria-hidden="true" size={15} />}
@@ -93,7 +88,7 @@ export function SourceCodePanel({ title, source, filename }: SourceCodePanelProp
         </Button>
       </div>
 
-      {(bundleError || copyError || unresolvedImports.length > 0) && <div role="status" className="mt-3 space-y-1 text-xs text-danger">{bundleError ? <p>The dependency bundle could not be prepared. Only the main source file is available; reload this page to retry.</p> : copyError ? <p>{copyError}</p> : <><p>Some local imports could not be included. Review these dependencies before copying the displayed source.</p>{unresolvedImports.map((issue) => <p key={`${issue.from}:${issue.request}`} className="break-all font-mono">{issue.from} → {issue.request}</p>)}</>}</div>}
+      {copyError && <p role="status" className="mt-3 text-xs text-danger">{copyError}</p>}
 
       <div className="mt-4 overflow-hidden rounded-xl border border-[#34363b] bg-[#1e1e1e]">
         <div className="flex items-center justify-between border-b border-[#34363b] bg-[#252526] px-3 py-2">
@@ -151,29 +146,7 @@ export function SourceCodePanel({ title, source, filename }: SourceCodePanelProp
         </div>
       </div>
 
-      <details className="mt-3 text-xs">
-        <summary className="cursor-pointer text-foreground-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus">
-          Dependencies and included files
-        </summary>
-        <div className="mt-3 space-y-3 rounded-lg bg-surface-muted p-3">
-          <div>
-            <p className="font-semibold">Included local files ({files.length})</p>
-            <ul className="mt-1.5 space-y-1">
-              {files.map((file) => <li key={file.path} className="break-all font-mono text-foreground-secondary">{file.path}</li>)}
-            </ul>
-          </div>
-          {externalImports.length > 0 && <div>
-            <p className="font-semibold">External dependencies</p>
-            <p className="mt-1 leading-5 text-foreground-secondary">{externalImports.join(", ")}</p>
-            <p className="mt-2 break-all rounded-md bg-surface px-2.5 py-2 font-mono text-foreground-secondary">npm install {externalImports.join(" ")}</p>
-          </div>}
-          {unresolvedImports.length > 0 && <div>
-            <p className="font-semibold text-danger">Unresolved local imports ({unresolvedImports.length})</p>
-            <ul className="mt-1.5 space-y-1 text-danger">{unresolvedImports.map((issue) => <li key={`${issue.from}:${issue.request}`} className="break-all font-mono">{issue.from} → {issue.request}</li>)}</ul>
-          </div>}
-          <p className="leading-5 text-foreground-tertiary">The bundle follows local TypeScript imports and includes the design tokens. Create each file at its displayed path, install the external packages above, enable Tailwind CSS v4, and import tokens.css in your global stylesheet.</p>
-        </div>
-      </details>
+
     </Card>
   );
 }
