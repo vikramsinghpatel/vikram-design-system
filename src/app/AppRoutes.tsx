@@ -14,6 +14,7 @@ const GuidelinesPage = lazy(() => import("../pages/GuidelinesPage").then((module
 const DevelopersPage = lazy(() => import("../pages/DevelopersPage").then((module) => ({ default: module.DevelopersPage })));
 const TemplatesPage = lazy(() => import("../pages/TemplatesPage").then((module) => ({ default: module.TemplatesPage })));
 const TemplatesIndexPage = lazy(() => import("../pages/TemplatesIndexPage").then((module) => ({ default: module.TemplatesIndexPage })));
+const NotFoundPage = lazy(() => import("../pages/NotFoundPage").then((module) => ({ default: module.NotFoundPage })));
 
 function LegacySectionRedirect() {
   const { sectionId } = useParams();
@@ -41,7 +42,7 @@ export function AppRoutes() {
       <Route path="sections/:sectionId" element={<LegacySectionRedirect />} />
       <Route path="guidelines" element={<GuidelinesPage />} />
       <Route path="developers" element={<DevelopersPage />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<NotFoundPage />} />
     </Route></Routes>
   </Suspense>;
 }
