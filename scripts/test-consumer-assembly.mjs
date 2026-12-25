@@ -1,0 +1,170 @@
+import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import { build } from "vite";
+
+const execFileAsync = promisify(execFile);
+const root = fileURLToPath(new URL("..", import.meta.url));
+const copy = async (source, destination) => {
+  const target = path.join(fixture, destination);
+  await mkdir(path.dirname(target), { recursive: true });
+  await copyFile(path.join(root, source), target);
+};
+let fixture;
+
+test("copied foundation assembles and builds as an independent multi-page consumer app", async () => {
+  fixture = await mkdtemp(path.join(root, ".consumer-assembly-"));
+  try {
+    for (const [source, destination] of [
+      ["src/components/ui/layout/ApplicationShell.tsx", "src/components/ui/layout/ApplicationShell.tsx"],
+      ["src/components/ui/layout/PageLayout.tsx", "src/components/ui/layout/PageLayout.tsx"],
+      ["src/providers/ThemeProvider.tsx", "src/providers/ThemeProvider.tsx"],
+      ["src/styles/tokens.css", "src/styles/tokens.css"],
+      ["src/index.css", "src/index.css"],
+      ["tokens/tokens.json", "tokens/tokens.json"],
+    ]) await copy(source, destination);
+
+    await writeFile(path.join(fixture, "package.json"), JSON.stringify({
+      name: "consumer-assembly-fixture",
+      private: true,
+      type: "module",
+      dependencies: {
+        "@vitejs/plugin-react": "^5.0.0",
+        "@tailwindcss/vite": "^4.1.0",
+        "lucide-react": "^1.96.0",
+        react: "^19.1.0",
+        "react-dom": "^19.1.0",
+        "react-router-dom": "^7.6.2",
+        tailwindcss: "^4.1.0",
+        typescript: "~5.8.3",
+        vite: "^7.0.0",
+      },
+    }, null, 2));
+
+    await writeFile(path.join(fixture, "index.html"), `<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Consumer app</title></head>
+  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+</html>`);
+
+    await writeFile(path.join(fixture, "tsconfig.json"), JSON.stringify({
+      compilerOptions: {
+        target: "ES2022",
+        useDefineForClassFields: true,
+        lib: ["ES2022", "DOM", "DOM.Iterable"],
+        module: "ESNext",
+        skipLibCheck: true,
+        moduleResolution: "bundler",
+        verbatimModuleSyntax: true,
+        noEmit: true,
+        jsx: "react-jsx",
+        strict: true,
+        noUnusedLocals: true,
+        noUnusedParameters: true,
+        noFallthroughCasesInSwitch: true,
+        resolveJsonModule: true,
+        types: ["vite/client"],
+      },
+      include: ["src"],
+    }, null, 2));
+
+    await writeFile(path.join(fixture, "src/main.tsx"), `import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+import "./index.css";
+
+ReactDOM.createRoot(document.getElementById("root")!).render(
+  <React.StrictMode><App /></React.StrictMode>,
+);
+`);
+
+    await writeFile(path.join(fixture, "src/App.tsx"), `import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { LayoutDashboard, Settings, Users } from "lucide-react";
+import { ApplicationShell } from "./components/ui/layout/ApplicationShell";
+import { PageLayout, ResponsiveGrid } from "./components/ui/layout/PageLayout";
+import { ThemeProvider } from "./providers/ThemeProvider";
+
+const navigation = [
+  { id: "dashboard", label: "Dashboard", href: "/dashboard", icon: <LayoutDashboard size={18} /> },
+  { id: "customers", label: "Customers", href: "/customers", icon: <Users size={18} /> },
+  { id: "settings", label: "Settings", href: "/settings", icon: <Settings size={18} /> },
+];
+
+function DashboardPage() {
+  return <PageLayout title="Dashboard" description="A consumer-owned workspace." width="wide">
+    <ResponsiveGrid>
+      {["Revenue", "Orders", "Customers"].map((label) => <section key={label} className="rounded-xl border border-border bg-surface p-5">
+        <h2 className="text-sm text-foreground-secondary">{label}</h2>
+        <p className="mt-2 text-2xl font-semibold">Sample data</p>
+      </section>)}
+    </ResponsiveGrid>
+  </PageLayout>;
+}
+
+function CustomersPage() {
+  return <PageLayout title="Customers" description="A separate route assembled from the copied page layout." />;
+}
+
+function SettingsPage() {
+  return <PageLayout title="Settings" description="Application settings belong to the consuming product." />;
+}
+
+function Workspace() {
+  const location = useLocation();
+  const items = navigation.map((item) => ({ ...item, current: location.pathname === item.href }));
+  return <ApplicationShell brand={<span className="font-semibold">Consumer workspace</span>} navigation={[{ items }]}>
+    <Routes>
+      <Route path="/" element={<Navigate to="/dashboard" replace />} />
+      <Route path="/dashboard" element={<DashboardPage />} />
+      <Route path="/customers" element={<CustomersPage />} />
+      <Route path="/settings" element={<SettingsPage />} />
+    </Routes>
+  </ApplicationShell>;
+}
+
+export default function App() {
+  return <ThemeProvider><BrowserRouter><Workspace /></BrowserRouter></ThemeProvider>;
+}
+`);
+
+    const copiedSource = await Promise.all([
+      "src/App.tsx",
+      "src/main.tsx",
+      "src/components/ui/layout/ApplicationShell.tsx",
+      "src/components/ui/layout/PageLayout.tsx",
+      "src/providers/ThemeProvider.tsx",
+    ].map((file) => readFile(path.join(fixture, file), "utf8")));
+    assert.doesNotMatch(copiedSource.join("\n"), /vikram-design-system|from\s+["'][^"']*\/\.\.\/\.\.\/\.\.\//, "consumer source must not import from the source repository");
+
+    const packageManifest = JSON.parse(await readFile(path.join(fixture, "package.json"), "utf8"));
+    for (const dependency of ["react", "react-dom", "react-router-dom", "lucide-react", "vite", "@vitejs/plugin-react", "@tailwindcss/vite", "tailwindcss", "typescript"]) {
+      assert.ok(packageManifest.dependencies[dependency], "consumer dependency must be declared: " + dependency);
+    }
+
+    await execFileAsync(process.execPath, [
+      path.join(root, "node_modules/typescript/bin/tsc"),
+      "--project",
+      path.join(fixture, "tsconfig.json"),
+    ], { cwd: root });
+
+    await build({
+      configFile: false,
+      root: fixture,
+      plugins: [react(), tailwindcss()],
+      build: { outDir: path.join(fixture, "dist"), emptyOutDir: true },
+    });
+
+    const outputFiles = await readdir(path.join(fixture, "dist", "assets"));
+    assert.ok(outputFiles.some((file) => file.endsWith(".js")), "consumer JavaScript bundle must be emitted");
+    assert.ok(outputFiles.some((file) => file.endsWith(".css")), "consumer CSS bundle must be emitted");
+    assert.ok((await readFile(path.join(fixture, "dist", "index.html"), "utf8")).includes("/assets/"), "consumer HTML must reference built assets");
+  } finally {
+    if (fixture) await rm(fixture, { recursive: true, force: true });
+  }
+});
