@@ -19,22 +19,22 @@ export function DropdownMenu({ label, items, align = "start", variant = "standar
     const onFocusIn = (event: FocusEvent) => { if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false); };
     const frame = requestAnimationFrame(() => {
       const controls = Array.from(menuRef.current?.querySelectorAll<HTMLButtonElement>('button[role^="menuitem"]:not(:disabled)') ?? []);
-      (initialFocusRef.current === "last" ? controls[controls.length - 1] : controls[0])?.focus();
+      (initialFocusRef.current === "last" ? controls[controls.length - 1] : controls[0])?.focus({ preventScroll: true });
       initialFocusRef.current = "first";
     });
     document.addEventListener("pointerdown", onPointerDown); document.addEventListener("focusin", onFocusIn);
     return () => { cancelAnimationFrame(frame); document.removeEventListener("pointerdown", onPointerDown); document.removeEventListener("focusin", onFocusIn); };
   }, [open]);
-  const close = (restoreFocus = true) => { setOpen(false); if (restoreFocus && triggerRef.current?.isConnected) triggerRef.current.focus(); };
+  const close = (restoreFocus = true) => { setOpen(false); if (restoreFocus && triggerRef.current?.isConnected) triggerRef.current.focus({ preventScroll: true }); };
   const onMenuKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const controls = Array.from(menuRef.current?.querySelectorAll<HTMLButtonElement>('button[role^="menuitem"]:not(:disabled)') ?? []);
     if (event.key === "Escape") { event.preventDefault(); close(); return; }
     if (event.key === "Tab") { close(false); return; }
     if (!controls.length) return;
     const current = controls.indexOf(document.activeElement as HTMLButtonElement);
-    if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); const direction = event.key === "ArrowDown" ? 1 : -1; const next = current < 0 ? (direction === 1 ? 0 : controls.length - 1) : (current + direction + controls.length) % controls.length; controls[next]?.focus(); }
-    if (event.key === "Home") { event.preventDefault(); controls[0]?.focus(); }
-    if (event.key === "End") { event.preventDefault(); controls[controls.length - 1]?.focus(); }
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); const direction = event.key === "ArrowDown" ? 1 : -1; const next = current < 0 ? (direction === 1 ? 0 : controls.length - 1) : (current + direction + controls.length) % controls.length; controls[next]?.focus({ preventScroll: true }); }
+    if (event.key === "Home") { event.preventDefault(); controls[0]?.focus({ preventScroll: true }); }
+    if (event.key === "End") { event.preventDefault(); controls[controls.length - 1]?.focus({ preventScroll: true }); }
   };
   return <div ref={rootRef} className="relative inline-block text-sm">
     <button ref={triggerRef} id={`${id}-trigger`} type="button" aria-haspopup="menu" aria-expanded={open} aria-controls={open ? `${id}-menu` : undefined} disabled={!hasEnabledItems}
