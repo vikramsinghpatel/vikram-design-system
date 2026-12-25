@@ -448,10 +448,6 @@
   --vds-m3-color-on-tertiary: #ffffff;
   --vds-m3-color-tertiary-container: #fbd7fc;
   --vds-m3-color-on-tertiary-container: #29132f;
-  --vds-color-secondary: var(--vds-m3-color-secondary-container);
-  --vds-color-secondary-hover: color-mix(in srgb, var(--vds-m3-color-on-secondary-container) 8%, var(--vds-m3-color-secondary-container));
-  --vds-color-secondary-active: color-mix(in srgb, var(--vds-m3-color-on-secondary-container) 12%, var(--vds-m3-color-secondary-container));
-  --vds-color-secondary-foreground: var(--vds-m3-color-on-secondary-container);
 }
 [data-brand="ocean"][data-theme="dark"] {
   --vds-m3-color-primary: #b1c5ff;
@@ -468,10 +464,6 @@
   --vds-m3-color-on-tertiary: #402843;
   --vds-m3-color-tertiary-container: #583e5c;
   --vds-m3-color-on-tertiary-container: #fbd7fc;
-  --vds-color-secondary: var(--vds-m3-color-secondary-container);
-  --vds-color-secondary-hover: color-mix(in srgb, var(--vds-m3-color-on-secondary-container) 8%, var(--vds-m3-color-secondary-container));
-  --vds-color-secondary-active: color-mix(in srgb, var(--vds-m3-color-on-secondary-container) 12%, var(--vds-m3-color-secondary-container));
-  --vds-color-secondary-foreground: var(--vds-m3-color-on-secondary-container);
 }
 [data-brand="forest"][data-theme="light"] {
   --vds-m3-color-primary: #006c4c;
@@ -488,10 +480,6 @@
   --vds-m3-color-on-tertiary: #ffffff;
   --vds-m3-color-tertiary-container: #c1e8f2;
   --vds-m3-color-on-tertiary-container: #001f27;
-  --vds-color-secondary: var(--vds-m3-color-secondary-container);
-  --vds-color-secondary-hover: color-mix(in srgb, var(--vds-m3-color-on-secondary-container) 8%, var(--vds-m3-color-secondary-container));
-  --vds-color-secondary-active: color-mix(in srgb, var(--vds-m3-color-on-secondary-container) 12%, var(--vds-m3-color-secondary-container));
-  --vds-color-secondary-foreground: var(--vds-m3-color-on-secondary-container);
 }
 [data-brand="forest"][data-theme="dark"] {
   --vds-m3-color-primary: #6ddbad;
@@ -508,10 +496,6 @@
   --vds-m3-color-on-tertiary: #12343d;
   --vds-m3-color-tertiary-container: #284b55;
   --vds-m3-color-on-tertiary-container: #c1e8f2;
-  --vds-color-secondary: var(--vds-m3-color-secondary-container);
-  --vds-color-secondary-hover: color-mix(in srgb, var(--vds-m3-color-on-secondary-container) 8%, var(--vds-m3-color-secondary-container));
-  --vds-color-secondary-active: color-mix(in srgb, var(--vds-m3-color-on-secondary-container) 12%, var(--vds-m3-color-secondary-container));
-  --vds-color-secondary-foreground: var(--vds-m3-color-on-secondary-container);
 }
 :root, [data-theme], [data-brand] {
   --ds-background: var(--vds-color-background);
@@ -594,14 +578,18 @@
   --z-toast: var(--vds-z-index-toast);
 }
 :root, [data-theme][data-brand], [data-theme]:not([data-brand]) {
+  --vds-color-secondary: color-mix(in srgb, var(--vds-color-primary) 12%, var(--vds-color-surface));
+  --vds-color-secondary-hover: color-mix(in srgb, var(--vds-color-primary) 18%, var(--vds-color-surface));
+  --vds-color-secondary-active: color-mix(in srgb, var(--vds-color-primary) 24%, var(--vds-color-surface));
+  --vds-color-secondary-foreground: var(--vds-color-primary);
   --vds-m3-color-primary: var(--vds-color-primary);
   --vds-m3-color-on-primary: var(--vds-color-on-primary);
   --vds-m3-color-primary-container: color-mix(in srgb, var(--vds-color-primary) 12%, var(--vds-color-surface));
   --vds-m3-color-on-primary-container: var(--vds-color-foreground);
-  --vds-m3-color-secondary: var(--vds-color-secondary-foreground);
-  --vds-m3-color-on-secondary: var(--vds-color-surface);
-  --vds-m3-color-secondary-container: var(--vds-color-secondary);
-  --vds-m3-color-on-secondary-container: var(--vds-color-secondary-foreground);
+  --vds-m3-color-secondary: var(--vds-color-primary);
+  --vds-m3-color-on-secondary: var(--vds-color-on-primary);
+  --vds-m3-color-secondary-container: color-mix(in srgb, var(--vds-color-primary) 12%, var(--vds-color-surface));
+  --vds-m3-color-on-secondary-container: var(--vds-color-primary);
   --vds-m3-color-tertiary: var(--vds-color-foreground-secondary);
   --vds-m3-color-on-tertiary: var(--vds-color-surface);
   --vds-m3-color-tertiary-container: var(--vds-color-surface-muted);
