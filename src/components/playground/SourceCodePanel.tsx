@@ -1,4 +1,4 @@
-import { useEffect, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Check, Copy, FileCode2 } from "lucide-react";
 import { Button, Card } from "../ui";
 import { getSourceBundle, type SourceBundleFile } from "../../lib/sourceCatalog";
@@ -18,6 +18,9 @@ function getLanguage(path: string): Language {
 }
 
 export function SourceCodePanel({ title, source, filename }: SourceCodePanelProps) {
+  const id = useId();
+  const copyTimeout = useRef<number | undefined>(undefined);
+  const panelId = `${id}-source-panel`;
   const [files, setFiles] = useState<SourceBundleFile[]>([{ path: filename, content: source }]);
   const [loading, setLoading] = useState(true);
   const [bundleError, setBundleError] = useState(false);
@@ -37,6 +40,9 @@ export function SourceCodePanel({ title, source, filename }: SourceCodePanelProp
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [filename, source]);
+  useEffect(() => () => {
+    if (copyTimeout.current !== undefined) window.clearTimeout(copyTimeout.current);
+  }, []);
   const activeFile = files.find((file) => file.path === activePath) ?? files[0];
   const imports = files.flatMap((file) => [...file.content.matchAll(/(?:from\s*|import\s*(?:\(\s*)?)["']([^"']+)["']/g)].map((match) => match[1]));
   const externalImports = [...new Set(imports.filter((path) => !path.startsWith(".")))];
@@ -50,7 +56,8 @@ export function SourceCodePanel({ title, source, filename }: SourceCodePanelProp
     try {
       await navigator.clipboard.writeText(text);
       setCopiedTarget(target);
-      window.setTimeout(() => setCopiedTarget(null), 1600);
+      if (copyTimeout.current !== undefined) window.clearTimeout(copyTimeout.current);
+      copyTimeout.current = window.setTimeout(() => setCopiedTarget(null), 1600);
     } catch {
       setCopiedTarget(null);
       setCopyError("Clipboard access is unavailable. Select the code and copy it manually.");
@@ -67,7 +74,7 @@ export function SourceCodePanel({ title, source, filename }: SourceCodePanelProp
     event.preventDefault();
     const nextFile = files[nextIndex];
     setActivePath(nextFile.path);
-    document.getElementById(`source-tab-${nextIndex}`)?.focus();
+    document.getElementById(`${id}-source-tab-${nextIndex}`)?.focus();
   };
 
   return (
@@ -108,11 +115,11 @@ export function SourceCodePanel({ title, source, filename }: SourceCodePanelProp
             return (
               <button
                 key={file.path}
-                id={`source-tab-${index}`}
+                id={`${id}-source-tab-${index}`}
                 type="button"
                 role="tab"
                 aria-selected={selected}
-                aria-controls="source-code-panel"
+                aria-controls={panelId}
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActivePath(file.path)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
@@ -125,7 +132,7 @@ export function SourceCodePanel({ title, source, filename }: SourceCodePanelProp
           })}
         </div>
 
-        <div id="source-code-panel" role="tabpanel" aria-labelledby={`source-tab-${files.findIndex((file) => file.path === activeFile.path)}`} className="max-h-[34rem] min-h-64 overflow-auto">
+        <div id={panelId} role="tabpanel" tabIndex={0} aria-labelledby={`${id}-source-tab-${files.findIndex((file) => file.path === activeFile.path)}`} className="max-h-[34rem] min-h-64 overflow-auto">
           <Highlight theme={themes.vsDark} code={activeFile.content.trimEnd()} language={getLanguage(activeFile.path)}>
             {({ className, style, tokens, getLineProps, getTokenProps }) => (
               <pre className={`${className} min-w-max py-4 pr-6 text-[12px] leading-[1.65] sm:text-[13px]`} style={{ ...style, margin: 0, background: "#1e1e1e" }}>

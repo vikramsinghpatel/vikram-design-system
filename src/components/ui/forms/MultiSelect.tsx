@@ -192,7 +192,7 @@ export function MultiSelect({
         aria-required={required || undefined}
         onClick={() => open ? close() : openMenu()}
         onKeyDown={onTriggerKeyDown}
-        className="flex min-h-10 w-full items-center justify-between gap-3 rounded-[var(--vds-m3-shape-medium)] border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-3 py-2 text-left text-sm text-[var(--vds-m3-color-on-surface)] outline-none transition-colors hover:bg-[var(--vds-m3-color-surface-container)] focus-visible:border-[var(--vds-m3-color-primary)] focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--vds-m3-color-primary)_20%,transparent)] disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-danger"
+        className="flex min-h-10 w-full items-center justify-between gap-3 rounded-[var(--vds-m3-shape-medium)] border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-3 py-2 text-left text-sm text-[var(--vds-m3-color-on-surface)] outline-none transition-colors hover:bg-[var(--vds-m3-color-surface-container)] focus-visible:border-[var(--vds-m3-color-primary)] focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--vds-m3-color-primary)_20%,transparent)] disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-[var(--vds-m3-color-error)]"
       >
         <span className={cn("min-w-0 truncate", selected.length === 0 && "text-[var(--vds-m3-color-on-surface-variant)]")}>
           {selected.length === 0 ? placeholder : selected.length + " selected"}
@@ -296,7 +296,7 @@ export function MultiSelect({
         </div>
       )}
 
-      {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-[var(--vds-m3-color-on-surface-variant)]")}>{error ?? helperText}</p>}
+      {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-[var(--vds-m3-color-error)]" : "text-[var(--vds-m3-color-on-surface-variant)]")}>{error ?? helperText}</p>}
     </div>
   );
 }

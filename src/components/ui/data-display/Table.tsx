@@ -38,7 +38,7 @@ export function Table<T extends object>({
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-border">
+        <tbody className="divide-y divide-[var(--vds-m3-color-outline-variant)]">
           {rows.length > 0 ? (
             rows.map((row, rowIndex) => (
               <tr

@@ -114,6 +114,7 @@ export function ThemeProvider({
       media.addEventListener("change", update);
       return () => media.removeEventListener("change", update);
     }
+    if (typeof media.addListener !== "function") return;
     media.addListener(update);
     return () => media.removeListener(update);
   }, []);

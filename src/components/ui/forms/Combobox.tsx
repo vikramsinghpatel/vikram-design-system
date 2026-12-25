@@ -212,7 +212,7 @@ export function Combobox({
           onFocus={() => { setQuery(""); setActiveIndex(-1); setOpen(true); }}
           onChange={handleInputChange}
           onKeyDown={handleKeyDown}
-          className="h-10 w-full rounded-[var(--vds-m3-shape-medium)] border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-3 pr-9 text-sm text-[var(--vds-m3-color-on-surface)] outline-none transition-colors placeholder:text-[var(--vds-m3-color-on-surface-variant)] focus-visible:border-[var(--vds-m3-color-primary)] focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--vds-m3-color-primary)_20%,transparent)] disabled:cursor-not-allowed disabled:bg-[var(--vds-m3-color-surface-container)] disabled:opacity-60 aria-[invalid=true]:border-danger"
+          className="h-10 w-full rounded-[var(--vds-m3-shape-medium)] border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-3 pr-9 text-sm text-[var(--vds-m3-color-on-surface)] outline-none transition-colors placeholder:text-[var(--vds-m3-color-on-surface-variant)] focus-visible:border-[var(--vds-m3-color-primary)] focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--vds-m3-color-primary)_20%,transparent)] disabled:cursor-not-allowed disabled:bg-[var(--vds-m3-color-surface-container)] disabled:opacity-60 aria-[invalid=true]:border-[var(--vds-m3-color-error)]"
         />
         {clearable && query && !disabled ? (
           <button
@@ -279,7 +279,7 @@ export function Combobox({
           {filteredOptions.length === 0 && <p role="status" className="px-2.5 py-3 text-sm text-[var(--vds-m3-color-on-surface-variant)]">{emptyMessage}</p>}
         </div>
       )}
-      {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-[var(--vds-m3-color-on-surface-variant)]")}>{error ?? helperText}</p>}
+      {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-[var(--vds-m3-color-error)]" : "text-[var(--vds-m3-color-on-surface-variant)]")}>{error ?? helperText}</p>}
     </div>
   );
 }

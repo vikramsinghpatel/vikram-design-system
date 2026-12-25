@@ -93,7 +93,7 @@ export function DateRangePicker({
         />
       </div>
       {(helperText || error) && (
-        <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-[var(--vds-m3-color-on-surface-variant)]")}>
+        <p id={hintId} className={cn("text-xs", error ? "text-[var(--vds-m3-color-error)]" : "text-[var(--vds-m3-color-on-surface-variant)]")}>
           {error ?? helperText}
         </p>
       )}

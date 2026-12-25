@@ -231,7 +231,7 @@ export function DatePicker({
         }
         setOpen((current) => !current);
       }}
-      className={cn("flex h-10 w-full items-center justify-between gap-3 rounded-[var(--vds-m3-shape-medium)] border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-3 text-left text-sm text-[var(--vds-m3-color-on-surface)] outline-none transition-colors hover:bg-[var(--vds-m3-color-surface-container)] focus-visible:border-[var(--vds-m3-color-primary)] focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--vds-m3-color-primary)_20%,transparent)] disabled:cursor-not-allowed disabled:opacity-50", error && "border-danger")}
+      className={cn("flex h-10 w-full items-center justify-between gap-3 rounded-[var(--vds-m3-shape-medium)] border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-3 text-left text-sm text-[var(--vds-m3-color-on-surface)] outline-none transition-colors hover:bg-[var(--vds-m3-color-surface-container)] focus-visible:border-[var(--vds-m3-color-primary)] focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--vds-m3-color-primary)_20%,transparent)] disabled:cursor-not-allowed disabled:opacity-50", error && "border-[var(--vds-m3-color-error)]")}
     >
       <span className={selectedDate ? "min-w-0 truncate" : "min-w-0 truncate text-[var(--vds-m3-color-on-surface-variant)]"}>{displayValue}</span>
       <CalendarDays aria-hidden="true" className="size-4 shrink-0 text-[var(--vds-m3-color-on-surface-variant)]" />
@@ -305,7 +305,7 @@ export function DatePicker({
         {selectedValue && <button type="button" onClick={() => { if (value === undefined) setInternalValue(""); onChange?.(""); setNativeInvalid(false); setOpen(false); triggerRef.current?.focus(); }} className="rounded-md px-2 py-1.5 text-xs text-[var(--vds-m3-color-on-surface-variant)] hover:bg-[var(--vds-m3-color-surface-container)]">Clear</button>}
       </div>
     </div>, triggerRef.current?.closest("dialog") ?? document.body)}
-    {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-[var(--vds-m3-color-on-surface-variant)]")}>{error ?? helperText}</p>}
+    {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-[var(--vds-m3-color-error)]" : "text-[var(--vds-m3-color-on-surface-variant)]")}>{error ?? helperText}</p>}
   </div>;
 }
 
@@ -333,7 +333,7 @@ export function Slider({ label, value, defaultValue = 50, min = 0, max = 100, st
   const [internalValue, setInternalValue] = useState(defaultValue);
   const selectedValue = value ?? internalValue;
   const resetRef = useFormReset<number, HTMLInputElement>(value, defaultValue, setInternalValue);
-  return <div className="space-y-2"><div className="flex items-center justify-between"><label htmlFor={id} className="text-xs font-medium text-[var(--vds-m3-color-on-surface)]">{label}</label><output htmlFor={id} className="text-xs tabular-nums text-[var(--vds-m3-color-on-surface-variant)]">{selectedValue}</output></div><input ref={resetRef} id={id} type="range" min={min} max={max} step={step} value={selectedValue} disabled={disabled} onChange={(event) => { const nextValue = Number(event.currentTarget.value); if (value === undefined) setInternalValue(nextValue); onChange?.(nextValue); }} className="w-full accent-primary disabled:opacity-50" /></div>;
+  return <div className="space-y-2"><div className="flex items-center justify-between"><label htmlFor={id} className="text-xs font-medium text-[var(--vds-m3-color-on-surface)]">{label}</label><output htmlFor={id} className="text-xs tabular-nums text-[var(--vds-m3-color-on-surface-variant)]">{selectedValue}</output></div><input ref={resetRef} id={id} type="range" min={min} max={max} step={step} value={selectedValue} disabled={disabled} onChange={(event) => { const nextValue = Number(event.currentTarget.value); if (value === undefined) setInternalValue(nextValue); onChange?.(nextValue); }} className="w-full accent-[var(--vds-m3-color-primary)] disabled:opacity-50" /></div>;
 }
 
 export type SearchInputProps = { label?: string; value?: string; defaultValue?: string; onChange?: (value: string) => void; placeholder?: string; className?: string };
@@ -402,7 +402,7 @@ export function FileUpload({
       <label
         htmlFor={id}
         className={cn(
-          "flex cursor-pointer flex-col items-center rounded-lg border border-dashed border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-5 py-7 text-center transition-colors hover:bg-[var(--vds-m3-color-surface-container)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus",
+          "flex cursor-pointer flex-col items-center rounded-lg border border-dashed border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-5 py-7 text-center transition-colors hover:bg-[var(--vds-m3-color-surface-container)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--vds-m3-color-primary)]",
           disabled && "cursor-not-allowed opacity-50",
           error && "border-danger",
         )}

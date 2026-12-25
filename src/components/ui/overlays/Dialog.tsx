@@ -55,7 +55,11 @@ export function Dialog({
         if (!node.open) return;
         const requestedTarget = initialFocusRef?.current;
         if (requestedTarget && node.contains(requestedTarget)) requestedTarget.focus();
-        else node.focus();
+        else {
+          const fallback = node.querySelector<HTMLElement>('button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])');
+          if (fallback) fallback.focus();
+          else node.focus();
+        }
       });
       return () => cancelAnimationFrame(frame);
     }

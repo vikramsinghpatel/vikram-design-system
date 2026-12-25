@@ -34,7 +34,7 @@ export function CommandPalette({
   const inputRef = useRef<HTMLInputElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const optionRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const listId = useId();
   const instructionsId = useId();
 
@@ -241,7 +241,9 @@ export function CommandPalette({
                   </p>
                   <div className="space-y-0.5">
                     {group.items.map(({ item, index }) => (
-                      <div
+                      <button
+                        type="button"
+                        tabIndex={-1}
                         ref={(node) => { optionRefs.current[index] = node; }}
                         key={item.to ?? `${item.group ?? "Commands"}:${item.label}`}
                         id={`${listId}-option-${index}`}
@@ -249,14 +251,14 @@ export function CommandPalette({
                         aria-selected={selectedIndex === index}
                         onMouseMove={() => setActiveIndex(index)}
                         onClick={() => selectItem(item)}
-                        className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2.5 text-left text-sm transition-colors ${selectedIndex === index ? "bg-[var(--vds-m3-color-surface-container)] text-[var(--vds-m3-color-on-surface)]" : "text-[var(--vds-m3-color-on-surface-variant)] hover:bg-[var(--vds-m3-color-surface-container)] hover:text-[var(--vds-m3-color-on-surface)]"}`}
+                        className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2.5 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--vds-m3-color-primary)] ${selectedIndex === index ? "bg-[var(--vds-m3-color-surface-container)] text-[var(--vds-m3-color-on-surface)]" : "text-[var(--vds-m3-color-on-surface-variant)] hover:bg-[var(--vds-m3-color-surface-container)] hover:text-[var(--vds-m3-color-on-surface)]"}`}
                       >
                         <span className="min-w-0">
                           <span className="block truncate text-sm font-medium">{item.label}</span>
                           {item.description && <span className="mt-0.5 block truncate text-xs text-[var(--vds-m3-color-on-surface-variant)]">{item.description}</span>}
                         </span>
                         {selectedIndex === index && <CornerDownLeft aria-hidden="true" className="size-4 shrink-0" />}
-                      </div>
+                      </button>
                     ))}
                   </div>
                 </div>
