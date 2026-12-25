@@ -131,7 +131,7 @@ function CustomersPage() {
 
 function CustomerCreatePage() {
   const [saved, setSaved] = useState(false);
-  return <PageLayout title="Add customer" description="A consumer-owned create form." width="narrow">
+  return <PageLayout title="Add customer" description="A consumer-owned create form." width="reading">
     <form className="space-y-4 rounded-xl border border-border bg-surface p-5" onSubmit={(event) => { event.preventDefault(); setSaved(true); }}>
       <label className="block text-sm font-medium">Full name<input required name="name" autoComplete="name" className="mt-1 block w-full rounded-lg border border-border bg-background px-3 py-2" /></label>
       <label className="block text-sm font-medium">Email<input required type="email" name="email" autoComplete="email" className="mt-1 block w-full rounded-lg border border-border bg-background px-3 py-2" /></label>
