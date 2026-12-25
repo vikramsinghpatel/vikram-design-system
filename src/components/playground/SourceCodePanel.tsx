@@ -93,7 +93,7 @@ export function SourceCodePanel({ title, source, filename, usage, usageFilename 
             <span className="size-2 rounded-full bg-[#4ade80]" />
             <span className="ml-2 truncate text-xs text-[#a1a1aa]">{title}</span>
           </div>
-          <span className="shrink-0 text-[11px] text-[#858585]">Source</span>
+          <span className="shrink-0 text-[11px] text-[#a1a1aa]">Source</span>
         </div>
 
         <div role="tablist" aria-label="Source files" className="flex overflow-x-auto border-b border-[#34363b] bg-[#252526]">
@@ -125,7 +125,7 @@ export function SourceCodePanel({ title, source, filename, usage, usageFilename 
               <pre className={`${className} min-w-max py-4 pr-6 text-[12px] leading-[1.65] sm:text-[13px]`} style={{ ...style, margin: 0, background: "#1e1e1e" }}>
                 {tokens.map((line, lineIndex) => (
                   <div key={lineIndex} {...getLineProps({ line })} className="table-row">
-                    <span aria-hidden="true" className="table-cell select-none px-4 text-right text-[#6e7681]">{lineIndex + 1}</span>
+                    <span aria-hidden="true" className="table-cell select-none px-4 text-right text-[#a1a1aa]">{lineIndex + 1}</span>
                     <span className="table-cell pr-8">
                       {line.map((token, tokenIndex) => <span key={tokenIndex} {...getTokenProps({ token })} />)}
                     </span>
@@ -135,7 +135,7 @@ export function SourceCodePanel({ title, source, filename, usage, usageFilename 
             )}
           </Highlight>
         </div>
-        <div className="flex items-center justify-between border-t border-[#34363b] bg-[#252526] px-3 py-1.5 text-[11px] text-[#858585]">
+        <div className="flex items-center justify-between border-t border-[#34363b] bg-[#252526] px-3 py-1.5 text-[11px] text-[#a1a1aa]">
           <span className="truncate">{activeFile.path}</span>
           <span className="shrink-0 pl-3">{getLanguage(activeFile.path).toUpperCase()}</span>
         </div>
