@@ -178,7 +178,7 @@ export function DatePicker({
     onChange?.(next);
     setNativeInvalid(false);
     setOpen(false);
-    triggerRef.current?.focus();
+    triggerRef.current?.focus({ preventScroll: true });
   };
 
   const moveFocus = (date: Date) => {
@@ -238,7 +238,7 @@ export function DatePicker({
       <CalendarDays aria-hidden="true" className="size-4 shrink-0 text-[var(--vds-m3-color-on-surface-variant)]" />
     </button>
     {name && <input type="hidden" name={name} value={selectedValue} disabled={disabled} />}
-    {required && <input type="text" tabIndex={-1} aria-label={`${label} is required`} required disabled={disabled} value={selectedValue} onChange={() => undefined} onInvalid={() => { setNativeInvalid(true); triggerRef.current?.focus(); }} className="sr-only" />}
+    {required && <input type="text" tabIndex={-1} aria-label={`${label} is required`} required disabled={disabled} value={selectedValue} onChange={() => undefined} onInvalid={() => { setNativeInvalid(true); triggerRef.current?.focus({ preventScroll: true }); }} className="sr-only" />}
     {open && createPortal(<div ref={popupRef} id={`${id}-calendar`} role="dialog" aria-label={label} style={popupStyle} className="overflow-y-auto rounded-lg border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] p-3 shadow-[var(--vds-m3-elevation-shadow-level2)]">
       <div className="mb-3 flex items-center justify-between gap-2">
         <button type="button" aria-label="Previous month" disabled={!canGoPrevious} onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() - 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-[var(--vds-m3-color-on-surface-variant)] hover:bg-[var(--vds-m3-color-surface-container)] hover:text-[var(--vds-m3-color-on-surface)] focus-visible:outline-2 focus-visible:outline-[var(--vds-m3-color-primary)] disabled:cursor-not-allowed disabled:opacity-30"><ChevronLeft aria-hidden="true" className="size-4" /></button>
@@ -301,7 +301,7 @@ export function DatePicker({
       </div>
       <div className="mt-3 flex items-center justify-between border-t border-[var(--vds-m3-color-outline-variant)] pt-2">
         <button type="button" disabled={isDateDisabled(todayKey)} onClick={() => chooseDate(new Date())} className="rounded-md px-2 py-1.5 text-xs font-medium text-[var(--vds-m3-color-primary)] hover:bg-[var(--vds-m3-color-primary)]/5 disabled:opacity-40">Today</button>
-        {selectedValue && <button type="button" onClick={() => { if (value === undefined) setInternalValue(""); onChange?.(""); setNativeInvalid(false); setOpen(false); triggerRef.current?.focus(); }} className="rounded-md px-2 py-1.5 text-xs text-[var(--vds-m3-color-on-surface-variant)] hover:bg-[var(--vds-m3-color-surface-container)]">Clear</button>}
+        {selectedValue && <button type="button" onClick={() => { if (value === undefined) setInternalValue(""); onChange?.(""); setNativeInvalid(false); setOpen(false); triggerRef.current?.focus({ preventScroll: true }); }} className="rounded-md px-2 py-1.5 text-xs text-[var(--vds-m3-color-on-surface-variant)] hover:bg-[var(--vds-m3-color-surface-container)]">Clear</button>}
       </div>
     </div>, triggerRef.current?.closest("dialog") ?? document.body)}
     {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-[var(--vds-m3-color-error)]" : "text-[var(--vds-m3-color-on-surface-variant)]")}>{error ?? helperText}</p>}
