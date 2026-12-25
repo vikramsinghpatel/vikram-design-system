@@ -52,7 +52,7 @@ test("every component navigation item has docs and an exported implementation", 
   const nameMap = objectBlock(sourceCatalog, "const componentNames", "const patternFilesById");
   const overrides = Object.fromEntries([...nameMap.matchAll(/"([^"]+)":\s*"([^"]+)"/g)].map((match) => [match[1], match[2]]));
   const sourceFiles = (await allFiles("../src/components/ui")).filter((file) => file.endsWith(".tsx") && !file.endsWith("/index.tsx"));
-  const sources = await Promise.all(sourceFiles.map(readFile));
+  const sources = await Promise.all(sourceFiles.map((file) => readFile(new URL(file, import.meta.url), "utf8")));
   const exportedNames = new Set(sources.flatMap((source) => matches(source, /^export\s+(?:function|const|class)\s+([A-Za-z_$][\w$]*)/gm)));
   const pascal = (value) => value.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join("");
   for (const id of ids) {
