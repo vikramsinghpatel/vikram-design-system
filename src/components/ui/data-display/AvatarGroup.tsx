@@ -44,7 +44,7 @@ export function AvatarGroup({
           name={user.name}
           src={user.src}
           size={size}
-          className={cn("relative border-2 border-surface ring-0", sizeClasses.avatar, index > 0 && sizeClasses.overlap)}
+          className={cn("relative border-2 border-[var(--vds-m3-color-surface)] ring-0", sizeClasses.avatar, index > 0 && sizeClasses.overlap)}
         />
       ))}
       {remainingCount > 0 && (
@@ -52,7 +52,7 @@ export function AvatarGroup({
           aria-label={`${remainingCount} more ${remainingCount === 1 ? "member" : "members"}`}
           title={remainingUsers.map((user) => user.name).join(", ")}
           className={cn(
-            "relative inline-flex shrink-0 items-center justify-center rounded-full border-2 border-surface bg-[var(--vds-m3-color-surface-container)] font-semibold text-[var(--vds-m3-color-on-surface-variant)]",
+            "relative inline-flex shrink-0 items-center justify-center rounded-full border-2 border-[var(--vds-m3-color-surface)] bg-[var(--vds-m3-color-surface-container)] font-semibold text-[var(--vds-m3-color-on-surface-variant)]",
             sizeClasses.overflow,
             (visibleUsers.length > 0 || remainingCount > 0) && sizeClasses.overlap,
           )}

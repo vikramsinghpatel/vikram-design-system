@@ -190,7 +190,7 @@ export function CommandPalette({
           setOpen(true);
         }}
         aria-label={label}
-        className="flex h-9 w-full min-w-0 items-center gap-2 rounded-md border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-background)] px-3 text-left text-xs text-[var(--vds-m3-color-on-surface-variant)] transition-colors hover:border-foreground-tertiary hover:text-[var(--vds-m3-color-on-surface-variant)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-m3-color-primary)] sm:w-52 lg:w-60"
+        className="flex h-9 w-full min-w-0 items-center gap-2 rounded-md border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-background)] px-3 text-left text-xs text-[var(--vds-m3-color-on-surface-variant)] transition-colors hover:border-[var(--vds-m3-color-outline)] hover:text-[var(--vds-m3-color-on-surface-variant)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-m3-color-primary)] sm:w-52 lg:w-60"
       >
         <Search aria-hidden="true" className="size-4" />
         <span className="min-w-0 flex-1 truncate">Search library…</span>

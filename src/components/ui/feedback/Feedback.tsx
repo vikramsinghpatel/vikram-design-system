@@ -12,7 +12,7 @@ const badgeTones: Record<Tone, string> = {
   success: "bg-success/10 text-success",
   warning: "bg-warning/10 text-warning",
   danger: "bg-danger/10 text-danger",
-  info: "bg-focus/10 text-focus",
+  info: "bg-[var(--vds-m3-color-inverse-surface)]/10 text-[var(--vds-m3-color-inverse-on-surface)]",
 };
 
 export function Badge({ tone = "neutral", className, children, ...props }: BadgeProps) {
@@ -24,7 +24,7 @@ const alertTones: Record<Tone, string> = {
   success: "border-success/25 bg-success/5 text-success",
   warning: "border-warning/25 bg-warning/5 text-warning",
   danger: "border-danger/25 bg-danger/5 text-danger",
-  info: "border-[var(--vds-m3-color-primary)]/25 bg-focus/5 text-focus",
+  info: "border-[var(--vds-m3-color-primary)]/25 bg-[var(--vds-m3-color-inverse-surface)]/5 text-[var(--vds-m3-color-inverse-on-surface)]",
 };
 
 export function Alert({ tone = "info", title, children, className, ...props }: AlertProps) {
@@ -99,7 +99,7 @@ export function Tooltip({ content, children, className }: TooltipProps) {
       role="tooltip"
       data-state={isOpen ? "open" : "closed"}
       className={cn(
-        "pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-max max-w-52 -translate-x-1/2 rounded-md bg-foreground px-2.5 py-1.5 text-xs leading-4 text-background shadow-lg transition-opacity",
+        "pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-max max-w-52 -translate-x-1/2 rounded-md bg-[var(--vds-m3-color-inverse-surface)] px-2.5 py-1.5 text-xs leading-4 text-[var(--vds-m3-color-inverse-on-surface)] shadow-lg transition-opacity",
         isOpen ? "visible opacity-100" : "invisible opacity-0",
       )}
     >{content}</span>

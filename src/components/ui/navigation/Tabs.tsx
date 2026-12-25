@@ -68,7 +68,7 @@ export function Tabs({
             onClick={() => onChange(tab.value)}
             className={cn(
               "border-b-2 px-3 py-2.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--vds-m3-color-primary)] disabled:cursor-not-allowed disabled:opacity-40",
-              activeValue === tab.value ? "border-primary text-[var(--vds-m3-color-on-surface)]" : "border-transparent text-[var(--vds-m3-color-on-surface-variant)] hover:text-[var(--vds-m3-color-on-surface)]",
+              activeValue === tab.value ? "border-[var(--vds-m3-color-primary)] text-[var(--vds-m3-color-on-surface)]" : "border-transparent text-[var(--vds-m3-color-on-surface-variant)] hover:text-[var(--vds-m3-color-on-surface)]",
             )}
           >
             {tab.label}

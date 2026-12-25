@@ -293,7 +293,7 @@ export function DatePicker({
               onFocus={() => setFocusedDate(key)}
               onKeyDown={(event) => handleDayKeyDown(event, date)}
               onClick={() => chooseDate(date)}
-              className={"flex aspect-square w-full items-center justify-center rounded-md text-xs tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--vds-m3-color-primary)] disabled:cursor-not-allowed disabled:opacity-25 " + (isSelected ? "bg-[var(--vds-m3-color-primary)] text-on-primary font-semibold" : isToday ? "border border-primary/40 text-[var(--vds-m3-color-primary)]" : "text-[var(--vds-m3-color-on-surface)] hover:bg-[var(--vds-m3-color-surface-container)]")}
+              className={"flex aspect-square w-full items-center justify-center rounded-md text-xs tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--vds-m3-color-primary)] disabled:cursor-not-allowed disabled:opacity-25 " + (isSelected ? "bg-[var(--vds-m3-color-primary)] text-on-primary font-semibold" : isToday ? "border border-[var(--vds-m3-color-primary)]/40 text-[var(--vds-m3-color-primary)]" : "text-[var(--vds-m3-color-on-surface)] hover:bg-[var(--vds-m3-color-surface-container)]")}
             >
               {date.getDate()}
             </button>
