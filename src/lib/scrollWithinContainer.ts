@@ -1,6 +1,6 @@
 /**
  * Scroll only the popup's own scroll container to reveal an active option.
- * Element.scrollIntoView() may also move the document or unrelated ancestors.
+ * Browser-managed scrolling may also move the document or unrelated ancestors.
  */
 export function scrollWithinContainer(container: HTMLElement | null, target: HTMLElement | null) {
   if (!container || !target) return;
