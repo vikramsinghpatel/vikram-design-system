@@ -48,6 +48,14 @@ const patternFilesById: Record<PatternId, string> = {
   "contact-form": "MarketingPatterns.tsx", "multi-column-footer": "MarketingPatterns.tsx",
 };
 
+const marketingPatternNames: Partial<Record<PatternId, string>> = {
+  "marketing-hero": "HeroSection", "product-hero-split": "ProductHeroSplit", "ecosystem-grid": "EcosystemGrid",
+  "feature-story": "FeatureStory", "capability-grid": "CapabilityGrid", "pricing-plans": "PricingPlans",
+  "security-trust": "SecurityTrust", "logo-cloud": "LogoCloud", "feature-grid": "FeatureGrid",
+  "testimonial-section": "TestimonialSection", "faq-section": "FaqSection", "cta-band": "CtaBand",
+  "contact-form": "ContactForm", "multi-column-footer": "MultiColumnFooter",
+};
+
 function toPascalCase(value: string) {
   return value.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join("");
 }
@@ -102,9 +110,32 @@ export async function getComponentSource(id: string): Promise<SourceFile | null>
 }
 
 export async function getPatternSource(id: string): Promise<SourceFile | null> {
-  const filename = Object.prototype.hasOwnProperty.call(patternFilesById, id) ? patternFilesById[id as PatternId] : `${id}.tsx`;
-  const match = Object.entries(patternFiles).find(([path]) => path.endsWith(`/${filename}`));
-  return match ? { path: normalizePath(match[0]), content: await match[1]() } : null;
+  if (!Object.prototype.hasOwnProperty.call(patternFilesById, id)) return null;
+  const filename = patternFilesById[id as PatternId];
+  const match = Object.entries(patternFiles).find(([path]) => path.endsWith("/" + filename));
+  if (!match) return null;
+
+  const source = await match[1]();
+  const marketingName = marketingPatternNames[id as PatternId];
+  if (marketingName) {
+    let content = extractComponentSource(source, marketingName);
+    const blockStart = content.indexOf("function Block(");
+    const block = blockStart >= 0 ? extractFunction(content, blockStart) : "";
+    if (!block) return null;
+    const standaloneBlock = [
+      "function Block({ title, description, children }: { id: string; title: string; description: string; children: ReactNode }) {",
+      '  return <article className="rounded-xl border border-border bg-surface p-5"><header className="mb-5"><h2 className="text-sm font-semibold">{title}</h2><p className="mt-1 text-xs leading-5 text-foreground-secondary">{description}</p></header>{children}</article>;',
+      "}",
+    ].join("\n");
+    content = content.replace(block, standaloneBlock);
+    content = content.replace('import { useParams } from "react-router-dom";', "");
+    content = content.replace(new RegExp("^function " + marketingName + "\\b", "m"), "export function " + marketingName);
+    return { path: normalizePath(match[0]), content };
+  }
+
+  const exportedName = source.match(new RegExp("^export\\s+(?:function|const|class)\\s+(\\w+)", "m"))?.[1];
+  if (!exportedName) return null;
+  return { path: normalizePath(match[0]), content: extractComponentSource(source, exportedName) };
 }
 
 function extractFunction(source: string, start: number) {
@@ -151,13 +182,8 @@ export async function getTemplateSource(id: string): Promise<SourceFile | null> 
     "email-verification": "EmailVerificationTemplate", "mfa-challenge": "MfaChallengeTemplate",
     "invite-acceptance": "InviteAcceptanceTemplate",
   };
-  const name = names[id];
-  const helper = extractFunction(source, source.indexOf("function AuthScreen("));
-  const template = extractFunction(source, source.indexOf(`export function ${name}(`));
-  if (!helper || !template) return { path: normalizePath(match[0]), content: source };
-  const imports = collectImportDeclarations(source).filter((statement) => !/\bfrom\s*["'][^"']*\.\.\/components\//s.test(statement));
-  const types = source.split("\n").filter((line) => line.startsWith("export type AuthLoginMethod") || line.startsWith("type AuthMode"));
-  return { path: normalizePath(match[0]), content: [...imports, "", ...types, "", helper, "", template].join("\n") };
+  const content = extractComponentSource(source, names[id]);
+  return content ? { path: normalizePath(match[0]), content } : null;
 }
 
 export async function getSourceBundle(source: SourceFile): Promise<SourceBundle> {

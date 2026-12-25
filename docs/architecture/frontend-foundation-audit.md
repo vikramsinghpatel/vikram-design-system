@@ -122,3 +122,18 @@ The repository has progressed beyond the original baseline described above. This
 7. **Release CI:** run repeatable browser and accessibility checks in CI alongside the existing token, foundation, lint, typecheck and production build gates.
 
 The initial shell/theme/page-layout foundation and AI guidance are implemented. The copied-source assembly fixture is now locally build-verified. The repository is not yet a fully verified production starter: real consumer dependency installation, comprehensive source extraction, browser behavior, accessibility and broader page-family coverage remain open.
+
+
+## Source extraction audit update — 25 December 2026
+
+The source lookup audit now exercises the real Vite-backed `sourceCatalog` functions for every component, pattern and template catalogue entry, rather than checking only static ID-to-file mappings.
+
+The extraction path has been tightened in three areas:
+
+- Pattern lookup selects the implementation associated with the requested pattern. Marketing sections are extracted individually from their shared source module and receive a standalone section wrapper instead of exposing the entire marketing-pattern collection.
+- Authentication templates use the same dependency-aware declaration extraction as components. Non-UI local imports such as `VerificationCode` are retained.
+- Design-system UI import stripping is limited to `components/ui` paths. Other local component dependencies are not silently removed.
+
+The new audit also checks that each catalogue lookup returns a non-empty selected implementation, component usage examples exist, local relative imports resolve to repository files, and source bundles do not retain imports from the copied UI library.
+
+This is source-level extraction verification. It does not claim that every copied example has been independently installed and browser-executed in a clean consumer application; that remains a separate validation phase.
