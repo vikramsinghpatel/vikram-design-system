@@ -112,7 +112,7 @@ export function DropdownMenu({ label, items }: DropdownMenuProps) {
                 try { item.onSelect?.(); } finally { close(); }
               }}
               className={cn(
-                "relative isolate flex min-h-10 w-full items-center overflow-hidden rounded-[var(--vds-m3-shape-extra-small)] px-3 py-2 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[var(--vds-m3-color-primary)] before:content-[''] before:pointer-events-none before:absolute before:inset-0 before:bg-current before:opacity-0 hover:before:opacity-[var(--vds-m3-state-layer-hover)] focus-visible:before:opacity-[var(--vds-m3-state-layer-focus)] active:before:opacity-[var(--vds-m3-state-layer-pressed)] disabled:cursor-not-allowed disabled:opacity-40",
+                "relative isolate flex min-h-10 w-full items-center overflow-hidden rounded-[var(--vds-m3-shape-extra-small)] px-3 py-2 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[var(--vds-m3-color-primary)] before:content-[''] before:pointer-events-none before:absolute before:inset-0 before:bg-current before:opacity-0 hover:before:opacity-[var(--vds-m3-state-layer-hover)] focus-visible:before:opacity-[var(--vds-m3-state-layer-focus)] active:before:opacity-[var(--vds-m3-state-layer-pressed)] disabled:cursor-not-allowed disabled:opacity-40",
                 item.destructive ? "text-[var(--vds-m3-color-error)]" : "text-[var(--vds-m3-color-on-surface)]",
               )}
             >
