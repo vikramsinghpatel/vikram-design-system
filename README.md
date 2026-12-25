@@ -22,8 +22,8 @@ Copy the selected source files, their required local dependencies, and the relev
 ## Run this UI kit portal
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-After editing `tokens/tokens.json`, run `npm run tokens:build`. Use `npm run build` to typecheck and build the portal.
+After editing `tokens/tokens.json`, run `npm run tokens:build`. Use `npm run build` to validate tokens, lint, typecheck and build the portal. The portal is a source catalogue, not a published npm package.

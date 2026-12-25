@@ -1,10 +1,15 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Check, Copy, FileCode2 } from "lucide-react";
 import { Button, Card } from "../ui";
-import { getSourceBundle, type SourceBundleFile } from "../../lib/sourceCatalog";
+import { getSourceBundle, type SourceBundleFile, type SourceImportIssue } from "../../lib/sourceCatalog";
 import { Highlight, themes, type Language } from "prism-react-renderer";
 
 type SourceCodePanelProps = { title: string; source: string; filename: string };
+
+function getPackageName(request: string) {
+  if (request.startsWith("@")) return request.split("/").slice(0, 2).join("/");
+  return request.split("/")[0];
+}
 
 function getLanguage(path: string): Language {
   const extension = path.split(".").pop()?.toLowerCase();
@@ -24,18 +29,20 @@ export function SourceCodePanel({ title, source, filename }: SourceCodePanelProp
   const [files, setFiles] = useState<SourceBundleFile[]>([{ path: filename, content: source }]);
   const [loading, setLoading] = useState(true);
   const [bundleError, setBundleError] = useState(false);
+  const [unresolvedImports, setUnresolvedImports] = useState<SourceImportIssue[]>([]);
   const [copyError, setCopyError] = useState("");
   const [activePath, setActivePath] = useState(filename);
-  const [copiedTarget, setCopiedTarget] = useState<"file" | "bundle" | null>(null);
+  const [copiedFile, setCopiedFile] = useState(false);
   useEffect(() => {
     let active = true;
     setFiles([{ path: filename, content: source }]);
     setActivePath(filename);
     setLoading(true);
     setBundleError(false);
+    setUnresolvedImports([]);
     setCopyError("");
     getSourceBundle({ path: filename, content: source })
-      .then((bundle) => { if (active) setFiles(bundle); })
+      .then((bundle) => { if (active) { setFiles(bundle.files); setUnresolvedImports(bundle.unresolvedImports); } })
       .catch(() => { if (active) setBundleError(true); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
@@ -45,21 +52,17 @@ export function SourceCodePanel({ title, source, filename }: SourceCodePanelProp
   }, []);
   const activeFile = files.find((file) => file.path === activePath) ?? files[0];
   const imports = files.flatMap((file) => [...file.content.matchAll(/(?:from\s*|import\s*(?:\(\s*)?)["']([^"']+)["']/g)].map((match) => match[1]));
-  const externalImports = [...new Set(imports.filter((path) => !path.startsWith(".")))];
+  const externalImports = [...new Set(imports.filter((path) => !path.startsWith(".")).map(getPackageName))].sort();
 
-  const copyText = async (target: "file" | "bundle") => {
-    if (target === "bundle" && (loading || bundleError)) return;
+  const copyText = async () => {
     setCopyError("");
-    const text = target === "file"
-      ? activeFile.content
-      : files.map((file) => `// ${file.path}\n${file.content.trim()}\n`).join("\n");
     try {
-      await navigator.clipboard.writeText(text);
-      setCopiedTarget(target);
+      await navigator.clipboard.writeText(activeFile.content);
+      setCopiedFile(true);
       if (copyTimeout.current !== undefined) window.clearTimeout(copyTimeout.current);
-      copyTimeout.current = window.setTimeout(() => setCopiedTarget(null), 1600);
+      copyTimeout.current = window.setTimeout(() => setCopiedFile(false), 1600);
     } catch {
-      setCopiedTarget(null);
+      setCopiedFile(false);
       setCopyError("Clipboard access is unavailable. Select the code and copy it manually.");
     }
   };
@@ -84,19 +87,13 @@ export function SourceCodePanel({ title, source, filename }: SourceCodePanelProp
           <h3 className="text-sm font-semibold">{title}</h3>
           <p className="mt-1 text-xs text-foreground-tertiary">{loading ? "Loading source files…" : `${files.length} included ${files.length === 1 ? "file" : "files"} · Source bundle`}</p>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
-          <Button size="sm" variant="outline" onClick={() => copyText("file")}>
-            {copiedTarget === "file" ? <Check aria-hidden="true" size={15} /> : <Copy aria-hidden="true" size={15} />}
-            <span>{copiedTarget === "file" ? "Copied file" : "Copy file"}</span>
-          </Button>
-          <Button size="sm" disabled={loading || bundleError} onClick={() => copyText("bundle")}>
-            {copiedTarget === "bundle" ? <Check aria-hidden="true" size={15} /> : <Copy aria-hidden="true" size={15} />}
-            <span>{copiedTarget === "bundle" ? "Copied bundle" : "Copy all"}</span>
-          </Button>
-        </div>
+        <Button size="sm" variant="outline" onClick={copyText}>
+          {copiedFile ? <Check aria-hidden="true" size={15} /> : <Copy aria-hidden="true" size={15} />}
+          <span>{copiedFile ? "Copied file" : "Copy file"}</span>
+        </Button>
       </div>
 
-      {(bundleError || copyError) && <p role="status" className="mt-3 text-xs text-danger">{bundleError ? "The dependency bundle could not be prepared. Only the main source file is available; reload this page to retry." : copyError}</p>}
+      {(bundleError || copyError || unresolvedImports.length > 0) && <div role="status" className="mt-3 space-y-1 text-xs text-danger">{bundleError ? <p>The dependency bundle could not be prepared. Only the main source file is available; reload this page to retry.</p> : copyError ? <p>{copyError}</p> : <><p>Some local imports could not be included. Review these dependencies before copying the displayed source.</p>{unresolvedImports.map((issue) => <p key={`${issue.from}:${issue.request}`} className="break-all font-mono">{issue.from} → {issue.request}</p>)}</>}</div>}
 
       <div className="mt-4 overflow-hidden rounded-xl border border-[#34363b] bg-[#1e1e1e]">
         <div className="flex items-center justify-between border-b border-[#34363b] bg-[#252526] px-3 py-2">
@@ -126,7 +123,7 @@ export function SourceCodePanel({ title, source, filename }: SourceCodePanelProp
                 className={`flex max-w-64 shrink-0 items-center gap-2 border-r border-[#34363b] px-3 py-2 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#8ab4f8] ${selected ? "border-t-2 border-t-[#8ab4f8] bg-[#1e1e1e] text-[#e4e4e7]" : "border-t-2 border-t-transparent text-[#a1a1aa] hover:bg-[#2d2d30] hover:text-[#e4e4e7]"}`}
               >
                 <FileCode2 aria-hidden="true" size={14} className="shrink-0 text-[#75beff]" />
-                <span className="truncate">{file.path.split("/").pop()}</span>
+                <span className="truncate">{file.path.replace(/^src\\//, "")}</span>
               </button>
             );
           })}
@@ -168,8 +165,13 @@ export function SourceCodePanel({ title, source, filename }: SourceCodePanelProp
           {externalImports.length > 0 && <div>
             <p className="font-semibold">External dependencies</p>
             <p className="mt-1 leading-5 text-foreground-secondary">{externalImports.join(", ")}</p>
+            <p className="mt-2 break-all rounded-md bg-surface px-2.5 py-2 font-mono text-foreground-secondary">npm install {externalImports.join(" ")}</p>
           </div>}
-          <p className="leading-5 text-foreground-tertiary">The bundle follows local TypeScript imports and includes the design tokens. Install the external packages above, enable Tailwind CSS v4, and import tokens.css in your global stylesheet.</p>
+          {unresolvedImports.length > 0 && <div>
+            <p className="font-semibold text-danger">Unresolved local imports ({unresolvedImports.length})</p>
+            <ul className="mt-1.5 space-y-1 text-danger">{unresolvedImports.map((issue) => <li key={`${issue.from}:${issue.request}`} className="break-all font-mono">{issue.from} → {issue.request}</li>)}</ul>
+          </div>}
+          <p className="leading-5 text-foreground-tertiary">The bundle follows local TypeScript imports and includes the design tokens. Create each file at its displayed path, install the external packages above, enable Tailwind CSS v4, and import tokens.css in your global stylesheet.</p>
         </div>
       </details>
     </Card>

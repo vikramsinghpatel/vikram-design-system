@@ -35,6 +35,16 @@ export function DevelopersPage() {
       </Card>
 
       <Card padding="md">
+        <h2 className="text-sm font-semibold">Project requirements</h2>
+        <ul className="mt-3 list-disc space-y-2 pl-5 text-xs leading-5 text-foreground-secondary">
+          <li>React 19 with TypeScript.</li>
+          <li>Tailwind CSS v4 with its Vite integration.</li>
+          <li>Install the external packages shown in each source bundle, such as Lucide React or the class-name utilities when they are used.</li>
+          <li>Import Tailwind and the copied token stylesheet from your application global CSS; keep the token file alongside your copied source.</li>
+        </ul>
+      </Card>
+
+      <Card padding="md">
         <h2 className="text-sm font-semibold">Source locations</h2>
         <dl className="mt-3 space-y-3 text-xs">
           {[

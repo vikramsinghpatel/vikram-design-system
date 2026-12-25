@@ -3,6 +3,8 @@ import type { PatternId } from "../patterns/catalog";
 
 export type SourceFile = { path: string; content: string };
 export type SourceBundleFile = SourceFile;
+export type SourceImportIssue = { from: string; request: string };
+export type SourceBundle = { files: SourceBundleFile[]; unresolvedImports: SourceImportIssue[] };
 type SourceLoader = () => Promise<string>;
 
 const componentFiles = import.meta.glob<string>("../components/ui/**/*.tsx", { query: "?raw", import: "default" }) as Record<string, SourceLoader>;
@@ -10,12 +12,10 @@ const patternFiles = {
   ...import.meta.glob<string>("../patterns/modules/*.tsx", { query: "?raw", import: "default" }),
   ...import.meta.glob<string>("../components/MarketingPatterns.tsx", { query: "?raw", import: "default" }),
 } as Record<string, SourceLoader>;
-const dependencyFiles = {
-  ...import.meta.glob<string>("../components/**/*.{ts,tsx}", { query: "?raw", import: "default" }),
-  ...import.meta.glob<string>("../patterns/**/*.{ts,tsx}", { query: "?raw", import: "default" }),
-  ...import.meta.glob<string>("../lib/**/*.{ts,tsx}", { query: "?raw", import: "default" }),
-  ...import.meta.glob<string>("../styles/**/*.css", { query: "?raw", import: "default" }),
-} as Record<string, SourceLoader>;
+const dependencyFiles = import.meta.glob<string>("../**/*.{ts,tsx,js,jsx,css,json,svg}", {
+  query: "?raw",
+  import: "default",
+}) as Record<string, SourceLoader>;
 
 const templateIds = new Set(["login", "register", "otp-verification", "forgot-password", "reset-password", "email-verification", "mfa-challenge", "invite-acceptance"]);
 const templateFiles = import.meta.glob<string>("../pages/AuthenticationTemplates.tsx", { query: "?raw", import: "default" }) as Record<string, SourceLoader>;
@@ -94,14 +94,15 @@ function resolveLocalImport(fromPath: string, request: string, available: Record
     else parts.push(segment);
   }
   const base = parts.join("/");
-  const candidates = [base, `${base}.ts`, `${base}.tsx`, `${base}.css`, `${base}/index.ts`, `${base}/index.tsx`];
+  const candidates = [base, `${base}.ts`, `${base}.tsx`, `${base}.js`, `${base}.jsx`, `${base}.css`, `${base}.json`, `${base}.svg`, `${base}/index.ts`, `${base}/index.tsx`, `${base}/index.js`, `${base}/index.jsx`, `${base}/index.css`, `${base}/index.json`];
   return candidates.find((candidate) => available[candidate] !== undefined);
 }
 
-export async function getSourceBundle(source: SourceFile): Promise<SourceBundleFile[]> {
+export async function getSourceBundle(source: SourceFile): Promise<SourceBundle> {
   const available = Object.fromEntries(Object.entries(dependencyFiles).map(([path, load]) => [normalizePath(path), load])) as Record<string, SourceLoader>;
   const files = new Map<string, string>([[source.path, source.content]]);
   const queue = [source.path];
+  const unresolvedImports: SourceImportIssue[] = [];
 
   while (queue.length) {
     const current = queue.shift()!;
@@ -111,7 +112,11 @@ export async function getSourceBundle(source: SourceFile): Promise<SourceBundleF
     for (const request of requests) {
       if (!request.startsWith(".")) continue;
       const resolved = resolveLocalImport(current, request, available);
-      if (!resolved || files.has(resolved)) continue;
+      if (!resolved) {
+        unresolvedImports.push({ from: current, request });
+        continue;
+      }
+      if (files.has(resolved)) continue;
       const dependency = await available[resolved]();
       files.set(resolved, dependency);
       queue.push(resolved);
@@ -120,7 +125,10 @@ export async function getSourceBundle(source: SourceFile): Promise<SourceBundleF
 
   const tokenPath = "src/styles/tokens.css";
   if (available[tokenPath] && !files.has(tokenPath)) files.set(tokenPath, await available[tokenPath]());
-  return [...files.entries()]
-    .sort(([a], [b]) => a === source.path ? -1 : b === source.path ? 1 : a.localeCompare(b))
-    .map(([path, content]) => ({ path, content }));
+  return {
+    files: [...files.entries()]
+      .sort(([a], [b]) => a === source.path ? -1 : b === source.path ? 1 : a.localeCompare(b))
+      .map(([path, content]) => ({ path, content })),
+    unresolvedImports: [...new Map(unresolvedImports.map((issue) => [`${issue.from}:${issue.request}`, issue])).values()],
+  };
 }
