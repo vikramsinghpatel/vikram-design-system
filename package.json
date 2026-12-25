@@ -13,7 +13,8 @@
     "format:check": "prettier --check .",
     "build": "npm run tokens:check && npm run test:foundation && npm run lint && npm run typecheck && vite build",
     "preview": "vite preview",
-    "test:foundation": "node --test scripts/test-foundation.mjs scripts/test-source-extraction.mjs scripts/test-catalogue.mjs scripts/test-source-catalogue.mjs scripts/test-consumer-assembly.mjs scripts/test-project-profiles.mjs scripts/test-dropdown-theme-contract.mjs"
+    "test:foundation": "node --test scripts/test-foundation.mjs scripts/test-source-extraction.mjs scripts/test-catalogue.mjs scripts/test-source-catalogue.mjs scripts/test-consumer-assembly.mjs scripts/test-project-profiles.mjs scripts/test-dropdown-theme-contract.mjs",
+    "test:browser": "playwright test"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.0.0",
