@@ -19,15 +19,16 @@ export type ApplicationShellProps = {
   collapsible?: boolean;
 };
 
-function Navigation({ groups, collapsed = false, onNavigate }: {
+function Navigation({ groups, collapsed = false, horizontal = false, onNavigate }: {
   groups: ShellNavGroup[];
   collapsed?: boolean;
+  horizontal?: boolean;
   onNavigate?: () => void;
 }) {
-  return <nav aria-label="Main navigation" className="space-y-4">
+  return <nav aria-label="Main navigation" className={horizontal ? "flex items-center gap-4" : "space-y-4"}>
     {groups.map((group, index) => <div key={group.label ?? index}>
-      {group.label && !collapsed && <p className="px-3 pb-1 text-xs font-medium text-foreground-secondary">{group.label}</p>}
-      <ul className="space-y-1">
+      {group.label && !collapsed && !horizontal && <p className="px-3 pb-1 text-xs font-medium text-foreground-secondary">{group.label}</p>}
+      <ul className={horizontal ? "flex items-center gap-1" : "space-y-1"}>
         {group.items.map((item) => <li key={item.id}>
           <a href={item.href} aria-current={item.current ? "page" : undefined}
             aria-label={collapsed ? item.label : undefined} title={collapsed ? item.label : undefined}
@@ -57,6 +58,7 @@ export function ApplicationShell({ brand, navigation, children, headerActions, f
     if (!open && element.open) element.close();
   }, [open]);
   useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
     const media = window.matchMedia("(min-width: 1024px)");
     const closeOnDesktop = () => { if (media.matches) setOpen(false); };
     media.addEventListener("change", closeOnDesktop);
@@ -70,7 +72,7 @@ export function ApplicationShell({ brand, navigation, children, headerActions, f
           onClick={() => setOpen(true)} className="inline-flex size-11 items-center justify-center rounded-full hover:bg-surface-muted lg:hidden"><Menu size={20} /></button>}
         <div className="shrink-0">{brand}</div>
         {variant === "topbar" && <div className="hidden min-w-0 flex-1 overflow-x-auto lg:block">
-          <Navigation groups={navigation} />
+          <Navigation groups={navigation} horizontal />
         </div>}
         <div className="ml-auto flex min-w-0 items-center gap-2">{headerActions}</div>
       </div>
