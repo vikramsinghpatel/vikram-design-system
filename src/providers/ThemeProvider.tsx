@@ -143,7 +143,7 @@ export function ThemeProvider({
 
   return (
     <ThemeContext.Provider value={value}>
-      <div data-theme={resolvedTheme} data-brand={brand} style={scopedStyle} className="min-h-screen">
+      <div data-theme={resolvedTheme} data-brand={brand} style={scopedStyle} >
         {children}
       </div>
     </ThemeContext.Provider>
