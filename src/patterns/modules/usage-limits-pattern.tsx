@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Select } from "../../components/ui";
 
 const usageByPeriod = {
   "This month": [
@@ -28,18 +29,14 @@ export function UsageLimitsPattern() {
           <p className="text-sm font-medium">Business plan usage</p>
           <p className="text-sm text-foreground-secondary">Illustrative usage for the selected billing period.</p>
         </div>
-        <label className="flex items-center gap-2 text-sm">
-          <span className="sr-only">Usage period</span>
-          <select
-            aria-label="Usage period"
-            value={period}
-            onChange={(event) => setPeriod(event.target.value as UsagePeriod)}
-            className="h-8 rounded-md border border-border bg-surface px-2 text-sm"
-          >
-            <option>This month</option>
-            <option>Last month</option>
-          </select>
-        </label>
+        <Select
+          label="Usage period"
+          hideLabel
+          className="w-36"
+          value={period}
+          options={["This month", "Last month"].map((item) => ({ label: item, value: item }))}
+          onChange={(event) => setPeriod(event.target.value as UsagePeriod)}
+        />
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         {metrics.map((metric) => {
