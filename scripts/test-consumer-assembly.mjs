@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
@@ -21,7 +21,7 @@ const resolveLocalImport = async (fromFile, specifier) => {
     ...["index.tsx", "index.ts", "index.jsx", "index.js"].map((file) => path.join(base, file)),
   ];
   for (const candidate of candidates) {
-    try { if ((await (await import("node:fs/promises")).stat(candidate)).isFile()) return candidate; }
+    try { if ((await stat(candidate)).isFile()) return candidate; }
     catch { /* try the next supported resolution */ }
   }
   return null;
@@ -37,7 +37,7 @@ const copyDependencyGraph = async (entryFiles) => {
     assert.ok(!relative.startsWith(".."), "Dependency escaped the design-system source tree");
     await copy(relative, relative);
     const content = await readFile(source, "utf8");
-    const imports = [...content.matchAll(/(?:import|export)\\s+(?:[\\s\\S]*?\\s+from\\s*)?["']([^"']+)["']/g)];
+    const imports = [...content.matchAll(/\b(?:import|export)\s+(?:[\s\S]*?\s+from\s*)?["']([^"']+)["']/g)];
     for (const match of imports) {
       if (!match[1].startsWith(".")) continue;
       const dependency = await resolveLocalImport(source, match[1]);
@@ -142,6 +142,8 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-route
 import { LayoutDashboard, ListFilter, Settings, Users } from "lucide-react";
 import { ListDetailPattern } from "./patterns/modules/list-detail-pattern";
 import { LoginTemplate } from "./pages/AuthenticationTemplates";
+import { ListDetailPattern } from "./patterns/modules/list-detail-pattern";
+import { LoginTemplate } from "./pages/AuthenticationTemplates";
 import { ApplicationShell } from "./components/ui/layout/ApplicationShell";
 import { PageLayout, ResponsiveGrid } from "./components/ui/layout/PageLayout";
 import { ThemeProvider } from "./providers/ThemeProvider";
@@ -189,15 +191,11 @@ function CustomerCreatePage() {
 }
 
 function SignInPage() {
-  const [submitted, setSubmitted] = useState(false);
-  return <PageLayout title="Sign in" description="A consumer-owned authentication entry point." width="reading">
-    <form className="space-y-4 rounded-xl border border-border bg-surface p-5" onSubmit={(event) => { event.preventDefault(); setSubmitted(true); }}>
-      <label className="block text-sm font-medium">Work email<input required type="email" autoComplete="username" className="mt-1 block w-full rounded-lg border border-border bg-background px-3 py-2" /></label>
-      <label className="block text-sm font-medium">Password<input required type="password" autoComplete="current-password" className="mt-1 block w-full rounded-lg border border-border bg-background px-3 py-2" /></label>
-      <button type="submit" className="w-full rounded-lg bg-primary px-4 py-2 text-sm font-medium text-on-primary">Continue</button>
-      {submitted && <p role="status" className="text-sm text-foreground-secondary">Preview only. Connect an authentication provider for real sign-in.</p>}
-    </form>
-  </PageLayout>;
+  return <PageLayout title="Sign in" description="Canonical authentication template; connect a provider for real account actions." width="wide"><LoginTemplate /></PageLayout>;
+}
+
+function ListDetailPage() {
+  return <PageLayout title="Customer workspace" description="Canonical list-detail workflow pattern." width="wide"><ListDetailPattern /></PageLayout>;
 }
 
 function SettingsPage() {
@@ -214,6 +212,7 @@ function Workspace() {
       <Route path="/customers" element={<CustomersPage />} />
       <Route path="/customers/new" element={<CustomerCreatePage />} />
       <Route path="/settings" element={<SettingsPage />} />
+      <Route path="/patterns/list-detail" element={<ListDetailPage />} />
       <Route path="/sign-in" element={<SignInPage />} />
     </Routes>
   </ApplicationShell>;
@@ -224,15 +223,19 @@ export default function App() {
 }
 `);
 
-    const copiedSource = await Promise.all([
+    const copiedFiles = [
       "src/App.tsx",
       "src/main.tsx",
       "src/components/ui/layout/ApplicationShell.tsx",
       "src/components/ui/layout/PageLayout.tsx",
       "src/providers/ThemeProvider.tsx",
-    ].map((file) => readFile(path.join(fixture, file), "utf8")));
+      "src/patterns/modules/list-detail-pattern.tsx",
+      "src/pages/AuthenticationTemplates.tsx",
+      "src/components/VerificationCode.tsx",
+    ];
+    const copiedSource = await Promise.all(copiedFiles.map((file) => readFile(path.join(fixture, file), "utf8")));
     assert.doesNotMatch(copiedSource.join("\n"), /vikram-design-system/, "consumer source must not reference the source repository");
-    for (const [index, file] of ["src/App.tsx", "src/main.tsx", "src/components/ui/layout/ApplicationShell.tsx", "src/components/ui/layout/PageLayout.tsx", "src/providers/ThemeProvider.tsx", "src/patterns/modules/list-detail-pattern.tsx", "src/pages/AuthenticationTemplates.tsx", "src/components/VerificationCode.tsx"].entries()) {
+    for (const [index, file] of copiedFiles.entries()) {
       for (const match of copiedSource[index].matchAll(/from\s+["'](\.[^"']+)["']/g)) {
         const resolved = path.resolve(fixture, path.dirname(file), match[1]);
         assert.ok(resolved.startsWith(fixture + path.sep), "relative import must stay inside consumer fixture: " + match[1]);
