@@ -251,9 +251,16 @@ const lines = [
     `[data-brand="${name}"] {\n${declarations("color", brand.color, primitive)}\n}`
   ),
   ...Object.entries(tokens.brands).flatMap(([name, brand]) =>
-    brand.m3 ? ["light", "dark"].map((themeName) =>
-      `[data-brand="${name}"][data-theme="${themeName}"] {\n${declarations("m3-color", brand.m3[themeName])}\n}`
-    ) : []
+    brand.m3 ? ["light", "dark"].map((themeName) => {
+      const darkSemantic = themeName === "dark" ? [
+        `  --vds-color-primary: ${brand.m3.dark.primary};`,
+        `  --vds-color-primary-hover: color-mix(in srgb, ${brand.m3.dark.primary} 88%, white);`,
+        `  --vds-color-primary-active: color-mix(in srgb, ${brand.m3.dark.primary} 76%, white);`,
+        `  --vds-color-on-primary: ${brand.m3.dark["on-primary"]};`,
+        `  --vds-color-focus: ${brand.m3.dark.primary};`,
+      ].join("\\n") : "";
+      return `[data-brand="${name}"][data-theme="${themeName}"] {\\n${declarations("m3-color", brand.m3[themeName])}${darkSemantic ? "\\n" + darkSemantic : ""}\\n}`;
+    }) : []
   ),
   ":root, [data-theme], [data-brand] {",
   "  --ds-background: var(--vds-color-background);",
