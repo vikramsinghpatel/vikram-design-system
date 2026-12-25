@@ -58,4 +58,5 @@ test("branding examples and theme surfaces use semantic brand tokens", async () 
   assert.match(tokens, /--vds-m3-color-primary: var\(--vds-color-primary\)/);
   assert.match(tokens, /--vds-m3-color-surface-container-low: var\(--vds-color-surface-muted\)/);
   assert.match(tokens, /--vds-color-secondary: color-mix\(in srgb, var\(--vds-color-primary\)/);
+  assert.match(tokens, /--vds-color-focus: var\(--vds-color-primary\)/);
 });
