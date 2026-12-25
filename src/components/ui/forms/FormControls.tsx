@@ -206,7 +206,7 @@ export function Select({
     </button>
     {name && <input type="hidden" name={name} value={selectedValue} disabled={disabled} />}
     {required && !disabled && <input type="text" className="sr-only" tabIndex={-1} aria-label={`${label} is required`} required value={selectedValue} onChange={() => undefined} onInvalid={() => { setNativeInvalid(true); triggerRef.current?.focus(); }} />}
-    {open && createPortal(<div ref={listboxRef} id={listboxId} role="listbox" aria-label={label} style={popupStyle} className="overflow-y-auto rounded-lg border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] p-1 shadow-[var(--vds-m3-elevation-shadow-level2)]">
+    {open && createPortal(<div ref={listboxRef} id={listboxId} role="listbox" aria-label={label} style={popupStyle} className="overflow-y-auto rounded-lg border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface-container)] p-1.5 shadow-[var(--vds-m3-elevation-shadow-level2)]">
       {options.length === 0 && <p className="px-2.5 py-3 text-xs text-[var(--vds-m3-color-on-surface-variant)]">No options available</p>}
       {options.map((option, optionIndex) => {
         const index = enabledOptions.findIndex((item) => item.index === optionIndex);
@@ -221,7 +221,7 @@ export function Select({
           onMouseEnter={() => !option.disabled && setActiveIndex(index)}
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => choose(option)}
-          className={cn("flex min-h-9 cursor-pointer items-center justify-between gap-3 rounded-md px-2.5 py-2 text-sm transition-colors", active && "bg-[var(--vds-m3-color-surface-container)]", selected ? "font-semibold text-[var(--vds-m3-color-on-surface)]" : "text-[var(--vds-m3-color-on-surface-variant)]", option.disabled && "pointer-events-none opacity-40")}
+          className={cn("flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-[var(--vds-m3-shape-extra-small)] px-3 py-2 text-sm transition-colors", active && "bg-[color-mix(in_srgb,var(--vds-m3-color-on-surface)_8%,transparent)]", selected && "bg-[var(--vds-m3-color-surface-container-highest)] font-medium text-[var(--vds-m3-color-on-surface)]", !selected && "text-[var(--vds-m3-color-on-surface-variant)]", option.disabled && "pointer-events-none opacity-40")}
         >
           <span>{option.label}</span>
           {selected && <Check aria-hidden="true" size={16} className="text-[var(--vds-m3-color-primary)]" />}
