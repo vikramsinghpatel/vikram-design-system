@@ -500,12 +500,6 @@
   --duration-slow: var(--vds-motion-duration-slow);
   --elevation-raised: var(--vds-elevation-raised);
   --elevation-overlay: var(--vds-elevation-overlay);
-  --shadow-m3-level0: var(--vds-m3-elevation-shadow-level0);
-  --shadow-m3-level1: var(--vds-m3-elevation-shadow-level1);
-  --shadow-m3-level2: var(--vds-m3-elevation-shadow-level2);
-  --shadow-m3-level3: var(--vds-m3-elevation-shadow-level3);
-  --shadow-m3-level4: var(--vds-m3-elevation-shadow-level4);
-  --shadow-m3-level5: var(--vds-m3-elevation-shadow-level5);
   --m3-surface-tint-level0: color-mix(in srgb, var(--vds-m3-color-surface-tint) calc(var(--vds-m3-elevation-tint-level0) * 100%), var(--vds-m3-color-surface));
   --m3-surface-tint-level1: color-mix(in srgb, var(--vds-m3-color-surface-tint) calc(var(--vds-m3-elevation-tint-level1) * 100%), var(--vds-m3-color-surface));
   --m3-surface-tint-level2: color-mix(in srgb, var(--vds-m3-color-surface-tint) calc(var(--vds-m3-elevation-tint-level2) * 100%), var(--vds-m3-color-surface));
@@ -565,4 +559,10 @@
   --radius-xl: var(--vds-radius-xl);
   --radius-2xl: var(--vds-radius-2xl);
   --radius-full: var(--vds-radius-full);
+  --shadow-m3-level0: var(--vds-m3-elevation-shadow-level0);
+  --shadow-m3-level1: var(--vds-m3-elevation-shadow-level1);
+  --shadow-m3-level2: var(--vds-m3-elevation-shadow-level2);
+  --shadow-m3-level3: var(--vds-m3-elevation-shadow-level3);
+  --shadow-m3-level4: var(--vds-m3-elevation-shadow-level4);
+  --shadow-m3-level5: var(--vds-m3-elevation-shadow-level5);
 }
