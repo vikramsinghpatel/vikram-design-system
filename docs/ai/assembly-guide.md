@@ -93,3 +93,29 @@ Run `npm run test:foundation` (also included in `npm run build`). The consumer a
 The fixture writes its own package manifest and Vite configuration, generates a fixture-owned package-lock.json, then runs a real clean `npm ci`. TypeScript and Vite are executed from the fixture's own node_modules—not the design-system repository's dependencies. Its source imports must resolve within the fixture or from declared packages; it must not import the design-system repository at runtime. The temporary fixture, lockfile and build output are removed after the test.
 
 This verifies clean dependency installation and production compilation for a representative copied foundation plus consumer-owned dashboard, CRUD form and sign-in workflows. It does not prove browser interaction, backend persistence, real authentication, responsive visual quality or assistive-technology behavior.
+
+
+## 10. Start from a project-family recipe
+
+Use `src/config/projectProfiles.ts` as the canonical machine-readable assembly map. Select the closest profile before choosing individual patterns:
+
+| Profile | Start point | Main route families |
+|---|---|---|
+| `saas-admin` | Dashboard | Overview, records, create/edit, team, settings |
+| `ecommerce-marketplace` | Service Portal shell as a starting chrome example | Catalogue, checkout, orders, billing, support |
+| `public-service-portal` | Service Portal | Service discovery, application, request tracking, review |
+| `marketing-site` | Marketing sections | Home, pricing, contact |
+| `internal-operations` | Dashboard | Queue, approvals, audit, integrations |
+
+A profile is an assembly recipe, not a prebuilt application or a promise that its routes already exist. It references canonical patterns and templates, defines route intent and required system states, and lists integrations that remain the consuming application's responsibility.
+
+Assembly sequence:
+
+1. Select the profile and copy its route map into the consumer's router.
+2. Copy the matching start template when one exists; for marketing, compose the page from the listed marketing sections.
+3. For each route, copy the referenced canonical patterns and their non-UI dependency closure.
+4. Add the required loading, empty, error, forbidden and not-found states to the consumer's route boundaries.
+5. Implement the profile's consumer-owned integrations. Do not present local preview state as persistence, authentication, payment or API integration.
+6. Run the consumer's own checks and production build.
+
+The profile catalogue is validated by `scripts/test-project-profiles.mjs`, which is part of `npm run build`.
