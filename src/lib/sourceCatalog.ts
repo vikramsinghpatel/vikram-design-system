@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
 import type { PatternId } from "../patterns/catalog";
+import { collectImportDeclarations, stripDesignSystemUiImports } from "./sourceExtraction.mjs";
 
 export type SourceFile = { path: string; content: string };
 export type SourceBundleFile = SourceFile;
@@ -80,7 +81,7 @@ function extractComponentSource(source: string, name: string) {
     }
   }
 
-  const imports = source.split("\n").filter((line) => line.startsWith("import "));
+  const imports = collectImportDeclarations(source);
   const selected = declarations
     .filter((declaration) => included.has(declaration.name))
     .map((declaration) => source.slice(declaration.start, declaration.end).trim());
@@ -160,9 +161,5 @@ export async function getTemplateSource(id: string): Promise<SourceFile | null> 
 }
 
 export async function getSourceBundle(source: SourceFile): Promise<SourceBundle> {
-  const content = source.content
-    .split("\n")
-    .filter((line) => !/^import .*from ["'](?:\.{1,2}\/)+(?:components\/[^"']+|ui|(?:actions|data-display|feedback|forms|layout|loading|navigation|overlays)\/[^"']+)["'];?$/.test(line))
-    .join("\n");
-  return { files: [{ ...source, content }] };
+  return { files: [{ ...source, content: stripDesignSystemUiImports(source.content) }] };
 }
