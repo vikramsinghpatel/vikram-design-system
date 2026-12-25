@@ -61,7 +61,7 @@ export function TimePicker({ label, value, defaultValue = "", onChange, min, max
 
   const commit = () => {
     if (value === undefined) setInternalValue(draft);
-    onChange?.(draft); setOpen(false); triggerRef.current?.focus();
+    onChange?.(draft); setOpen(false); triggerRef.current?.focus({ preventScroll: true });
   };
   const displayValue = selectedValue ? (() => {
     const current = toParts(selectedValue);
@@ -77,7 +77,7 @@ export function TimePicker({ label, value, defaultValue = "", onChange, min, max
       <span aria-hidden="true" className="text-xs text-[var(--vds-m3-color-on-surface-variant)]">{open ? "Close" : "Choose"}</span>
     </button>
     {name && <input type="hidden" name={name} value={selectedValue} disabled={disabled} />}
-    {required && !disabled && <input type="time" tabIndex={-1} aria-hidden="true" className="pointer-events-none absolute size-px opacity-0" required value={selectedValue} onChange={() => undefined} onInvalid={() => triggerRef.current?.focus()} />}
+    {required && !disabled && <input type="time" tabIndex={-1} aria-hidden="true" className="pointer-events-none absolute size-px opacity-0" required value={selectedValue} onChange={() => undefined} onInvalid={() => triggerRef.current?.focus({ preventScroll: true })} />}
     {open && <section id={`${id}-dialog`} role="dialog" aria-label={`Choose ${label.toLowerCase()}`} className="absolute left-0 top-full z-50 mt-2 w-full min-w-[min(100%,19rem)] rounded-[var(--vds-m3-shape-large)] border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface-container)] p-4 shadow-[var(--vds-m3-elevation-shadow-level3)]">
       <div className="mb-3 flex items-center justify-between"><p className="text-xs font-medium text-[var(--vds-m3-color-on-surface-variant)]">Select a time</p><p className="text-lg font-semibold tabular-nums text-[var(--vds-m3-color-on-surface)]">{parts.hour}:{String(parts.minute).padStart(2, "0")} <span className="text-sm">{parts.period}</span></p></div>
       <div className="grid grid-cols-[1fr_1fr_auto] gap-2">
@@ -92,7 +92,7 @@ export function TimePicker({ label, value, defaultValue = "", onChange, min, max
         </div></div>
       </div>
       <div className="mt-4 flex justify-end gap-2 border-t border-[var(--vds-m3-color-outline-variant)] pt-3">
-        <button type="button" onClick={() => { setOpen(false); triggerRef.current?.focus(); }} className="h-9 rounded-full px-4 text-sm font-medium text-[var(--vds-m3-color-primary)] hover:bg-[var(--vds-m3-color-surface-container-high)]">Cancel</button>
+        <button type="button" onClick={() => { setOpen(false); triggerRef.current?.focus({ preventScroll: true }); }} className="h-9 rounded-full px-4 text-sm font-medium text-[var(--vds-m3-color-primary)] hover:bg-[var(--vds-m3-color-surface-container-high)]">Cancel</button>
         <button type="button" disabled={!isAllowed(parts.hour, parts.minute, parts.period)} onClick={commit} className="h-9 rounded-full bg-[var(--vds-m3-color-primary)] px-4 text-sm font-medium text-[var(--vds-m3-color-on-primary)] hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-45">Apply</button>
       </div>
     </section>}
