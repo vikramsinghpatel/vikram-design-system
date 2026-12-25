@@ -107,14 +107,14 @@ The repository has progressed beyond the original baseline described above. This
 ### Current architecture observations
 - Pattern metadata is centralized in src/patterns/catalog.ts; preview implementations are mapped in src/patterns/registry.tsx; source retrieval is routed through src/lib/sourceCatalog.ts.
 - Component and template discovery are represented in src/config/navigation.ts; component guidance is maintained in src/pages/components/componentDocs.ts; source retrieval is handled by src/lib/sourceCatalog.ts.
-- Source extraction currently returns one selected source file plus a separate usage tab. It removes matching local design-system UI imports before display. The extraction logic still needs dedicated tests for multiline imports, helper/type boundaries and every catalogue ID.
+- Source extraction returns the selected implementation as its own file tab plus a separate usage tab. Multiline import parsing is isolated in src/lib/sourceExtraction.mjs; tests cover complete import collection, removal of design-system UI imports, and preservation of package/non-UI local imports.
+- scripts/test-catalogue.mjs checks pattern catalogue/preview/source-map parity, component navigation documentation and implementation lookup conventions, and template navigation/source allowlist parity. These checks run through npm run test:foundation and therefore npm run build.
 - The current automated tests are source-contract checks, not rendered component tests or end-to-end browser tests.
 
 ### Remaining release-level gaps
-1. Add automated registry consistency tests so every discoverable component, pattern and template resolves to exactly one canonical implementation and source entry.
-2. Add extraction tests covering multiline imports, external imports, local non-UI dependencies, helper declarations, and the no-other-design-system-UI-import rule.
-3. Validate a representative multi-page consuming app in a clean project directory using only copied source and token/theme assets.
-4. Add browser-level interaction and accessibility checks, including keyboard/focus, dialog/drawer behavior, responsive layouts, reduced motion and theme/brand contrast.
-5. Review component APIs and accessibility behavior systematically; a successful portal build is not evidence of WCAG conformance.
+1. Strengthen automated checks to execute source lookup for every catalogue ID and validate helper/type dependency extraction, beyond the current registry and import-contract checks.
+2. Validate a representative multi-page consuming app in a clean project directory using only copied source and token/theme assets.
+3. Add browser-level interaction and accessibility checks, including keyboard/focus, dialog/drawer behavior, responsive layouts, reduced motion and theme/brand contrast.
+4. Review component APIs and accessibility behavior systematically; a successful portal build is not evidence of WCAG conformance.
 
 The foundation and AI instruction layer are now established, but the project is not yet a fully verified production starter. Completion still requires the clean-consumer assembly proof and repeatable runtime verification described above.
