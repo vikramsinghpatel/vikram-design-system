@@ -53,3 +53,19 @@ npm run test:browser
 ```
 
 Browser automation is a repeatable regression layer, not proof of complete WCAG conformance. Manual keyboard, screen-reader, zoom/reflow, touch and cross-browser verification remains required and must be recorded separately.
+
+## CI browser matrix
+
+The CI browser job runs the interaction suite in Chromium, Firefox and WebKit. The axe-core audit runs in Chromium across:
+- Light and dark appearance for Default, Ocean and Forest brands.
+- Overview, Branding, Components, Patterns, Templates, Dashboard, Service Portal, Records, Settings and not-found routes.
+
+The browser suite also covers:
+- Command Palette focus and focus restoration.
+- Appearance and brand changes.
+- Mobile navigation Escape handling and trigger focus restoration.
+- Select and menu keyboard interactions without document scrolling.
+- Narrow viewport overflow on Dashboard, Service Portal, Records and Settings templates.
+- A real not-found route instead of redirecting unknown paths to the overview.
+
+The browser job uploads its Playwright HTML report, screenshots, videos and traces as a seven-day CI artifact. It is isolated from the production build job so ephemeral test tooling cannot alter the locked dependency tree used by `npm ci` and `npm run build`.
