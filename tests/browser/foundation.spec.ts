@@ -23,13 +23,13 @@ test("command palette focuses search and restores focus when dismissed", async (
 test("brand and appearance controls update the active theme", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Dark theme" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("#root > div[data-theme]")).toHaveAttribute("data-theme", "dark");
   await page.getByRole("button", { name: "Light theme" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("#root > div[data-theme]")).toHaveAttribute("data-theme", "light");
 
   await page.getByRole("combobox", { name: "Preview product brand" }).click();
   await page.getByRole("option", { name: "Ocean" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-brand", "ocean");
+  await expect(page.locator("#root > div[data-brand]")).toHaveAttribute("data-brand", "ocean");
 });
 
 test("mobile navigation traps focus, closes on Escape and restores its trigger", async ({ page }) => {
@@ -59,7 +59,7 @@ test("dashboard and service portal templates render without horizontal overflow"
   for (const route of ["/templates/dashboard", "/templates/portal"]) {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(route);
-    await expect(page.locator("main")).toBeVisible();
+    await expect(page.locator("#main-content")).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     expect(overflow, `Unexpected horizontal overflow on ${route}`).toBe(false);
   }
