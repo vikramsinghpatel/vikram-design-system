@@ -40,7 +40,7 @@ export function Button({
   return (
     <button
       className={cn(
-        "relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-[var(--vds-m3-shape-full)] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-m3-color-primary)] disabled:pointer-events-none disabled:opacity-50 before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 before:transition-opacity hover:before:opacity-[var(--vds-m3-state-layer-hover)] focus-visible:before:opacity-[var(--vds-m3-state-layer-focus)] active:before:opacity-[var(--vds-m3-state-layer-pressed)]",
+        "relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-[var(--vds-m3-shape-full)] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-m3-color-primary)] disabled:pointer-events-none disabled:opacity-50 before:content-[''] before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 before:transition-opacity hover:before:opacity-[var(--vds-m3-state-layer-hover)] focus-visible:before:opacity-[var(--vds-m3-state-layer-focus)] active:before:opacity-[var(--vds-m3-state-layer-pressed)]",
         variants[variant],
         iconOnly ? { sm: "size-8 p-0", md: "size-9 p-0", lg: "size-11 p-0" }[size] : sizes[size],
         className,
