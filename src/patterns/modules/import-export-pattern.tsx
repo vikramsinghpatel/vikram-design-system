@@ -32,6 +32,13 @@ export function ImportExportPattern() {
   });
   const validRows = preview.filter((row) => row.errors.length === 0);
   const invalidRows = preview.filter((row) => row.errors.length > 0);
+  const mappedColumns = Object.values(mapping).filter(Boolean);
+  const missingMappings = (["name", "email", "role"] as ImportField[]).filter((field) => !mapping[field]);
+  const mappingIssue = new Set(mappedColumns).size !== mappedColumns.length
+    ? "Each required field must use a different CSV column."
+    : missingMappings.length
+      ? `Map a CSV column to ${missingMappings.join(", ")}.`
+      : "";
 
   const handleFile = async (file?: File) => {
     if (!file) return;
@@ -77,6 +84,10 @@ export function ImportExportPattern() {
   };
 
   const importValidRows = () => {
+    if (mappingIssue) {
+      setMessage(mappingIssue);
+      return;
+    }
     const additions = validRows.map(({ name, email, role }) => ({ name, email, role }));
     setRecords((current) => [...current, ...additions]);
     setImported(true);
@@ -110,13 +121,14 @@ export function ImportExportPattern() {
         <div className="grid gap-2 sm:grid-cols-3">
           {(["name", "email", "role"] as ImportField[]).map((field) => <label key={field} className="space-y-1 text-sm font-medium capitalize">{field}<select aria-label={`Map ${field} column`} value={mapping[field]} onChange={(event) => setMapping((current) => ({ ...current, [field]: event.target.value }))} className="h-9 w-full rounded-md border border-border bg-surface px-2 text-sm"><option value="">Do not map</option>{headers.map((header) => <option key={header} value={header}>{header}</option>)}</select></label>)}
         </div>
+        {mappingIssue && <p role="alert" className="text-sm text-danger">{mappingIssue}</p>}
         <div className="overflow-x-auto rounded-md border border-border">
           <table className="w-full min-w-[480px] text-left text-sm">
             <thead className="bg-surface-muted"><tr><th scope="col" className="px-2 py-2 font-medium">Row</th><th scope="col" className="px-2 py-2 font-medium">Name</th><th scope="col" className="px-2 py-2 font-medium">Email</th><th scope="col" className="px-2 py-2 font-medium">Role</th><th scope="col" className="px-2 py-2 font-medium">Validation</th></tr></thead>
             <tbody className="divide-y divide-border">{preview.map((row) => <tr key={row.index}><td className="px-2 py-2 tabular-nums">{row.index + 2}</td><td className="px-2 py-2">{row.name || "—"}</td><td className="px-2 py-2">{row.email || "—"}</td><td className="px-2 py-2">{row.role || "—"}</td><td className="px-2 py-2">{row.errors.length ? <span className="text-danger">{row.errors.join(", ")}</span> : <span className="text-success">Valid</span>}</td></tr>)}</tbody>
           </table>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-sm text-foreground-secondary"><span className="font-medium text-success">{validRows.length} valid</span> · <span className="font-medium text-danger">{invalidRows.length} invalid</span></p><div className="flex gap-2"><Button size="sm" variant="outline" onClick={resetImport}>Cancel</Button><Button size="sm" disabled={!validRows.length} onClick={importValidRows}>Import {validRows.length} valid rows</Button></div></div>
+        <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-sm text-foreground-secondary"><span className="font-medium text-success">{validRows.length} valid</span> · <span className="font-medium text-danger">{invalidRows.length} invalid</span></p><div className="flex gap-2"><Button size="sm" variant="outline" onClick={resetImport}>Cancel</Button><Button size="sm" disabled={!validRows.length || Boolean(mappingIssue)} onClick={importValidRows}>Import {validRows.length} valid rows</Button></div></div>
       </div>}
       {imported && <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-success/30 bg-surface-muted p-3"><p className="text-sm font-medium">Import complete</p><Button size="sm" variant="outline" onClick={resetImport}>Import another file</Button></div>}
     </section>

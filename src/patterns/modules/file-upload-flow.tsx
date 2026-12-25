@@ -9,7 +9,12 @@ export function FileUploadFlow() {
 
   const handleFiles = (event: ChangeEvent<HTMLInputElement>) => {
     const selected = Array.from(event.currentTarget.files ?? []);
-    const unsupported = selected.filter((file) => !/\.(pdf|png|jpe?g)$/i.test(file.name));
+    const allowedMimeTypes = ["application/pdf", "image/png", "image/jpeg"];
+    const unsupported = selected.filter((file) => {
+      const hasAllowedExtension = /\.(pdf|png|jpe?g)$/i.test(file.name);
+      const hasAllowedMimeType = !file.type || allowedMimeTypes.includes(file.type.toLowerCase());
+      return !hasAllowedExtension || !hasAllowedMimeType;
+    });
     const oversized = selected.filter((file) => file.size > MAX_FILE_SIZE);
     if (unsupported.length || oversized.length) {
       const issues = [
