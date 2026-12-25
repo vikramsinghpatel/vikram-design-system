@@ -1,0 +1,32 @@
+# Foundation interaction test plan
+
+Run the automated source-contract checks with `npm run test:foundation`. The production build runs the same checks before lint, type-check and Vite build.
+
+These checks protect key implementation contracts; they do not replace browser-based interaction testing with real pointer, keyboard, assistive-technology and viewport input.
+
+## Manual browser verification
+
+| Area | Test | Expected result |
+|---|---|---|
+| Appearance | Select Light, Dark, then System | Correct palette is applied; the selected option exposes `aria-pressed="true"`. |
+| Appearance | Reload after choosing Light or Dark | The chosen appearance is restored. |
+| Appearance | Choose System and change the OS appearance | The interface follows the device preference without a reload. |
+| Appearance | Use Tab, Shift+Tab and Enter/Space | All appearance options are reachable and operable; focus remains visible. |
+| Navigation | Open the mobile navigation at a narrow viewport | Drawer opens and navigation is available. |
+| Navigation | Press Escape while the mobile drawer is open | Drawer closes and focus returns to its trigger. |
+| Navigation | Activate a mobile navigation link | Drawer closes and the destination is reached. |
+| Navigation | Resize to desktop while the drawer is open | Mobile drawer closes; desktop navigation is shown. |
+| Sidebar | Collapse and expand at desktop width | Sidebar changes width; icon-only items retain accessible names. |
+| Page layout | Check narrow, medium and wide viewports | Header actions and aside content reflow without horizontal overflow. |
+| Keyboard | Start at the top of each page and press Tab | Skip link appears and moves focus to the main content. |
+| Reduced motion | Enable the operating-system reduced-motion preference | Non-essential transitions and animations are reduced. |
+
+## Suggested viewport coverage
+
+- Small mobile: 320–375 px
+- Large mobile: 390–430 px
+- Tablet: 768–1024 px
+- Desktop: 1280–1440 px
+- Wide desktop: 1920 px
+
+Record browser, viewport, input method and outcome when reporting a failure. Verify the actual rendered experience in supported browsers; source-contract tests cannot establish visual correctness, screen-reader announcements or focus behavior.
