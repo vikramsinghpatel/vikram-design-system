@@ -252,7 +252,7 @@ const lines = [
   ),
   ...Object.entries(tokens.brands).flatMap(([name, brand]) =>
     brand.m3 ? ["light", "dark"].map((themeName) =>
-      `[data-brand="${name}"][data-theme="${themeName}"] {\n${declarations("m3-color", brand.m3[themeName])}\n  --vds-color-secondary: var(--vds-m3-color-secondary-container);\n  --vds-color-secondary-hover: color-mix(in srgb, var(--vds-m3-color-on-secondary-container) 8%, var(--vds-m3-color-secondary-container));\n  --vds-color-secondary-active: color-mix(in srgb, var(--vds-m3-color-on-secondary-container) 12%, var(--vds-m3-color-secondary-container));\n  --vds-color-secondary-foreground: var(--vds-m3-color-on-secondary-container);\n}`
+      `[data-brand="${name}"][data-theme="${themeName}"] {\n${declarations("m3-color", brand.m3[themeName])}\n}`
     ) : []
   ),
   ":root, [data-theme], [data-brand] {",
@@ -298,43 +298,47 @@ const lines = [
   ...Object.keys(tokens["z-index"]).map((key) => `  --z-${key}: var(--vds-z-index-${key});`),
   "}",
   ":root, [data-theme][data-brand], [data-theme]:not([data-brand]) {",
+  "  --vds-color-secondary: color-mix(in srgb, var(--vds-color-primary) 12%, var(--vds-color-surface));",
+  "  --vds-color-secondary-hover: color-mix(in srgb, var(--vds-color-primary) 18%, var(--vds-color-surface));",
+  "  --vds-color-secondary-active: color-mix(in srgb, var(--vds-color-primary) 24%, var(--vds-color-surface));",
+  "  --vds-color-secondary-foreground: var(--vds-color-primary);",
   "  --vds-m3-color-primary: var(--vds-color-primary);",
   "  --vds-m3-color-on-primary: var(--vds-color-on-primary);",
   "  --vds-m3-color-primary-container: color-mix(in srgb, var(--vds-color-primary) 12%, var(--vds-color-surface));",
   "  --vds-m3-color-on-primary-container: var(--vds-color-foreground);",
-  "  --vds-m3-color-secondary: var(--vds-color-secondary-foreground);",
-  "  --vds-m3-color-on-secondary: var(--vds-color-surface);",
-  "  --vds-m3-color-secondary-container: var(--vds-color-secondary);",
-  "  --vds-m3-color-on-secondary-container: var(--vds-color-secondary-foreground);",
-  "  --vds-m3-color-tertiary: var(--vds-color-foreground-secondary);",
-  "  --vds-m3-color-on-tertiary: var(--vds-color-surface);",
-  "  --vds-m3-color-tertiary-container: var(--vds-color-surface-muted);",
-  "  --vds-m3-color-on-tertiary-container: var(--vds-color-foreground);",
-  "  --vds-m3-color-error: var(--vds-color-danger);",
-  "  --vds-m3-color-on-error: var(--vds-color-on-danger);",
-  "  --vds-m3-color-error-container: color-mix(in srgb, var(--vds-color-danger) 12%, var(--vds-color-surface));",
-  "  --vds-m3-color-on-error-container: var(--vds-color-danger);",
-  "  --vds-m3-color-background: var(--vds-color-background);",
-  "  --vds-m3-color-on-background: var(--vds-color-foreground);",
-  "  --vds-m3-color-surface: var(--vds-color-surface);",
-  "  --vds-m3-color-on-surface: var(--vds-color-foreground);",
-  "  --vds-m3-color-surface-variant: var(--vds-color-surface-muted);",
-  "  --vds-m3-color-on-surface-variant: var(--vds-color-foreground-secondary);",
-  "  --vds-m3-color-surface-dim: var(--vds-color-surface-subtle);",
-  "  --vds-m3-color-surface-bright: var(--vds-color-surface);",
-  "  --vds-m3-color-surface-container-lowest: var(--vds-color-surface);",
-  "  --vds-m3-color-surface-container-low: var(--vds-color-surface-muted);",
-  "  --vds-m3-color-surface-container: var(--vds-color-surface-muted);",
-  "  --vds-m3-color-surface-container-high: var(--vds-color-surface-subtle);",
-  "  --vds-m3-color-surface-container-highest: var(--vds-color-surface-subtle);",
-  "  --vds-m3-color-outline: var(--vds-color-border-strong);",
-  "  --vds-m3-color-outline-variant: var(--vds-color-border);",
-  "  --vds-m3-color-inverse-surface: var(--vds-color-foreground);",
-  "  --vds-m3-color-inverse-on-surface: var(--vds-color-background);",
-  "  --vds-m3-color-inverse-primary: var(--vds-color-primary);",
-  "  --vds-m3-color-surface-tint: var(--vds-color-primary);",
-  "  --vds-m3-color-scrim: #000000;",
-  "  --vds-m3-color-shadow: #000000;",
+  --vds-m3-color-secondary: var(--vds-color-primary);
+  --vds-m3-color-on-secondary: var(--vds-color-on-primary);
+  --vds-m3-color-secondary-container: color-mix(in srgb, var(--vds-color-primary) 12%, var(--vds-color-surface));
+  --vds-m3-color-on-secondary-container: var(--vds-color-primary);
+  --vds-m3-color-tertiary: var(--vds-color-foreground-secondary);
+  --vds-m3-color-on-tertiary: var(--vds-color-surface);
+  --vds-m3-color-tertiary-container: var(--vds-color-surface-muted);
+  --vds-m3-color-on-tertiary-container: var(--vds-color-foreground);
+  --vds-m3-color-error: var(--vds-color-danger);
+  --vds-m3-color-on-error: var(--vds-color-on-danger);
+  --vds-m3-color-error-container: color-mix(in srgb, var(--vds-color-danger) 12%, var(--vds-color-surface));
+  --vds-m3-color-on-error-container: var(--vds-color-danger);
+  --vds-m3-color-background: var(--vds-color-background);
+  --vds-m3-color-on-background: var(--vds-color-foreground);
+  --vds-m3-color-surface: var(--vds-color-surface);
+  --vds-m3-color-on-surface: var(--vds-color-foreground);
+  --vds-m3-color-surface-variant: var(--vds-color-surface-muted);
+  --vds-m3-color-on-surface-variant: var(--vds-color-foreground-secondary);
+  --vds-m3-color-surface-dim: var(--vds-color-surface-subtle);
+  --vds-m3-color-surface-bright: var(--vds-color-surface);
+  --vds-m3-color-surface-container-lowest: var(--vds-color-surface);
+  --vds-m3-color-surface-container-low: var(--vds-color-surface-muted);
+  --vds-m3-color-surface-container: var(--vds-color-surface-muted);
+  --vds-m3-color-surface-container-high: var(--vds-color-surface-subtle);
+  --vds-m3-color-surface-container-highest: var(--vds-color-surface-subtle);
+  --vds-m3-color-outline: var(--vds-color-border-strong);
+  --vds-m3-color-outline-variant: var(--vds-color-border);
+  --vds-m3-color-inverse-surface: var(--vds-color-foreground);
+  --vds-m3-color-inverse-on-surface: var(--vds-color-background);
+  --vds-m3-color-inverse-primary: var(--vds-color-primary);
+  --vds-m3-color-surface-tint: var(--vds-color-primary);
+  --vds-m3-color-scrim: #000000;
+  --vds-m3-color-shadow: #000000;
   "}",
   "@theme inline {",
 
