@@ -1,0 +1,81 @@
+# AI assembly guide
+
+This guide describes how to assemble a consuming frontend from the repository without introducing a second design system.
+
+## 1. Choose the experience boundary
+
+| Need | Start with |
+|---|---|
+| Shared application chrome and navigation | ApplicationShell |
+| Consistent page heading, actions, content width and optional aside | PageLayout |
+| Data-heavy operational workflow | A matching pattern in src/patterns/catalog.ts |
+| Complete dashboard or public service portal page | Dashboard or Service Portal template |
+| Sign-in, registration or account recovery | The matching authentication template |
+| Marketing page section | A matching Marketing pattern |
+| Primitive interaction or display element | The matching UI component |
+
+Do not use a workflow pattern as a complete application shell. Do not use a page template when only a focused component or pattern is needed.
+
+## 2. Assemble the consuming application
+
+1. Create the target application's React + TypeScript project and its own route structure.
+2. Copy the selected UI component source library and required non-UI dependencies into the target application's source tree.
+3. Copy the required token/theme foundation: the token CSS generated from tokens/tokens.json, the theme provider, and any required global Tailwind setup.
+4. Wrap the consuming application in its theme provider and choose the intended default appearance and brand.
+5. Add the selected application shell and page layout.
+6. Compose the route content from existing components, patterns and templates.
+7. Replace sample data and preview-only interactions with the target application's real state, API and authorization boundaries.
+8. Add route-level loading, empty, error, not-found and forbidden states as required by the product.
+9. Run the consuming application's own lint, typecheck, tests and production build.
+
+The repository's portal is a catalogue and preview environment. It is not a runtime dependency of the consuming project.
+
+## 3. Reuse a component
+
+1. Find the component in the component catalogue and read its usage guidance.
+2. Inspect its canonical implementation under src/components/ui/.
+3. Copy the selected component implementation and any required non-UI dependencies.
+4. Use the component's documented props and semantic contract.
+5. Keep the selected example free of imports for other design-system UI components.
+6. Use the shared token/theme foundation rather than adding local hard-coded theme values.
+
+## 4. Reuse a pattern
+
+1. Find the pattern ID and boundary in src/patterns/catalog.ts.
+2. Read its canonical implementation in src/patterns/modules/ or src/components/MarketingPatterns.tsx.
+3. Confirm the preview mapping in src/patterns/registry.tsx and source mapping in src/lib/sourceCatalog.ts.
+4. Copy the selected pattern implementation and its required non-UI local dependencies.
+5. Replace sample data, validation and local preview state with the consuming product's contracts.
+6. Preserve the pattern's stated boundary; combine it with other patterns only through explicit composition.
+
+## 5. Reuse a page template
+
+1. Select the template from templateGroups in src/config/navigation.ts.
+2. Inspect its preview and implementation under src/pages/.
+3. Confirm source retrieval in src/lib/sourceCatalog.ts.
+4. Copy the selected template implementation, required shell/layout source and non-UI dependencies.
+5. Connect real routing, authentication, form validation and API operations in the consuming app.
+6. Do not mistake a successful local preview interaction for a persisted business operation.
+
+## 6. Theme and token changes
+
+- Edit tokens/tokens.json, never the generated src/styles/tokens.css.
+- Run npm run tokens:build to regenerate the CSS.
+- Run npm run tokens:check to verify generated output is current.
+- Use ThemeProvider for appearance (light/dark/system) and supported brand selection.
+- Verify contrast and focus visibility for every supported appearance/brand combination affected by a token change.
+
+## 7. Keep the catalogue in sync
+
+When adding or renaming an item, update its relevant catalogue, preview and source lookup records together:
+- Components: src/config/navigation.ts, component docs, public exports and src/lib/sourceCatalog.ts.
+- Patterns: src/patterns/catalog.ts, src/patterns/registry.tsx and src/lib/sourceCatalog.ts.
+- Templates: src/config/navigation.ts, template previews and src/lib/sourceCatalog.ts.
+
+The source lookup registry is a routing layer; it is not the implementation source of truth. The component, pattern or template implementation remains canonical in its own source file.
+
+## 8. Validation and honest status
+
+Run npm run build in this repository after foundation changes. It includes token validation, source-contract tests, lint, TypeScript and Vite build.
+
+The current foundation tests are source-contract checks. They do not prove browser interaction, screen-reader output, contrast, responsive visual quality or full WCAG conformance. Use docs/testing/foundation-interaction-test-plan.md for the manual verification matrix and record actual outcomes.
