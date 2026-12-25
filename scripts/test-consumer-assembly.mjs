@@ -94,8 +94,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
 );
 `);
 
-    await writeFile(path.join(fixture, "src/App.tsx"), `import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { LayoutDashboard, Settings, Users } from "lucide-react";
+    await writeFile(path.join(fixture, "src/App.tsx"), `import { useState } from "react";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { LayoutDashboard, LogIn, Settings, Users } from "lucide-react";
 import { ApplicationShell } from "./components/ui/layout/ApplicationShell";
 import { PageLayout, ResponsiveGrid } from "./components/ui/layout/PageLayout";
 import { ThemeProvider } from "./providers/ThemeProvider";
@@ -104,6 +105,7 @@ const navigation = [
   { id: "dashboard", label: "Dashboard", href: "/dashboard", icon: <LayoutDashboard size={18} /> },
   { id: "customers", label: "Customers", href: "/customers", icon: <Users size={18} /> },
   { id: "settings", label: "Settings", href: "/settings", icon: <Settings size={18} /> },
+  { id: "sign-in", label: "Sign in", href: "/sign-in", icon: <LogIn size={18} /> },
 ];
 
 function DashboardPage() {
@@ -118,7 +120,38 @@ function DashboardPage() {
 }
 
 function CustomersPage() {
-  return <PageLayout title="Customers" description="A separate route assembled from the copied page layout."><p className="text-sm text-foreground-secondary">Customer records will be connected by the consuming app.</p></PageLayout>;
+  return <PageLayout title="Customers" description="A consumer-owned list workflow." actions={<a className="rounded-lg bg-primary px-3 py-2 text-sm font-medium text-on-primary" href="/customers/new">Add customer</a>}>
+    <div className="overflow-hidden rounded-xl border border-border bg-surface">
+      <table className="w-full text-left text-sm"><thead className="bg-surface-muted text-foreground-secondary"><tr><th className="p-3 font-medium">Name</th><th className="p-3 font-medium">Email</th><th className="p-3 font-medium">Status</th></tr></thead>
+        <tbody><tr className="border-t border-border"><td className="p-3 font-medium">Aditi Sharma</td><td className="p-3">aditi@example.com</td><td className="p-3">Active</td></tr><tr className="border-t border-border"><td className="p-3 font-medium">Rohan Mehta</td><td className="p-3">rohan@example.com</td><td className="p-3">Pending</td></tr></tbody>
+      </table>
+    </div>
+  </PageLayout>;
+}
+
+function CustomerCreatePage() {
+  const [saved, setSaved] = useState(false);
+  return <PageLayout title="Add customer" description="A consumer-owned create form." width="narrow">
+    <form className="space-y-4 rounded-xl border border-border bg-surface p-5" onSubmit={(event) => { event.preventDefault(); setSaved(true); }}>
+      <label className="block text-sm font-medium">Full name<input required name="name" autoComplete="name" className="mt-1 block w-full rounded-lg border border-border bg-background px-3 py-2" /></label>
+      <label className="block text-sm font-medium">Email<input required type="email" name="email" autoComplete="email" className="mt-1 block w-full rounded-lg border border-border bg-background px-3 py-2" /></label>
+      <label className="block text-sm font-medium">Status<select name="status" className="mt-1 block w-full rounded-lg border border-border bg-background px-3 py-2"><option>Active</option><option>Pending</option></select></label>
+      <button type="submit" className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-on-primary">Save customer</button>
+      {saved && <p role="status" className="text-sm text-success">Demo record submitted. No backend persistence is connected.</p>}
+    </form>
+  </PageLayout>;
+}
+
+function SignInPage() {
+  const [submitted, setSubmitted] = useState(false);
+  return <PageLayout title="Sign in" description="A consumer-owned authentication entry point." width="narrow">
+    <form className="space-y-4 rounded-xl border border-border bg-surface p-5" onSubmit={(event) => { event.preventDefault(); setSubmitted(true); }}>
+      <label className="block text-sm font-medium">Work email<input required type="email" autoComplete="username" className="mt-1 block w-full rounded-lg border border-border bg-background px-3 py-2" /></label>
+      <label className="block text-sm font-medium">Password<input required type="password" autoComplete="current-password" className="mt-1 block w-full rounded-lg border border-border bg-background px-3 py-2" /></label>
+      <button type="submit" className="w-full rounded-lg bg-primary px-4 py-2 text-sm font-medium text-on-primary">Continue</button>
+      {submitted && <p role="status" className="text-sm text-foreground-secondary">Preview only. Connect an authentication provider for real sign-in.</p>}
+    </form>
+  </PageLayout>;
 }
 
 function SettingsPage() {
@@ -133,7 +166,9 @@ function Workspace() {
       <Route path="/" element={<Navigate to="/dashboard" replace />} />
       <Route path="/dashboard" element={<DashboardPage />} />
       <Route path="/customers" element={<CustomersPage />} />
+      <Route path="/customers/new" element={<CustomerCreatePage />} />
       <Route path="/settings" element={<SettingsPage />} />
+      <Route path="/sign-in" element={<SignInPage />} />
     </Routes>
   </ApplicationShell>;
 }
