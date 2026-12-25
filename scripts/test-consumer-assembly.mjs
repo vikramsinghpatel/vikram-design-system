@@ -5,9 +5,6 @@ import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
-import react from "@vitejs/plugin-react";
-import tailwindcss from "@tailwindcss/vite";
-import { build } from "vite";
 
 const execFileAsync = promisify(execFile);
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -47,7 +44,18 @@ test("copied foundation assembles and builds as an independent multi-page consum
         typescript: "~5.8.3",
         vite: "^7.0.0",
       },
+      scripts: {
+        typecheck: "tsc --noEmit --project tsconfig.json",
+        build: "vite build",
+      },
     }, null, 2));
+
+    await writeFile(path.join(fixture, "vite.config.ts"), "import { defineConfig } from \"vite\";\nimport react from \"@vitejs/plugin-react\";\nimport tailwindcss from \"@tailwindcss/vite\";\n\nexport default defineConfig({ plugins: [react(), tailwindcss()] });\n");
+
+    // Generate a fixture-owned lockfile, then install only from that lockfile.
+    await execFileAsync("npm", ["install", "--package-lock-only", "--no-audit", "--no-fund"], { cwd: fixture, timeout: 180000 });
+    assert.ok((await readFile(path.join(fixture, "package-lock.json"), "utf8")).includes("\"lockfileVersion\""));
+    await execFileAsync("npm", ["ci", "--no-audit", "--no-fund"], { cwd: fixture, timeout: 300000 });
 
     await writeFile(path.join(fixture, "index.html"), `<!doctype html>
 <html lang="en">
@@ -155,18 +163,8 @@ export default function App() {
       assert.ok(packageManifest.dependencies[dependency] ?? packageManifest.devDependencies?.[dependency], "consumer dependency must be declared: " + dependency);
     }
 
-    await execFileAsync(process.execPath, [
-      path.join(root, "node_modules/typescript/bin/tsc"),
-      "--project",
-      path.join(fixture, "tsconfig.json"),
-    ], { cwd: root });
-
-    await build({
-      configFile: false,
-      root: fixture,
-      plugins: [react(), tailwindcss()],
-      build: { outDir: path.join(fixture, "dist"), emptyOutDir: true },
-    });
+    await execFileAsync("npm", ["run", "typecheck"], { cwd: fixture, timeout: 120000 });
+    await execFileAsync("npm", ["run", "build"], { cwd: fixture, timeout: 180000 });
 
     const outputFiles = await readdir(path.join(fixture, "dist", "assets"));
     assert.ok(outputFiles.some((file) => file.endsWith(".js")), "consumer JavaScript bundle must be emitted");
