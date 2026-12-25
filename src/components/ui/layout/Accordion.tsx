@@ -13,7 +13,7 @@ export function Accordion({ items }: AccordionProps) {
   const baseId = useId();
 
   return (
-    <div className="divide-y divide-border rounded-lg border border-[var(--vds-m3-color-outline-variant)]">
+    <div className="divide-y divide-[var(--vds-m3-color-outline-variant)] rounded-lg border border-[var(--vds-m3-color-outline-variant)]">
       {items.map((item, index) => {
         const itemId = `${baseId}-item-${index}`;
         const panelId = `${itemId}-panel`;
