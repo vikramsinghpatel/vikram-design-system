@@ -111,10 +111,14 @@ The repository has progressed beyond the original baseline described above. This
 - scripts/test-catalogue.mjs checks pattern catalogue/preview/source-map parity, component navigation documentation and implementation lookup conventions, and template navigation/source allowlist parity. These checks run through npm run test:foundation and therefore npm run build.
 - Automated checks now include source-contract tests plus a temporary consumer fixture that copies the shell, page layout, theme provider and token assets into a separate three-route app, then runs strict TypeScript and Vite production builds. This validates the copied-source boundary; it is not a browser test or a clean dependency-install test.
 
-### Remaining release-level gaps
-1. Strengthen automated checks to execute source lookup for every catalogue ID and validate helper/type dependency extraction, beyond the current registry and import-contract checks.
-2. Run the new consumer assembly fixture through the local build, then validate a real consumer repository with a clean dependency install and lockfile.
-3. Add browser-level interaction and accessibility checks, including keyboard/focus, dialog/drawer behavior, responsive layouts, reduced motion and theme/brand contrast.
-4. Review component APIs and accessibility behavior systematically; a successful portal build is not evidence of WCAG conformance.
+### Current remaining release-level gaps
 
-The foundation and AI instruction layer are now established, but the project is not yet a fully verified production starter. Completion still requires the clean-consumer assembly proof and repeatable runtime verification described above.
+1. **Source extraction completeness:** execute source lookup for every component, pattern and template catalogue entry; validate helper functions, type dependencies and all non-UI local dependency cases. Existing parity checks do not yet prove every selected source result is complete and independently usable.
+2. **Real clean-consumer validation:** the isolated three-route fixture now passes the repository's local `npm run build`. Next validate a representative consumer project with its own lockfile and clean `npm ci`, including a workflow pattern, forms and authentication—not just the shell and page layout.
+3. **Browser-level interaction coverage:** add real-browser tests for navigation, mobile drawer Escape/focus restoration, sidebar collapse, theme switching, keyboard behavior and responsive layouts.
+4. **Accessibility and visual assurance:** add axe-based checks and systematic component review; verify screen-reader behavior, focus visibility, contrast across brand/theme combinations, reduced motion, zoom/reflow and touch targets.
+5. **Page-family coverage:** expand beyond the initial Dashboard and Service Portal templates where target-project needs justify it. Prioritize reusable CRUD/list-detail, settings, commerce and public-service page compositions, plus consistent loading/empty/error/forbidden states.
+6. **AI task recipes and metadata:** expand machine-readable contracts for dependencies, responsive behavior and accessibility guarantees; add concise recipes for dashboard, CRUD, settings, authentication and public portal assembly.
+7. **Release CI:** run repeatable browser and accessibility checks in CI alongside the existing token, foundation, lint, typecheck and production build gates.
+
+The initial shell/theme/page-layout foundation and AI guidance are implemented. The copied-source assembly fixture is now locally build-verified. The repository is not yet a fully verified production starter: real consumer dependency installation, comprehensive source extraction, browser behavior, accessibility and broader page-family coverage remain open.
