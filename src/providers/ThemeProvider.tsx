@@ -131,7 +131,7 @@ export function ThemeProvider({
   const resolvedTheme = appearance === "system" ? systemTheme : appearance;
   const value = useMemo(
     () => ({ appearance, resolvedTheme, setAppearance, brand, setBrand }),
-    [appearance, resolvedTheme, brand, setBrand],
+    [appearance, resolvedTheme, setAppearance, brand, setBrand],
   );
 
   const scopedStyle: CSSProperties = {
