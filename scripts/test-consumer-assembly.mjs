@@ -13,6 +13,39 @@ const copy = async (source, destination) => {
   await mkdir(path.dirname(target), { recursive: true });
   await copyFile(path.join(root, source), target);
 };
+const resolveLocalImport = async (fromFile, specifier) => {
+  const base = path.resolve(path.dirname(fromFile), specifier);
+  const candidates = [
+    base,
+    ...[".tsx", ".ts", ".jsx", ".js", ".mjs", ".css", ".json"].map((extension) => base + extension),
+    ...["index.tsx", "index.ts", "index.jsx", "index.js"].map((file) => path.join(base, file)),
+  ];
+  for (const candidate of candidates) {
+    try { if ((await (await import("node:fs/promises")).stat(candidate)).isFile()) return candidate; }
+    catch { /* try the next supported resolution */ }
+  }
+  return null;
+};
+const copyDependencyGraph = async (entryFiles) => {
+  const pending = entryFiles.map((file) => path.join(root, file));
+  const copied = new Set();
+  while (pending.length) {
+    const source = pending.pop();
+    if (copied.has(source)) continue;
+    copied.add(source);
+    const relative = path.relative(root, source);
+    assert.ok(!relative.startsWith(".."), "Dependency escaped the design-system source tree");
+    await copy(relative, relative);
+    const content = await readFile(source, "utf8");
+    const imports = [...content.matchAll(/(?:import|export)\\s+(?:[\\s\\S]*?\\s+from\\s*)?["']([^"']+)["']/g)];
+    for (const match of imports) {
+      if (!match[1].startsWith(".")) continue;
+      const dependency = await resolveLocalImport(source, match[1]);
+      assert.ok(dependency, "Unresolved canonical dependency " + match[1] + " in " + relative);
+      if (!copied.has(dependency)) pending.push(dependency);
+    }
+  }
+};
 let fixture;
 
 test("copied foundation assembles and builds as an independent multi-page consumer app", async () => {
@@ -27,12 +60,22 @@ test("copied foundation assembles and builds as an independent multi-page consum
       ["tokens/tokens.json", "tokens/tokens.json"],
     ]) await copy(source, destination);
 
+    // Copy the complete relative dependency closure for one canonical workflow
+    // pattern and one authentication template, including the shared UI library.
+    await copyDependencyGraph([
+      "src/patterns/modules/list-detail-pattern.tsx",
+      "src/pages/AuthenticationTemplates.tsx",
+      "src/components/VerificationCode.tsx",
+    ]);
+
     await writeFile(path.join(fixture, "package.json"), JSON.stringify({
       name: "consumer-assembly-fixture",
       private: true,
       type: "module",
       dependencies: {
         "lucide-react": "^1.96.0",
+        clsx: "^2.1.1",
+        "tailwind-merge": "^3.3.1",
         react: "^19.1.0",
         "react-dom": "^19.1.0",
         "react-router-dom": "^7.6.2",
@@ -96,7 +139,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
 
     await writeFile(path.join(fixture, "src/App.tsx"), `import { useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { LayoutDashboard, LogIn, Settings, Users } from "lucide-react";
+import { LayoutDashboard, ListFilter, Settings, Users } from "lucide-react";
+import { ListDetailPattern } from "./patterns/modules/list-detail-pattern";
+import { LoginTemplate } from "./pages/AuthenticationTemplates";
 import { ApplicationShell } from "./components/ui/layout/ApplicationShell";
 import { PageLayout, ResponsiveGrid } from "./components/ui/layout/PageLayout";
 import { ThemeProvider } from "./providers/ThemeProvider";
@@ -105,7 +150,8 @@ const navigation = [
   { id: "dashboard", label: "Dashboard", href: "/dashboard", icon: <LayoutDashboard size={18} /> },
   { id: "customers", label: "Customers", href: "/customers", icon: <Users size={18} /> },
   { id: "settings", label: "Settings", href: "/settings", icon: <Settings size={18} /> },
-  { id: "sign-in", label: "Sign in", href: "/sign-in", icon: <LogIn size={18} /> },
+  { id: "list-detail", label: "List detail", href: "/patterns/list-detail", icon: <ListFilter size={18} /> },
+  { id: "sign-in", label: "Sign in", href: "/sign-in", icon: <Users size={18} /> },
 ];
 
 function DashboardPage() {
@@ -186,7 +232,7 @@ export default function App() {
       "src/providers/ThemeProvider.tsx",
     ].map((file) => readFile(path.join(fixture, file), "utf8")));
     assert.doesNotMatch(copiedSource.join("\n"), /vikram-design-system/, "consumer source must not reference the source repository");
-    for (const [index, file] of ["src/App.tsx", "src/main.tsx", "src/components/ui/layout/ApplicationShell.tsx", "src/components/ui/layout/PageLayout.tsx", "src/providers/ThemeProvider.tsx"].entries()) {
+    for (const [index, file] of ["src/App.tsx", "src/main.tsx", "src/components/ui/layout/ApplicationShell.tsx", "src/components/ui/layout/PageLayout.tsx", "src/providers/ThemeProvider.tsx", "src/patterns/modules/list-detail-pattern.tsx", "src/pages/AuthenticationTemplates.tsx", "src/components/VerificationCode.tsx"].entries()) {
       for (const match of copiedSource[index].matchAll(/from\s+["'](\.[^"']+)["']/g)) {
         const resolved = path.resolve(fixture, path.dirname(file), match[1]);
         assert.ok(resolved.startsWith(fixture + path.sep), "relative import must stay inside consumer fixture: " + match[1]);
@@ -194,7 +240,7 @@ export default function App() {
     }
 
     const packageManifest = JSON.parse(await readFile(path.join(fixture, "package.json"), "utf8"));
-    for (const dependency of ["react", "react-dom", "react-router-dom", "lucide-react", "vite", "@vitejs/plugin-react", "@tailwindcss/vite", "tailwindcss", "typescript"]) {
+    for (const dependency of ["react", "react-dom", "react-router-dom", "lucide-react", "clsx", "tailwind-merge", "vite", "@vitejs/plugin-react", "@tailwindcss/vite", "tailwindcss", "typescript"]) {
       assert.ok(packageManifest.dependencies[dependency] ?? packageManifest.devDependencies?.[dependency], "consumer dependency must be declared: " + dependency);
     }
 
