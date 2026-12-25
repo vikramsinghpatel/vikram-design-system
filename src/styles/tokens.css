@@ -464,6 +464,11 @@
   --vds-m3-color-on-tertiary: #402843;
   --vds-m3-color-tertiary-container: #583e5c;
   --vds-m3-color-on-tertiary-container: #fbd7fc;
+  --vds-color-primary: #b1c5ff;
+  --vds-color-primary-hover: color-mix(in srgb, #b1c5ff 88%, white);
+  --vds-color-primary-active: color-mix(in srgb, #b1c5ff 76%, white);
+  --vds-color-on-primary: #002e69;
+  --vds-color-focus: #b1c5ff;
 }
 [data-brand="forest"][data-theme="light"] {
   --vds-m3-color-primary: #006c4c;
@@ -496,6 +501,11 @@
   --vds-m3-color-on-tertiary: #12343d;
   --vds-m3-color-tertiary-container: #284b55;
   --vds-m3-color-on-tertiary-container: #c1e8f2;
+  --vds-color-primary: #6ddbad;
+  --vds-color-primary-hover: color-mix(in srgb, #6ddbad 88%, white);
+  --vds-color-primary-active: color-mix(in srgb, #6ddbad 76%, white);
+  --vds-color-on-primary: #003826;
+  --vds-color-focus: #6ddbad;
 }
 :root, [data-theme], [data-brand] {
   --ds-background: var(--vds-color-background);
