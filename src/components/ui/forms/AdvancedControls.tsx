@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type ChangeEvent, 
 import { createPortal } from "react-dom";
 import { CalendarDays, ChevronLeft, ChevronRight, Search, Upload } from "lucide-react";
 import { cn } from "../../../lib/cn";
+import { Select } from "./FormControls";
 
 export type ToggleGroupOption = { label: string; value: string; disabled?: boolean };
 
@@ -242,34 +243,32 @@ export function DatePicker({
       <div className="mb-3 flex items-center justify-between gap-2">
         <button type="button" aria-label="Previous month" disabled={!canGoPrevious} onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() - 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-[var(--vds-m3-color-on-surface-variant)] hover:bg-[var(--vds-m3-color-surface-container)] hover:text-[var(--vds-m3-color-on-surface)] focus-visible:outline-2 focus-visible:outline-[var(--vds-m3-color-primary)] disabled:cursor-not-allowed disabled:opacity-30"><ChevronLeft aria-hidden="true" className="size-4" /></button>
         <div className="flex min-w-0 items-center gap-1.5">
-          <label className="sr-only" htmlFor={`${id}-month`}>Month</label>
-          <select
-            id={`${id}-month`}
+          <Select
+            label="Month"
+            hideLabel
             aria-label="Month"
             value={String(month.getMonth())}
+            options={monthOptions.map((option) => ({ label: option.label, value: option.value }))}
             onChange={(event) => {
-              const next = new Date(month.getFullYear(), Number(event.currentTarget.value), 1);
+              const next = new Date(month.getFullYear(), Number(event.target.value), 1);
               setMonth(next);
               setFocusedDate(dateKey(next));
             }}
-            className="max-w-[7.5rem] rounded-md border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-2 py-1.5 text-xs font-semibold text-[var(--vds-m3-color-on-surface)] focus-visible:outline-2 focus-visible:outline-[var(--vds-m3-color-primary)]"
-          >
-            {monthOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
-          </select>
-          <label className="sr-only" htmlFor={`${id}-year`}>Year</label>
-          <select
-            id={`${id}-year`}
+            className="!h-8 !w-auto !max-w-[7.5rem] !rounded-md !px-2 !text-xs !font-semibold"
+          />
+          <Select
+            label="Year"
+            hideLabel
             aria-label="Year"
             value={String(month.getFullYear())}
+            options={yearOptions.map((year) => ({ label: String(year), value: String(year) }))}
             onChange={(event) => {
-              const next = new Date(Number(event.currentTarget.value), month.getMonth(), 1);
+              const next = new Date(Number(event.target.value), month.getMonth(), 1);
               setMonth(next);
               setFocusedDate(dateKey(next));
             }}
-            className="w-[5.25rem] rounded-md border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-2 py-1.5 text-xs font-semibold text-[var(--vds-m3-color-on-surface)] focus-visible:outline-2 focus-visible:outline-[var(--vds-m3-color-primary)]"
-          >
-            {yearOptions.map((year) => <option key={year} value={year}>{year}</option>)}
-          </select>
+            className="!h-8 !w-[5.25rem] !rounded-md !px-2 !text-xs !font-semibold"
+          />
         </div>
         <button type="button" aria-label="Next month" disabled={!canGoNext} onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() + 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-[var(--vds-m3-color-on-surface-variant)] hover:bg-[var(--vds-m3-color-surface-container)] hover:text-[var(--vds-m3-color-on-surface)] focus-visible:outline-2 focus-visible:outline-[var(--vds-m3-color-primary)] disabled:cursor-not-allowed disabled:opacity-30"><ChevronRight aria-hidden="true" className="size-4" /></button>
       </div>

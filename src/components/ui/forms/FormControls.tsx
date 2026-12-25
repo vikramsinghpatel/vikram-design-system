@@ -181,7 +181,7 @@ export function Select({
     }
   };
 
-  return <div ref={rootRef} className="relative min-w-0 space-y-1.5">
+  return <div ref={rootRef} className={cn("relative min-w-0", !hideLabel && "space-y-1.5")}>
     <label htmlFor={fieldId} className={hideLabel ? "sr-only" : "block text-sm font-medium text-[var(--vds-m3-color-on-surface)]"}>{label}</label>
     <button
       ref={triggerRef}
