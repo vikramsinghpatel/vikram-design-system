@@ -43,6 +43,7 @@ test("dropdown option navigation never scrolls the document", async () => {
   const timePicker = await read("../src/components/ui/forms/TimePicker.tsx");
   const combobox = await read("../src/components/ui/forms/Combobox.tsx");
   assert.match(menu, /focus\(\{ preventScroll: true \}\)/);
+  assert.match(menu, /scrollWithinContainer\(menuRef\.current, item\)/, "Keyboard navigation must reveal focused items inside the menu");
   assert.match(palette, /focus\(\{ preventScroll: true \}\)/);
   assert.match(palette, /if \(open\) \{\s*if \(!dialog\.open\) dialog\.showModal\(\);/);
   assert.match(multiSelect, /focus\(\{ preventScroll: true \}\)/);
