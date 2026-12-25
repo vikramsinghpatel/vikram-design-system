@@ -516,7 +516,7 @@ export function ListDetail<T>({
               const selected = selectedItem ? getKey(selectedItem) === key : false;
               return <li key={key}>
                 <button type="button" aria-pressed={selected} onClick={() => selectItem(item)}
-                  className={"w-full px-3 py-3 text-left transition-colors hover:bg-[var(--vds-color-surface-hover)] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[var(--vds-color-focus)] " + (selected ? "bg-[var(--vds-color-surface-selected)]" : "")}>
+                  className={"w-full px-3 py-3 text-left transition-colors hover:bg-[var(--vds-color-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--vds-color-focus)] " + (selected ? "bg-[var(--vds-color-surface-selected)]" : "")}>
                   {renderListItem(item, selected)}
                 </button>
               </li>;
