@@ -17,7 +17,7 @@ test("patterns use the canonical custom Select instead of native select controls
   const files = (await walk("../src/patterns")).filter((file) => file.endsWith(".tsx"));
   for (const file of files) {
     const source = await readFile(new URL(file, import.meta.url), "utf8");
-    assert.doesNotMatch(source, /<select\b/i, "Native select found in " + file);
+    assert.doesNotMatch(source, /<select\b/, "Native select found in " + file);
   }
 });
 
