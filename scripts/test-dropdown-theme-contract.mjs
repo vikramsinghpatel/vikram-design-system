@@ -67,4 +67,6 @@ test("branding examples and theme surfaces use semantic brand tokens", async () 
   assert.match(tokens, /--vds-color-focus: var\(--vds-color-primary\)/);
   assert.match(tokens, /--vds-color-secondary-foreground: var\(--vds-color-foreground\)/);
   assert.match(tokens, /--vds-m3-color-on-secondary-container: var\(--vds-color-foreground\)/);
+  assert.match(tokens, /\[data-brand="ocean"\]\[data-theme="dark"\][\s\S]*?--vds-color-primary: #b1c5ff/);
+  assert.match(tokens, /\[data-brand="forest"\]\[data-theme="dark"\][\s\S]*?--vds-color-primary: #6ddbad/);
 });
