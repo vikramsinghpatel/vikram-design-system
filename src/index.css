@@ -17,8 +17,12 @@
 html {
   font-size: 100%;
   min-width: 320px;
-  background: var(--vds-color-background);
+  background: transparent;
   scroll-behavior: smooth;
+}
+
+#root {
+  min-height: 100vh;
 }
 
 body {

@@ -1,0 +1,63 @@
+# Material 3 foundations
+
+Material Design 3 is the foundation for this system's color roles, typography, shape, elevation, motion, and interaction states. The canonical token source is `tokens/tokens.json`; never edit generated `src/styles/tokens.css` by hand.
+
+## Token workflow
+
+1. Edit `tokens/tokens.json`.
+2. Run `npm run tokens:build`.
+3. Run `npm run build` to verify generated CSS, lint, types, and the production bundle.
+
+## Theme and brand
+
+`ThemeProvider` scopes appearance and brand attributes to its subtree:
+
+```tsx
+import { ThemeProvider, useTheme } from "./providers/ThemeProvider";
+
+function ThemeControls() {
+  const { appearance, setAppearance, brand, setBrand } = useTheme();
+
+  return (
+    <>
+      <button onClick={() => setAppearance("light")}>Light</button>
+      <button onClick={() => setAppearance("dark")}>Dark</button>
+      <button onClick={() => setAppearance("system")}>System</button>
+      <button onClick={() => setBrand("ocean")}>Ocean</button>
+      <button onClick={() => setBrand("forest")}>Forest</button>
+    </>
+  );
+}
+
+<ThemeProvider defaultAppearance="system" defaultBrand="default">
+  <App />
+</ThemeProvider>
+```
+
+Appearance supports `light`, `dark`, and `system`. Brand values map to generated `data-brand` selectors. Built-in brands are `default`, `ocean`, and `forest`; add new brand overrides in the token source. Keep overrides semantic and avoid hard-coded brand colors in components.
+
+Place the provider above every surface that should respond to theme changes. The document root remains transparent so the provider's themed surface paints the full application, including dark mode.
+
+## Color roles
+
+Use `--vds-m3-color-*` for Material 3 roles such as `primary`, `on-primary`, `primary-container`, `surface-container-low`, and `outline-variant`. These are separate from legacy compatibility roles under `--vds-color-*`. New components should prefer M3 roles; migrate existing components deliberately rather than changing their appearance implicitly.
+
+## Typography and shape
+
+Typography roles are exposed as `--vds-m3-type-{role}-size`, `-line-height`, `-weight`, and `-tracking`. The 15 roles follow the M3 type scale. Shape roles are exposed as `--vds-m3-shape-*`.
+
+## Elevation
+
+Shadow levels are exposed as `--vds-m3-elevation-shadow-level0` through `level5` and Tailwind aliases `--shadow-m3-level0` through `level5`. Tonal surface overlays are exposed as `--m3-surface-tint-level0` through `level5`; apply them to elevated surfaces using the active theme's surface tint. Prefer semantic surface-container roles when they express hierarchy more clearly than a shadow.
+
+## Motion and state layers
+
+Motion duration and easing tokens use `--vds-m3-motion-*`. State-layer opacities use `--vds-m3-state-layer-hover`, `focus`, `pressed`, and `dragged`. Respect `prefers-reduced-motion`; never rely on motion alone to communicate state.
+
+## Accessibility
+
+- Use semantic HTML and preserve keyboard interaction.
+- Keep visible focus indicators; do not remove `:focus-visible` outlines.
+- Validate text and component contrast for every theme and brand combination.
+- Pair meaningful icons with accessible names.
+- Provide reduced-motion alternatives for non-essential transitions.

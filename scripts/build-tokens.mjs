@@ -171,6 +171,9 @@ const m3Declarations = () => {
   for (const group of ["shape", "motion", "state-layer"]) {
     result.push(declarations(`m3-${group}`, tokens.m3[group]));
   }
+  for (const [group, values] of Object.entries(tokens.m3.elevation)) {
+    result.push(declarations(`m3-elevation-${group}`, values));
+  }
   return result.join("\n");
 };
 
@@ -265,6 +268,12 @@ const lines = [
   ...Object.keys(tokens.motion).filter((key) => key.startsWith("duration-")).map((key) => `  --${key}: var(--vds-motion-${key});`),
   "  --elevation-raised: var(--vds-elevation-raised);",
   "  --elevation-overlay: var(--vds-elevation-overlay);",
+  ...Object.keys(tokens.m3.elevation.tint).map((key) => `  --m3-surface-tint-${key}: color-mix(in srgb, var(--vds-m3-color-surface-tint) calc(var(--vds-m3-elevation-tint-${key}) * 100%), var(--vds-m3-color-surface));`),
+  ...Object.keys(tokens.m3.elevation.tint).map((key) => `  --m3-surface-tint-${key}: color-mix(in srgb, var(--vds-m3-color-surface-tint) calc(var(--vds-m3-elevation-tint-${key}) * 100%), var(--vds-m3-color-surface));`),
+  ...Object.keys(tokens.m3.elevation.tint).map((key) => `  --m3-surface-tint-${key}: color-mix(in srgb, var(--vds-m3-color-surface-tint) calc(var(--vds-m3-elevation-tint-${key}) * 100%), var(--vds-m3-color-surface));`),
+  ...Object.keys(tokens.m3.elevation.tint).map((key) => `  --m3-surface-tint-${key}: color-mix(in srgb, var(--vds-m3-color-surface-tint) calc(var(--vds-m3-elevation-tint-${key}) * 100%), var(--vds-m3-color-surface));`),
+  ...Object.keys(tokens.m3.elevation.tint).map((key) => `  --m3-surface-tint-${key}: color-mix(in srgb, var(--vds-m3-color-surface-tint) calc(var(--vds-m3-elevation-tint-${key}) * 100%), var(--vds-m3-color-surface));`),
+  ...Object.keys(tokens.m3.elevation.tint).map((key) => `  --m3-surface-tint-${key}: color-mix(in srgb, var(--vds-m3-color-surface-tint) calc(var(--vds-m3-elevation-tint-${key}) * 100%), var(--vds-m3-color-surface));`),
   ...Object.keys(tokens["z-index"]).map((key) => `  --z-${key}: var(--vds-z-index-${key});`),
   "}",
   "@theme inline {",
@@ -272,6 +281,7 @@ const lines = [
   '  --font-sans: var(--vds-typography-font-family-sans);',
   ...Object.keys(tokens.typography["font-size"]).map((key) => `  --text-${key}: var(--vds-typography-font-size-${key});`),
   ...Object.keys(tokens.radius).map((key) => `  --radius-${key}: var(--vds-radius-${key});`),
+  ...Object.keys(tokens.m3.elevation.shadow).map((key) => `  --shadow-m3-${key}: var(--vds-m3-elevation-shadow-${key});`),
   "}",
   ""
 ];
