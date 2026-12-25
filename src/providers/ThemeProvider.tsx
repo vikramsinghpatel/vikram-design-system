@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import tokens from "../../tokens/tokens.json";
 
 export type Appearance = "light" | "dark" | "system";
@@ -40,7 +40,7 @@ type ThemeContextValue = {
   resolvedTheme: ResolvedTheme;
   setAppearance: (appearance: Appearance) => void;
   brand: Brand;
-  setBrand: (brand: Brand) => void;
+  setBrand: (brand: string) => void;
 };
 
 type ThemeProviderProps = {
@@ -87,9 +87,12 @@ export function ThemeProvider({
   const [appearance, setAppearance] = useState<Appearance>(() =>
     persist ? getStoredValue(`${storageKey}:appearance`, defaultAppearance, ["light", "dark", "system"] as const) : defaultAppearance,
   );
-  const [brand, setBrand] = useState<Brand>(() =>
+  const [brand, setBrandState] = useState<Brand>(() =>
     persist ? getStoredBrand(`${storageKey}:brand`, safeDefaultBrand) : safeDefaultBrand,
   );
+  const setBrand = useCallback((nextBrand: string) => {
+    setBrandState(isBrand(nextBrand) ? nextBrand : "default");
+  }, []);
   const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(() =>
     typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
   );
@@ -116,7 +119,7 @@ export function ThemeProvider({
   const resolvedTheme = appearance === "system" ? systemTheme : appearance;
   const value = useMemo(
     () => ({ appearance, resolvedTheme, setAppearance, brand, setBrand }),
-    [appearance, resolvedTheme, brand],
+    [appearance, resolvedTheme, brand, setBrand],
   );
 
   const scopedStyle: CSSProperties = {
