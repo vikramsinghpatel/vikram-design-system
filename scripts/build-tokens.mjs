@@ -7,7 +7,7 @@ const sourcePath = path.join(root, "tokens/tokens.json");
 const outputPath = path.join(root, "src/styles/tokens.css");
 const tokens = JSON.parse(await readFile(sourcePath, "utf8"));
 
-const requiredGroups = ["primitives", "themes", "brands", "typography", "spacing", "sizing", "radius", "border-width", "opacity", "interaction", "motion", "elevation", "z-index", "breakpoints"];
+const requiredGroups = ["m3", "primitives", "themes", "brands", "typography", "spacing", "sizing", "radius", "border-width", "opacity", "interaction", "motion", "elevation", "z-index", "breakpoints"];
 for (const group of requiredGroups) {
   if (!tokens[group] || typeof tokens[group] !== "object") throw new Error(`Missing token group: ${group}`);
 }
@@ -161,6 +161,19 @@ const primitive = (value) => value.startsWith("$")
 const declarations = (group, values, transform = (value) => value) =>
   Object.entries(values).map(([key, value]) => `  ${variable(group, key)}: ${transform(value)};`).join("\n");
 
+// Material 3 type roles and foundation tokens; values are shared across themes.
+const m3Declarations = () => {
+  const result = [];
+  for (const [role, values] of Object.entries(tokens.m3.typography)) {
+    const [size, lineHeight, weight, tracking] = values;
+    result.push(`  --vds-m3-type-${role}-size: ${size};`, `  --vds-m3-type-${role}-line-height: ${lineHeight};`, `  --vds-m3-type-${role}-weight: ${weight};`, `  --vds-m3-type-${role}-tracking: ${tracking};`);
+  }
+  for (const group of ["shape", "motion", "state-layer"]) {
+    result.push(declarations(`m3-${group}`, tokens.m3[group]));
+  }
+  return result.join("\n");
+};
+
 const defaultBrandDeclarations = (theme) =>
   ["primary", "primary-hover", "primary-active", "on-primary", "focus"]
     .map((key) => `  --vds-brand-default-${key}: ${primitive(theme.color[key])};`)
@@ -172,6 +185,8 @@ const lines = [
   "  color-scheme: light;",
   `  font-family: ${tokens.typography["font-family"].sans};`,
   declarations("primitive-color", tokens.primitives.color),
+  m3Declarations(),
+  declarations("m3-color", tokens.m3.color.light),
   declarations("color", tokens.themes.light.color, primitive),
   defaultBrandDeclarations(tokens.themes.light),
   declarations("typography-font-family", tokens.typography["font-family"]),
@@ -192,11 +207,13 @@ const lines = [
   '[data-theme="light"] {',
   "  color-scheme: light;",
   declarations("color", tokens.themes.light.color, primitive),
+  declarations("m3-color", tokens.m3.color.light),
   defaultBrandDeclarations(tokens.themes.light),
   "}",
   '[data-theme="dark"] {',
   "  color-scheme: dark;",
   declarations("color", tokens.themes.dark.color, primitive),
+  declarations("m3-color", tokens.m3.color.dark),
   defaultBrandDeclarations(tokens.themes.dark),
   "}",
   '[data-brand="default"] {',
