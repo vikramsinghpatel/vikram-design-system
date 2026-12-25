@@ -155,7 +155,7 @@ export async function getTemplateSource(id: string): Promise<SourceFile | null> 
   const helper = extractFunction(source, source.indexOf("function AuthScreen("));
   const template = extractFunction(source, source.indexOf(`export function ${name}(`));
   if (!helper || !template) return { path: normalizePath(match[0]), content: source };
-  const imports = source.split("\n").filter((line) => line.startsWith("import ") && !line.includes("../components/"));
+  const imports = collectImportDeclarations(source).filter((statement) => !/\bfrom\s*["'][^"']*\.\.\/components\//s.test(statement));
   const types = source.split("\n").filter((line) => line.startsWith("export type AuthLoginMethod") || line.startsWith("type AuthMode"));
   return { path: normalizePath(match[0]), content: [...imports, "", ...types, "", helper, "", template].join("\n") };
 }
