@@ -206,7 +206,7 @@ export function Select({
       <ChevronDown aria-hidden="true" size={16} className={cn("shrink-0 text-[var(--vds-m3-color-on-surface-variant)] transition-transform", open && "rotate-180")} />
     </button>
     {name && <input type="hidden" name={name} value={selectedValue} disabled={disabled} />}
-    {required && !disabled && <input type="text" className="sr-only" tabIndex={-1} aria-label={`${label} is required`} required value={selectedValue} onChange={() => undefined} onInvalid={() => { setNativeInvalid(true); triggerRef.current?.focus(); }} />}
+    {required && !disabled && <input type="text" className="sr-only" tabIndex={-1} aria-label={`${label} is required`} required value={selectedValue} onChange={() => undefined} onInvalid={() => { setNativeInvalid(true); triggerRef.current?.focus({ preventScroll: true }); }} />}
     {open && createPortal(<div ref={listboxRef} id={listboxId} role="listbox" aria-label={label} style={popupStyle} className="overflow-y-auto rounded-lg border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface-container)] p-1.5 shadow-[var(--vds-m3-elevation-shadow-level2)]">
       {options.length === 0 && <p className="px-2.5 py-3 text-xs text-[var(--vds-m3-color-on-surface-variant)]">No options available</p>}
       {options.map((option, optionIndex) => {
