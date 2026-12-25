@@ -6,18 +6,18 @@ import { cn } from "../../../lib/cn";
 const joinIds = (...ids: (string | undefined)[]) => ids.filter(Boolean).join(" ") || undefined;
 
 export type FieldBase = { label: string; helperText?: string; error?: string; className?: string };
-const controlClass = "w-full rounded-[var(--radius-control)] border border-border bg-surface px-3 text-sm text-foreground placeholder:text-foreground-tertiary outline-none transition-colors focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/20 disabled:cursor-not-allowed disabled:bg-surface-muted disabled:opacity-60 aria-[invalid=true]:border-danger";
+const controlClass = "w-full rounded-[var(--vds-m3-shape-medium)] border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-3 text-sm text-[var(--vds-m3-color-on-surface)] placeholder:text-[var(--vds-m3-color-on-surface-variant)] outline-none transition-colors focus-visible:border-[var(--vds-m3-color-primary)] focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--vds-m3-color-primary)_20%,transparent)] disabled:cursor-not-allowed disabled:bg-[var(--vds-m3-color-surface-container)] disabled:opacity-60 aria-[invalid=true]:border-danger";
 
 export type InputProps = ComponentPropsWithRef<"input"> & FieldBase;
 export function Input({ label, helperText, error, id, className, "aria-describedby": describedBy, "aria-invalid": invalid, ...props }: InputProps) {
   const generatedId = useId(); const fieldId = id ?? generatedId; const hintId = `${fieldId}-hint`;
-  return <div className="space-y-1.5"><label htmlFor={fieldId} className="block text-sm font-medium text-foreground">{label}</label><input id={fieldId} aria-invalid={error ? true : invalid} aria-describedby={joinIds(describedBy, helperText || error ? hintId : undefined)} className={cn(controlClass, "h-10", className)} {...props} />{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}</div>;
+  return <div className="space-y-1.5"><label htmlFor={fieldId} className="block text-sm font-medium text-[var(--vds-m3-color-on-surface)]">{label}</label><input id={fieldId} aria-invalid={error ? true : invalid} aria-describedby={joinIds(describedBy, helperText || error ? hintId : undefined)} className={cn(controlClass, "h-10", className)} {...props} />{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-[var(--vds-m3-color-on-surface-variant)]")}>{error ?? helperText}</p>}</div>;
 }
 
 export type TextareaProps = ComponentPropsWithRef<"textarea"> & FieldBase;
 export function Textarea({ label, helperText, error, id, className, rows = 3, "aria-describedby": describedBy, "aria-invalid": invalid, ...props }: TextareaProps) {
   const generatedId = useId(); const fieldId = id ?? generatedId; const hintId = `${fieldId}-hint`;
-  return <div className="space-y-1.5"><label htmlFor={fieldId} className="block text-sm font-medium text-foreground">{label}</label><textarea id={fieldId} rows={rows} aria-invalid={error ? true : invalid} aria-describedby={joinIds(describedBy, helperText || error ? hintId : undefined)} className={cn(controlClass, "min-h-24 py-2.5 leading-5", className)} {...props} />{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}</div>;
+  return <div className="space-y-1.5"><label htmlFor={fieldId} className="block text-sm font-medium text-[var(--vds-m3-color-on-surface)]">{label}</label><textarea id={fieldId} rows={rows} aria-invalid={error ? true : invalid} aria-describedby={joinIds(describedBy, helperText || error ? hintId : undefined)} className={cn(controlClass, "min-h-24 py-2.5 leading-5", className)} {...props} />{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-[var(--vds-m3-color-on-surface-variant)]")}>{error ?? helperText}</p>}</div>;
 }
 
 export type SelectOption = { label: string; value: string; disabled?: boolean };
@@ -182,7 +182,7 @@ export function Select({
   };
 
   return <div ref={rootRef} className="relative min-w-0 space-y-1.5">
-    <label htmlFor={fieldId} className={hideLabel ? "sr-only" : "block text-sm font-medium text-foreground"}>{label}</label>
+    <label htmlFor={fieldId} className={hideLabel ? "sr-only" : "block text-sm font-medium text-[var(--vds-m3-color-on-surface)]"}>{label}</label>
     <button
       ref={triggerRef}
       id={fieldId}
@@ -201,13 +201,13 @@ export function Select({
       onKeyDown={onKeyDown}
       className={cn(controlClass, "flex h-10 items-center justify-between gap-3 text-left", className)}
     >
-      <span className={cn("min-w-0 truncate", !selectedOption && "text-foreground-tertiary")}>{selectedOption?.label ?? placeholder}</span>
-      <ChevronDown aria-hidden="true" size={16} className={cn("shrink-0 text-foreground-tertiary transition-transform", open && "rotate-180")} />
+      <span className={cn("min-w-0 truncate", !selectedOption && "text-[var(--vds-m3-color-on-surface-variant)]")}>{selectedOption?.label ?? placeholder}</span>
+      <ChevronDown aria-hidden="true" size={16} className={cn("shrink-0 text-[var(--vds-m3-color-on-surface-variant)] transition-transform", open && "rotate-180")} />
     </button>
     {name && <input type="hidden" name={name} value={selectedValue} disabled={disabled} />}
     {required && !disabled && <input type="text" className="sr-only" tabIndex={-1} aria-label={`${label} is required`} required value={selectedValue} onChange={() => undefined} onInvalid={() => { setNativeInvalid(true); triggerRef.current?.focus(); }} />}
-    {open && createPortal(<div ref={listboxRef} id={listboxId} role="listbox" aria-label={label} style={popupStyle} className="overflow-y-auto rounded-lg border border-border bg-surface p-1 shadow-[var(--elevation-overlay)]">
-      {options.length === 0 && <p className="px-2.5 py-3 text-xs text-foreground-secondary">No options available</p>}
+    {open && createPortal(<div ref={listboxRef} id={listboxId} role="listbox" aria-label={label} style={popupStyle} className="overflow-y-auto rounded-lg border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] p-1 shadow-[var(--vds-m3-elevation-shadow-level2)]">
+      {options.length === 0 && <p className="px-2.5 py-3 text-xs text-[var(--vds-m3-color-on-surface-variant)]">No options available</p>}
       {options.map((option, optionIndex) => {
         const index = enabledOptions.findIndex((item) => item.index === optionIndex);
         const active = index === activeIndex;
@@ -221,21 +221,21 @@ export function Select({
           onMouseEnter={() => !option.disabled && setActiveIndex(index)}
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => choose(option)}
-          className={cn("flex min-h-9 cursor-pointer items-center justify-between gap-3 rounded-md px-2.5 py-2 text-sm transition-colors", active && "bg-surface-muted", selected ? "font-semibold text-foreground" : "text-foreground-secondary", option.disabled && "pointer-events-none opacity-40")}
+          className={cn("flex min-h-9 cursor-pointer items-center justify-between gap-3 rounded-md px-2.5 py-2 text-sm transition-colors", active && "bg-[var(--vds-m3-color-surface-container)]", selected ? "font-semibold text-[var(--vds-m3-color-on-surface)]" : "text-[var(--vds-m3-color-on-surface-variant)]", option.disabled && "pointer-events-none opacity-40")}
         >
           <span>{option.label}</span>
-          {selected && <Check aria-hidden="true" size={16} className="text-primary" />}
+          {selected && <Check aria-hidden="true" size={16} className="text-[var(--vds-m3-color-primary)]" />}
         </div>;
       })}
     </div>, document.body)}
-    {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}
+    {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-[var(--vds-m3-color-on-surface-variant)]")}>{error ?? helperText}</p>}
   </div>;
 }
 
 export type CheckboxProps = Omit<ComponentPropsWithRef<"input">, "type"> & { label: string; description?: string };
 export function Checkbox({ label, description, className, id, "aria-describedby": describedBy, ...props }: CheckboxProps) {
   const generatedId = useId(); const fieldId = id ?? generatedId; const descriptionId = `${fieldId}-description`;
-  return <label htmlFor={fieldId} className={cn("flex cursor-pointer items-start gap-2.5", props.disabled && "cursor-not-allowed opacity-60", className)}><input id={fieldId} type="checkbox" aria-describedby={joinIds(describedBy, description ? descriptionId : undefined)} className="mt-0.5 size-4 shrink-0 rounded border-border accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" {...props} /><span className="space-y-0.5"><span className="block text-sm font-medium text-foreground">{label}</span>{description && <span id={descriptionId} className="block text-xs leading-5 text-foreground-secondary">{description}</span>}</span></label>;
+  return <label htmlFor={fieldId} className={cn("flex cursor-pointer items-start gap-2.5", props.disabled && "cursor-not-allowed opacity-60", className)}><input id={fieldId} type="checkbox" aria-describedby={joinIds(describedBy, description ? descriptionId : undefined)} className="mt-0.5 size-4 shrink-0 rounded border-[var(--vds-m3-color-outline-variant)] accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-m3-color-primary)]" {...props} /><span className="space-y-0.5"><span className="block text-sm font-medium text-[var(--vds-m3-color-on-surface)]">{label}</span>{description && <span id={descriptionId} className="block text-xs leading-5 text-[var(--vds-m3-color-on-surface-variant)]">{description}</span>}</span></label>;
 }
 
 export type RadioOption = { label: string; value: string; description?: string; disabled?: boolean };
@@ -243,7 +243,7 @@ export type RadioGroupProps = { label: string; name: string; options: RadioOptio
 export function RadioGroup({ label, name, options, value, defaultValue, onChange, disabled, orientation = "vertical", className, required, helperText, error }: RadioGroupProps) {
   const id = useId();
   const hintId = `${id}-hint`;
-  return <fieldset aria-describedby={helperText || error ? hintId : undefined} aria-invalid={error ? true : undefined} disabled={disabled} className={cn("space-y-2", className)}><legend className="mb-2 text-sm font-medium text-foreground">{label}</legend><div className={cn("flex gap-3", orientation === "vertical" ? "flex-col" : "flex-row flex-wrap")}>{options.map((option)=><label key={option.value} className={cn("flex cursor-pointer items-start gap-2.5", (disabled || option.disabled) && "cursor-not-allowed opacity-60")}><input type="radio" name={name} required={required} value={option.value} checked={value === undefined ? undefined : value === option.value} defaultChecked={value === undefined && defaultValue === option.value} onChange={(event)=>onChange?.(event.currentTarget.value)} disabled={option.disabled} className="mt-0.5 size-4 accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" /><span><span className="block text-sm font-medium text-foreground">{option.label}</span>{option.description && <span className="mt-0.5 block text-xs text-foreground-secondary">{option.description}</span>}</span></label>)}</div>{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}</fieldset>;
+  return <fieldset aria-describedby={helperText || error ? hintId : undefined} aria-invalid={error ? true : undefined} disabled={disabled} className={cn("space-y-2", className)}><legend className="mb-2 text-sm font-medium text-[var(--vds-m3-color-on-surface)]">{label}</legend><div className={cn("flex gap-3", orientation === "vertical" ? "flex-col" : "flex-row flex-wrap")}>{options.map((option)=><label key={option.value} className={cn("flex cursor-pointer items-start gap-2.5", (disabled || option.disabled) && "cursor-not-allowed opacity-60")}><input type="radio" name={name} required={required} value={option.value} checked={value === undefined ? undefined : value === option.value} defaultChecked={value === undefined && defaultValue === option.value} onChange={(event)=>onChange?.(event.currentTarget.value)} disabled={option.disabled} className="mt-0.5 size-4 accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-m3-color-primary)]" /><span><span className="block text-sm font-medium text-[var(--vds-m3-color-on-surface)]">{option.label}</span>{option.description && <span className="mt-0.5 block text-xs text-[var(--vds-m3-color-on-surface-variant)]">{option.description}</span>}</span></label>)}</div>{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-[var(--vds-m3-color-on-surface-variant)]")}>{error ?? helperText}</p>}</fieldset>;
 }
 
 export type SwitchProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "type" | "children" | "onClick" | "role" | "disabled" | "className" | "id" | "aria-checked" | "aria-labelledby" | "aria-describedby"> & { checked: boolean; onChange: (checked: boolean) => void; label: string; description?: string; className?: string; disabled?: boolean; id?: string };
@@ -252,5 +252,5 @@ export function Switch({ checked, onChange, label, description, className, disab
   const controlId = id ?? `${generatedId}-switch`;
   const labelId = `${controlId}-label`;
   const descriptionId = `${controlId}-description`;
-  return <div className={cn("flex items-center justify-between gap-4", className)}><div><label htmlFor={controlId} id={labelId} className="block text-sm font-medium text-foreground">{label}</label>{description && <span id={descriptionId} className="mt-0.5 block text-xs text-foreground-secondary">{description}</span>}</div><button id={controlId} type="button" role="switch" aria-labelledby={labelId} aria-describedby={description ? descriptionId : undefined} aria-checked={checked} onClick={() => onChange(!checked)} disabled={disabled} className={cn("relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50", checked ? "bg-primary" : "bg-border-strong")} {...props}><span aria-hidden="true" className={cn("size-4 rounded-full bg-white shadow-sm transition-transform", checked ? "translate-x-6" : "translate-x-1")} /></button></div>;
+  return <div className={cn("flex items-center justify-between gap-4", className)}><div><label htmlFor={controlId} id={labelId} className="block text-sm font-medium text-[var(--vds-m3-color-on-surface)]">{label}</label>{description && <span id={descriptionId} className="mt-0.5 block text-xs text-[var(--vds-m3-color-on-surface-variant)]">{description}</span>}</div><button id={controlId} type="button" role="switch" aria-labelledby={labelId} aria-describedby={description ? descriptionId : undefined} aria-checked={checked} onClick={() => onChange(!checked)} disabled={disabled} className={cn("relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-m3-color-primary)] disabled:cursor-not-allowed disabled:opacity-50", checked ? "bg-[var(--vds-m3-color-primary)]" : "bg-border-strong")} {...props}><span aria-hidden="true" className={cn("size-4 rounded-full bg-white shadow-sm transition-transform", checked ? "translate-x-6" : "translate-x-1")} /></button></div>;
 }

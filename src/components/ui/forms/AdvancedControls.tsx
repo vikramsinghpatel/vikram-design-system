@@ -207,7 +207,7 @@ export function DatePicker({
   };
 
   return <div ref={rootRef} className="min-w-0 space-y-1.5">
-    <label htmlFor={id} className="block text-sm font-medium text-foreground">{label}</label>
+    <label htmlFor={id} className="block text-sm font-medium text-[var(--vds-m3-color-on-surface)]">{label}</label>
     <button
       ref={triggerRef}
       id={id}
@@ -231,16 +231,16 @@ export function DatePicker({
         }
         setOpen((current) => !current);
       }}
-      className={cn("flex h-10 w-full items-center justify-between gap-3 rounded-[var(--radius-control)] border border-border bg-surface px-3 text-left text-sm text-foreground outline-none transition-colors hover:bg-surface-muted focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/20 disabled:cursor-not-allowed disabled:opacity-50", error && "border-danger")}
+      className={cn("flex h-10 w-full items-center justify-between gap-3 rounded-[var(--vds-m3-shape-medium)] border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-3 text-left text-sm text-[var(--vds-m3-color-on-surface)] outline-none transition-colors hover:bg-[var(--vds-m3-color-surface-container)] focus-visible:border-[var(--vds-m3-color-primary)] focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--vds-m3-color-primary)_20%,transparent)] disabled:cursor-not-allowed disabled:opacity-50", error && "border-danger")}
     >
-      <span className={selectedDate ? "min-w-0 truncate" : "min-w-0 truncate text-foreground-tertiary"}>{displayValue}</span>
-      <CalendarDays aria-hidden="true" className="size-4 shrink-0 text-foreground-tertiary" />
+      <span className={selectedDate ? "min-w-0 truncate" : "min-w-0 truncate text-[var(--vds-m3-color-on-surface-variant)]"}>{displayValue}</span>
+      <CalendarDays aria-hidden="true" className="size-4 shrink-0 text-[var(--vds-m3-color-on-surface-variant)]" />
     </button>
     {name && <input type="hidden" name={name} value={selectedValue} disabled={disabled} />}
     {required && <input type="text" tabIndex={-1} aria-label={`${label} is required`} required disabled={disabled} value={selectedValue} onChange={() => undefined} onInvalid={() => { setNativeInvalid(true); triggerRef.current?.focus(); }} className="sr-only" />}
-    {open && createPortal(<div ref={popupRef} id={`${id}-calendar`} role="dialog" aria-label={label} style={popupStyle} className="overflow-y-auto rounded-lg border border-border bg-surface p-3 shadow-[var(--elevation-overlay)]">
+    {open && createPortal(<div ref={popupRef} id={`${id}-calendar`} role="dialog" aria-label={label} style={popupStyle} className="overflow-y-auto rounded-lg border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] p-3 shadow-[var(--vds-m3-elevation-shadow-level2)]">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <button type="button" aria-label="Previous month" disabled={!canGoPrevious} onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() - 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-30"><ChevronLeft aria-hidden="true" className="size-4" /></button>
+        <button type="button" aria-label="Previous month" disabled={!canGoPrevious} onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() - 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-[var(--vds-m3-color-on-surface-variant)] hover:bg-[var(--vds-m3-color-surface-container)] hover:text-[var(--vds-m3-color-on-surface)] focus-visible:outline-2 focus-visible:outline-[var(--vds-m3-color-primary)] disabled:cursor-not-allowed disabled:opacity-30"><ChevronLeft aria-hidden="true" className="size-4" /></button>
         <div className="flex min-w-0 items-center gap-1.5">
           <label className="sr-only" htmlFor={`${id}-month`}>Month</label>
           <select
@@ -252,7 +252,7 @@ export function DatePicker({
               setMonth(next);
               setFocusedDate(dateKey(next));
             }}
-            className="max-w-[7.5rem] rounded-md border border-border bg-surface px-2 py-1.5 text-xs font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-focus"
+            className="max-w-[7.5rem] rounded-md border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-2 py-1.5 text-xs font-semibold text-[var(--vds-m3-color-on-surface)] focus-visible:outline-2 focus-visible:outline-[var(--vds-m3-color-primary)]"
           >
             {monthOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
           </select>
@@ -266,15 +266,15 @@ export function DatePicker({
               setMonth(next);
               setFocusedDate(dateKey(next));
             }}
-            className="w-[5.25rem] rounded-md border border-border bg-surface px-2 py-1.5 text-xs font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-focus"
+            className="w-[5.25rem] rounded-md border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-2 py-1.5 text-xs font-semibold text-[var(--vds-m3-color-on-surface)] focus-visible:outline-2 focus-visible:outline-[var(--vds-m3-color-primary)]"
           >
             {yearOptions.map((year) => <option key={year} value={year}>{year}</option>)}
           </select>
         </div>
-        <button type="button" aria-label="Next month" disabled={!canGoNext} onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() + 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-foreground-secondary hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-30"><ChevronRight aria-hidden="true" className="size-4" /></button>
+        <button type="button" aria-label="Next month" disabled={!canGoNext} onClick={() => { const next = new Date(month.getFullYear(), month.getMonth() + 1, 1); setMonth(next); setFocusedDate(dateKey(next)); }} className="flex size-8 items-center justify-center rounded-md text-[var(--vds-m3-color-on-surface-variant)] hover:bg-[var(--vds-m3-color-surface-container)] hover:text-[var(--vds-m3-color-on-surface)] focus-visible:outline-2 focus-visible:outline-[var(--vds-m3-color-primary)] disabled:cursor-not-allowed disabled:opacity-30"><ChevronRight aria-hidden="true" className="size-4" /></button>
       </div>
       <div role="group" aria-label={monthLabel} className="grid grid-cols-7 gap-1 text-center">
-        {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => <span key={day} className="py-1 text-xs font-medium text-foreground-tertiary">{day}</span>)}
+        {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => <span key={day} className="py-1 text-xs font-medium text-[var(--vds-m3-color-on-surface-variant)]">{day}</span>)}
         {cells.map((date, index) => {
           if (!date) return <span key={index} aria-hidden="true" />;
           const key = dateKey(date);
@@ -293,19 +293,19 @@ export function DatePicker({
               onFocus={() => setFocusedDate(key)}
               onKeyDown={(event) => handleDayKeyDown(event, date)}
               onClick={() => chooseDate(date)}
-              className={"flex aspect-square w-full items-center justify-center rounded-md text-xs tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-25 " + (isSelected ? "bg-primary text-on-primary font-semibold" : isToday ? "border border-primary/40 text-primary" : "text-foreground hover:bg-surface-muted")}
+              className={"flex aspect-square w-full items-center justify-center rounded-md text-xs tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--vds-m3-color-primary)] disabled:cursor-not-allowed disabled:opacity-25 " + (isSelected ? "bg-[var(--vds-m3-color-primary)] text-on-primary font-semibold" : isToday ? "border border-primary/40 text-[var(--vds-m3-color-primary)]" : "text-[var(--vds-m3-color-on-surface)] hover:bg-[var(--vds-m3-color-surface-container)]")}
             >
               {date.getDate()}
             </button>
           </div>;
         })}
       </div>
-      <div className="mt-3 flex items-center justify-between border-t border-border pt-2">
-        <button type="button" disabled={isDateDisabled(todayKey)} onClick={() => chooseDate(new Date())} className="rounded-md px-2 py-1.5 text-xs font-medium text-primary hover:bg-primary/5 disabled:opacity-40">Today</button>
-        {selectedValue && <button type="button" onClick={() => { if (value === undefined) setInternalValue(""); onChange?.(""); setNativeInvalid(false); setOpen(false); triggerRef.current?.focus(); }} className="rounded-md px-2 py-1.5 text-xs text-foreground-secondary hover:bg-surface-muted">Clear</button>}
+      <div className="mt-3 flex items-center justify-between border-t border-[var(--vds-m3-color-outline-variant)] pt-2">
+        <button type="button" disabled={isDateDisabled(todayKey)} onClick={() => chooseDate(new Date())} className="rounded-md px-2 py-1.5 text-xs font-medium text-[var(--vds-m3-color-primary)] hover:bg-[var(--vds-m3-color-primary)]/5 disabled:opacity-40">Today</button>
+        {selectedValue && <button type="button" onClick={() => { if (value === undefined) setInternalValue(""); onChange?.(""); setNativeInvalid(false); setOpen(false); triggerRef.current?.focus(); }} className="rounded-md px-2 py-1.5 text-xs text-[var(--vds-m3-color-on-surface-variant)] hover:bg-[var(--vds-m3-color-surface-container)]">Clear</button>}
       </div>
     </div>, triggerRef.current?.closest("dialog") ?? document.body)}
-    {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}
+    {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-[var(--vds-m3-color-on-surface-variant)]")}>{error ?? helperText}</p>}
   </div>;
 }
 
@@ -333,7 +333,7 @@ export function Slider({ label, value, defaultValue = 50, min = 0, max = 100, st
   const [internalValue, setInternalValue] = useState(defaultValue);
   const selectedValue = value ?? internalValue;
   const resetRef = useFormReset<number, HTMLInputElement>(value, defaultValue, setInternalValue);
-  return <div className="space-y-2"><div className="flex items-center justify-between"><label htmlFor={id} className="text-xs font-medium text-foreground">{label}</label><output htmlFor={id} className="text-xs tabular-nums text-foreground-secondary">{selectedValue}</output></div><input ref={resetRef} id={id} type="range" min={min} max={max} step={step} value={selectedValue} disabled={disabled} onChange={(event) => { const nextValue = Number(event.currentTarget.value); if (value === undefined) setInternalValue(nextValue); onChange?.(nextValue); }} className="w-full accent-primary disabled:opacity-50" /></div>;
+  return <div className="space-y-2"><div className="flex items-center justify-between"><label htmlFor={id} className="text-xs font-medium text-[var(--vds-m3-color-on-surface)]">{label}</label><output htmlFor={id} className="text-xs tabular-nums text-[var(--vds-m3-color-on-surface-variant)]">{selectedValue}</output></div><input ref={resetRef} id={id} type="range" min={min} max={max} step={step} value={selectedValue} disabled={disabled} onChange={(event) => { const nextValue = Number(event.currentTarget.value); if (value === undefined) setInternalValue(nextValue); onChange?.(nextValue); }} className="w-full accent-primary disabled:opacity-50" /></div>;
 }
 
 export type SearchInputProps = { label?: string; value?: string; defaultValue?: string; onChange?: (value: string) => void; placeholder?: string; className?: string };
@@ -342,7 +342,7 @@ export function SearchInput({ label = "Search", value, defaultValue = "", onChan
   const [internalValue, setInternalValue] = useState(defaultValue);
   const selectedValue = value ?? internalValue;
   const resetRef = useFormReset<string, HTMLInputElement>(value, defaultValue, setInternalValue);
-  return <div className={cn("relative", className)}><label htmlFor={id} className="sr-only">{label}</label><Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-foreground-tertiary" /><input ref={resetRef} id={id} type="search" value={selectedValue} onChange={(event) => { if (value === undefined) setInternalValue(event.currentTarget.value); onChange?.(event.currentTarget.value); }} placeholder={placeholder} className="h-10 w-full rounded-[var(--radius-control)] border border-border bg-surface py-2 pl-9 pr-3 text-sm text-foreground outline-none placeholder:text-foreground-tertiary focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/20" /></div>;
+  return <div className={cn("relative", className)}><label htmlFor={id} className="sr-only">{label}</label><Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--vds-m3-color-on-surface-variant)]" /><input ref={resetRef} id={id} type="search" value={selectedValue} onChange={(event) => { if (value === undefined) setInternalValue(event.currentTarget.value); onChange?.(event.currentTarget.value); }} placeholder={placeholder} className="h-10 w-full rounded-[var(--vds-m3-shape-medium)] border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] py-2 pl-9 pr-3 text-sm text-[var(--vds-m3-color-on-surface)] outline-none placeholder:text-[var(--vds-m3-color-on-surface-variant)] focus-visible:border-[var(--vds-m3-color-primary)] focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--vds-m3-color-primary)_20%,transparent)]" /></div>;
 }
 
 export type FileUploadProps = { label: string; accept?: string; multiple?: boolean; helperText?: string; error?: string; name?: string; required?: boolean; onFilesChange?: (files: File[]) => void; disabled?: boolean; className?: string };
@@ -402,7 +402,7 @@ export function FileUpload({
       <label
         htmlFor={id}
         className={cn(
-          "flex cursor-pointer flex-col items-center rounded-lg border border-dashed border-border bg-surface px-5 py-7 text-center transition-colors hover:bg-surface-muted has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus",
+          "flex cursor-pointer flex-col items-center rounded-lg border border-dashed border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-5 py-7 text-center transition-colors hover:bg-[var(--vds-m3-color-surface-container)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus",
           disabled && "cursor-not-allowed opacity-50",
           error && "border-danger",
         )}
@@ -421,15 +421,15 @@ export function FileUpload({
           onChange={handleChange}
           className="sr-only"
         />
-        <Upload aria-hidden="true" className="size-6 text-foreground-secondary" />
+        <Upload aria-hidden="true" className="size-6 text-[var(--vds-m3-color-on-surface-variant)]" />
         <span className="mt-2 text-sm font-medium">{label}</span>
       </label>
       {selectedFiles.length > 0 && (
-        <ul aria-live="polite" className="space-y-1 text-xs text-foreground-secondary">
+        <ul aria-live="polite" className="space-y-1 text-xs text-[var(--vds-m3-color-on-surface-variant)]">
           {selectedFiles.map((file, index) => <li key={`${file.name}-${index}`}>{file.name}</li>)}
         </ul>
       )}
-      {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}
+      {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-[var(--vds-m3-color-on-surface-variant)]")}>{error ?? helperText}</p>}
     </div>
   );
 }
@@ -440,5 +440,5 @@ export function ToggleGroup({ label, options, value, defaultValue = "", onChange
   const [internalValue, setInternalValue] = useState(defaultValue);
   const selectedValue = value ?? internalValue;
   const resetRef = useFormReset<string, HTMLFieldSetElement>(value, defaultValue, setInternalValue);
-  return <fieldset ref={resetRef} disabled={disabled} className="space-y-2"><legend className="text-xs font-medium text-foreground">{label}</legend><div id={id} role="group" aria-label={label} className="inline-flex flex-wrap rounded-lg border border-border bg-surface-muted p-1">{options.map((option) => <button key={option.value} type="button" disabled={option.disabled} aria-pressed={selectedValue === option.value} onClick={() => { if (value === undefined) setInternalValue(option.value); onChange?.(option.value); }} className={cn("min-h-8 rounded-md px-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-40", selectedValue === option.value ? "bg-surface text-foreground shadow-sm" : "text-foreground-secondary hover:text-foreground")}>{option.label}</button>)}</div></fieldset>;
+  return <fieldset ref={resetRef} disabled={disabled} className="space-y-2"><legend className="text-xs font-medium text-[var(--vds-m3-color-on-surface)]">{label}</legend><div id={id} role="group" aria-label={label} className="inline-flex flex-wrap rounded-lg border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface-container)] p-1">{options.map((option) => <button key={option.value} type="button" disabled={option.disabled} aria-pressed={selectedValue === option.value} onClick={() => { if (value === undefined) setInternalValue(option.value); onChange?.(option.value); }} className={cn("min-h-8 rounded-md px-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-m3-color-primary)] disabled:cursor-not-allowed disabled:opacity-40", selectedValue === option.value ? "bg-[var(--vds-m3-color-surface)] text-[var(--vds-m3-color-on-surface)] shadow-sm" : "text-[var(--vds-m3-color-on-surface-variant)] hover:text-[var(--vds-m3-color-on-surface)]")}>{option.label}</button>)}</div></fieldset>;
 }

@@ -52,7 +52,7 @@ export function Tabs({
         aria-label={ariaLabel}
         aria-orientation="horizontal"
         onKeyDown={handleKeyDown}
-        className="flex gap-1 border-b border-border"
+        className="flex gap-1 border-b border-[var(--vds-m3-color-outline-variant)]"
       >
         {tabs.map((tab, index) => (
           <button
@@ -67,8 +67,8 @@ export function Tabs({
             disabled={tab.disabled}
             onClick={() => onChange(tab.value)}
             className={cn(
-              "border-b-2 px-3 py-2.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-40",
-              activeValue === tab.value ? "border-primary text-foreground" : "border-transparent text-foreground-secondary hover:text-foreground",
+              "border-b-2 px-3 py-2.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--vds-m3-color-primary)] disabled:cursor-not-allowed disabled:opacity-40",
+              activeValue === tab.value ? "border-primary text-[var(--vds-m3-color-on-surface)]" : "border-transparent text-[var(--vds-m3-color-on-surface-variant)] hover:text-[var(--vds-m3-color-on-surface)]",
             )}
           >
             {tab.label}
@@ -83,7 +83,7 @@ export function Tabs({
           aria-labelledby={`${id}-tab-${index}`}
           hidden={activeValue !== tab.value}
           tabIndex={0}
-          className="py-4 text-sm text-foreground-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          className="py-4 text-sm text-[var(--vds-m3-color-on-surface-variant)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-m3-color-primary)]"
         >
           {tab.content}
         </div>

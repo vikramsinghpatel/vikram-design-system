@@ -19,19 +19,19 @@ export function Table<T extends object>({
   getRowKey,
 }: TableProps<T>) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-border">
+    <div className="overflow-x-auto rounded-lg border border-[var(--vds-m3-color-outline-variant)]">
       <table
         aria-label={caption ? undefined : ariaLabel ?? "Data table"}
         className="w-full border-collapse text-left text-sm"
       >
         {caption && <caption className="sr-only">{caption}</caption>}
-        <thead className="bg-surface-muted">
+        <thead className="bg-[var(--vds-m3-color-surface-container)]">
           <tr>
             {columns.map((column, index) => (
               <th
                 key={`${String(column.key)}-${index}`}
                 scope="col"
-                className="whitespace-nowrap px-4 py-3 font-semibold text-foreground-secondary"
+                className="whitespace-nowrap px-4 py-3 font-semibold text-[var(--vds-m3-color-on-surface-variant)]"
               >
                 {column.label}
               </th>
@@ -43,12 +43,12 @@ export function Table<T extends object>({
             rows.map((row, rowIndex) => (
               <tr
                 key={getRowKey?.(row, rowIndex) ?? rowIndex}
-                className="hover:bg-surface-muted/60"
+                className="hover:bg-[var(--vds-m3-color-surface-container)]/60"
               >
                 {columns.map((column, columnIndex) => (
                   <td
                     key={`${String(column.key)}-${columnIndex}`}
-                    className="whitespace-nowrap px-4 py-3 text-foreground"
+                    className="whitespace-nowrap px-4 py-3 text-[var(--vds-m3-color-on-surface)]"
                   >
                     {column.render ? column.render(row, rowIndex) : row[column.key] as ReactNode}
                   </td>
@@ -59,7 +59,7 @@ export function Table<T extends object>({
             <tr>
               <td
                 colSpan={Math.max(columns.length, 1)}
-                className="px-4 py-10 text-center text-foreground-secondary"
+                className="px-4 py-10 text-center text-[var(--vds-m3-color-on-surface-variant)]"
               >
                 {emptyMessage}
               </td>

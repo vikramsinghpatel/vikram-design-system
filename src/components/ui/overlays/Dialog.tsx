@@ -92,19 +92,19 @@ export function Dialog({
         onClose();
       }}
       onClick={handleBackdropClick}
-      className={`m-auto w-[min(calc(100%-2rem),48rem)] ${sizes[size]} rounded-xl border border-border bg-surface p-0 text-foreground shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-[2px]`}
+      className={`m-auto w-[min(calc(100%-2rem),48rem)] ${sizes[size]} rounded-xl border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] p-0 text-[var(--vds-m3-color-on-surface)] shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-[2px]`}
     >
-      <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
+      <div className="flex items-start justify-between gap-4 border-b border-[var(--vds-m3-color-outline-variant)] px-5 py-4">
         <div className="min-w-0">
           <h2 id={titleId} className="text-base font-semibold">{title}</h2>
-          {description && <p id={descriptionId} className="mt-1 text-sm leading-6 text-foreground-secondary">{description}</p>}
+          {description && <p id={descriptionId} className="mt-1 text-sm leading-6 text-[var(--vds-m3-color-on-surface-variant)]">{description}</p>}
         </div>
         {showCloseButton && (
           <button
             type="button"
             aria-label={closeLabel}
             onClick={onClose}
-            className="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-foreground-secondary transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            className="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-[var(--vds-m3-color-on-surface-variant)] transition-colors hover:bg-[var(--vds-m3-color-surface-container)] hover:text-[var(--vds-m3-color-on-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-m3-color-primary)]"
           >
             <span aria-hidden="true" className="text-xl leading-none">×</span>
           </button>

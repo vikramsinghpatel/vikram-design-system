@@ -39,7 +39,7 @@ export function TimePicker({
 
   return (
     <div className="min-w-0 space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-medium text-foreground">
+      <label htmlFor={id} className="block text-sm font-medium text-[var(--vds-m3-color-on-surface)]">
         {label}
       </label>
       <input
@@ -61,12 +61,12 @@ export function TimePicker({
           onChange?.(next);
         }}
         className={cn(
-          "h-10 w-full rounded-[var(--radius-control)] border border-border bg-surface px-3 text-sm text-foreground outline-none transition-colors focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/20 disabled:cursor-not-allowed disabled:bg-surface-muted disabled:opacity-60 aria-[invalid=true]:border-danger",
+          "h-10 w-full rounded-[var(--vds-m3-shape-medium)] border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-3 text-sm text-[var(--vds-m3-color-on-surface)] outline-none transition-colors focus-visible:border-[var(--vds-m3-color-primary)] focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--vds-m3-color-primary)_20%,transparent)] disabled:cursor-not-allowed disabled:bg-[var(--vds-m3-color-surface-container)] disabled:opacity-60 aria-[invalid=true]:border-danger",
           className,
         )}
       />
       {(helperText || error) && (
-        <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>
+        <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-[var(--vds-m3-color-on-surface-variant)]")}>
           {error ?? helperText}
         </p>
       )}

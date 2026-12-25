@@ -190,7 +190,7 @@ export function Combobox({
 
   return (
     <div ref={rootRef} className={cn("relative min-w-0 space-y-1.5", className)}>
-      <label htmlFor={inputId} className="block text-sm font-medium text-foreground">{label}</label>
+      <label htmlFor={inputId} className="block text-sm font-medium text-[var(--vds-m3-color-on-surface)]">{label}</label>
       <div className="relative">
         <input
           ref={inputRef}
@@ -212,7 +212,7 @@ export function Combobox({
           onFocus={() => { setQuery(""); setActiveIndex(-1); setOpen(true); }}
           onChange={handleInputChange}
           onKeyDown={handleKeyDown}
-          className="h-10 w-full rounded-[var(--radius-control)] border border-border bg-surface px-3 pr-9 text-sm text-foreground outline-none transition-colors placeholder:text-foreground-tertiary focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/20 disabled:cursor-not-allowed disabled:bg-surface-muted disabled:opacity-60 aria-[invalid=true]:border-danger"
+          className="h-10 w-full rounded-[var(--vds-m3-shape-medium)] border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-3 pr-9 text-sm text-[var(--vds-m3-color-on-surface)] outline-none transition-colors placeholder:text-[var(--vds-m3-color-on-surface-variant)] focus-visible:border-[var(--vds-m3-color-primary)] focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--vds-m3-color-primary)_20%,transparent)] disabled:cursor-not-allowed disabled:bg-[var(--vds-m3-color-surface-container)] disabled:opacity-60 aria-[invalid=true]:border-danger"
         />
         {clearable && query && !disabled ? (
           <button
@@ -227,12 +227,12 @@ export function Combobox({
               setActiveIndex(-1);
               inputRef.current?.focus();
             }}
-            className="absolute inset-y-0 right-2 flex items-center text-foreground-tertiary hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"
+            className="absolute inset-y-0 right-2 flex items-center text-[var(--vds-m3-color-on-surface-variant)] hover:text-[var(--vds-m3-color-on-surface)] focus-visible:outline-2 focus-visible:outline-[var(--vds-m3-color-primary)]"
           >
             <X aria-hidden="true" className="size-4" />
           </button>
         ) : (
-          <Search aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-foreground-tertiary" />
+          <Search aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[var(--vds-m3-color-on-surface-variant)]" />
         )}
       </div>
       {name && <input type="hidden" name={name} value={selectedValue} disabled={disabled} />}
@@ -250,7 +250,7 @@ export function Combobox({
         />
       )}
       {open && (
-        <div className="absolute z-30 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-border bg-surface p-1 shadow-[var(--elevation-overlay)]">
+        <div className="absolute z-30 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] p-1 shadow-[var(--vds-m3-elevation-shadow-level2)]">
           <div id={listboxId} role="listbox" aria-label={label}>
             {filteredOptions.map((option, index) => (
               <div
@@ -265,21 +265,21 @@ export function Combobox({
                 }}
                 onClick={() => chooseOption(option)}
                 className={cn(
-                  "flex min-h-9 w-full items-center justify-between gap-3 rounded-md px-2.5 py-2 text-left text-sm transition-colors hover:bg-surface-muted",
-                  activeOption?.value === option.value && "bg-surface-muted",
+                  "flex min-h-9 w-full items-center justify-between gap-3 rounded-md px-2.5 py-2 text-left text-sm transition-colors hover:bg-[var(--vds-m3-color-surface-container)]",
+                  activeOption?.value === option.value && "bg-[var(--vds-m3-color-surface-container)]",
                   option.disabled && "cursor-not-allowed opacity-40",
-                  option.value === selectedValue ? "font-semibold text-foreground" : "text-foreground-secondary",
+                  option.value === selectedValue ? "font-semibold text-[var(--vds-m3-color-on-surface)]" : "text-[var(--vds-m3-color-on-surface-variant)]",
                 )}
               >
                 {option.label}
-                {option.value === selectedValue && <Check aria-hidden="true" className="size-4 text-primary" />}
+                {option.value === selectedValue && <Check aria-hidden="true" className="size-4 text-[var(--vds-m3-color-primary)]" />}
               </div>
             ))}
           </div>
-          {filteredOptions.length === 0 && <p role="status" className="px-2.5 py-3 text-sm text-foreground-secondary">{emptyMessage}</p>}
+          {filteredOptions.length === 0 && <p role="status" className="px-2.5 py-3 text-sm text-[var(--vds-m3-color-on-surface-variant)]">{emptyMessage}</p>}
         </div>
       )}
-      {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}
+      {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-[var(--vds-m3-color-on-surface-variant)]")}>{error ?? helperText}</p>}
     </div>
   );
 }

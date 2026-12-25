@@ -8,7 +8,7 @@ export type AlertProps = HTMLAttributes<HTMLDivElement> & { tone?: Tone; title?:
 export type TooltipProps = { content: string; children: ReactElement<HTMLAttributes<HTMLElement>>; className?: string };
 export type AvatarProps = { name: string; src?: string; size?: "sm" | "md" | "lg"; className?: string };
 const badgeTones: Record<Tone, string> = {
-  neutral: "bg-surface-muted text-foreground-secondary",
+  neutral: "bg-[var(--vds-m3-color-surface-container)] text-[var(--vds-m3-color-on-surface-variant)]",
   success: "bg-success/10 text-success",
   warning: "bg-warning/10 text-warning",
   danger: "bg-danger/10 text-danger",
@@ -20,11 +20,11 @@ export function Badge({ tone = "neutral", className, children, ...props }: Badge
 }
 
 const alertTones: Record<Tone, string> = {
-  neutral: "border-border bg-surface-muted text-foreground",
+  neutral: "border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface-container)] text-[var(--vds-m3-color-on-surface)]",
   success: "border-success/25 bg-success/5 text-success",
   warning: "border-warning/25 bg-warning/5 text-warning",
   danger: "border-danger/25 bg-danger/5 text-danger",
-  info: "border-focus/25 bg-focus/5 text-focus",
+  info: "border-[var(--vds-m3-color-primary)]/25 bg-focus/5 text-focus",
 };
 
 export function Alert({ tone = "info", title, children, className, ...props }: AlertProps) {
@@ -111,7 +111,7 @@ export function Avatar({ name, src, size = "md", className }: AvatarProps) {
   const [failedSrc, setFailedSrc] = useState<string | undefined>();
   useEffect(() => { setFailedSrc(undefined); }, [src]);
   const initials = name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
-  return <span role="img" aria-label={name} className={cn("inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-subtle font-semibold text-foreground-secondary", sizeClass, className)}>
+  return <span role="img" aria-label={name} className={cn("inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-[var(--vds-m3-color-surface-container-high)] font-semibold text-[var(--vds-m3-color-on-surface-variant)]", sizeClass, className)}>
     {src && failedSrc !== src ? <img src={src} alt="" loading="lazy" decoding="async" onError={() => setFailedSrc(src)} className="size-full object-cover" /> : <span aria-hidden="true">{initials || "?"}</span>}
   </span>;
 }

@@ -190,11 +190,11 @@ export function CommandPalette({
           setOpen(true);
         }}
         aria-label={label}
-        className="flex h-9 w-full min-w-0 items-center gap-2 rounded-md border border-border bg-background px-3 text-left text-xs text-foreground-tertiary transition-colors hover:border-foreground-tertiary hover:text-foreground-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:w-52 lg:w-60"
+        className="flex h-9 w-full min-w-0 items-center gap-2 rounded-md border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-background)] px-3 text-left text-xs text-[var(--vds-m3-color-on-surface-variant)] transition-colors hover:border-foreground-tertiary hover:text-[var(--vds-m3-color-on-surface-variant)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-m3-color-primary)] sm:w-52 lg:w-60"
       >
         <Search aria-hidden="true" className="size-4" />
         <span className="min-w-0 flex-1 truncate">Search library…</span>
-        {enableShortcut && <kbd className="shrink-0 rounded border border-border bg-surface-muted px-1.5 py-0.5 text-xs">{shortcut}</kbd>}
+        {enableShortcut && <kbd className="shrink-0 rounded border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface-container)] px-1.5 py-0.5 text-xs">{shortcut}</kbd>}
       </button>
 
       <dialog
@@ -207,10 +207,10 @@ export function CommandPalette({
         onClick={(event) => {
           if (event.target === event.currentTarget) closePalette();
         }}
-        className="m-auto max-h-[min(72vh,560px)] w-[min(calc(100%-2rem),38rem)] overflow-hidden rounded-xl border border-border bg-surface p-0 text-foreground shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-[2px]"
+        className="m-auto max-h-[min(72vh,560px)] w-[min(calc(100%-2rem),38rem)] overflow-hidden rounded-xl border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] p-0 text-[var(--vds-m3-color-on-surface)] shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-[2px]"
       >
-        <div className="flex items-center gap-3 border-b border-border px-4">
-          <Search aria-hidden="true" className="size-5 text-foreground-tertiary" />
+        <div className="flex items-center gap-3 border-b border-[var(--vds-m3-color-outline-variant)] px-4">
+          <Search aria-hidden="true" className="size-5 text-[var(--vds-m3-color-on-surface-variant)]" />
           <input
             ref={inputRef}
             type="search"
@@ -226,9 +226,9 @@ export function CommandPalette({
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
-            className="h-14 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-foreground-tertiary"
+            className="h-14 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[var(--vds-m3-color-on-surface-variant)]"
           />
-          <kbd className="rounded border border-border px-1.5 py-0.5 text-xs text-foreground-tertiary">ESC</kbd>
+          <kbd className="rounded border border-[var(--vds-m3-color-outline-variant)] px-1.5 py-0.5 text-xs text-[var(--vds-m3-color-on-surface-variant)]">ESC</kbd>
         </div>
 
         <div className="max-h-[min(60vh,460px)] overflow-y-auto p-2">
@@ -236,7 +236,7 @@ export function CommandPalette({
             <div id={listId} role="listbox" aria-label="Command results">
               {groupedResults.map((group) => (
                 <div key={group.label} role="group" aria-label={group.label}>
-                  <p aria-hidden="true" className="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-foreground-tertiary">
+                  <p aria-hidden="true" className="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-[var(--vds-m3-color-on-surface-variant)]">
                     {group.label}
                   </p>
                   <div className="space-y-0.5">
@@ -249,11 +249,11 @@ export function CommandPalette({
                         aria-selected={selectedIndex === index}
                         onMouseMove={() => setActiveIndex(index)}
                         onClick={() => selectItem(item)}
-                        className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2.5 text-left text-sm transition-colors ${selectedIndex === index ? "bg-surface-muted text-foreground" : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"}`}
+                        className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2.5 text-left text-sm transition-colors ${selectedIndex === index ? "bg-[var(--vds-m3-color-surface-container)] text-[var(--vds-m3-color-on-surface)]" : "text-[var(--vds-m3-color-on-surface-variant)] hover:bg-[var(--vds-m3-color-surface-container)] hover:text-[var(--vds-m3-color-on-surface)]"}`}
                       >
                         <span className="min-w-0">
                           <span className="block truncate text-sm font-medium">{item.label}</span>
-                          {item.description && <span className="mt-0.5 block truncate text-xs text-foreground-tertiary">{item.description}</span>}
+                          {item.description && <span className="mt-0.5 block truncate text-xs text-[var(--vds-m3-color-on-surface-variant)]">{item.description}</span>}
                         </span>
                         {selectedIndex === index && <CornerDownLeft aria-hidden="true" className="size-4 shrink-0" />}
                       </div>
@@ -263,13 +263,13 @@ export function CommandPalette({
               ))}
             </div>
           ) : (
-            <p role="status" className="px-3 py-10 text-center text-sm text-foreground-tertiary">{emptyMessage}</p>
+            <p role="status" className="px-3 py-10 text-center text-sm text-[var(--vds-m3-color-on-surface-variant)]">{emptyMessage}</p>
           )}
         </div>
-        <div id={instructionsId} className="flex items-center gap-4 border-t border-border px-4 py-2.5 text-xs text-foreground-tertiary">
-          <span><kbd className="rounded border border-border px-1">↑</kbd> <kbd className="rounded border border-border px-1">↓</kbd> to navigate</span>
-          <span><kbd className="rounded border border-border px-1">↵</kbd> to open</span>
-          <span><kbd className="rounded border border-border px-1">esc</kbd> to close</span>
+        <div id={instructionsId} className="flex items-center gap-4 border-t border-[var(--vds-m3-color-outline-variant)] px-4 py-2.5 text-xs text-[var(--vds-m3-color-on-surface-variant)]">
+          <span><kbd className="rounded border border-[var(--vds-m3-color-outline-variant)] px-1">↑</kbd> <kbd className="rounded border border-[var(--vds-m3-color-outline-variant)] px-1">↓</kbd> to navigate</span>
+          <span><kbd className="rounded border border-[var(--vds-m3-color-outline-variant)] px-1">↵</kbd> to open</span>
+          <span><kbd className="rounded border border-[var(--vds-m3-color-outline-variant)] px-1">esc</kbd> to close</span>
         </div>
       </dialog>
     </>

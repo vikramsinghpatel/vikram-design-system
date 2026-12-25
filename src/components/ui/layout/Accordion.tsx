@@ -13,7 +13,7 @@ export function Accordion({ items }: AccordionProps) {
   const baseId = useId();
 
   return (
-    <div className="divide-y divide-border rounded-lg border border-border">
+    <div className="divide-y divide-border rounded-lg border border-[var(--vds-m3-color-outline-variant)]">
       {items.map((item, index) => {
         const itemId = `${baseId}-item-${index}`;
         const panelId = `${itemId}-panel`;
@@ -23,16 +23,16 @@ export function Accordion({ items }: AccordionProps) {
             <summary
               id={`${itemId}-trigger`}
               aria-controls={panelId}
-              className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-sm py-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus [&::-webkit-details-marker]:hidden"
+              className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-sm py-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-m3-color-primary)] [&::-webkit-details-marker]:hidden"
             >
               {item.title}
-              <ChevronDown aria-hidden="true" size={16} className="shrink-0 text-foreground-secondary transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+              <ChevronDown aria-hidden="true" size={16} className="shrink-0 text-[var(--vds-m3-color-on-surface-variant)] transition-transform group-open:rotate-180 motion-reduce:transition-none" />
             </summary>
             <div
               id={panelId}
               role="region"
               aria-labelledby={`${itemId}-trigger`}
-              className="pb-4 text-sm leading-6 text-foreground-secondary"
+              className="pb-4 text-sm leading-6 text-[var(--vds-m3-color-on-surface-variant)]"
             >
               {item.content}
             </div>

@@ -96,20 +96,20 @@ export function Drawer({
         onClose();
       }}
       onClick={handleBackdropClick}
-      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden border-0 bg-black/40 p-0 text-foreground backdrop:backdrop-blur-[2px]"
+      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden border-0 bg-black/40 p-0 text-[var(--vds-m3-color-on-surface)] backdrop:backdrop-blur-[2px]"
     >
-      <section className={["absolute inset-x-0 bottom-0 flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-xl border border-border bg-surface shadow-2xl sm:inset-y-0 sm:bottom-auto sm:max-h-none sm:w-full sm:rounded-none", sizes[size], placementClasses].join(" ")}>
-        <header className="flex shrink-0 items-start justify-between gap-4 border-b border-border px-5 py-4">
+      <section className={["absolute inset-x-0 bottom-0 flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-xl border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] shadow-2xl sm:inset-y-0 sm:bottom-auto sm:max-h-none sm:w-full sm:rounded-none", sizes[size], placementClasses].join(" ")}>
+        <header className="flex shrink-0 items-start justify-between gap-4 border-b border-[var(--vds-m3-color-outline-variant)] px-5 py-4">
           <div className="min-w-0">
             <h2 id={titleId} className="text-base font-semibold">{title}</h2>
-            {description && <p id={descriptionId} className="mt-1 text-sm leading-6 text-foreground-secondary">{description}</p>}
+            {description && <p id={descriptionId} className="mt-1 text-sm leading-6 text-[var(--vds-m3-color-on-surface-variant)]">{description}</p>}
           </div>
           {showCloseButton && (
             <button
               type="button"
               aria-label={closeLabel}
               onClick={onClose}
-              className="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-foreground-secondary transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              className="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-[var(--vds-m3-color-on-surface-variant)] transition-colors hover:bg-[var(--vds-m3-color-surface-container)] hover:text-[var(--vds-m3-color-on-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-m3-color-primary)]"
             >
               <span aria-hidden="true" className="text-xl leading-none">×</span>
             </button>

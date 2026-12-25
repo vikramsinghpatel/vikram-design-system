@@ -178,7 +178,7 @@ export function MultiSelect({
 
   return (
     <div ref={rootRef} className={cn("relative min-w-0 space-y-1.5", className)}>
-      <label htmlFor={triggerId} className="block text-sm font-medium text-foreground">{label}</label>
+      <label htmlFor={triggerId} className="block text-sm font-medium text-[var(--vds-m3-color-on-surface)]">{label}</label>
       <button
         ref={triggerRef}
         id={triggerId}
@@ -192,12 +192,12 @@ export function MultiSelect({
         aria-required={required || undefined}
         onClick={() => open ? close() : openMenu()}
         onKeyDown={onTriggerKeyDown}
-        className="flex min-h-10 w-full items-center justify-between gap-3 rounded-[var(--radius-control)] border border-border bg-surface px-3 py-2 text-left text-sm text-foreground outline-none transition-colors hover:bg-surface-muted focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/20 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-danger"
+        className="flex min-h-10 w-full items-center justify-between gap-3 rounded-[var(--vds-m3-shape-medium)] border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-3 py-2 text-left text-sm text-[var(--vds-m3-color-on-surface)] outline-none transition-colors hover:bg-[var(--vds-m3-color-surface-container)] focus-visible:border-[var(--vds-m3-color-primary)] focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--vds-m3-color-primary)_20%,transparent)] disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-danger"
       >
-        <span className={cn("min-w-0 truncate", selected.length === 0 && "text-foreground-tertiary")}>
+        <span className={cn("min-w-0 truncate", selected.length === 0 && "text-[var(--vds-m3-color-on-surface-variant)]")}>
           {selected.length === 0 ? placeholder : selected.length + " selected"}
         </span>
-        <ChevronDown aria-hidden="true" className={cn("size-4 shrink-0 text-foreground-tertiary transition-transform", open && "rotate-180")} />
+        <ChevronDown aria-hidden="true" className={cn("size-4 shrink-0 text-[var(--vds-m3-color-on-surface-variant)] transition-transform", open && "rotate-180")} />
       </button>
 
       <span className="sr-only" aria-live="polite" aria-atomic="true">{selected.length} selected</span>
@@ -209,14 +209,14 @@ export function MultiSelect({
             if (!option) return null;
             return (
               <li key={selectedValue}>
-                <span className="inline-flex items-center gap-1 rounded-md bg-surface-muted px-2 py-1 text-xs text-foreground">
+                <span className="inline-flex items-center gap-1 rounded-md bg-[var(--vds-m3-color-surface-container)] px-2 py-1 text-xs text-[var(--vds-m3-color-on-surface)]">
                   {option.label}
                   <button
                     type="button"
                     disabled={disabled}
                     aria-label={"Remove " + option.label}
                     onClick={() => updateSelection(selected.filter((item) => item !== selectedValue))}
-                    className="rounded-sm text-foreground-tertiary hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus disabled:opacity-40"
+                    className="rounded-sm text-[var(--vds-m3-color-on-surface-variant)] hover:text-[var(--vds-m3-color-on-surface)] focus-visible:outline-2 focus-visible:outline-[var(--vds-m3-color-primary)] disabled:opacity-40"
                   >
                     <X aria-hidden="true" className="size-4" />
                   </button>
@@ -242,7 +242,7 @@ export function MultiSelect({
       )}
 
       {open && (
-        <div className="absolute z-30 mt-1 w-full rounded-lg border border-border bg-surface p-2 shadow-[var(--elevation-overlay)]">
+        <div className="absolute z-30 mt-1 w-full rounded-lg border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] p-2 shadow-[var(--vds-m3-elevation-shadow-level2)]">
           <input
             ref={searchRef}
             type="search"
@@ -257,10 +257,10 @@ export function MultiSelect({
             aria-expanded={open}
             aria-controls={listboxId}
             aria-activedescendant={activeOptionId}
-            className="mb-2 h-9 w-full rounded-md border border-border bg-surface px-2.5 text-sm text-foreground outline-none placeholder:text-foreground-tertiary focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus/20"
+            className="mb-2 h-9 w-full rounded-md border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-2.5 text-sm text-[var(--vds-m3-color-on-surface)] outline-none placeholder:text-[var(--vds-m3-color-on-surface-variant)] focus-visible:border-[var(--vds-m3-color-primary)] focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--vds-m3-color-primary)_20%,transparent)]"
           />
           <div id={listboxId} role="listbox" aria-label={label} aria-multiselectable="true" className="max-h-52 overflow-y-auto">
-            {filteredOptions.length === 0 && <p role="status" className="px-2.5 py-3 text-sm text-foreground-secondary">No matching options</p>}
+            {filteredOptions.length === 0 && <p role="status" className="px-2.5 py-3 text-sm text-[var(--vds-m3-color-on-surface-variant)]">No matching options</p>}
             {filteredOptions.map((option, index) => {
               const isSelected = selectedSet.has(option.value);
               const optionDisabled = !!option.disabled || (!isSelected && !canAdd);
@@ -277,26 +277,26 @@ export function MultiSelect({
                   }}
                   onClick={() => toggleOption(option)}
                   className={cn(
-                    "flex min-h-9 w-full items-center justify-between gap-3 rounded-md px-2.5 py-2 text-left text-sm transition-colors hover:bg-surface-muted",
-                    activeOption?.value === option.value && "bg-surface-muted",
+                    "flex min-h-9 w-full items-center justify-between gap-3 rounded-md px-2.5 py-2 text-left text-sm transition-colors hover:bg-[var(--vds-m3-color-surface-container)]",
+                    activeOption?.value === option.value && "bg-[var(--vds-m3-color-surface-container)]",
                     optionDisabled && "cursor-not-allowed opacity-40",
-                    isSelected ? "font-semibold text-foreground" : "text-foreground-secondary",
+                    isSelected ? "font-semibold text-[var(--vds-m3-color-on-surface)]" : "text-[var(--vds-m3-color-on-surface-variant)]",
                   )}
                 >
                   {option.label}
-                  {isSelected ? <Check aria-hidden="true" className="size-4 text-primary" /> : <Square aria-hidden="true" className="size-4 text-foreground-tertiary" />}
+                  {isSelected ? <Check aria-hidden="true" className="size-4 text-[var(--vds-m3-color-primary)]" /> : <Square aria-hidden="true" className="size-4 text-[var(--vds-m3-color-on-surface-variant)]" />}
                 </div>
               );
             })}
           </div>
-          <div className="mt-2 flex items-center justify-between border-t border-border pt-2">
-            <span className="text-xs text-foreground-tertiary">{selected.length} selected</span>
-            <button type="button" onClick={() => close(true)} className="rounded-md px-2 py-1 text-xs font-medium text-primary hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus">Done</button>
+          <div className="mt-2 flex items-center justify-between border-t border-[var(--vds-m3-color-outline-variant)] pt-2">
+            <span className="text-xs text-[var(--vds-m3-color-on-surface-variant)]">{selected.length} selected</span>
+            <button type="button" onClick={() => close(true)} className="rounded-md px-2 py-1 text-xs font-medium text-[var(--vds-m3-color-primary)] hover:bg-[var(--vds-m3-color-surface-container)] focus-visible:outline-2 focus-visible:outline-[var(--vds-m3-color-primary)]">Done</button>
           </div>
         </div>
       )}
 
-      {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>{error ?? helperText}</p>}
+      {(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-[var(--vds-m3-color-on-surface-variant)]")}>{error ?? helperText}</p>}
     </div>
   );
 }

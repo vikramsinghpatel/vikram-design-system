@@ -68,7 +68,7 @@ export function DateRangePicker({
       aria-invalid={!!error || undefined}
       className="min-w-0 space-y-3"
     >
-      <legend className="mb-2 text-sm font-medium text-foreground">{label}</legend>
+      <legend className="mb-2 text-sm font-medium text-[var(--vds-m3-color-on-surface)]">{label}</legend>
       <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
         <DatePicker
           label="Start date"
@@ -93,7 +93,7 @@ export function DateRangePicker({
         />
       </div>
       {(helperText || error) && (
-        <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-foreground-secondary")}>
+        <p id={hintId} className={cn("text-xs", error ? "text-danger" : "text-[var(--vds-m3-color-on-surface-variant)]")}>
           {error ?? helperText}
         </p>
       )}

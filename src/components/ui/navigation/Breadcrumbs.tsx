@@ -14,20 +14,20 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
 
           return (
             <li key={`${item.label}-${index}`} className="flex items-center gap-2">
-              <span aria-hidden="true" className="text-foreground-tertiary">
+              <span aria-hidden="true" className="text-[var(--vds-m3-color-on-surface-variant)]">
                 {index > 0 ? "/" : ""}
               </span>
               {item.href && !isCurrent ? (
                 <a
                   href={item.href}
-                  className="text-foreground-secondary underline-offset-4 hover:text-foreground hover:underline"
+                  className="text-[var(--vds-m3-color-on-surface-variant)] underline-offset-4 hover:text-[var(--vds-m3-color-on-surface)] hover:underline"
                 >
                   {item.label}
                 </a>
               ) : (
                 <span
                   aria-current={isCurrent ? "page" : undefined}
-                  className={isCurrent ? "font-medium text-foreground" : "text-foreground-secondary"}
+                  className={isCurrent ? "font-medium text-[var(--vds-m3-color-on-surface)]" : "text-[var(--vds-m3-color-on-surface-variant)]"}
                 >
                   {item.label}
                 </span>

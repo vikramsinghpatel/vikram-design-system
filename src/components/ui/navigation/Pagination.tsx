@@ -28,11 +28,11 @@ export function Pagination({
         onClick={() => goToPage(currentPage - 1)}
         disabled={currentPage <= 1}
         aria-label="Go to previous page"
-        className="rounded-md border border-border px-3 py-2 text-sm transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-40"
+        className="rounded-md border border-[var(--vds-m3-color-outline-variant)] px-3 py-2 text-sm transition-colors hover:bg-[var(--vds-m3-color-surface-container)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-m3-color-primary)] disabled:cursor-not-allowed disabled:opacity-40"
       >
         Previous
       </button>
-      <span aria-live="polite" aria-atomic="true" className="px-2 text-xs text-foreground-secondary">
+      <span aria-live="polite" aria-atomic="true" className="px-2 text-xs text-[var(--vds-m3-color-on-surface-variant)]">
         Page {currentPage} of {pageCount}
       </span>
       <button
@@ -40,7 +40,7 @@ export function Pagination({
         onClick={() => goToPage(currentPage + 1)}
         disabled={currentPage >= pageCount}
         aria-label="Go to next page"
-        className="rounded-md border border-border px-3 py-2 text-sm transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-40"
+        className="rounded-md border border-[var(--vds-m3-color-outline-variant)] px-3 py-2 text-sm transition-colors hover:bg-[var(--vds-m3-color-surface-container)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-m3-color-primary)] disabled:cursor-not-allowed disabled:opacity-40"
       >
         Next
       </button>
