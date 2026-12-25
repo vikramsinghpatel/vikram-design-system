@@ -87,8 +87,9 @@ Run `npm run test:foundation` (also included in `npm run build`). The consumer a
 - ApplicationShell and PageLayout
 - ThemeProvider and the canonical token JSON / generated token CSS
 - Tailwind global styles
-- A consumer-owned three-route workspace
+- A consumer-owned five-route workspace: dashboard, customer list, customer creation form, settings and sign-in
+- Consumer-owned CRUD form and sign-in flows, clearly marked as preview-only (no backend persistence or authentication provider)
 
-The fixture declares its own runtime and development dependencies, runs a strict TypeScript check, and performs a Vite production build. Its source imports must resolve within the fixture or from declared packages; it must not import the design-system repository at runtime. The temporary fixture and build output are removed after the test.
+The fixture writes its own package manifest and Vite configuration, generates a fixture-owned package-lock.json, then runs a real clean `npm ci`. TypeScript and Vite are executed from the fixture's own node_modules—not the design-system repository's dependencies. Its source imports must resolve within the fixture or from declared packages; it must not import the design-system repository at runtime. The temporary fixture, lockfile and build output are removed after the test.
 
-This verifies a representative copied-source assembly and build boundary. It does not replace testing a real consumer repository, installing its dependencies from a clean lockfile, browser interaction checks, responsive visual review, or assistive-technology testing.
+This verifies clean dependency installation and production compilation for a representative copied foundation plus consumer-owned dashboard, CRUD form and sign-in workflows. It does not prove browser interaction, backend persistence, real authentication, responsive visual quality or assistive-technology behavior.
