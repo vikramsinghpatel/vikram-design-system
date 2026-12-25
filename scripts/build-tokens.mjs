@@ -96,7 +96,7 @@ for (const [brandName, brand] of Object.entries(tokens.brands)) {
           throw new Error(`M3 brand color ${brandName}/${themeName}/${role} must be a six-digit hex value.`);
         }
       }
-      for (const role of ["primary", "on-primary", "primary-container", "on-primary-container", "surface-tint", "inverse-primary"]) {
+      for (const role of ["primary", "on-primary", "primary-container", "on-primary-container", "secondary", "on-secondary", "secondary-container", "on-secondary-container", "tertiary", "on-tertiary", "tertiary-container", "on-tertiary-container", "surface-tint", "inverse-primary"]) {
         if (!Object.hasOwn(overrides, role)) throw new Error(`Brand ${brandName} is missing M3 ${themeName} role: ${role}`);
       }
     }
@@ -252,7 +252,7 @@ const lines = [
   ),
   ...Object.entries(tokens.brands).flatMap(([name, brand]) =>
     brand.m3 ? ["light", "dark"].map((themeName) =>
-      `[data-brand="${name}"][data-theme="${themeName}"] {\n${declarations("m3-color", brand.m3[themeName])}\n}`
+      `[data-brand="${name}"][data-theme="${themeName}"] {\n${declarations("m3-color", brand.m3[themeName])}\n  --vds-color-secondary: var(--vds-m3-color-secondary-container);\n  --vds-color-secondary-hover: color-mix(in srgb, var(--vds-m3-color-on-secondary-container) 8%, var(--vds-m3-color-secondary-container));\n  --vds-color-secondary-active: color-mix(in srgb, var(--vds-m3-color-on-secondary-container) 12%, var(--vds-m3-color-secondary-container));\n  --vds-color-secondary-foreground: var(--vds-m3-color-on-secondary-container);\n}`
     ) : []
   ),
   ":root, [data-theme], [data-brand] {",
