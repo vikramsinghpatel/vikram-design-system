@@ -1,6 +1,6 @@
 import { Upload } from "lucide-react";
 import { useRef, useState } from "react";
-import { Button } from "../../components/ui";
+import { Button, Select } from "../../components/ui";
 import { type ImportRecord, type ImportField, parseCsv, downloadCsv } from "../support";
 
 export function ImportExportPattern() {
@@ -119,7 +119,7 @@ export function ImportExportPattern() {
       {rows.length > 0 && !imported && <div className="space-y-3 rounded-lg border border-border p-3">
         <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="text-sm font-semibold">Map columns</h4><span className="text-sm text-foreground-secondary">{rows.length} rows detected</span></div>
         <div className="grid gap-2 sm:grid-cols-3">
-          {(["name", "email", "role"] as ImportField[]).map((field) => <label key={field} className="space-y-1 text-sm font-medium capitalize">{field}<select aria-label={`Map ${field} column`} value={mapping[field]} onChange={(event) => setMapping((current) => ({ ...current, [field]: event.target.value }))} className="h-9 w-full rounded-md border border-border bg-surface px-2 text-sm"><option value="">Do not map</option>{headers.map((header) => <option key={header} value={header}>{header}</option>)}</select></label>)}
+          {(["name", "email", "role"] as ImportField[]).map((field) => <div key={field} className="space-y-1"><p className="text-sm font-medium capitalize">{field}</p><Select label={`Map ${field} column`} hideLabel value={mapping[field]} options={[{ label: "Do not map", value: "" }, ...headers.map((header) => ({ label: header, value: header }))]} onChange={(event) => setMapping((current) => ({ ...current, [field]: event.target.value }))} /></div>)}
         </div>
         {mappingIssue && <p role="alert" className="text-sm text-danger">{mappingIssue}</p>}
         <div className="overflow-x-auto rounded-md border border-border">
