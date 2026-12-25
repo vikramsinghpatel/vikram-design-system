@@ -89,7 +89,7 @@ Run `npm run test:foundation` (also included in `npm run build`). The consumer a
 - ApplicationShell and PageLayout
 - ThemeProvider and the canonical token JSON / generated token CSS
 - Tailwind global styles
-- A consumer-owned five-route workspace: dashboard, customer list, customer creation form, settings and sign-in
+- Consumer-owned dashboard, customer list/create and sign-in routes, plus the copied Records and Settings page templates and canonical list-detail pattern
 - Consumer-owned CRUD form and sign-in flows, clearly marked as preview-only (no backend persistence or authentication provider)
 
 The fixture writes its own package manifest and Vite configuration, generates a fixture-owned package-lock.json, then runs a real clean `npm ci`. TypeScript and Vite are executed from the fixture's own node_modules—not the design-system repository's dependencies. Its source imports must resolve within the fixture or from declared packages; it must not import the design-system repository at runtime. The temporary fixture, lockfile and build output are removed after the test.
