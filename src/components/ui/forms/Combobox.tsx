@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent } from "react";
 import { cn } from "../../../lib/cn";
+import { scrollWithinContainer } from "../../../lib/scrollWithinContainer";
 import { Check, Search, X } from "lucide-react";
 
 export type ComboboxOption = {
@@ -46,6 +47,7 @@ export function Combobox({
   const listboxId = id + "-listbox";
   const hintId = id + "-hint";
   const rootRef = useRef<HTMLDivElement>(null);
+  const listboxRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const pendingValueRef = useRef<string | null>(null);
   const committedValueRef = useRef(value !== undefined ? value : defaultValue);
@@ -71,7 +73,7 @@ export function Combobox({
   }, [onChange, value]);
 
   useEffect(() => {
-    if (open && activeOptionId) document.getElementById(activeOptionId)?.scrollIntoView({ block: "nearest" });
+    if (open && activeOptionId) scrollWithinContainer(listboxRef.current, document.getElementById(activeOptionId));
   }, [open, activeOptionId]);
 
   useEffect(() => {
@@ -250,7 +252,7 @@ export function Combobox({
         />
       )}
       {open && (
-        <div className="absolute z-30 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] p-1 shadow-[var(--vds-m3-elevation-shadow-level2)]">
+        <div ref={listboxRef} className="absolute z-30 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] p-1 shadow-[var(--vds-m3-elevation-shadow-level2)]">
           <div id={listboxId} role="listbox" aria-label={label}>
             {filteredOptions.map((option, index) => (
               <div
