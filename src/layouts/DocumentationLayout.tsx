@@ -293,18 +293,7 @@ export function DocumentationLayout() {
         <div className="mt-3 flex items-center justify-between sm:hidden">
           <span className="text-xs font-medium text-foreground-secondary">Appearance</span>
           <div role="group" aria-label="Appearance" className="flex items-center gap-0.5 rounded-full bg-surface-muted p-1">
-            {appearanceOptions.map(({ value, label, Icon }) => (
-              <button
-                key={value}
-                type="button"
-                aria-label={label}
-                aria-pressed={appearance === value}
-                onClick={() => setAppearance(value)}
-                className={`flex size-8 items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${appearance === value ? "bg-surface text-foreground shadow-sm" : "text-foreground-secondary hover:text-foreground"}`}
-              >
-                <Icon aria-hidden="true" className="size-4" />
-              </button>
-            ))}
+            <AppearanceSwitcher />
           </div>
         </div>
         <p className="mt-3 text-xs font-medium text-foreground-secondary">Vikram Design System</p>
@@ -361,19 +350,7 @@ export function DocumentationLayout() {
             />
           </div>
           <div aria-label="Appearance" role="group" className="hidden items-center gap-0.5 rounded-full bg-surface-muted p-1 sm:flex">
-            {appearanceOptions.map(({ value, label, Icon }) => (
-              <button
-                key={value}
-                type="button"
-                aria-label={label}
-                aria-pressed={appearance === value}
-                title={label}
-                onClick={() => setAppearance(value)}
-                className={`flex size-8 items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${appearance === value ? "bg-surface text-foreground shadow-sm" : "text-foreground-secondary hover:text-foreground"}`}
-              >
-                <Icon aria-hidden="true" className="size-4" />
-              </button>
-            ))}
+            <AppearanceSwitcher />
           </div>
         </div>
       </header>
