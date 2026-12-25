@@ -109,7 +109,7 @@ Use `src/config/projectProfiles.ts` as the canonical machine-readable assembly m
 | `marketing-site` | Marketing sections | Home, pricing, contact |
 | `internal-operations` | Dashboard | Queue, approvals, audit, integrations |
 
-A profile is an assembly recipe, not a prebuilt application or a promise that its routes already exist. It references canonical patterns and templates, defines route intent and required system states, and lists integrations that remain the consuming application's responsibility.
+A profile is an assembly recipe, not a prebuilt application or a promise that its routes already exist. It references canonical patterns and templates, defines route intent and required system states, and lists integrations that remain the consuming application's responsibility. Route entries may include an optional `template` ID when a complete page template is the preferred starting point; the SaaS admin profile uses the Records workspace for `/records` and the Settings workspace for `/settings`.
 
 Assembly sequence:
 
