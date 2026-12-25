@@ -10,6 +10,8 @@ This guide describes how to assemble a consuming frontend from the repository wi
 | Consistent page heading, actions, content width and optional aside | PageLayout |
 | Data-heavy operational workflow | A matching pattern in src/patterns/catalog.ts |
 | Complete dashboard or public service portal page | Dashboard or Service Portal template |
+| Searchable CRUD workspace with selected-record detail and create/edit | Records workspace template |
+| Account and workspace preferences with section navigation | Settings workspace template |
 | Sign-in, registration or account recovery | The matching authentication template |
 | Marketing page section | A matching Marketing pattern |
 | Primitive interaction or display element | The matching UI component |
@@ -78,7 +80,7 @@ The source lookup registry is a routing layer; it is not the implementation sour
 
 Run npm run build in this repository after foundation changes. It includes token validation, source-contract tests, lint, TypeScript and Vite build.
 
-The current foundation tests are source-contract checks. They do not prove browser interaction, screen-reader output, contrast, responsive visual quality or full WCAG conformance. Use docs/testing/foundation-interaction-test-plan.md for the manual verification matrix and record actual outcomes.
+The production build runs token, source-contract, lint, type and Vite checks. CI also runs Playwright interactions in Chromium, Firefox and WebKit, plus axe-core scans in Chromium across all supported brand/appearance combinations and the key catalogue routes. These checks do not prove screen-reader output or full WCAG conformance. Use docs/testing/foundation-interaction-test-plan.md for manual assistive-technology and visual verification.
 
 ## 9. Validate a clean consumer assembly
 
