@@ -5,7 +5,7 @@ import { templateGroups } from "../config/navigation";
 
 const descriptions: Record<string, string> = {
   dashboard: "Application shell with metrics, navigation and activity.",
-  portal: "Public service discovery, request drafting and submission tracking.",
+  portal: "A public-facing portal for discovery, selection and activity tracking.",
   records: "A searchable records workspace with list, detail and create/edit flows.",
   settings: "A complete account and workspace settings experience with focused sections.",
   login: "Sign in to an existing account with a clear recovery path.",
