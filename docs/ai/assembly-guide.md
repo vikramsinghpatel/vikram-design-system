@@ -9,7 +9,6 @@ Use this repository as a copy-paste foundation. The consuming application owns i
 | Application navigation and shared chrome | `ApplicationShell` |
 | Page heading, actions and content width | `PageLayout` |
 | Reusable interaction or display | A component in `src/components/ui/` |
-| Project-family route outline | `src/config/projectProfiles.ts` |
 
 This repository provides reusable components and shared layout primitives—not prebuilt pages or product workflows. Build each page in the consuming application by composing the primitives and components that fit its requirements.
 
@@ -36,10 +35,6 @@ This repository provides reusable components and shared layout primitives—not 
 - Edit `tokens/tokens.json`; do not hand-edit generated `src/styles/tokens.css`.
 - Run `npm run tokens:build` after token changes and `npm run tokens:check` to verify output.
 - Check contrast and focus visibility across supported appearance and brand combinations.
-
-## Project-family profiles
-
-`src/config/projectProfiles.ts` provides route intent, required system states and consumer-owned integrations for common project families. Profiles are planning references, not prebuilt applications. They contain no page implementations or industry-specific UI.
 
 ## Validation
 

@@ -6,7 +6,6 @@ A private, copy-paste-first React foundation for building complete product front
 
 - Read [AI assistant instructions](AGENTS.md) before changing or assembling the system.
 - Follow the [AI assembly guide](docs/ai/assembly-guide.md) to build a consuming application.
-- 
 ## What lives here
 
 - src/components/ui/ — reusable UI components and application layout primitives.
@@ -15,7 +14,7 @@ A private, copy-paste-first React foundation for building complete product front
 - src/config/navigation.ts — component catalogue navigation.
 - tokens/tokens.json — canonical design token source.
 - src/styles/tokens.css — generated theme CSS; do not edit by hand.
-- docs/ — architecture, AI assembly and verification guidance.
+- docs/ — AI assembly and Material 3 implementation guidance.
 
 ## Use in a project
 
