@@ -34,7 +34,7 @@ export function SidebarNav({ groups, label = "Sidebar navigation", collapsed = f
                     item.current ? "bg-[var(--vds-m3-color-secondary-container)] text-[var(--vds-m3-color-on-secondary-container)]" : "text-[var(--vds-m3-color-on-surface-variant)] hover:bg-[var(--vds-m3-color-surface-container)]",
                     collapsed && "justify-center", item.disabled && "pointer-events-none opacity-40")}>
                   {item.icon && <span aria-hidden="true" className="shrink-0">{item.icon}</span>}
-                  {!collapsed && <><span className="min-w-0 flex-1 truncate">{item.label}</span>{item.badge && <span className="shrink-0">{item.badge}</span></>}
+                  {!collapsed && <><span className="min-w-0 flex-1 truncate">{item.label}</span>{item.badge && <span className="shrink-0">{item.badge}</span>}</>}
                 </a>
               </li>
             ))}
