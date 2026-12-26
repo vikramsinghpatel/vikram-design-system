@@ -14,3 +14,6 @@ export { FormField } from "./FormField";
 export type { FormFieldProps } from "./FormField";
 export { NumberInput } from "./NumberInput";
 export type { NumberInputProps } from "./NumberInput";
+
+export { CheckboxGroup, type CheckboxGroupOption, type CheckboxGroupProps } from "./CheckboxGroup";
+export { DateTimePicker, type DateTimeValue, type DateTimePickerProps } from "./DateTimePicker";

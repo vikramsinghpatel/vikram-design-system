@@ -5,3 +5,5 @@ export type { AvatarGroupUser, AvatarGroupProps } from "./AvatarGroup";
 
 export { List } from "./List";
 export type { ListItemData, ListProps } from "./List";
+
+export { DataTable, type DataTableColumn, type DataTableProps } from "./DataTable";

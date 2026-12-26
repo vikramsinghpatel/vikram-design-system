@@ -12,3 +12,5 @@ export type { IconButtonProps } from "./IconButton";
 
 export { ButtonGroup } from "./ButtonGroup";
 export type { ButtonGroupProps } from "./ButtonGroup";
+
+export { ContextMenu, type ContextMenuItem, type ContextMenuProps } from "./ContextMenu";
