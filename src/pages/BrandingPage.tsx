@@ -42,12 +42,7 @@ export function BrandingPage() {
         <ThemeProvider
           defaultAppearance="light"
           persist={false}
-          themeTokens={{
-            "--vds-color-primary": "#1d4ed8",
-            "--vds-color-primary-hover": "#1e40af",
-            "--vds-color-primary-active": "#1e3a8a",
-            "--vds-color-on-primary": "#ffffff",
-          }}
+          defaultBrand="ocean"
         >
           <div className="rounded-xl border border-border bg-background p-5 text-foreground">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -67,16 +62,11 @@ export function BrandingPage() {
       <Card padding="md">
         <h2 className="text-sm font-semibold">Add a product brand</h2>
         <p className="mt-2 text-xs leading-5 text-foreground-secondary">
-          Pass a stable brand key and semantic overrides to ThemeProvider. Supply primary, hover, active and on-primary roles. Keep the appearance-specific focus role from the system unless you provide and validate separate accessible values for each appearance.
+          Pass a supported brand key to ThemeProvider. Shared components automatically consume the matching semantic colour roles across light and dark appearance.
         </p>
         <pre className="mt-4 overflow-x-auto rounded-lg bg-surface-muted p-4 text-xs leading-5 text-foreground-secondary"><code>{`<ThemeProvider
   persist={false}
-  themeTokens={{
-    "--vds-color-primary": "#1d4ed8",
-    "--vds-color-primary-hover": "#1e40af",
-    "--vds-color-primary-active": "#1e3a8a",
-    "--vds-color-on-primary": "#ffffff",
-  }}
+  defaultBrand="ocean"
 >
   <ProductApp />
 </ThemeProvider>`}</code></pre>
