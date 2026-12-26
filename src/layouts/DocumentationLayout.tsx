@@ -74,7 +74,7 @@ export function DocumentationLayout() {
     document.body.style.overflow = "hidden";
     const getFocusable = (): HTMLElement[] => Array.from(
       mobileDrawerRef.current?.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), select:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        'a[href], button:not([disabled]), [role="combobox"]:not([aria-disabled="true"]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
       ) ?? [],
     ).filter((element) => element.getClientRects().length > 0);
     requestAnimationFrame(() => (getFocusable()[0] ?? mobileDrawerRef.current)?.focus());
