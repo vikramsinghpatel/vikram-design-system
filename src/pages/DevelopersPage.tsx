@@ -49,7 +49,7 @@ export function DevelopersPage() {
         <dl className="mt-3 space-y-3 text-xs">
           {[
             ["Components", "src/components/ui/"],
-            ["Layout primitives", "src/components/ui/layout/"],
+            ["Components", "src/components/ui/"],
             ["Tokens", "tokens/tokens.json + src/styles/tokens.css"],
           ].map(([label, path]) => (
             <div key={label} className="flex flex-wrap justify-between gap-2 border-b border-border pb-2 last:border-0">

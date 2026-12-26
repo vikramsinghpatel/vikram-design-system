@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useTheme } from "../providers/ThemeProvider";
-import { AppearanceSwitcher } from "../components/ui/layout/AppearanceSwitcher";
+import { AppearanceSwitcher } from "../components/ui/primitives/AppearanceSwitcher";
 import {
   primaryNavigation,
   documentationNavigation,
