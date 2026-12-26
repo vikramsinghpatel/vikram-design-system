@@ -8,7 +8,6 @@ import {
   Layers3,
   LayoutDashboard,
   Menu,
-  PanelsTopLeft,
   Palette,
   PanelLeftClose,
   PanelLeftOpen,
@@ -21,7 +20,6 @@ import {
   primaryNavigation,
   documentationNavigation,
   componentGroups,
-  templateGroups,
 } from "../config/navigation";
 import { Select } from "../components/ui/forms/FormControls";
 import { CommandPalette } from "../components/ui/navigation/CommandPalette";
@@ -29,7 +27,6 @@ import { CommandPalette } from "../components/ui/navigation/CommandPalette";
 const primaryIcons = {
   "get-started": LayoutDashboard,
   components: Component,
-  templates: PanelsTopLeft,
 };
 
 const resourceIcons = {
@@ -154,20 +151,6 @@ export function DocumentationLayout() {
       spinner: { description: "Communicate an active loading state.", keywords: ["loading", "wait"] },
       progress: { description: "Show task completion.", keywords: ["loading", "status"] },
     };
-    const templateDescriptions: Record<string, string> = {
-      dashboard: "Workspace overview with metrics and activity.",
-      records: "Search, inspect, create and edit workspace records.",
-      settings: "Manage profile, notifications, security and workspace preferences.",
-      portal: "Browse a public catalogue and track activity.",
-      login: "Sign in to an existing account.",
-      register: "Create an account.",
-      "otp-verification": "Verify identity with a one-time code.",
-      "forgot-password": "Start a secure password recovery.",
-      "reset-password": "Set a new account password.",
-      "email-verification": "Confirm an email address.",
-      "mfa-challenge": "Complete a second-factor sign-in challenge.",
-      "invite-acceptance": "Accept a workspace invitation.",
-    };
     return [
       ...primaryNavigation.map((item) => ({
         label: item.label,
@@ -189,13 +172,6 @@ export function DocumentationLayout() {
         keywords: [...(componentInfo[item.id]?.keywords ?? []), group.label],
         group: "Components · " + group.label,
         to: "/components/" + item.id,
-      }))),
-      ...templateGroups.flatMap((group) => group.items.map((item) => ({
-        label: item.label,
-        description: templateDescriptions[item.id] ?? "Complete page-level experience.",
-        keywords: ["page", "journey", group.label],
-        group: "Templates · " + group.label,
-        to: "/templates/" + item.id,
       }))),
     ];
   }, []);
