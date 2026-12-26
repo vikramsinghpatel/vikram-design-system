@@ -55,6 +55,32 @@ test("select popups do not move the document when opened", async ({ page }) => {
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(before);
 });
 
+test("dialog, alert dialog and drawer previews open and close correctly", async ({ page }) => {
+  await page.goto("/components/dialog");
+  const dialogTrigger = page.getByRole("button", { name: "Open dialog" });
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await dialogTrigger.click();
+  await expect(page.getByRole("dialog", { name: "Confirm changes" })).toBeVisible();
+  await page.getByRole("button", { name: "Close dialog" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await page.goto("/components/alert-dialog");
+  const alertTrigger = page.getByRole("button", { name: "Delete workspace" });
+  await expect(page.getByRole("alertdialog")).toHaveCount(0);
+  await alertTrigger.click();
+  await expect(page.getByRole("alertdialog", { name: "Delete workspace?" })).toBeVisible();
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await expect(page.getByRole("alertdialog")).toHaveCount(0);
+
+  await page.goto("/components/drawer");
+  const drawerTrigger = page.getByRole("button", { name: "Open drawer" });
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await drawerTrigger.click();
+  await expect(page.getByRole("dialog", { name: "Product details" })).toBeVisible();
+  await page.getByRole("button", { name: "Close panel" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+ 
 test("unknown routes render a useful 404 page instead of redirecting home", async ({ page }) => {
   await page.goto("/unknown-route");
   await expect(page).toHaveURL(/\/unknown-route$/);
