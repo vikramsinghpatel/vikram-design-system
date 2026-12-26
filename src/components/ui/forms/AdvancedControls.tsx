@@ -166,7 +166,7 @@ export function DatePicker({
     const frame = requestAnimationFrame(() => {
       const target = dayRefs.current.get(focusedDate);
       if (target && !target.disabled) target.focus({ preventScroll: true });
-      else popupRef.current?.querySelector<HTMLElement>("select, button:not(:disabled)")?.focus({ preventScroll: true });
+      else popupRef.current?.querySelector<HTMLElement>('[role="combobox"]:not([aria-disabled="true"]), button:not(:disabled)')?.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
   }, [open, month, focusedDate]);
