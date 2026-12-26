@@ -1,4 +1,5 @@
 export const componentDocs: Record<string, { title: string; description: string; since: string; code: string; guidance: string[] }> = {
+tag: { title: "Tag", description: "Compact label with optional removal.", since: "0.12.0", code: `<Tag onRemove={() => console.log("remove")} removeLabel="Remove design tag">Design</Tag>`, guidance: ["Provide a specific accessible removal label."] },
 "heading": {"title":"Heading","description":"Semantic headings with configurable levels.","code":"<Heading level={2}>Section heading</Heading>","since":"0.12.0","guidance":["Use semantic, accessible content and shared design tokens."]},
 "text": {"title":"Text","description":"Body text with size and tone variants.","code":"<Text tone=\"muted\">Supporting text</Text>","since":"0.12.0","guidance":["Use semantic, accessible content and shared design tokens."]},
 "code": {"title":"Code","description":"Inline code typography.","code":"<Code>npm run build</Code>","since":"0.12.0","guidance":["Use semantic, accessible content and shared design tokens."]},
