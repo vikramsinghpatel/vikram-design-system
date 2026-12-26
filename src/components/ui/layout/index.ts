@@ -17,3 +17,4 @@ export type { GridProps } from "./Grid";
 
 export { PageHeader, type PageHeaderProps } from "./PageHeader";
 export { FilterBar, type FilterBarProps } from "./FilterBar";
+\nexport { DashboardShell, type DashboardShellProps } from "./DashboardShell";\nexport { AuthShell, type AuthShellProps } from "./AuthShell";\n
