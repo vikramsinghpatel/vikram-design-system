@@ -60,12 +60,10 @@ test("copied foundation assembles and builds as an independent multi-page consum
       ["tokens/tokens.json", "tokens/tokens.json"],
     ]) await copy(source, destination);
 
-    // Copy complete dependency closures for authentication and the shared page templates.
+    // Copy shared layout primitives; page structure and product routes are consumer-owned.
     await copyDependencyGraph([
-      "src/pages/AuthenticationTemplates.tsx",
-      "src/pages/RecordsTemplate.tsx",
-      "src/pages/SettingsTemplate.tsx",
-      "src/components/VerificationCode.tsx",
+      "src/components/ui/layout/ApplicationShell.tsx",
+      "src/components/ui/layout/PageLayout.tsx",
     ]);
 
     await writeFile(path.join(fixture, "package.json"), JSON.stringify({
@@ -142,9 +140,6 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
     await writeFile(path.join(fixture, "src/App.tsx"), `import { useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { LayoutDashboard, Settings, Users } from "lucide-react";
-import { LoginTemplate } from "./pages/AuthenticationTemplates";
-import { RecordsTemplate } from "./pages/RecordsTemplate";
-import { SettingsTemplate } from "./pages/SettingsTemplate";
 import { ApplicationShell } from "./components/ui/layout/ApplicationShell";
 import { PageLayout, ResponsiveGrid } from "./components/ui/layout/PageLayout";
 import { ThemeProvider } from "./providers/ThemeProvider";
@@ -153,8 +148,6 @@ const navigation = [
   { id: "dashboard", label: "Dashboard", href: "/dashboard", icon: <LayoutDashboard size={18} /> },
   { id: "customers", label: "Customers", href: "/customers", icon: <Users size={18} /> },
   { id: "settings", label: "Settings", href: "/settings", icon: <Settings size={18} /> },
-  { id: "records-template", label: "Records template", href: "/records-template", icon: <Users size={18} /> },
-  { id: "settings-template", label: "Settings template", href: "/settings-template", icon: <Settings size={18} /> },
   { id: "sign-in", label: "Sign in", href: "/sign-in", icon: <Users size={18} /> },
 ];
 
@@ -192,10 +185,6 @@ function CustomerCreatePage() {
   </PageLayout>;
 }
 
-function SignInPage() {
-  return <PageLayout title="Sign in" description="Canonical authentication template; connect a provider for real account actions." width="wide"><LoginTemplate /></PageLayout>;
-}
-
 function SettingsPage() {
   return <PageLayout title="Settings" description="Application settings belong to the consuming product."><p className="text-sm text-foreground-secondary">Settings state remains consumer-owned.</p></PageLayout>;
 }
@@ -210,9 +199,6 @@ function Workspace() {
       <Route path="/customers" element={<CustomersPage />} />
       <Route path="/customers/new" element={<CustomerCreatePage />} />
       <Route path="/settings" element={<SettingsPage />} />
-      <Route path="/records-template" element={<RecordsTemplate />} />
-      <Route path="/settings-template" element={<SettingsTemplate />} />
-      <Route path="/sign-in" element={<SignInPage />} />
     </Routes>
   </ApplicationShell>;
 }
@@ -228,10 +214,6 @@ export default function App() {
       "src/components/ui/layout/ApplicationShell.tsx",
       "src/components/ui/layout/PageLayout.tsx",
       "src/providers/ThemeProvider.tsx",
-      "src/pages/AuthenticationTemplates.tsx",
-      "src/pages/RecordsTemplate.tsx",
-      "src/pages/SettingsTemplate.tsx",
-      "src/components/VerificationCode.tsx",
     ];
     const copiedSource = await Promise.all(copiedFiles.map((file) => readFile(path.join(fixture, file), "utf8")));
     assert.doesNotMatch(copiedSource.join("\n"), /vikram-design-system/, "consumer source must not reference the source repository");

@@ -70,20 +70,6 @@ test("actual source lookup resolves every component and its usage example", asyn
   }
 });
 
-test("actual source lookup resolves every template and preserves required non-UI dependencies", async () => {
-  const templates = navigation.templateGroups.flatMap((group) => group.items);
-  for (const template of templates) {
-    const source = await catalog.getTemplateSource(template.id);
-    assert.ok(source?.content.trim(), `No implementation returned for template: ${template.id}`);
-    assert.match(source.content, /export\s+(?:function|const|class)\s+\w+/, `Template export missing: ${template.id}`);
-    await assertCleanBundle(source);
-  }
-
-  const login = await catalog.getTemplateSource("login");
-  assert.match(login.content, /import\s+\{\s*VerificationCode\s*\}\s+from\s+["']\.\.\/components\/VerificationCode["']/);
-  assert.match(login.content, /<VerificationCode\b/);
-});
-
 test("UI import stripping preserves non-UI local component imports", () => {
   const input = [
     'import { Button } from "../components/ui";',

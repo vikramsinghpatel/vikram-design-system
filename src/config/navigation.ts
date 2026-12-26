@@ -1,7 +1,6 @@
 export const primaryNavigation = [
   { label: "Get Started", to: "/", icon: "space_dashboard", key: "get-started" },
   { label: "Components", to: "/components", icon: "widgets", key: "components" },
-  { label: "Templates", to: "/templates", icon: "web", key: "templates" },
 ];
 
 export const documentationNavigation = [
@@ -22,18 +21,3 @@ export const componentGroups = [
   { label: "Overlays", items: [{ id: "dialog", label: "Dialog" }, { id: "alert-dialog", label: "Alert dialog" }, { id: "drawer", label: "Drawer / sheet" }] },
   { label: "Loading", items: [{ id: "skeleton", label: "Skeleton" }, { id: "spinner", label: "Spinner" }, { id: "progress", label: "Progress" }] },
 ] as const;
-
-
-export const templateGroups: { label: string; items: { id: string; label: string }[] }[] = [
-  { label: "Application", items: [{ id: "dashboard", label: "Dashboard" }, { id: "records", label: "Records workspace" }, { id: "settings", label: "Settings workspace" }, { id: "portal", label: "Portal" }] },
-  { label: "Authentication", items: [
-    { id: "login", label: "Email sign in" },
-    { id: "register", label: "Registration" },
-    { id: "otp-verification", label: "OTP verification" },
-    { id: "forgot-password", label: "Forgot password" },
-    { id: "reset-password", label: "Reset password" },
-    { id: "email-verification", label: "Email verification" },
-    { id: "mfa-challenge", label: "MFA challenge" },
-    { id: "invite-acceptance", label: "Invite acceptance" },
-  ] },
-];

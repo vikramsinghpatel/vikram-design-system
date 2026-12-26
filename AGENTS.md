@@ -25,30 +25,25 @@ Use these files in this order; do not create duplicate implementations or shadow
 | UI component implementation and public exports | src/components/ui/** and category index.ts files |
 | UI component catalogue/navigation | src/config/navigation.ts |
 | Component descriptions and usage guidance | src/pages/components/componentDocs.ts |
-| Pattern identity, purpose, group and boundary | src/patterns/catalog.ts |
-| Pattern implementation | src/patterns/modules/** or src/components/MarketingPatterns.tsx |
-| Pattern preview registration | src/patterns/registry.tsx |
 | Application shell and page layout | src/components/ui/layout/ApplicationShell.tsx and PageLayout.tsx |
-| Page template implementation | src/pages/**Template.tsx and src/pages/AuthenticationTemplates.tsx |
-| Template catalogue/navigation | src/config/navigation.ts |
 | Source lookup and copy-ready extraction | src/lib/sourceCatalog.ts |
 | Source editor and selectable file tabs | src/components/playground/SourceCodePanel.tsx |
 | Portal routes | src/app/AppRoutes.tsx |
 
-When adding or renaming a component, pattern, or template, inspect every relevant registry above and update only the registries required for discovery, preview, and source retrieval. Keep IDs stable and consistent. Do not assume that adding a source file automatically registers it.
+When adding or renaming a component, inspect the canonical component catalogue and source lookup. Keep IDs stable and consistent. Do not assume that adding a source file automatically registers it.
 
 ## Selection and composition rules
-1. Inspect the existing catalogue before creating a component or pattern.
+1. Inspect the existing component catalogue before creating a component.
 2. Reuse the closest canonical implementation. Extend it only when the new requirement is genuinely missing.
-3. Keep boundaries clear: a component is a UI primitive; a pattern is a focused workflow or composable section; a template is a complete page-level experience; a shell owns application navigation and chrome.
-4. Compose pages from the existing shell, page layout, components and patterns. Do not duplicate their markup or styling.
+3. Keep boundaries clear: a component is a reusable UI building block; a shell owns application navigation and chrome; page structure and product workflows belong to the consuming application.
+4. Compose consumer-owned pages from the shell, page layout and components. Do not duplicate their markup or styling.
 5. Prefer semantic HTML and native browser behavior. Use ARIA only when native semantics do not express the required role or state.
 6. Design every state: default, hover, focus-visible, active/selected, disabled, loading, empty, error and success where applicable.
 7. Support responsive reflow, keyboard use, visible focus, reduced motion, zoom and long content.
 8. Keep visual hierarchy clear. Avoid duplicate navigation, repeated content, unnecessary cards, decoration and redundant helper copy.
 
 ## Copy-paste source contract
-- The source panel must show the selected component/pattern/template implementation and its usage—not a recursive bundle of other design-system UI components.
+- The source panel must show the selected component implementation and its usage—not a recursive bundle of other design-system UI components.
 - Never add imports for other UI components from this design system to a selected source example. The consuming project copies the UI library as a whole; those imports are redundant and break the selected-source contract.
 - Preserve genuinely necessary external/package imports and required non-UI local dependencies. State clearly when an example expects the copied UI library or theme foundation to exist.
 - Do not concatenate unrelated files. Each file belongs in its own selectable source tab.
@@ -56,7 +51,7 @@ When adding or renaming a component, pattern, or template, inspect every relevan
 - When editing source extraction, verify both single-file and multi-file cases, including multiline imports. Do not silently return a misleading partial source file.
 
 ## Product and integration boundaries
-- Previews and patterns may use local sample data. Do not describe them as backend-connected or production-integrated unless the repository actually implements that integration.
+- Component previews may use local sample data. Do not describe them as backend-connected or production-integrated unless the repository actually implements that integration.
 - Authentication providers, API contracts, persistence, business rules, authorization, secrets and deployment belong to the consuming application unless explicitly implemented here.
 - Do not invent API endpoints, data models, credentials or product-specific rules.
 - Keep sample data clearly identifiable and easy to replace.

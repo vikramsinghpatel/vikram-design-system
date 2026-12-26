@@ -130,7 +130,6 @@ function CommandPaletteDemo() {
         items={[
           { label: "Overview", group: "Pages", description: "View the project overview" },
           { label: "Button", group: "Components", description: "Explore button variants" },
-          { label: "Admin dashboard", group: "Templates", description: "Open the dashboard template" },
         ]}
         onSelect={(item) => setSelected(item.label)}
       />

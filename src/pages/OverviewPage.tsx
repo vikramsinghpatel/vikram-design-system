@@ -1,6 +1,6 @@
-import { ArrowRight, Blocks, PanelsTopLeft } from "lucide-react";
+import { ArrowRight, Blocks } from "lucide-react";
 import { Link } from "react-router-dom";
-import { componentGroups, templateGroups } from "../config/navigation";
+import { componentGroups } from "../config/navigation";
 
 export function OverviewPage() {
   const libraries = [
@@ -12,14 +12,6 @@ export function OverviewPage() {
       to: "/components",
       Icon: Blocks,
     },
-    {
-      title: "Templates",
-      description: "Complete page experiences for common product journeys.",
-      count: templateGroups.reduce((sum, group) => sum + group.items.length, 0),
-      unit: "templates",
-      to: "/templates",
-      Icon: PanelsTopLeft,
-    },
   ];
 
   return (
@@ -28,7 +20,7 @@ export function OverviewPage() {
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Vikram Design System</p>
         <h1 className="text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl">Build clear, consistent product experiences.</h1>
         <p className="max-w-2xl text-base leading-7 text-foreground-secondary">
-          A practical React UI foundation with shared design tokens, accessible components and reusable page templates. Explore, test and copy what your product needs.
+          A practical React UI foundation with shared design tokens and accessible components. Explore, test and copy what your product needs.
         </p>
         <div className="flex flex-wrap gap-3 pt-1">
           <Link to="/components" className="inline-flex min-h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
@@ -44,7 +36,7 @@ export function OverviewPage() {
         <div className="flex items-end justify-between gap-3">
           <div>
             <h2 id="libraries-heading" className="text-xl font-semibold tracking-tight">Explore the libraries</h2>
-            <p className="mt-1 text-sm text-foreground-secondary">Choose the level of interface you need.</p>
+            <p className="mt-1 text-sm text-foreground-secondary">Explore the reusable interface building blocks.</p>
           </div>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">

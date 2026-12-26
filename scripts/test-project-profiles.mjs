@@ -2,22 +2,13 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
-const [profilesSource, navigation] = await Promise.all([
-  read("../src/config/projectProfiles.ts"),
-  read("../src/config/navigation.ts"),
-]);
+const profilesSource = await readFile(new URL("../src/config/projectProfiles.ts", import.meta.url), "utf8");
 
-const ids = (source, expression) => [...source.matchAll(expression)].map((match) => match[1]);
-
-test("project profiles use only canonical template IDs", () => {
-  const profileIds = ids(profilesSource, /^\s*id: "([^"]+)"/gm);
-  const knownTemplates = new Set(ids(navigation.slice(navigation.indexOf("export const templateGroups")), /\bid:\s*"([^"]+)"/g));
-  const starts = ids(profilesSource, /startTemplate: "([^"]+)"/g);
-  const routeTemplates = ids(profilesSource, /template: "([^"]+)"/g);
+test("project profiles define unique route-planning identities without page templates", () => {
+  const profileIds = [...profilesSource.matchAll(/^\s*id: "([^"]+)"/gm)].map((match) => match[1]);
   assert.equal(new Set(profileIds).size, profileIds.length, "Project profile IDs must be unique");
-  for (const template of [...starts, ...routeTemplates]) assert.ok(knownTemplates.has(template), "Unknown template: " + template);
-  assert.equal(profileIds.length, 5, "Expected the five supported project-family recipes");
+  assert.equal(profileIds.length, 5, "Expected the five supported project-family outlines");
+  assert.doesNotMatch(profilesSource, /startTemplate|\btemplate:/i);
 });
 
 test("every profile defines route intent, system states and consumer-owned integrations", () => {

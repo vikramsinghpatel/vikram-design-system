@@ -1,7 +1,7 @@
 import { Card } from "../components/ui";
 
 const steps = [
-  ["Choose", "Open a component, pattern or template and review its live behaviour."],
+  ["Choose", "Open a component and review its live behaviour."],
   ["Copy", "Copy the implementation and every dependency listed for that asset."],
   ["Adapt", "Place the files in your product and connect your own data, routes and business logic."],
   ["Verify", "Run the product build, keyboard checks and accessibility review."],
@@ -49,10 +49,7 @@ export function DevelopersPage() {
         <dl className="mt-3 space-y-3 text-xs">
           {[
             ["Components", "src/components/ui/"],
-            ["Patterns", "src/patterns/modules/"],
-            ["Shared pattern building blocks", "src/patterns/shared/"],
-            ["Authentication templates", "src/pages/AuthenticationTemplates.tsx"],
-            ["Marketing sections", "src/components/MarketingPatterns.tsx"],
+            ["Layout primitives", "src/components/ui/layout/"],
             ["Tokens", "tokens/tokens.json + src/styles/tokens.css"],
           ].map(([label, path]) => (
             <div key={label} className="flex flex-wrap justify-between gap-2 border-b border-border pb-2 last:border-0">

@@ -1,19 +1,18 @@
 /**
- * Canonical project-family recipes for AI-assisted frontend assembly.
- * These profiles reference existing implementations; they do not duplicate UI.
+ * Canonical project-family route outlines for AI-assisted frontend planning.
+ * These profiles describe route intent and consumer-owned integrations only.
  */
 export const projectProfiles = [
   {
     id: "saas-admin",
     label: "SaaS admin workspace",
     description: "A multi-page workspace for teams, records, permissions and account settings.",
-    startTemplate: "dashboard",
     routes: [
       { path: "/", label: "Overview", purpose: "Workspace health and key metrics" },
-      { path: "/records", label: "Records", purpose: "Search, filter and inspect records", template: "records" },
+      { path: "/records", label: "Records", purpose: "Search, filter and inspect records" },
       { path: "/records/new", label: "Create record", purpose: "Validate and create a record" },
       { path: "/team", label: "Team", purpose: "Manage members and access" },
-      { path: "/settings", label: "Settings", purpose: "Manage workspace preferences", template: "settings" },
+      { path: "/settings", label: "Settings", purpose: "Manage workspace preferences" },
     ],
     requiredStates: ["loading", "empty", "error", "forbidden", "not-found"],
     integrationsOwnedByConsumer: ["routing", "authentication", "authorization", "API", "persistence"],
@@ -22,7 +21,6 @@ export const projectProfiles = [
     id: "ecommerce-marketplace",
     label: "E-commerce / marketplace",
     description: "A public catalogue and checkout with an operational workspace for orders.",
-    startTemplate: "portal",
     routes: [
       { path: "/catalogue", label: "Catalogue", purpose: "Discover and filter products" },
       { path: "/checkout", label: "Checkout", purpose: "Collect order and payment details" },
@@ -37,7 +35,6 @@ export const projectProfiles = [
     id: "public-service-portal",
     label: "Public service portal",
     description: "A citizen or customer-facing portal for discovering services and submitting requests.",
-    startTemplate: "portal",
     routes: [
       { path: "/", label: "Services", purpose: "Find available services" },
       { path: "/services/:serviceId", label: "Service detail", purpose: "Explain eligibility and requirements" },
@@ -52,7 +49,6 @@ export const projectProfiles = [
     id: "marketing-site",
     label: "Marketing website",
     description: "A responsive public site assembled from canonical marketing sections.",
-    startTemplate: null,
     routes: [
       { path: "/", label: "Home", purpose: "Explain the value proposition" },
       { path: "/pricing", label: "Pricing", purpose: "Compare plans and conversion paths" },
@@ -65,7 +61,6 @@ export const projectProfiles = [
     id: "internal-operations",
     label: "Internal operations",
     description: "A data-heavy tool for queues, approvals, auditability and integrations.",
-    startTemplate: "dashboard",
     routes: [
       { path: "/", label: "Operations overview", purpose: "Monitor operational workload" },
       { path: "/queue", label: "Work queue", purpose: "Triage and assign work" },

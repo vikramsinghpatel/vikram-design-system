@@ -7,8 +7,6 @@ export type SourceBundle = { files: SourceBundleFile[] };
 type SourceLoader = () => Promise<string>;
 
 const componentFiles = import.meta.glob<string>("../components/ui/**/*.tsx", { query: "?raw", import: "default" }) as Record<string, SourceLoader>;
-const templateIds = new Set(["portal", "dashboard", "records", "settings", "login", "register", "otp-verification", "forgot-password", "reset-password", "email-verification", "mfa-challenge", "invite-acceptance"]);
-const templateFiles = import.meta.glob<string>("../pages/{AuthenticationTemplates,DashboardTemplate,PortalTemplate,RecordsTemplate,SettingsTemplate}.tsx", { query: "?raw", import: "default" }) as Record<string, SourceLoader>;
 
 const componentNames: Record<string, string> = {
   "alert-dialog": "AlertDialog", "avatar-group": "AvatarGroup", "command-palette": "CommandPalette",
@@ -68,34 +66,6 @@ export async function getComponentSource(id: string): Promise<SourceFile | null>
     if (declaration.test(content)) return { path: normalizePath(path), content: extractComponentSource(content, name) };
   }
   return null;
-}
-
-export async function getTemplateSource(id: string): Promise<SourceFile | null> {
-  if (!templateIds.has(id)) return null;
-  if (id === "portal") {
-    const entry = Object.entries(templateFiles).find(([path]) => path.endsWith("/PortalTemplate.tsx"));
-    return entry ? { path: normalizePath(entry[0]), content: await entry[1]() } : null;
-  }
-  if (id === "dashboard") {
-    const entry = Object.entries(templateFiles).find(([path]) => path.endsWith("/DashboardTemplate.tsx"));
-    return entry ? { path: normalizePath(entry[0]), content: await entry[1]() } : null;
-  }
-  if (id === "records" || id === "settings") {
-    const filename = id === "records" ? "/RecordsTemplate.tsx" : "/SettingsTemplate.tsx";
-    const entry = Object.entries(templateFiles).find(([path]) => path.endsWith(filename));
-    return entry ? { path: normalizePath(entry[0]), content: await entry[1]() } : null;
-  }
-  const match = Object.entries(templateFiles).find(([path]) => path.endsWith("/AuthenticationTemplates.tsx"));
-  if (!match) return null;
-  const source = await match[1]();
-  const names: Record<string, string> = {
-    login: "LoginTemplate", register: "RegisterTemplate", "otp-verification": "OtpVerificationTemplate",
-    "forgot-password": "ForgotPasswordTemplate", "reset-password": "ResetPasswordTemplate",
-    "email-verification": "EmailVerificationTemplate", "mfa-challenge": "MfaChallengeTemplate",
-    "invite-acceptance": "InviteAcceptanceTemplate",
-  };
-  const content = extractComponentSource(source, names[id]);
-  return content ? { path: normalizePath(match[0]), content } : null;
 }
 
 export async function getSourceBundle(source: SourceFile): Promise<SourceBundle> {

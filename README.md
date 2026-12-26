@@ -10,9 +10,9 @@ A private, copy-paste-first React foundation for building complete product front
 ## What lives here
 
 - src/components/ui/ — reusable UI components and application layout primitives.
-- src/pages/ — page templates and the documentation portal.
+- src/pages/ — documentation portal pages.
 - src/lib/sourceCatalog.ts — source lookup and selected-source extraction.
-- src/config/navigation.ts — component and template catalogue navigation.
+- src/config/navigation.ts — component catalogue navigation.
 - tokens/tokens.json — canonical design token source.
 - src/styles/tokens.css — generated theme CSS; do not edit by hand.
 - docs/ — architecture, AI assembly and verification guidance.
