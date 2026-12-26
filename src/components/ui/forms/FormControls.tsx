@@ -9,10 +9,10 @@ const joinIds = (...ids: (string | undefined)[]) => ids.filter(Boolean).join(" "
 export type FieldBase = { label: string; helperText?: string; error?: string; className?: string };
 const controlClass = "w-full rounded-[var(--vds-m3-shape-medium)] border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-3 text-sm text-[var(--vds-m3-color-on-surface)] placeholder:text-[var(--vds-m3-color-on-surface-variant)] outline-none transition-colors focus-visible:border-[var(--vds-m3-color-primary)] focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--vds-m3-color-primary)_20%,transparent)] disabled:cursor-not-allowed disabled:bg-[var(--vds-m3-color-surface-container)] disabled:opacity-60 aria-[invalid=true]:border-[var(--vds-m3-color-error)]";
 
-export type InputProps = ComponentPropsWithRef<"input"> & FieldBase;
-export function Input({ label, helperText, error, id, className, "aria-describedby": describedBy, "aria-invalid": invalid, ...props }: InputProps) {
+export type InputProps = ComponentPropsWithRef<"input"> & FieldBase & { hideLabel?: boolean };
+export function Input({ label, helperText, error, id, className, hideLabel = false, "aria-describedby": describedBy, "aria-invalid": invalid, ...props }: InputProps) {
   const generatedId = useId(); const fieldId = id ?? generatedId; const hintId = `${fieldId}-hint`;
-  return <div className="space-y-1.5"><label htmlFor={fieldId} className="block text-sm font-medium text-[var(--vds-m3-color-on-surface)]">{label}</label><input id={fieldId} aria-invalid={error ? true : invalid} aria-describedby={joinIds(describedBy, helperText || error ? hintId : undefined)} className={cn(controlClass, "h-10", className)} {...props} />{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-[var(--vds-m3-color-error)]" : "text-[var(--vds-m3-color-on-surface-variant)]")}>{error ?? helperText}</p>}</div>;
+  return <div className={hideLabel ? "min-w-0" : "space-y-1.5"}><label htmlFor={fieldId} className={hideLabel ? "sr-only" : "block text-sm font-medium text-[var(--vds-m3-color-on-surface)]"}>{label}</label><input id={fieldId} aria-invalid={error ? true : invalid} aria-describedby={joinIds(describedBy, helperText || error ? hintId : undefined)} className={cn(controlClass, "h-10", className)} {...props} />{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-[var(--vds-m3-color-error)]" : "text-[var(--vds-m3-color-on-surface-variant)]")}>{error ?? helperText}</p>}</div>;
 }
 
 export type TextareaProps = ComponentPropsWithRef<"textarea"> & FieldBase;

@@ -16,6 +16,9 @@ test("command palette focuses search and restores focus when dismissed", async (
   await trigger.click();
   const search = page.getByRole("combobox", { name: "Search commands" });
   await expect(search).toBeFocused();
+  await expect(search).toHaveAttribute("aria-label", "Search commands");
+  await expect(search).toHaveClass(/focus-visible:ring-inset/);
+  await expect.poll(async () => (await search.boundingBox())?.height).toBe(40);
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
 });
@@ -84,7 +87,7 @@ test("dialog, alert dialog and drawer previews open and close correctly", async 
 test("unknown routes render a useful 404 page instead of redirecting home", async ({ page }) => {
   await page.goto("/unknown-route");
   await expect(page).toHaveURL(/\/unknown-route$/);
-  await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "We couldn’t find that page" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Back to overview" })).toHaveAttribute("href", "/");
 });
 

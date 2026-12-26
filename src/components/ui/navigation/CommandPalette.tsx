@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { CornerDownLeft, Search } from "lucide-react";
 import { scrollWithinContainer } from "../../../lib/scrollWithinContainer";
+import { Input } from "../forms/FormControls";
 
 export type CommandPaletteItem = {
   label: string;
@@ -213,23 +214,26 @@ export function CommandPalette({
       >
         <div className="flex items-center gap-3 border-b border-[var(--vds-m3-color-outline-variant)] px-4 py-3">
           <Search aria-hidden="true" className="size-5 text-[var(--vds-m3-color-on-surface-variant)]" />
-          <input
-            ref={inputRef}
-            type="search"
-            role="combobox"
-            aria-label="Search commands"
-            aria-autocomplete="list"
-            aria-expanded={open}
-            aria-controls={results.length ? listId : undefined}
-            aria-activedescendant={activeOptionId}
-            aria-describedby={instructionsId}
-            autoComplete="off"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder={placeholder}
-            className="h-10 min-w-0 flex-1 rounded-[var(--vds-m3-shape-medium)] border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-3 text-sm text-[var(--vds-m3-color-on-surface)] outline-none transition-colors placeholder:text-[var(--vds-m3-color-on-surface-variant)] focus-visible:border-[var(--vds-m3-color-primary)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color-mix(in_srgb,var(--vds-m3-color-primary)_20%,transparent)]"
-          />
+          <div className="min-w-0 flex-1">
+            <Input
+              ref={inputRef}
+              label="Search commands"
+              hideLabel
+              type="search"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded={open}
+              aria-controls={results.length ? listId : undefined}
+              aria-activedescendant={activeOptionId}
+              aria-describedby={instructionsId}
+              autoComplete="off"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder={placeholder}
+              className="w-full focus-visible:ring-inset"
+            />
+          </div>
           <kbd className="rounded border border-[var(--vds-m3-color-outline-variant)] px-1.5 py-0.5 text-xs text-[var(--vds-m3-color-on-surface-variant)]">ESC</kbd>
         </div>
 
