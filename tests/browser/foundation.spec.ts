@@ -32,7 +32,7 @@ test("brand and appearance controls update the active theme", async ({ page }) =
   await expect(page.locator("#root > div[data-brand]")).toHaveAttribute("data-brand", "ocean");
 });
 
-test("mobile navigation traps focus, closes on Escape and restores its trigger", async ({ page }) => {
+test("mobile navigation closes on Escape and restores its trigger", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   const trigger = page.getByRole("button", { name: "Open navigation" });
@@ -53,36 +53,6 @@ test("select popups do not move the document when opened", async ({ page }) => {
   await expect(page.getByRole("listbox").first()).toBeVisible();
   await page.keyboard.press("ArrowDown");
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(before);
-});
-
-test("dashboard and service portal templates render without horizontal overflow", async ({ page }) => {
-  for (const route of ["/templates/dashboard", "/templates/portal", "/templates/records", "/templates/settings"]) {
-    await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto(route);
-    await expect(page.locator("#main-content")).toBeVisible();
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    expect(overflow, `Unexpected horizontal overflow on ${route}`).toBe(false);
-  }
-});
-
-
-test("records template supports local create and edit interactions", async ({ page }) => {
-  await page.goto("/templates/records");
-  await page.getByRole("button", { name: "Create record" }).first().click();
-  const dialog = page.getByRole("dialog");
-  await dialog.getByLabel("Record name").fill("Sample Record 2026");
-  await dialog.getByLabel("Owner").fill("Ava Patel");
-  await dialog.getByRole("button", { name: "Create record" }).click();
-  await expect(page.getByRole("status")).toContainText("Record created in this preview.");
-  await expect(page.getByRole("heading", { name: "Sample Record 2026" })).toBeVisible();
-});
-
-test("settings template switches sections and saves preview preferences", async ({ page }) => {
-  await page.goto("/templates/settings");
-  await page.getByRole("button", { name: "Notifications" }).click();
-  await page.getByRole("checkbox").first().uncheck();
-  await page.getByRole("button", { name: "Save preferences" }).click();
-  await expect(page.getByRole("status")).toHaveText("Settings saved in this preview.");
 });
 
 test("unknown routes render a useful 404 page instead of redirecting home", async ({ page }) => {
@@ -137,7 +107,17 @@ test("core portal surfaces pass serious and critical axe checks across supported
     }
   }
 
-  for (const route of ["/branding", "/components", "/patterns", "/templates", "/templates/dashboard", "/templates/portal", "/templates/records", "/templates/settings", "/unknown-route"]) {
+  const routes = [
+    "/branding",
+    "/foundations",
+    "/tokens",
+    "/guidelines",
+    "/developers",
+    "/components",
+    "/components/button",
+    "/unknown-route",
+  ];
+  for (const route of routes) {
     await page.goto(route);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])

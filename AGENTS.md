@@ -78,4 +78,4 @@ When adding or renaming a component, inspect the canonical component catalogue a
 - npm run typecheck
 - npm run build
 
-For the fuller consumer assembly workflow, read docs/ai/assembly-guide.md. For current foundation gaps and verification criteria, read docs/architecture/frontend-foundation-audit.md.
+For the consumer assembly workflow, read docs/ai/assembly-guide.md. For Material 3 token and theme guidance, read docs/foundations/material-3.md. For interaction verification, read docs/testing/foundation-interaction-test-plan.md.
