@@ -138,7 +138,7 @@ function CommandPaletteDemo() {
   );
 }
 
-const scope = { ...UI, Button, Dialog, Drawer, React, DialogDemo, AlertDialogDemo, DrawerDemo, TabsDemo, SwitchDemo, PaginationDemo, FileUploadDemo, CommandPaletteDemo, Check, Copy, MoreHorizontal, Pencil, Plus };
+const scope = { ...UI, Button, Dialog, Drawer, React, useState: React.useState, DialogDemo, AlertDialogDemo, DrawerDemo, TabsDemo, SwitchDemo, PaginationDemo, FileUploadDemo, CommandPaletteDemo, Check, Copy, MoreHorizontal, Pencil, Plus };
 
 export function ComponentPreview({ code }: { code: string }) {
   return (
