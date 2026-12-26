@@ -9,3 +9,6 @@ export { IconButton } from "./IconButton";
 
 export type { ButtonProps, ButtonSize, ButtonVariant } from "./Button";
 export type { IconButtonProps } from "./IconButton";
+
+export { ButtonGroup } from "./ButtonGroup";
+export type { ButtonGroupProps } from "./ButtonGroup";

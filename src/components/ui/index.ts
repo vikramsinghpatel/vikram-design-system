@@ -9,3 +9,6 @@ export * from "./data-display";
 
 export * from "./layout/ApplicationShell";
 export * from "./layout/PageLayout";
+
+export { Typography } from "./primitives/Typography";
+export type { TypographyProps, TypographyVariant } from "./primitives/Typography";

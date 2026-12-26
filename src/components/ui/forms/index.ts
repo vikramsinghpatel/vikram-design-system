@@ -9,3 +9,8 @@ export { Combobox, type ComboboxOption, type ComboboxProps } from "./Combobox";
 export { TimePicker, type TimePickerProps } from "./TimePicker";
 
 export type { FieldBase, InputProps, TextareaProps, SelectOption, SelectProps, CheckboxProps, RadioOption, RadioGroupProps, SwitchProps } from "./FormControls";
+
+export { FormField } from "./FormField";
+export type { FormFieldProps } from "./FormField";
+export { NumberInput } from "./NumberInput";
+export type { NumberInputProps } from "./NumberInput";
