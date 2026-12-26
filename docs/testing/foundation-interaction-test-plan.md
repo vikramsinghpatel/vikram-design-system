@@ -58,7 +58,7 @@ Browser automation is a repeatable regression layer, not proof of complete WCAG 
 
 The CI browser job runs the interaction suite in Chromium, Firefox and WebKit. The axe-core audit runs in Chromium across:
 - Light and dark appearance for Default, Ocean and Forest brands.
-- Overview, Branding, Components, Patterns, Templates, Dashboard, Service Portal, Records, Settings and not-found routes.
+- Overview, Branding, Components, Templates, Dashboard, Portal, Records, Settings and not-found routes.
 
 The browser suite also covers:
 - Command Palette focus and focus restoration.

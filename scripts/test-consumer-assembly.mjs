@@ -60,10 +60,8 @@ test("copied foundation assembles and builds as an independent multi-page consum
       ["tokens/tokens.json", "tokens/tokens.json"],
     ]) await copy(source, destination);
 
-    // Copy complete dependency closures for the canonical workflow pattern,
-    // authentication template and the records/settings page templates.
+    // Copy complete dependency closures for authentication and the shared page templates.
     await copyDependencyGraph([
-      "src/patterns/modules/list-detail-pattern.tsx",
       "src/pages/AuthenticationTemplates.tsx",
       "src/pages/RecordsTemplate.tsx",
       "src/pages/SettingsTemplate.tsx",
@@ -143,8 +141,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
 
     await writeFile(path.join(fixture, "src/App.tsx"), `import { useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { LayoutDashboard, ListFilter, Settings, Users } from "lucide-react";
-import { ListDetailPattern } from "./patterns/modules/list-detail-pattern";
+import { LayoutDashboard, Settings, Users } from "lucide-react";
 import { LoginTemplate } from "./pages/AuthenticationTemplates";
 import { RecordsTemplate } from "./pages/RecordsTemplate";
 import { SettingsTemplate } from "./pages/SettingsTemplate";
@@ -158,7 +155,6 @@ const navigation = [
   { id: "settings", label: "Settings", href: "/settings", icon: <Settings size={18} /> },
   { id: "records-template", label: "Records template", href: "/records-template", icon: <ListFilter size={18} /> },
   { id: "settings-template", label: "Settings template", href: "/settings-template", icon: <Settings size={18} /> },
-  { id: "list-detail", label: "List detail", href: "/patterns/list-detail", icon: <ListFilter size={18} /> },
   { id: "sign-in", label: "Sign in", href: "/sign-in", icon: <Users size={18} /> },
 ];
 
@@ -200,10 +196,6 @@ function SignInPage() {
   return <PageLayout title="Sign in" description="Canonical authentication template; connect a provider for real account actions." width="wide"><LoginTemplate /></PageLayout>;
 }
 
-function ListDetailPage() {
-  return <PageLayout title="Customer workspace" description="Canonical list-detail workflow pattern." width="wide"><ListDetailPattern /></PageLayout>;
-}
-
 function SettingsPage() {
   return <PageLayout title="Settings" description="Application settings belong to the consuming product."><p className="text-sm text-foreground-secondary">Settings state remains consumer-owned.</p></PageLayout>;
 }
@@ -220,7 +212,6 @@ function Workspace() {
       <Route path="/settings" element={<SettingsPage />} />
       <Route path="/records-template" element={<RecordsTemplate />} />
       <Route path="/settings-template" element={<SettingsTemplate />} />
-      <Route path="/patterns/list-detail" element={<ListDetailPage />} />
       <Route path="/sign-in" element={<SignInPage />} />
     </Routes>
   </ApplicationShell>;
@@ -237,7 +228,6 @@ export default function App() {
       "src/components/ui/layout/ApplicationShell.tsx",
       "src/components/ui/layout/PageLayout.tsx",
       "src/providers/ThemeProvider.tsx",
-      "src/patterns/modules/list-detail-pattern.tsx",
       "src/pages/AuthenticationTemplates.tsx",
       "src/pages/RecordsTemplate.tsx",
       "src/pages/SettingsTemplate.tsx",

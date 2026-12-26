@@ -6,15 +6,10 @@ A private, copy-paste-first React foundation for building complete product front
 
 - Read [AI assistant instructions](AGENTS.md) before changing or assembling the system.
 - Follow the [AI assembly guide](docs/ai/assembly-guide.md) to build a consuming application.
-- Review the [frontend foundation audit](docs/architecture/frontend-foundation-audit.md) for capability gaps and completion criteria.
-
+- 
 ## What lives here
 
 - src/components/ui/ — reusable UI components and application layout primitives.
-- src/patterns/catalog.ts — canonical pattern IDs, purpose, grouping and boundaries.
-- src/patterns/modules/ — product workflow pattern implementations.
-- src/components/MarketingPatterns.tsx — composable marketing page sections.
-- src/patterns/registry.tsx — pattern preview registration.
 - src/pages/ — page templates and the documentation portal.
 - src/lib/sourceCatalog.ts — source lookup and selected-source extraction.
 - src/config/navigation.ts — component and template catalogue navigation.
