@@ -209,7 +209,7 @@ export function CommandPalette({
         onClick={(event) => {
           if (event.target === event.currentTarget) closePalette();
         }}
-        className="m-auto max-h-[min(72vh,560px)] w-[min(calc(100%-2rem),38rem)] overflow-hidden rounded-xl border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] p-0 text-[var(--vds-m3-color-on-surface)] shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-[2px]"
+        className="m-auto max-h-[min(72vh,560px)] w-[min(calc(100%-2rem),38rem)] overflow-hidden rounded-xl border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] p-0 text-[var(--vds-m3-color-on-surface)] shadow-2xl outline-none focus:outline-none focus-visible:outline-none backdrop:bg-black/40 backdrop:backdrop-blur-[2px]"
       >
         <div className="flex items-center gap-3 border-b border-[var(--vds-m3-color-outline-variant)] px-4">
           <Search aria-hidden="true" className="size-5 text-[var(--vds-m3-color-on-surface-variant)]" />
