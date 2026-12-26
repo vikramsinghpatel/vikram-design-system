@@ -31,10 +31,24 @@ export function TimePicker({ label, value, defaultValue = "", onChange, min, max
   const minutes = Array.from({ length: Math.ceil(60 / minuteStep) }, (_, index) => index * minuteStep).filter((minute) => minute < 60);
   const isAllowed = (hour: number, minute: number, period: Period) => {
     const candidate = toValue(hour, minute, period);
-    return (!min || candidate >= min) && (!max || candidate <= max) && (step < 60 || (minute * 60) % step === 0);
+    return (!min || candidate >= min) && (!max || candidate <= max) && (step <= 0 || (Number(candidate.slice(0, 2)) * 3600 + minute * 60) % step === 0);
   };
   const updateDraft = (hour: number, minute: number, period: Period) => {
-    if (isAllowed(hour, minute, period)) setDraft(toValue(hour, minute, period));
+    const available = minutes.filter((m) => isAllowed(hour, m, period));
+    const nextMinute = available.includes(minute) ? minute : available[0];
+    if (nextMinute !== undefined) setDraft(toValue(hour, nextMinute, period));
+  };
+  const initialDraft = () => {
+    const preferred = selectedValue || min || "09:00";
+    const p = toParts(preferred);
+    if (isAllowed(p.hour, p.minute, p.period)) return preferred;
+    for (const period of ["AM", "PM"] as const) {
+      for (const hour of hours) {
+        const minute = minutes.find((m) => isAllowed(hour, m, period));
+        if (minute !== undefined) return toValue(hour, minute, period);
+      }
+    }
+    return preferred;
   };
 
   useEffect(() => {
@@ -71,23 +85,23 @@ export function TimePicker({ label, value, defaultValue = "", onChange, min, max
   return <div ref={rootRef} className={cn("relative min-w-0 space-y-1.5", className)}>
     <label htmlFor={id} className="block text-sm font-medium text-[var(--vds-m3-color-on-surface)]">{label}</label>
     <button ref={triggerRef} id={id} type="button" disabled={disabled} aria-haspopup="dialog" aria-expanded={open} aria-controls={`${id}-dialog`} aria-required={required || undefined} aria-invalid={!!error || undefined} aria-describedby={helperText || error ? hintId : undefined}
-      onClick={() => { setDraft(selectedValue || "09:00"); setOpen((current) => !current); }}
+      onClick={() => { setDraft(initialDraft()); setOpen((current) => !current); }}
       className="flex h-12 w-full items-center justify-between gap-3 rounded-[var(--vds-m3-shape-medium)] border border-[var(--vds-m3-color-outline)] bg-[var(--vds-m3-color-surface)] px-3 text-left text-sm text-[var(--vds-m3-color-on-surface)] transition-colors hover:bg-[var(--vds-m3-color-surface-container-low)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vds-m3-color-primary)] disabled:cursor-not-allowed disabled:opacity-50">
       <span className={cn("flex items-center gap-3", !selectedValue && "text-[var(--vds-m3-color-on-surface-variant)]")}><Clock3 aria-hidden="true" size={18} />{displayValue}</span>
       <span aria-hidden="true" className="text-xs text-[var(--vds-m3-color-on-surface-variant)]">{open ? "Close" : "Choose"}</span>
     </button>
     {name && <input type="hidden" name={name} value={selectedValue} disabled={disabled} />}
     {required && !disabled && <input type="time" tabIndex={-1} aria-hidden="true" className="pointer-events-none absolute size-px opacity-0" required value={selectedValue} onChange={() => undefined} onInvalid={() => triggerRef.current?.focus({ preventScroll: true })} />}
-    {open && <section id={`${id}-dialog`} role="dialog" aria-label={`Choose ${label.toLowerCase()}`} className="absolute left-0 top-full z-50 mt-2 w-full min-w-[min(100%,19rem)] rounded-[var(--vds-m3-shape-large)] border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface-container)] p-4 shadow-[var(--vds-m3-elevation-shadow-level3)]">
+    {open && <section id={`${id}-dialog`} role="dialog" aria-label={`Choose ${label.toLowerCase()}`} className="absolute left-0 top-full z-50 mt-2 w-full min-w-[min(100%,19rem)] rounded-[var(--vds-m3-shape-large)] border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface-container-high)] p-4 shadow-[var(--vds-m3-elevation-shadow-level3)]">
       <div className="mb-3 flex items-center justify-between"><p className="text-xs font-medium text-[var(--vds-m3-color-on-surface-variant)]">Select a time</p><p className="text-lg font-semibold tabular-nums text-[var(--vds-m3-color-on-surface)]">{parts.hour}:{String(parts.minute).padStart(2, "0")} <span className="text-sm">{parts.period}</span></p></div>
       <div className="grid grid-cols-[1fr_1fr_auto] gap-2">
-        <div><p className="mb-2 text-center text-[11px] font-medium uppercase tracking-wide text-[var(--vds-m3-color-on-surface-variant)]">Hour</p><div role="listbox" aria-label="Hour" className="max-h-48 space-y-1 overflow-y-auto rounded-xl bg-[var(--vds-m3-color-surface-container-low)] p-1">
+        <div><p className="mb-2 text-center text-xs font-medium text-[var(--vds-m3-color-on-surface-variant)]">Hour</p><div role="listbox" aria-label="Hour" className="max-h-48 space-y-1 overflow-y-auto rounded-xl bg-[var(--vds-m3-color-surface-container-low)] p-1">
           {hours.map((hour) => <button key={hour} type="button" role="option" aria-selected={parts.hour === hour} disabled={!minutes.some((minute) => isAllowed(hour, minute, parts.period))} onClick={() => updateDraft(hour, parts.minute, parts.period)} className={cn("flex h-9 w-full items-center justify-center rounded-lg text-sm tabular-nums disabled:opacity-30", parts.hour === hour ? "bg-[var(--vds-m3-color-primary)] font-semibold text-[var(--vds-m3-color-on-primary)]" : "text-[var(--vds-m3-color-on-surface)] hover:bg-[var(--vds-m3-color-surface-container-high)]")}>{hour}</button>)}
         </div></div>
-        <div><p className="mb-2 text-center text-[11px] font-medium uppercase tracking-wide text-[var(--vds-m3-color-on-surface-variant)]">Minute</p><div role="listbox" aria-label="Minute" className="max-h-48 space-y-1 overflow-y-auto rounded-xl bg-[var(--vds-m3-color-surface-container-low)] p-1">
+        <div><p className="mb-2 text-center text-xs font-medium text-[var(--vds-m3-color-on-surface-variant)]">Minute</p><div role="listbox" aria-label="Minute" className="max-h-48 space-y-1 overflow-y-auto rounded-xl bg-[var(--vds-m3-color-surface-container-low)] p-1">
           {minutes.map((minute) => { const allowed = isAllowed(parts.hour, minute, parts.period); return <button key={minute} type="button" role="option" aria-selected={parts.minute === minute} disabled={!allowed} onClick={() => updateDraft(parts.hour, minute, parts.period)} className={cn("flex h-9 w-full items-center justify-center rounded-lg text-sm tabular-nums disabled:opacity-30", parts.minute === minute ? "bg-[var(--vds-m3-color-primary)] font-semibold text-[var(--vds-m3-color-on-primary)]" : "text-[var(--vds-m3-color-on-surface)] hover:bg-[var(--vds-m3-color-surface-container-high)]")}>{String(minute).padStart(2, "0")}</button>; })}
         </div></div>
-        <div><p className="mb-2 text-center text-[11px] font-medium uppercase tracking-wide text-[var(--vds-m3-color-on-surface-variant)]">Period</p><div className="space-y-1 rounded-xl bg-[var(--vds-m3-color-surface-container-low)] p-1">
+        <div><p className="mb-2 text-center text-xs font-medium text-[var(--vds-m3-color-on-surface-variant)]">Period</p><div className="space-y-1 rounded-xl bg-[var(--vds-m3-color-surface-container-low)] p-1">
           {(["AM", "PM"] as const).map((period) => <button key={period} type="button" aria-pressed={parts.period === period} disabled={!minutes.some((minute) => isAllowed(parts.hour, minute, period))} onClick={() => updateDraft(parts.hour, parts.minute, period)} className={cn("flex h-9 w-12 items-center justify-center rounded-lg text-xs font-semibold disabled:opacity-30", parts.period === period ? "bg-[var(--vds-m3-color-primary)] text-[var(--vds-m3-color-on-primary)]" : "text-[var(--vds-m3-color-on-surface)] hover:bg-[var(--vds-m3-color-surface-container-high)]")}>{period}</button>)}
         </div></div>
       </div>
