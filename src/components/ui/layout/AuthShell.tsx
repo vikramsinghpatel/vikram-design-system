@@ -11,7 +11,8 @@ export type AuthShellProps = {
   contentClassName?: string;
 };
 
-export function AuthShell({ children, brand, title, description, footer, className, contentClassName }: AuthShellProps) {\n  const titleId = useId();
+export function AuthShell({ children, brand, title, description, footer, className, contentClassName }: AuthShellProps) {
+  const titleId = useId();
   return (
     <main className={cn("flex min-h-screen flex-col items-center justify-center bg-[var(--vds-m3-color-surface)] px-4 py-10 sm:px-6", className)}>
       {brand && <div className="mb-8">{brand}</div>}

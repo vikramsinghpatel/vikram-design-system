@@ -15,7 +15,7 @@ const tones: Record<CalloutTone, string> = {
   info: "border-[var(--vds-m3-color-primary)]/30 bg-[var(--vds-m3-color-primary-container)]/35",
   success: "border-success/25 bg-success/5",
   warning: "border-warning/25 bg-warning/5",
-  danger: "border-[color-mix(in_srgb,var(--vds-m3-color-error)_5%,transparent)] bg-[color-mix(in_srgb,var(--vds-m3-color-error)_5%,transparent)]",
+  danger: "border-[color-mix(in_srgb,var(--vds-m3-color-error)_25%,transparent)] bg-[color-mix(in_srgb,var(--vds-m3-color-error)_5%,transparent)]",
   neutral: "border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface-container)]",
 };
 
