@@ -9,3 +9,6 @@ export type { CommandPaletteItem, CommandPaletteProps } from "./CommandPalette";
 
 export { SidebarNav, type SidebarNavItem, type SidebarNavGroup, type SidebarNavProps } from "./SidebarNav";
 export { Stepper, type StepperStep, type StepperProps } from "./Stepper";
+
+export { Accordion } from "./Accordion";
+export type { AccordionItem, AccordionProps } from "./Accordion";
