@@ -1,6 +1,6 @@
 # Vikram Design System
 
-A private, copy-paste-first React foundation for building complete product frontends with a consistent design system and AI-assisted implementation.
+A copy-paste-first React UI component library with shared design tokens, accessible interactions and AI-ready source.
 
 ## Start here
 
@@ -8,7 +8,7 @@ A private, copy-paste-first React foundation for building complete product front
 - Follow the [AI assembly guide](docs/ai/assembly-guide.md) to build a consuming application.
 ## What lives here
 
-- src/components/ui/ — reusable UI components and application layout primitives.
+- src/components/ui/ — reusable UI components only.
 - src/pages/ — documentation portal pages.
 - src/lib/sourceCatalog.ts — source lookup and selected-source extraction.
 - src/config/navigation.ts — component catalogue navigation.
@@ -22,7 +22,7 @@ Copy the selected implementation, required non-UI local dependencies, and the re
 
 **This repository is not a published npm library.** Consuming projects do not install it, import it as a package, or connect to it at runtime. Design-system UI imports are intentionally omitted from selected source examples because the consuming project copies the UI library as a whole.
 
-Previews and workflow examples may use local sample data. Connect real routes, APIs, authentication, authorization, persistence and business rules in the consuming application.
+Page layouts, application shells, navigation shells, routes and product workflows belong to the consuming application. Compose its pages using these components and its own layout code.
 
 ## Run the catalogue portal
 

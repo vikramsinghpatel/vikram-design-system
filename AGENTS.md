@@ -1,9 +1,9 @@
 # AI assistant instructions
 
 ## Product contract
-This repository is a copy-paste-first frontend foundation and interactive source catalogue. It is not a published npm UI library. A consuming application copies the selected source, its required non-UI local dependencies, and the generated token/theme CSS into its own codebase. It does not install or import this repository at runtime.
+This repository is a copy-paste-first React UI component library and interactive source catalogue. It is not a published npm UI library. A consuming application copies selected component source, required non-UI local dependencies, and the generated token/theme CSS into its own codebase. It does not install or import this repository at runtime.
 
-The goal is to assemble complete, coherent product frontends from canonical implementations—not to invent a parallel design system.
+The goal is to provide canonical, accessible, reusable UI components—not application layouts, shells, page templates or product workflows.
 
 ## Non-negotiable stack
 - React 19 + TypeScript.
@@ -25,7 +25,6 @@ Use these files in this order; do not create duplicate implementations or shadow
 | UI component implementation and public exports | src/components/ui/** and category index.ts files |
 | UI component catalogue/navigation | src/config/navigation.ts |
 | Component descriptions and usage guidance | src/pages/components/componentDocs.ts |
-| Application shell and page layout | src/components/ui/layout/ApplicationShell.tsx and PageLayout.tsx |
 | Source lookup and copy-ready extraction | src/lib/sourceCatalog.ts |
 | Source editor and selectable file tabs | src/components/playground/SourceCodePanel.tsx |
 | Portal routes | src/app/AppRoutes.tsx |
@@ -34,9 +33,9 @@ When adding or renaming a component, inspect the canonical component catalogue a
 
 ## Selection and composition rules
 1. Inspect the existing component catalogue before creating a component.
-2. Reuse the closest canonical implementation. Extend it only when the new requirement is genuinely missing.
-3. Keep boundaries clear: a component is a reusable UI building block; a shell owns application navigation and chrome; page structure and product workflows belong to the consuming application.
-4. Compose consumer-owned pages from the shell, page layout and components. Do not duplicate their markup or styling.
+2. Reuse the closest canonical component implementation. Extend it only when the new requirement is genuinely missing.
+3. Keep boundaries clear: this library owns reusable UI components only. Application shells, navigation shells, page layouts, page templates, routes and product workflows belong to the consuming application.
+4. Compose consumer-owned pages with the components and layout code owned by that application.
 5. Prefer semantic HTML and native browser behavior. Use ARIA only when native semantics do not express the required role or state.
 6. Design every state: default, hover, focus-visible, active/selected, disabled, loading, empty, error and success where applicable.
 7. Support responsive reflow, keyboard use, visible focus, reduced motion, zoom and long content.
@@ -78,4 +77,4 @@ When adding or renaming a component, inspect the canonical component catalogue a
 - npm run typecheck
 - npm run build
 
-For the consumer assembly workflow, read docs/ai/assembly-guide.md. For Material 3 token and theme guidance, read docs/foundations/material-3.md. For interaction verification, read docs/testing/foundation-interaction-test-plan.md.
+For Material 3 token and theme guidance, read docs/foundations/material-3.md. For interaction verification, read docs/testing/foundation-interaction-test-plan.md.
