@@ -9,5 +9,3 @@ export * from "./data-display";
 
 export * from "./layout/ApplicationShell";
 export * from "./layout/PageLayout";
-
-export * from "./primitives";

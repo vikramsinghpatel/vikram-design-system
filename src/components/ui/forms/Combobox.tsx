@@ -24,7 +24,6 @@ export type ComboboxProps = {
   required?: boolean;
   clearable?: boolean;
   className?: string;
-  onSearch?: (query: string) => void;
 };
 
 export function Combobox({
@@ -42,7 +41,6 @@ export function Combobox({
   required = false,
   clearable = false,
   className,
-  onSearch,
 }: ComboboxProps) {
   const id = useId();
   const inputId = id + "-input";
@@ -153,7 +151,6 @@ export function Combobox({
     const nextQuery = event.currentTarget.value;
     pendingValueRef.current = "";
     setQuery(nextQuery);
-    onSearch?.(nextQuery);
     setOpen(true);
     setActiveIndex(-1);
     if (selectedValue) updateValue("");

@@ -7,9 +7,3 @@ export type { SeparatorProps } from "./Separator";
 
 export { AppearanceSwitcher } from "./AppearanceSwitcher";
 export type { AppearanceSwitcherProps } from "./AppearanceSwitcher";
-
-export * from "./Stack";
-export * from "./Container";
-export * from "./AspectRatio";
-export * from "./ScrollArea";
-export * from "./Divider";
