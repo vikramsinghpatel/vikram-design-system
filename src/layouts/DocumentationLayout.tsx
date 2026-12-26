@@ -13,7 +13,6 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   X,
-  Workflow,
 } from "lucide-react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useTheme } from "../providers/ThemeProvider";
@@ -24,14 +23,12 @@ import {
   componentGroups,
   templateGroups,
 } from "../config/navigation";
-import { patternDefinitions } from "../patterns/catalog";
 import { Select } from "../components/ui/forms/FormControls";
 import { CommandPalette } from "../components/ui/navigation/CommandPalette";
 
 const primaryIcons = {
   "get-started": LayoutDashboard,
   components: Component,
-  patterns: Workflow,
   templates: PanelsTopLeft,
 };
 
@@ -193,13 +190,6 @@ export function DocumentationLayout() {
         group: "Components · " + group.label,
         to: "/components/" + item.id,
       }))),
-      ...patternDefinitions.map((item) => ({
-        label: item.label,
-        description: item.purpose,
-        keywords: [item.group, item.boundary, "workflow", "product pattern"],
-        group: "Patterns · " + item.group,
-        to: "/patterns/" + item.id,
-      })),
       ...templateGroups.flatMap((group) => group.items.map((item) => ({
         label: item.label,
         description: templateDescriptions[item.id] ?? "Complete page-level experience.",
