@@ -211,7 +211,7 @@ export function CommandPalette({
         }}
         className="m-auto max-h-[min(72vh,560px)] w-[min(calc(100%-2rem),38rem)] overflow-hidden rounded-xl border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] p-0 text-[var(--vds-m3-color-on-surface)] shadow-2xl outline-none focus:outline-none focus-visible:outline-none backdrop:bg-black/40 backdrop:backdrop-blur-[2px]"
       >
-        <div className="flex items-center gap-3 border-b border-[var(--vds-m3-color-outline-variant)] px-4">
+        <div className="flex items-center gap-3 border-b border-[var(--vds-m3-color-outline-variant)] px-4 py-3">
           <Search aria-hidden="true" className="size-5 text-[var(--vds-m3-color-on-surface-variant)]" />
           <input
             ref={inputRef}
@@ -228,7 +228,7 @@ export function CommandPalette({
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
-            className="h-14 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[var(--vds-m3-color-on-surface-variant)]"
+            className="h-10 min-w-0 flex-1 rounded-[var(--vds-m3-shape-medium)] border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-3 text-sm text-[var(--vds-m3-color-on-surface)] outline-none transition-colors placeholder:text-[var(--vds-m3-color-on-surface-variant)] focus-visible:border-[var(--vds-m3-color-primary)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color-mix(in_srgb,var(--vds-m3-color-primary)_20%,transparent)]"
           />
           <kbd className="rounded border border-[var(--vds-m3-color-outline-variant)] px-1.5 py-0.5 text-xs text-[var(--vds-m3-color-on-surface-variant)]">ESC</kbd>
         </div>
