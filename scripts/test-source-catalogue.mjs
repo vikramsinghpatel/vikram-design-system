@@ -10,7 +10,6 @@ let server;
 let catalog;
 let navigation;
 let componentDocs;
-let patternCatalog;
 
 before(async () => {
   server = await createServer({
@@ -19,11 +18,10 @@ before(async () => {
     appType: "custom",
     logLevel: "error",
   });
-  [catalog, navigation, componentDocs, patternCatalog] = await Promise.all([
+  [catalog, navigation, componentDocs] = await Promise.all([
     server.ssrLoadModule("/src/lib/sourceCatalog.ts"),
     server.ssrLoadModule("/src/config/navigation.ts"),
     server.ssrLoadModule("/src/pages/components/componentDocs.ts"),
-    server.ssrLoadModule("/src/patterns/catalog.ts"),
   ]);
 });
 
@@ -68,18 +66,6 @@ test("actual source lookup resolves every component and its usage example", asyn
     assert.ok(source?.content.trim(), `No implementation returned for component: ${item.id}`);
     assert.match(source.content, /^import\s|^export\s|\bexport\s+(?:function|const|class)\s/m);
     assert.ok(componentDocs.componentDocs[item.id]?.code?.trim(), `No usage example for component: ${item.id}`);
-    await assertCleanBundle(source);
-  }
-});
-
-test("actual source lookup resolves every pattern to its selected implementation", async () => {
-  for (const pattern of patternCatalog.patternDefinitions) {
-    const source = await catalog.getPatternSource(pattern.id);
-    assert.ok(source?.content.trim(), `No implementation returned for pattern: ${pattern.id}`);
-    assert.match(source.content, /export\s+(?:function|const|class)\s+\w+/, `Selected pattern is not exported: ${pattern.id}`);
-    if (pattern.group === "Marketing") {
-      assert.doesNotMatch(source.content, /function MarketingPatterns\s*\(/, `Shared marketing collection leaked into ${pattern.id}`);
-    }
     await assertCleanBundle(source);
   }
 });

@@ -153,7 +153,7 @@ const navigation = [
   { id: "dashboard", label: "Dashboard", href: "/dashboard", icon: <LayoutDashboard size={18} /> },
   { id: "customers", label: "Customers", href: "/customers", icon: <Users size={18} /> },
   { id: "settings", label: "Settings", href: "/settings", icon: <Settings size={18} /> },
-  { id: "records-template", label: "Records template", href: "/records-template", icon: <ListFilter size={18} /> },
+  { id: "records-template", label: "Records template", href: "/records-template", icon: <Users size={18} /> },
   { id: "settings-template", label: "Settings template", href: "/settings-template", icon: <Settings size={18} /> },
   { id: "sign-in", label: "Sign in", href: "/sign-in", icon: <Users size={18} /> },
 ];

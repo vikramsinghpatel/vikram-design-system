@@ -12,9 +12,7 @@ const allFiles = async (directory) => {
   }));
   return nested.flat();
 };
-const [patterns, registry, sourceCatalog, navigation, componentDocs] = await Promise.all([
-  read("../src/patterns/catalog.ts"),
-  read("../src/patterns/registry.tsx"),
+const [sourceCatalog, navigation, componentDocs] = await Promise.all([
   read("../src/lib/sourceCatalog.ts"),
   read("../src/config/navigation.ts"),
   read("../src/pages/components/componentDocs.ts"),
@@ -28,20 +26,6 @@ const objectBlock = (source, name, nextMarker) => {
   return source.slice(start, end < 0 ? undefined : end);
 };
 
-test("every pattern catalogue item has exactly one preview and source mapping", async () => {
-  const ids = matches(patterns, /\bid:\s*"([^"]+)"/g);
-  const registryIds = matches(registry, /^\s*"([^"]+)":\s*\{/gm);
-  const sourceMap = objectBlock(sourceCatalog, "const patternFilesById", "function toPascalCase");
-  const sourceIds = matches(sourceMap, /"([^"]+)":\s*"[^"]+\.tsx"/g);
-  assert.equal(new Set(ids).size, ids.length, "pattern IDs must be unique");
-  assert.deepEqual([...registryIds].sort(), [...ids].sort(), "preview registry must match catalogue");
-  assert.deepEqual([...sourceIds].sort(), [...ids].sort(), "source map must match catalogue");
-
-  const mappedFiles = matches(sourceMap, /:\s*"([^"]+\.tsx)"/g);
-  const existing = new Set((await allFiles("../src")).map((file) => path.basename(file)));
-  for (const file of mappedFiles) assert.ok(existing.has(file), "Missing pattern source file: " + file);
-});
-
 test("every component navigation item has docs and an exported implementation", async () => {
   const componentBlock = objectBlock(navigation, "export const componentGroups", "export const templateGroups");
   const ids = matches(componentBlock, /\bid:\s*"([^"]+)"/g);
@@ -49,7 +33,7 @@ test("every component navigation item has docs and an exported implementation", 
   const documented = new Set(docsIds);
   for (const id of ids) assert.ok(documented.has(id), "Missing component usage docs: " + id);
 
-  const nameMap = objectBlock(sourceCatalog, "const componentNames", "const patternFilesById");
+  const nameMap = objectBlock(sourceCatalog, "const componentNames", "function toPascalCase");
   const overrides = Object.fromEntries([...nameMap.matchAll(/"([^"]+)":\s*"([^"]+)"/g)].map((match) => [match[1], match[2]]));
   const sourceFiles = (await allFiles("../src/components/ui")).filter((file) => file.endsWith(".tsx") && !file.endsWith("/index.tsx"));
   const sources = await Promise.all(sourceFiles.map((file) => readFile(new URL(file, import.meta.url), "utf8")));
