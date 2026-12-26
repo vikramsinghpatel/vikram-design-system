@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "../../../lib/cn";
 import { DatePicker } from "./AdvancedControls";
 import { TimePicker } from "./TimePicker";
@@ -26,8 +26,18 @@ export function DateTimePicker({
   minTime, maxTime, helperText, error, required, disabled, name, className,
 }: DateTimePickerProps) {
   const id = useId();
+  const fieldsetRef = useRef<HTMLFieldSetElement>(null);
   const [internalValue, setInternalValue] = useState(defaultValue);
   const selected = value ?? internalValue;
+  useEffect(() => {
+    const form = fieldsetRef.current?.closest("form");
+    if (!form) return;
+    const reset = (event: Event) => queueMicrotask(() => {
+      if (!event.defaultPrevented && value === undefined) setInternalValue(defaultValue);
+    });
+    form.addEventListener("reset", reset);
+    return () => form.removeEventListener("reset", reset);
+  }, [defaultValue, value]);
   const update = (next: Partial<DateTimeValue>) => {
     const updated = { ...selected, ...next };
     if (value === undefined) setInternalValue(updated);
@@ -35,10 +45,10 @@ export function DateTimePicker({
   };
 
   return (
-    <fieldset disabled={disabled} aria-describedby={helperText || error ? `${id}-hint` : undefined}
-      aria-invalid={!!error || undefined} aria-required={required || undefined} className={cn("min-w-0 space-y-3", className)}>
+    <fieldset ref={fieldsetRef} disabled={disabled} aria-describedby={helperText || error ? `${id}-hint` : undefined}
+      aria-invalid={!!error || undefined} aria-required={required || undefined} className={cn("min-w-0 space-y-2", className)}>
       <legend className="text-sm font-medium text-[var(--vds-m3-color-on-surface)]">{label}{required && <span aria-hidden="true" className="ml-1 text-[var(--vds-m3-color-error)]">*</span>}</legend>
-      <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
         <DatePicker label="Date" value={selected.date} min={minDate} max={maxDate} required={required} disabled={disabled} onChange={(date) => update({ date })} />
         <TimePicker label="Time" value={selected.time} min={minTime} max={maxTime} required={required} disabled={disabled} onChange={(time) => update({ time })} />
       </div>
