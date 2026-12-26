@@ -23,6 +23,7 @@ export type MultiSelectProps = {
   disabled?: boolean;
   required?: boolean;
   maxSelected?: number;
+  selectAll?: boolean;
   className?: string;
 };
 
@@ -40,6 +41,7 @@ export function MultiSelect({
   disabled = false,
   required = false,
   maxSelected,
+  selectAll = false,
   className,
 }: MultiSelectProps) {
   const id = useId();
@@ -261,6 +263,13 @@ export function MultiSelect({
             aria-activedescendant={activeOptionId}
             className="mb-2 h-9 w-full rounded-md border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-2.5 text-sm text-[var(--vds-m3-color-on-surface)] outline-none placeholder:text-[var(--vds-m3-color-on-surface-variant)] focus-visible:border-[var(--vds-m3-color-primary)] focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--vds-m3-color-primary)_20%,transparent)]"
           />
+          {selectAll && <button type="button" className="mb-1 w-full rounded px-2 py-1 text-left text-sm font-medium text-[var(--vds-m3-color-primary)] focus-visible:outline-2" onClick={() => {
+            const available = filteredOptions.filter(o => !o.disabled).map(o => o.value);
+            const all = available.every(v => selectedSet.has(v));
+            const next = all ? selected.filter(v => !available.includes(v)) : [...selected, ...available.filter(v => !selectedSet.has(v))].slice(0, maxSelected ?? Infinity);
+            if (value === undefined) setInternalValue(next);
+            onChange?.(next);
+          }}>{filteredOptions.filter(o => !o.disabled).every(o => selectedSet.has(o.value)) ? "Deselect all" : "Select all"}</button>}
           <div id={listboxId} role="listbox" aria-label={label} aria-multiselectable="true" className="max-h-52 overflow-y-auto">
             {filteredOptions.length === 0 && <p role="status" className="px-2.5 py-3 text-sm text-[var(--vds-m3-color-on-surface-variant)]">No matching options</p>}
             {filteredOptions.map((option, index) => {

@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ComponentPropsWithRef, type ButtonHTMLAttributes, type KeyboardEvent, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
-import { Check, ChevronDown } from "lucide-react";
+import { Check, ChevronDown, Eye, EyeOff, X } from "lucide-react";
 import { cn } from "../../../lib/cn";
 import { scrollWithinContainer } from "../../../lib/scrollWithinContainer";
 
@@ -12,7 +12,13 @@ const controlClass = "w-full rounded-[var(--vds-m3-shape-medium)] border border-
 export type InputProps = ComponentPropsWithRef<"input"> & FieldBase;
 export function Input({ label, helperText, error, id, className, "aria-describedby": describedBy, "aria-invalid": invalid, ...props }: InputProps) {
   const generatedId = useId(); const fieldId = id ?? generatedId; const hintId = `${fieldId}-hint`;
-  return <div className="space-y-1.5"><label htmlFor={fieldId} className="block text-sm font-medium text-[var(--vds-m3-color-on-surface)]">{label}</label><input id={fieldId} aria-invalid={error ? true : invalid} aria-describedby={joinIds(describedBy, helperText || error ? hintId : undefined)} className={cn(controlClass, "h-10", className)} {...props} />{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-[var(--vds-m3-color-error)]" : "text-[var(--vds-m3-color-on-surface-variant)]")}>{error ?? helperText}</p>}</div>;
+  const [visible, setVisible] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const type = props.type ?? "text";
+  const [searchValue, setSearchValue] = useState(String(props.defaultValue ?? ""));
+  const search = type === "search";
+  const hasSearch = search && String(props.value ?? searchValue).length > 0;
+  return <div className="space-y-1.5"><label htmlFor={fieldId} className="block text-sm font-medium text-[var(--vds-m3-color-on-surface)]">{label}</label><div className="relative"><input {...props} ref={inputRef} onChange={e => { setSearchValue(e.currentTarget.value); props.onChange?.(e); }} id={fieldId} type={type === "password" && visible ? "text" : type} aria-invalid={error ? true : invalid} aria-describedby={joinIds(describedBy, helperText || error ? hintId : undefined)} className={cn(controlClass, "h-10", (type === "password" || search) && "pr-11", className)} />{type === "password" && <button type="button" disabled={props.disabled} aria-label={visible ? "Hide password" : "Show password"} aria-pressed={visible} onClick={() => setVisible(!visible)} className="absolute inset-y-0 right-1 my-auto flex size-8 items-center justify-center rounded focus-visible:outline-2">{visible ? <EyeOff size={16} /> : <Eye size={16} />}</button>}{hasSearch && <button type="button" disabled={props.disabled} aria-label="Clear search" onClick={() => { const el = inputRef.current; if (!el) return; const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set; setter?.call(el, ""); el.dispatchEvent(new Event("input", { bubbles: true })); setSearchValue(""); el.focus(); }} className="absolute inset-y-0 right-1 my-auto flex size-8 items-center justify-center rounded focus-visible:outline-2"><X size={16} /></button>}</div>{(helperText || error) && <p id={hintId} className={cn("text-xs", error ? "text-[var(--vds-m3-color-error)]" : "text-[var(--vds-m3-color-on-surface-variant)]")}>{error ?? helperText}</p>}</div>;
 }
 
 export type TextareaProps = ComponentPropsWithRef<"textarea"> & FieldBase;
