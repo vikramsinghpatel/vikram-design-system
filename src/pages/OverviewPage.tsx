@@ -1,6 +1,6 @@
-import { ArrowRight, Blocks, Layers3, PanelsTopLeft } from "lucide-react";
+import { ArrowRight, Blocks, PanelsTopLeft } from "lucide-react";
 import { Link } from "react-router-dom";
-import { componentGroups, patternItems, templateGroups } from "../config/navigation";
+import { componentGroups, templateGroups } from "../config/navigation";
 
 export function OverviewPage() {
   const libraries = [
@@ -11,14 +11,6 @@ export function OverviewPage() {
       unit: "components",
       to: "/components",
       Icon: Blocks,
-    },
-    {
-      title: "Patterns",
-      description: "Reusable product workflows and marketing sections, organised by purpose.",
-      count: patternItems.length,
-      unit: "patterns",
-      to: "/patterns",
-      Icon: Layers3,
     },
     {
       title: "Templates",
@@ -36,7 +28,7 @@ export function OverviewPage() {
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Vikram Design System</p>
         <h1 className="text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl">Build clear, consistent product experiences.</h1>
         <p className="max-w-2xl text-base leading-7 text-foreground-secondary">
-          A practical React UI system: shared foundations, accessible components and reusable product workflows. Explore, test and copy only what your product needs.
+          A practical React UI foundation with shared design tokens, accessible components and reusable page templates. Explore, test and copy what your product needs.
         </p>
         <div className="flex flex-wrap gap-3 pt-1">
           <Link to="/components" className="inline-flex min-h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
