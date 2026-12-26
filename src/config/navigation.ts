@@ -13,6 +13,8 @@ export const documentationNavigation = [
 ] as const;
 
 export const componentGroups = [
+  { label: "Primitives", items: [{"id":"heading","label":"Heading"},{"id":"text","label":"Text"},{"id":"code","label":"Code"},{"id":"label","label":"Label"},{"id":"button-group","label":"Button group"},{"id":"kbd","label":"Keyboard shortcut"},{"id":"icon","label":"Icon"}] },
+  { label: "Layout primitives", items: [{"id":"container","label":"Container"},{"id":"stack","label":"Stack"},{"id":"grid","label":"Grid"},{"id":"aspect-ratio","label":"Aspect ratio"},{"id":"scroll-area","label":"Scroll area"},{"id":"divider","label":"Divider"}] },
   { label: "Actions", items: [{ id: "button", label: "Button" }, { id: "floating-action-button", label: "Floating action button" }, { id: "chip", label: "Chip" }, { id: "icon-button", label: "Icon button" }, { id: "dropdown-menu", label: "Menu" }] },
   { label: "Forms", items: [{ id: "input", label: "Input" }, { id: "textarea", label: "Textarea" }, { id: "select", label: "Select" }, { id: "multi-select", label: "Multi-select" }, { id: "combobox", label: "Combobox" }, { id: "checkbox", label: "Checkbox" }, { id: "radio-group", label: "Radio group" }, { id: "switch", label: "Switch" }, { id: "date-picker", label: "Date picker" }, { id: "date-range-picker", label: "Date range picker" }, { id: "time-picker", label: "Time picker" }, { id: "slider", label: "Slider" }, { id: "search-input", label: "Search input" }, { id: "file-upload", label: "File upload" }, { id: "toggle-group", label: "Toggle group" }] },
   { label: "Feedback", items: [{ id: "badge", label: "Badge" }, { id: "alert", label: "Alert" }, { id: "tooltip", label: "Tooltip" }, { id: "snackbar", label: "Snackbar" }] },
