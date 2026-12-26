@@ -158,7 +158,7 @@ export function DocumentationLayout() {
       dashboard: "Workspace overview with metrics and activity.",
       records: "Search, inspect, create and edit workspace records.",
       settings: "Manage profile, notifications, security and workspace preferences.",
-      portal: "Discover services and track submitted requests.",
+      portal: "Browse a public catalogue and track activity.",
       login: "Sign in to an existing account.",
       register: "Create an account.",
       "otp-verification": "Verify identity with a one-time code.",
