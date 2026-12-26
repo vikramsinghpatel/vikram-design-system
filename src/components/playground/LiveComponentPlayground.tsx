@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { LiveError, LiveEditor, LivePreview, LiveProvider } from "react-live";
 import { Check, Copy, MoreHorizontal, Pencil, Plus } from "lucide-react";
 import * as UI from "../ui";
-import { Button } from "../ui/Button";
+import { Button } from "../ui/actions/Button";
 import { AlertDialog, Dialog, Drawer } from "../ui";
 
 function DialogDemo() {

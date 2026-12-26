@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { RotateCcw } from "lucide-react";
-import { Button } from "../ui/Button";
+import { Button } from "../ui/actions/Button";
 
 const ComponentPreview = lazy(() => import("./LiveComponentPlayground").then((module) => ({ default: module.ComponentPreview })));
 const LiveComponentPlayground = lazy(() => import("./LiveComponentPlayground").then((module) => ({ default: module.LiveComponentPlayground })));
