@@ -10,7 +10,7 @@ const [theme, switcher, componentEntry] = await Promise.all([
 ]);
 
 test("theme provider supports light, dark and system appearance", () => {
-  assert.match(theme, /"light" \\| "dark" \\| "system"/);
+  assert.match(theme, /"light" \| "dark" \| "system"/);
   assert.match(theme, /prefers-color-scheme: dark/);
   assert.match(theme, /addEventListener\("change"/);
 });
