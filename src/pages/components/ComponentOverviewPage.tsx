@@ -9,7 +9,8 @@ const groupDescriptions: Record<string, string> = {
   Forms: "Collect, select and edit information.",
   Feedback: "Communicate status, validation and system responses.",
   "Data display": "Present people, records and structured information.",
-  "Layout & navigation": "Organise content and move through an interface.",
+  Navigation: "Move between related views and navigate structured content.",
+  Surfaces: "Present related content with clear visual boundaries.",
   Overlays: "Present focused decisions and contextual workflows.",
   Loading: "Communicate waiting states and task progress.",
 };

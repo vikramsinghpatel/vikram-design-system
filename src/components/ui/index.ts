@@ -5,7 +5,7 @@ export * from "./loading";
 export * from "./navigation";
 export * from "./overlays";
 export * from "./data-display";
-
+export * from "./layout";
 
 export { Typography } from "./primitives/Typography";
 export type { TypographyProps, TypographyVariant } from "./primitives/Typography";

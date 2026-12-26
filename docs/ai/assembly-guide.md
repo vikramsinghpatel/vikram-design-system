@@ -1,26 +1,15 @@
-# AI assembly guide
+# Component usage guide
 
-Use this repository as a copy-paste foundation. The consuming application owns its pages, routes, data, business rules, APIs, authentication and persistence.
+This repository provides reusable UI components, design tokens and theme support. It does not provide application layouts, page templates, navigation shells, routes or product workflows.
 
-## Choose the starting point
+## Add components to an application
 
-| Need | Start with |
-|---|---|
-| Application navigation and shared chrome | `ApplicationShell` |
-| Page heading, actions and content width | `PageLayout` |
-| Reusable interaction or display | A component in `src/components/ui/` |
-
-This repository provides reusable components and shared layout primitives—not prebuilt pages or product workflows. Build each page in the consuming application by composing the primitives and components that fit its requirements.
-
-## Assemble a project
-
-1. Create the consuming React + TypeScript application and define its own pages and routes.
-2. Copy the required UI components and their non-UI dependencies.
+1. Create and structure the consuming application's pages, routes and navigation.
+2. Copy the required UI components and their non-UI dependencies from `src/components/ui/`.
 3. Copy the token/theme foundation and global Tailwind setup.
-4. Add the application shell and shared page layout primitives where useful.
-5. Compose product-specific pages from components; keep business logic and data in the consumer application.
-6. Add loading, empty, error, forbidden and not-found states where required.
-7. Run the consumer application's lint, typecheck, tests and production build.
+4. Compose the application's own page structure using the copied components and consumer-owned layout code.
+5. Add loading, empty, error, forbidden and not-found states where required.
+6. Run the consuming application's lint, typecheck, tests and production build.
 
 ## Reuse a component
 
