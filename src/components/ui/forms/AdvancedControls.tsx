@@ -232,7 +232,7 @@ export function DatePicker({
         }
         setOpen((current) => !current);
       }}
-      className={cn("flex h-10 w-full items-center justify-between gap-3 rounded-[var(--vds-m3-shape-medium)] border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-3 text-left text-sm text-[var(--vds-m3-color-on-surface)] outline-none transition-colors hover:bg-[var(--vds-m3-color-surface-container)] focus-visible:border-[var(--vds-m3-color-primary)] focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--vds-m3-color-primary)_20%,transparent)] disabled:cursor-not-allowed disabled:opacity-50", error && "border-[var(--vds-m3-color-error)]")}
+      className={cn("flex h-12 w-full items-center justify-between gap-3 rounded-[var(--vds-m3-shape-medium)] border border-[var(--vds-m3-color-outline-variant)] bg-[var(--vds-m3-color-surface)] px-3 text-left text-sm text-[var(--vds-m3-color-on-surface)] outline-none transition-colors hover:bg-[var(--vds-m3-color-surface-container)] focus-visible:border-[var(--vds-m3-color-primary)] focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--vds-m3-color-primary)_20%,transparent)] disabled:cursor-not-allowed disabled:opacity-50", error && "border-[var(--vds-m3-color-error)]")}
     >
       <span className={selectedDate ? "min-w-0 truncate" : "min-w-0 truncate text-[var(--vds-m3-color-on-surface-variant)]"}>{displayValue}</span>
       <CalendarDays aria-hidden="true" className="size-4 shrink-0 text-[var(--vds-m3-color-on-surface-variant)]" />
