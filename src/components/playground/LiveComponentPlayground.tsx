@@ -138,11 +138,11 @@ function CommandPaletteDemo() {
   );
 }
 
-const scope = { ...UI, Button, Dialog, Drawer, React, useState: React.useState, DialogDemo, AlertDialogDemo, DrawerDemo, TabsDemo, SwitchDemo, PaginationDemo, FileUploadDemo, CommandPaletteDemo, Check, Copy, MoreHorizontal, Pencil, Plus };
+const scope = { ...UI, Button, Dialog, Drawer, React, DialogDemo, AlertDialogDemo, DrawerDemo, TabsDemo, SwitchDemo, PaginationDemo, FileUploadDemo, CommandPaletteDemo, Check, Copy, MoreHorizontal, Pencil, Plus };
 
 export function ComponentPreview({ code }: { code: string }) {
   return (
-    <LiveProvider code={code} scope={scope} transformCode={(source) => `<>\n${source}\n</>`}>
+    <LiveProvider code={code} scope={scope}>
       <LiveError className="border-b border-danger/20 bg-danger/10 px-4 py-3 text-xs text-danger" />
       <section aria-label="Live component preview" className="min-h-[180px] overflow-auto p-6 sm:p-8">
         <LivePreview className="min-h-[140px]" />
@@ -228,7 +228,7 @@ export function LiveComponentPlayground({ code, onCodeChange, resetVersion = 0, 
           </Button>
         </div>
       </div>
-    <LiveProvider key={previewVersion} code={value} scope={scope} transformCode={(source) => `<>\n${source}\n</>`}>
+    <LiveProvider key={previewVersion} code={value} scope={scope}>
         <div className="min-w-0">
           <div className="flex items-center justify-between border-b border-[#34363b] bg-[#252526] px-3 py-2">
             <div className="flex min-w-0 items-center gap-2">
