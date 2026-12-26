@@ -7,6 +7,7 @@ export type ContextMenuProps = { children: ReactNode; items: ContextMenuItem[]; 
 export function ContextMenu({ children, items, label = "Context actions", className }: ContextMenuProps) {
   const id = useId();
   const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
   const firstItemRef = useRef<HTMLButtonElement>(null);
   const [position, setPosition] = useState<{ x: number; y: number } | null>(null);
   useEffect(() => {
@@ -14,7 +15,7 @@ export function ContextMenu({ children, items, label = "Context actions", classN
     const close = () => setPosition(null);
     const onPointerDown = (event: PointerEvent) => { if (!rootRef.current?.contains(event.target as Node)) close(); };
     const keydown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { event.preventDefault(); close(); }
+      if (event.key === "Escape") { event.preventDefault(); close(); triggerRef.current?.focus({ preventScroll: true }); }
       if (event.key === "ArrowDown") {
         event.preventDefault();
         const buttons = Array.from(rootRef.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)") ?? []);
@@ -37,12 +38,14 @@ export function ContextMenu({ children, items, label = "Context actions", classN
     <div className={cn("relative", className)} tabIndex={0} onKeyDown={(event) => {
       if (event.shiftKey && event.key === "F10") {
         event.preventDefault();
+        triggerRef.current = event.currentTarget;
         const rect = event.currentTarget.getBoundingClientRect();
-        setPosition({ x: Math.min(rect.left, window.innerWidth - 220), y: Math.min(rect.bottom, window.innerHeight - items.length * 44 - 16) });
+        setPosition({ x: Math.max(0, Math.min(rect.left, window.innerWidth - 220)), y: Math.max(0, Math.min(rect.bottom, window.innerHeight - items.length * 44 - 16)) });
       }
     }} onContextMenu={(event) => {
       event.preventDefault();
-      setPosition({ x: Math.min(event.clientX, window.innerWidth - 220), y: Math.min(event.clientY, window.innerHeight - items.length * 44 - 16) });
+      triggerRef.current = event.currentTarget;
+      setPosition({ x: Math.max(0, Math.min(event.clientX, window.innerWidth - 220)), y: Math.max(0, Math.min(event.clientY, window.innerHeight - items.length * 44 - 16)) });
     }}>
       {children}
       {position && <div ref={rootRef} id={id} role="menu" aria-label={label} style={{ position: "fixed", left: position.x, top: position.y, zIndex: 1000 }}

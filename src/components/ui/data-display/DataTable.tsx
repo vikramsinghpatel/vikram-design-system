@@ -65,10 +65,10 @@ export function DataTable<T extends object>({
           {sortedRows.length ? sortedRows.map((row, index) => {
             const key = rowSelection?.getKey(row, index) ?? getRowKey?.(row, index) ?? index;
             const selected = !!rowSelection?.selectedKeys.includes(key);
-            return <tr key={key} onClick={onRowClick ? () => onRowClick(row) : undefined}
-              onKeyDown={onRowClick ? (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onRowClick(row); } } : undefined}
+            return <tr key={key} onClick={onRowClick ? (event) => { if (!(event.target as HTMLElement).closest("button, a, input, select, textarea, [role=button]")) onRowClick(row); } : undefined}
+              onKeyDown={onRowClick ? (event) => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); onRowClick(row); } } : undefined}
               tabIndex={onRowClick ? 0 : undefined}
-              className={cn("hover:bg-[var(--vds-m3-color-surface-container)]/60", selected && "bg-[var(--vds-m3-color-secondary-container)]/40", onRowClick && "cursor-pointer")}>
+              className={cn("hover:bg-[var(--vds-m3-color-surface-container)]/60", selected && "bg-[var(--vds-m3-color-secondary-container)]/40", onRowClick && "cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--vds-m3-color-primary)]")}>
               {rowSelection && <td className="px-3 py-3"><input type="checkbox" aria-label={`Select row ${index + 1}`} checked={selected} onClick={(event) => event.stopPropagation()} onChange={(event) => rowSelection.onChange(event.target.checked ? [...rowSelection.selectedKeys, key] : rowSelection.selectedKeys.filter((item) => item !== key))} className="size-4 accent-[var(--vds-m3-color-primary)]" /></td>}
               {columns.map((column) => <td key={String(column.key)} className={cn("whitespace-nowrap px-4 py-3 text-[var(--vds-m3-color-on-surface)]", column.align === "right" && "text-right", column.align === "center" && "text-center")}>{column.render ? column.render(row, index) : row[column.key] as ReactNode}</td>)}
             </tr>;
