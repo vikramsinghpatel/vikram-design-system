@@ -25,7 +25,7 @@ export const componentGroups = [
 
 
 export const templateGroups: { label: string; items: { id: string; label: string }[] }[] = [
-  { label: "Application", items: [{ id: "dashboard", label: "Dashboard" }, { id: "records", label: "Records workspace" }, { id: "settings", label: "Settings workspace" }, { id: "portal", label: "Service portal" }] },
+  { label: "Application", items: [{ id: "dashboard", label: "Dashboard" }, { id: "records", label: "Records workspace" }, { id: "settings", label: "Settings workspace" }, { id: "portal", label: "Portal" }] },
   { label: "Authentication", items: [
     { id: "login", label: "Email sign in" },
     { id: "register", label: "Registration" },
