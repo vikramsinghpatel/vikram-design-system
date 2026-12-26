@@ -131,7 +131,7 @@ export function DocumentationLayout() {
       "toggle-group": { description: "Switch between a small set of modes.", keywords: ["segmented control", "view"] },
       badge: { description: "Show compact status or category metadata.", keywords: ["tag", "label", "status"] },
       alert: { description: "Communicate important system feedback.", keywords: ["message", "notification"] },
-      toast: { description: "Show brief feedback after an action.", keywords: ["snackbar", "notification"] },
+      snackbar: { description: "Show brief feedback after an action.", keywords: ["toast", "notification"] },
       tooltip: { description: "Reveal supplementary information on hover or focus.", keywords: ["hint", "help"] },
       avatar: { description: "Represent a person or entity.", keywords: ["profile", "user"] },
       "avatar-group": { description: "Represent a collection of people.", keywords: ["team", "users"] },

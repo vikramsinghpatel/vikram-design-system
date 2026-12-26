@@ -1,6 +1,6 @@
 export const primaryNavigation = [
-  { label: "Get Started", to: "/", icon: "space_dashboard", key: "get-started" },
-  { label: "Components", to: "/components", icon: "widgets", key: "components" },
+  { label: "Get Started", to: "/", key: "get-started" },
+  { label: "Components", to: "/components", key: "components" },
 ];
 
 export const documentationNavigation = [
