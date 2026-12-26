@@ -19,7 +19,7 @@ export function PinInput({label,length=6,value,defaultValue="",onChange,disabled
  const current=(value??internal).replace(/\D/g,"").slice(0,count);
  const update=(next:string)=>{if(value===undefined)setInternal(next);onChange?.(next);};
  return <fieldset disabled={disabled} aria-describedby={helperText||error?id+"-hint":undefined} className="space-y-2"><legend className="text-sm font-medium">{label}{required?" *":""}</legend>
- <div className="relative max-w-xs"><input id={id} aria-label={label} aria-invalid={!!error} type="text" inputMode="numeric" autoComplete="one-time-code" required={required} name={name} maxLength={count} value={current} onChange={e=>update(e.currentTarget.value.replace(/\D/g,"").slice(0,count))} className="w-full rounded-md border border-[var(--vds-m3-color-outline)] bg-[var(--vds-m3-color-surface)] p-3 font-mono tracking-[0.5em] focus-visible:outline-2 focus-visible:outline-[var(--vds-m3-color-primary)]" /></div>
+ <div className="relative inline-flex max-w-full gap-2 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--vds-m3-color-primary)]"><div aria-hidden="true" className="flex gap-2">{Array.from({length:count},(_,i)=><span key={i} className="flex h-11 w-9 items-center justify-center rounded-md border border-[var(--vds-m3-color-outline)] bg-[var(--vds-m3-color-surface)] text-lg">{current[i]||"·"}</span>)}</div><input id={id} aria-label={label} aria-invalid={!!error} type="text" inputMode="numeric" autoComplete="one-time-code" required={required} name={name} maxLength={count} value={current} onChange={e=>update(e.currentTarget.value.replace(/\D/g,"").slice(0,count))} className="absolute inset-0 h-full w-full cursor-text opacity-0" /></div>
  {(helperText||error)&&<p id={id+"-hint"} className={cn("text-xs",error&&"text-[var(--vds-m3-color-error)]")}>{error||helperText}</p>}</fieldset>;
 }
 export type RangeSliderProps = Field & {min?:number;max?:number;step?:number;value?:[number,number];defaultValue?:[number,number];onChange?:(value:[number,number])=>void};
@@ -47,4 +47,15 @@ export function DateTimePicker({label,value,defaultValue="",onChange,disabled,re
  const [last,setLast]=useState(value);if(value!==last){setLast(value);const [date="",time=""]=(value??"").split("T");setParts({date,time});}
  const update=(date:string,time:string)=>{setParts({date,time});onChange?.(date&&time?date+"T"+time:"");};
  return <fieldset disabled={disabled} className="space-y-2"><legend className="text-sm font-medium">{label}</legend><div className="grid gap-3 sm:grid-cols-2"><DatePicker label="Date" value={parts.date} min={min?.split("T")[0]} max={max?.split("T")[0]} required={required} disabled={disabled} onChange={d=>update(d,parts.time)}/><TimePicker label="Time" value={parts.time} required={required} disabled={disabled} onChange={t=>update(parts.date,t)}/></div>{(helperText||error)&&<p className="text-xs">{error||helperText}</p>}</fieldset>;
+}
+
+export type CheckboxGroupProps = Field & { options: {label:string;value:string;disabled?:boolean}[]; value?:string[]; defaultValue?:string[]; onChange?:(value:string[])=>void; name?:string };
+export function CheckboxGroup({label,options,value,defaultValue=[],onChange,disabled,name,helperText,error}:CheckboxGroupProps) {
+ const [internal,setInternal]=useState(defaultValue);const selected=value??internal;const id=useId();
+ const update=(next:string[])=>{if(value===undefined)setInternal(next);onChange?.(next);};
+ const available=options.filter(o=>!o.disabled).map(o=>o.value);const all=available.length>0&&available.every(v=>selected.includes(v));
+ return <fieldset disabled={disabled} aria-describedby={helperText||error?id:undefined} className="space-y-2"><legend className="text-sm font-medium">{label}</legend>
+ <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={all} disabled={!available.length} ref={el=>{if(el)el.indeterminate=!all&&available.some(v=>selected.includes(v));}} onChange={()=>update(all?selected.filter(v=>!available.includes(v)):[...new Set([...selected,...available])])} className="accent-[var(--vds-m3-color-primary)]"/>Select all</label>
+ {options.map(o=><label key={o.value} className="flex items-center gap-2 text-sm"><input type="checkbox" name={name} value={o.value} disabled={o.disabled} checked={selected.includes(o.value)} onChange={e=>update(e.currentTarget.checked?[...selected,o.value]:selected.filter(v=>v!==o.value))} className="accent-[var(--vds-m3-color-primary)]"/>{o.label}</label>)}
+ {(helperText||error)&&<p id={id} className="text-xs">{error||helperText}</p>}</fieldset>;
 }
