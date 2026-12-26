@@ -21,7 +21,7 @@ import { SettingsTemplate } from "./SettingsTemplate";
 import type { AuthLoginMethod } from "./AuthenticationTemplates";
 
 const previews: Record<string, { title: string; description: string; component: ComponentType<{ loginMethod?: AuthLoginMethod }> }> = {
-  portal: { title: "Service portal", description: "Browse services, draft requests and review submissions.", component: PortalTemplate },
+  portal: { title: "Portal", description: "A public-facing portal with discovery, selection and activity views.", component: PortalTemplate },
   dashboard: { title: "Dashboard", description: "A responsive application shell with metrics and activity.", component: DashboardTemplate },
   records: { title: "Records workspace", description: "A searchable records page with selection, detail review and local create/edit interactions.", component: RecordsTemplate },
   settings: { title: "Settings workspace", description: "A complete settings page for profile, notifications, security and workspace preferences.", component: SettingsTemplate },
