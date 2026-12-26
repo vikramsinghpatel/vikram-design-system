@@ -1,10 +1,9 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { PageLayout } from "../components/ui/layout/PageLayout";
 
 export function NotFoundPage() {
   return (
-    <PageLayout title="Page not found" description="The page may have moved, or the address may be incorrect." width="reading">
+    <main className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
       <section className="rounded-xl border border-border bg-surface px-6 py-10 text-center">
         <p className="text-xs font-semibold tracking-[0.16em] text-foreground-tertiary">404</p>
         <h2 className="mt-2 text-lg font-semibold">We couldn’t find that page</h2>
@@ -13,6 +12,6 @@ export function NotFoundPage() {
           <ArrowLeft aria-hidden="true" size={16} /> Back to overview
         </Link>
       </section>
-    </PageLayout>
+    </main>
   );
 }
