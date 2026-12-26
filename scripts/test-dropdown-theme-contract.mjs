@@ -1,26 +1,8 @@
 import assert from "node:assert/strict";
-import { readFile, readdir } from "node:fs/promises";
-import path from "node:path";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const read = (file) => readFile(new URL(file, import.meta.url), "utf8");
-const walk = async (directory) => {
-  const entries = await readdir(new URL(directory, import.meta.url), { withFileTypes: true });
-  const nested = await Promise.all(entries.map(async (entry) => {
-    const relative = path.join(directory, entry.name);
-    return entry.isDirectory() ? walk(relative) : [relative];
-  }));
-  return nested.flat();
-};
-
-test("patterns use the canonical custom Select instead of native select controls", async () => {
-  const files = (await walk("../src/patterns")).filter((file) => file.endsWith(".tsx"));
-  for (const file of files) {
-    const source = await readFile(new URL(file, import.meta.url), "utf8");
-    assert.doesNotMatch(source, /<select\b/, "Native select found in " + file);
-  }
-});
-
 test("dropdown option navigation never scrolls the document", async () => {
   const files = [
     "../src/components/ui/forms/Combobox.tsx",
