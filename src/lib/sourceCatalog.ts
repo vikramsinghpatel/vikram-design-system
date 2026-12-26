@@ -4,9 +4,19 @@ import { collectImportDeclarations, stripDesignSystemUiImports } from "./sourceE
 export type SourceFile = { path: string; content: string };
 export type SourceBundleFile = SourceFile;
 export type SourceBundle = { files: SourceBundleFile[] };
-type SourceLoader = () => Promise<string>;
+type ComponentSourceCatalogue = Record<string, string>;
 
-const componentFiles = import.meta.glob<string>("../components/ui/**/*.tsx", { query: "?raw", import: "default" }) as Record<string, SourceLoader>;
+let componentCataloguePromise: Promise<ComponentSourceCatalogue> | undefined;
+
+function loadComponentCatalogue() {
+  componentCataloguePromise ??= import("virtual:component-source-catalogue")
+    .then((module) => module.default as ComponentSourceCatalogue)
+    .catch((error: unknown) => {
+      componentCataloguePromise = undefined;
+      throw error;
+    });
+  return componentCataloguePromise;
+}
 
 const componentNames: Record<string, string> = {
   "alert-dialog": "AlertDialog", "avatar-group": "AvatarGroup", "command-palette": "CommandPalette",
@@ -19,6 +29,7 @@ function toPascalCase(value: string) {
   return value.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join("");
 }
 function normalizePath(path: string) {
+  if (path.startsWith("/src/")) return path.slice(1);
   return path.replace(/^\.\.\//, "src/");
 }
 
@@ -56,13 +67,13 @@ function extractComponentSource(source: string, name: string) {
 }
 
 export async function getComponentSource(id: string): Promise<SourceFile | null> {
+  const componentFiles = await loadComponentCatalogue();
   const name = componentNames[id] ?? toPascalCase(id);
   const declaration = new RegExp(`export\\s+(?:function|const|class)\\s+${name}\\b`);
   const entries = Object.entries(componentFiles).filter(([path]) => !path.endsWith("/index.tsx"));
   const preferred = entries.filter(([path]) => path.endsWith(`/${name}.tsx`));
   const remaining = entries.filter(([path]) => !path.endsWith(`/${name}.tsx`));
-  for (const [path, load] of [...preferred, ...remaining]) {
-    const content = await load();
+  for (const [path, content] of [...preferred, ...remaining]) {
     if (declaration.test(content)) return { path: normalizePath(path), content: extractComponentSource(content, name) };
   }
   return null;
